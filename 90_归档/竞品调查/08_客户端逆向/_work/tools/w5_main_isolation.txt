@@ -1,0 +1,932 @@
+[
+  {
+    "kw": "timezone",
+    "offset": 75116,
+    "func": "schedulePlanRecordSchema",
+    "snippet": ".string(),   contentMode: draftContentModeSchema$1,   targetSnapshotJson: z.string(),   platformsJson: z.string(),   publishMode: publishModeSchema$1,   scheduledAt: z.string(),   timezone: z.string().nullable(),   status: schedulePlanStatusSchema,   jobId: z.string().nullable(),   lastRunAt: z.string().nullable(),   dispatchStartedAt: z.string().nullable(),   finishedAt: z.string().nullable(),   "
+  },
+  {
+    "kw": "timezone",
+    "offset": 76853,
+    "func": "schedulePlanCreateRequestSchema",
+    "snippet": "可以指定草稿类型。\"     });   } }); const schedulePlanCreateRequestSchema = z.object({   draftId: z.string().min(1),   publishMode: publishModeSchema$1,   scheduledAt: z.string().min(1),   timezone: z.string().min(1).nullable().optional(),   targets: z.array(schedulePlanTargetInputSchema).min(1) }).superRefine((v, ctx) => {   if (v.publishMode === \"save_to_platform_draft\" && v.targets.some((t) => t.platfor"
+  },
+  {
+    "kw": "proxy",
+    "offset": 123579,
+    "func": "SENSITIVE_KEY_PATTERN$1",
+    "snippet": "{   return value.replace(/[A-Z]/g, (letter) => `_${letter.toLowerCase()}`).replace(/^_/, \"\"); } const SENSITIVE_KEY_PATTERN$1 = /(cookie|authorization|token|secret|password|passwd|proxyPassword|proxy_password|appsecret|authorizer_token)([\"']?\\s*[:=]\\s*[\"']?)([^\"',;\\s}]+)/gi; const AI_MCP_KEY_PATTERN = /lf_mcp_[A-Za-z0-9_-]{32,}/g; const WINDOWS_PATH_PATTERN = /[A-Za-z]:\\\\(?:[^\\\\/:*?\"<>|\\r\\n]+\\\\)*["
+  },
+  {
+    "kw": "proxy",
+    "offset": 123593,
+    "func": "SENSITIVE_KEY_PATTERN$1",
+    "snippet": "ue.replace(/[A-Z]/g, (letter) => `_${letter.toLowerCase()}`).replace(/^_/, \"\"); } const SENSITIVE_KEY_PATTERN$1 = /(cookie|authorization|token|secret|password|passwd|proxyPassword|proxy_password|appsecret|authorizer_token)([\"']?\\s*[:=]\\s*[\"']?)([^\"',;\\s}]+)/gi; const AI_MCP_KEY_PATTERN = /lf_mcp_[A-Za-z0-9_-]{32,}/g; const WINDOWS_PATH_PATTERN = /[A-Za-z]:\\\\(?:[^\\\\/:*?\"<>|\\r\\n]+\\\\)*[^\\\\/:*?\"<>|\\r\\"
+  },
+  {
+    "kw": "proxy",
+    "offset": 145696,
+    "func": "isSensitiveKey$1",
+    "snippet": "nitizeForLogExport(entryValue, key, depth + 1)])     );   }   return String(value); } function isSensitiveKey$1(key) {   return /(cookie|authorization|token|secret|password|passwd|proxyPassword|proxy_password|appsecret|authorizer_token)/i.test(     key   ); } function parseLogRecord(line) {   try {     const value = JSON.parse(line);     if (!value || typeof value !== \"object\") {       return null"
+  },
+  {
+    "kw": "proxy",
+    "offset": 145710,
+    "func": "isSensitiveKey$1",
+    "snippet": "port(entryValue, key, depth + 1)])     );   }   return String(value); } function isSensitiveKey$1(key) {   return /(cookie|authorization|token|secret|password|passwd|proxyPassword|proxy_password|appsecret|authorizer_token)/i.test(     key   ); } function parseLogRecord(line) {   try {     const value = JSON.parse(line);     if (!value || typeof value !== \"object\") {       return null;     }     if"
+  },
+  {
+    "kw": "fingerprint",
+    "offset": 171356,
+    "func": "valid",
+    "snippet": " Boolean(settings.enabled && parsedInput.success && stored && timingSafeEqualText(stored.key, parsedInput.data));     return {       valid,       keyFingerprint: valid && stored ? fingerprintKey(stored.key) : null     };   }   revealKey() {     const stored = this.readKeySecret();     if (!stored) {       throw new IpcDomainError(         ERROR_CODES.SETTINGS_INVALID,         \"本地 AI 控制密钥尚未生成，请先生成 "
+  },
+  {
+    "kw": "fingerprint",
+    "offset": 175688,
+    "func": "endpointUrl",
+    "snippet": "_MODE,     keyConfigured: keyState.configured,     keyStorage: keyState.storage,     keyPreview: keyState.key ? previewKey(keyState.key) : null,     keyFingerprint: keyState.key ? fingerprintKey(keyState.key) : null,     serverStatus: config.enabled ? \"stopped\" : \"disabled\",     serverError: null,     startedAt: null,     updatedAt,     stdioBridge: createStdioBridgeConfig(endpointUrl)   }; } func"
+  },
+  {
+    "kw": "fingerprint",
+    "offset": 177440,
+    "func": "safeStorage",
+    "snippet": "ES.SETTINGS_INVALID,       \"本机安全存储不可用，无法创建新的 MCP 密钥。请检查系统钥匙串或凭据服务后重试。\"     );   }   return `${SAFE_STORAGE_PREFIX}${safeStorage.encryptString(key).toString(\"base64\")}`; } function fingerprintKey(key) {   return createHash(\"sha256\").update(key).digest(\"hex\").slice(0, KEY_FINGERPRINT_LENGTH); } function previewKey(key) {   return `${AI_MCP_KEY_PREFIX}${\"*\".repeat(8)}${key.slice(-6)}`; } function tim"
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 180618,
+    "func": "foreignKeys",
+    "snippet": " of [         [\"platform_overrides\", \"platform\", \"bilibili\"],         [\"platform_accounts\", \"platform\", \"bilibili\"],         [\"publish_targets\", \"platform\", \"bilibili\"],         [\"bitbrowser_profiles\", \"lastObservedPlatform\", \"bilibili\"],         [\"publish_attempts\", \"resultKind\", \"submission_accepted\"]       ]) {         const row = db.prepare(\"SELECT sql FROM sqlite_master WHERE type='table' AND"
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 188881,
+    "func": "?",
+    "snippet": "   INSERT OR IGNORE INTO app_settings (key, value)         VALUES ('bitbrowser.localApiUrl', 'http://127.0.0.1:54345');       `);     }   },   {     id: \"202608220004\",     name: \"bitbrowser_profiles\",     up: (db) => {       db.exec(`         CREATE TABLE IF NOT EXISTS bitbrowser_profiles (           id TEXT PRIMARY KEY,           bitProfileId TEXT NOT NULL,           displayName TEXT NOT NULL,  "
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 188972,
+    "func": "?",
+    "snippet": ", 'http://127.0.0.1:54345');       `);     }   },   {     id: \"202608220004\",     name: \"bitbrowser_profiles\",     up: (db) => {       db.exec(`         CREATE TABLE IF NOT EXISTS bitbrowser_profiles (           id TEXT PRIMARY KEY,           bitProfileId TEXT NOT NULL,           displayName TEXT NOT NULL,           source TEXT NOT NULL CHECK (source IN ('api', 'manual')),           status TEXT NO"
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 189740,
+    "func": "?",
+    "snippet": "LT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),           updatedAt TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))         );          CREATE UNIQUE INDEX IF NOT EXISTS bitbrowser_profiles_bit_profile_active_uidx           ON bitbrowser_profiles (bitProfileId)           WHERE deletedAt IS NULL;          CREATE INDEX IF NOT EXISTS bitbrowser_profiles_status_idx           ON bitbrowser_pr"
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 189797,
+    "func": "?",
+    "snippet": "atedAt TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))         );          CREATE UNIQUE INDEX IF NOT EXISTS bitbrowser_profiles_bit_profile_active_uidx           ON bitbrowser_profiles (bitProfileId)           WHERE deletedAt IS NULL;          CREATE INDEX IF NOT EXISTS bitbrowser_profiles_status_idx           ON bitbrowser_profiles (status, updatedAt DESC);       `);     }   },   {"
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 189903,
+    "func": "?",
+    "snippet": "EX IF NOT EXISTS bitbrowser_profiles_bit_profile_active_uidx           ON bitbrowser_profiles (bitProfileId)           WHERE deletedAt IS NULL;          CREATE INDEX IF NOT EXISTS bitbrowser_profiles_status_idx           ON bitbrowser_profiles (status, updatedAt DESC);       `);     }   },   {     id: \"202608220005\",     name: \"operation_identities\",     up: (db) => {       db.exec(`         CREAT"
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 189947,
+    "func": "?",
+    "snippet": "file_active_uidx           ON bitbrowser_profiles (bitProfileId)           WHERE deletedAt IS NULL;          CREATE INDEX IF NOT EXISTS bitbrowser_profiles_status_idx           ON bitbrowser_profiles (status, updatedAt DESC);       `);     }   },   {     id: \"202608220005\",     name: \"operation_identities\",     up: (db) => {       db.exec(`         CREATE TABLE IF NOT EXISTS operation_identities ("
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 190932,
+    "func": "?",
+    "snippet": " NULL;          CREATE INDEX IF NOT EXISTS operation_identities_enabled_idx           ON operation_identities (enabled, updatedAt DESC);          CREATE UNIQUE INDEX IF NOT EXISTS bitbrowser_profiles_bound_identity_active_uidx           ON bitbrowser_profiles (boundIdentityId)           WHERE deletedAt IS NULL AND boundIdentityId IS NOT NULL;       `);     }   },   {     id: \"202608220006\",     na"
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 190992,
+    "func": "?",
+    "snippet": "ies_enabled_idx           ON operation_identities (enabled, updatedAt DESC);          CREATE UNIQUE INDEX IF NOT EXISTS bitbrowser_profiles_bound_identity_active_uidx           ON bitbrowser_profiles (boundIdentityId)           WHERE deletedAt IS NULL AND boundIdentityId IS NOT NULL;       `);     }   },   {     id: \"202608220006\",     name: \"platform_accounts\",     up: (db) => {       db.exec(`  "
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 209193,
+    "func": "foreignKeyIssues",
+    "snippet": "y(foreignKeyIssues)}`);       }     }   },   {     id: \"202608220010\",     name: \"portable_deployment_foundation\",     up: (db) => {       addColumnIfMissing(         db,         \"bitbrowser_profiles\",         \"remoteStatus\",         `remoteStatus TEXT NOT NULL DEFAULT 'unknown' CHECK (remoteStatus IN ('unknown', 'available', 'missing', 'error'))`       );       addColumnIfMissing(         db,    "
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 209419,
+    "func": "foreignKeyIssues",
+    "snippet": "        `remoteStatus TEXT NOT NULL DEFAULT 'unknown' CHECK (remoteStatus IN ('unknown', 'available', 'missing', 'error'))`       );       addColumnIfMissing(         db,         \"bitbrowser_profiles\",         \"runtimeStatus\",         `runtimeStatus TEXT NOT NULL DEFAULT 'unknown' CHECK (runtimeStatus IN ('unknown', 'closed', 'opening', 'opened', 'cdp_ok', 'error'))`       );       addColumnIfMiss"
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 209648,
+    "func": "?",
+    "snippet": "      `runtimeStatus TEXT NOT NULL DEFAULT 'unknown' CHECK (runtimeStatus IN ('unknown', 'closed', 'opening', 'opened', 'cdp_ok', 'error'))`       );       addColumnIfMissing(db, \"bitbrowser_profiles\", \"debugPort\", \"debugPort INTEGER\");       addColumnIfMissing(db, \"bitbrowser_profiles\", \"lastRemoteCheckedAt\", \"lastRemoteCheckedAt TEXT\");       addColumnIfMissing(db, \"bitbrowser_profiles\", \"lastRu"
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 209735,
+    "func": "?",
+    "snippet": ", 'closed', 'opening', 'opened', 'cdp_ok', 'error'))`       );       addColumnIfMissing(db, \"bitbrowser_profiles\", \"debugPort\", \"debugPort INTEGER\");       addColumnIfMissing(db, \"bitbrowser_profiles\", \"lastRemoteCheckedAt\", \"lastRemoteCheckedAt TEXT\");       addColumnIfMissing(db, \"bitbrowser_profiles\", \"lastRuntimeCheckedAt\", \"lastRuntimeCheckedAt TEXT\");       addColumnIfMissing(db, \"media_asse"
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 209839,
+    "func": "?",
+    "snippet": "profiles\", \"debugPort\", \"debugPort INTEGER\");       addColumnIfMissing(db, \"bitbrowser_profiles\", \"lastRemoteCheckedAt\", \"lastRemoteCheckedAt TEXT\");       addColumnIfMissing(db, \"bitbrowser_profiles\", \"lastRuntimeCheckedAt\", \"lastRuntimeCheckedAt TEXT\");       addColumnIfMissing(db, \"media_assets\", \"originalAbsolutePath\", \"originalAbsolutePath TEXT\");       addColumnIfMissing(db, \"media_assets\", "
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 210908,
+    "func": "?",
+    "snippet": "Id TEXT\");       addColumnIfMissing(db, \"platform_accounts\", \"lastVerifiedDetectorVersion\", \"lastVerifiedDetectorVersion TEXT\");       db.exec(`         CREATE INDEX IF NOT EXISTS bitbrowser_profiles_remote_runtime_idx           ON bitbrowser_profiles (remoteStatus, runtimeStatus, updatedAt DESC);          CREATE INDEX IF NOT EXISTS media_assets_storage_key_idx           ON media_assets (storageKe"
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 210960,
+    "func": "?",
+    "snippet": "counts\", \"lastVerifiedDetectorVersion\", \"lastVerifiedDetectorVersion TEXT\");       db.exec(`         CREATE INDEX IF NOT EXISTS bitbrowser_profiles_remote_runtime_idx           ON bitbrowser_profiles (remoteStatus, runtimeStatus, updatedAt DESC);          CREATE INDEX IF NOT EXISTS media_assets_storage_key_idx           ON media_assets (storageKey)           WHERE storageKey IS NOT NULL;          "
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 214926,
+    "func": "foreignKeyIssues",
+    "snippet": "Issues)}`);       }     }   },   {     id: \"202608240012\",     name: \"real_bitbrowser_account_binding_foundation\",     up: (db) => {       addColumnIfMissing(         db,         \"bitbrowser_profiles\",         \"importMethod\",         `importMethod TEXT NOT NULL DEFAULT 'legacy_manual' CHECK (importMethod IN ('sync', 'verified_id', 'legacy_manual'))`       );       addColumnIfMissing(db, \"bitbrowse"
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 215137,
+    "func": "foreignKeyIssues",
+    "snippet": "importMethod\",         `importMethod TEXT NOT NULL DEFAULT 'legacy_manual' CHECK (importMethod IN ('sync', 'verified_id', 'legacy_manual'))`       );       addColumnIfMissing(db, \"bitbrowser_profiles\", \"ignoredAt\", \"ignoredAt TEXT\");       addColumnIfMissing(db, \"bitbrowser_profiles\", \"ignoredReason\", \"ignoredReason TEXT\");       addColumnIfMissing(db, \"bitbrowser_profiles\", \"lastObservedUrl\", \"la"
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 215221,
+    "func": "?",
+    "snippet": "portMethod IN ('sync', 'verified_id', 'legacy_manual'))`       );       addColumnIfMissing(db, \"bitbrowser_profiles\", \"ignoredAt\", \"ignoredAt TEXT\");       addColumnIfMissing(db, \"bitbrowser_profiles\", \"ignoredReason\", \"ignoredReason TEXT\");       addColumnIfMissing(db, \"bitbrowser_profiles\", \"lastObservedUrl\", \"lastObservedUrl TEXT\");       addColumnIfMissing(db, \"bitbrowser_profiles\", \"lastObser"
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 215313,
+    "func": "?",
+    "snippet": "b, \"bitbrowser_profiles\", \"ignoredAt\", \"ignoredAt TEXT\");       addColumnIfMissing(db, \"bitbrowser_profiles\", \"ignoredReason\", \"ignoredReason TEXT\");       addColumnIfMissing(db, \"bitbrowser_profiles\", \"lastObservedUrl\", \"lastObservedUrl TEXT\");       addColumnIfMissing(db, \"bitbrowser_profiles\", \"lastObservedTitle\", \"lastObservedTitle TEXT\");       addColumnIfMissing(         db,         \"bitbrow"
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 215409,
+    "func": "?",
+    "snippet": "er_profiles\", \"ignoredReason\", \"ignoredReason TEXT\");       addColumnIfMissing(db, \"bitbrowser_profiles\", \"lastObservedUrl\", \"lastObservedUrl TEXT\");       addColumnIfMissing(db, \"bitbrowser_profiles\", \"lastObservedTitle\", \"lastObservedTitle TEXT\");       addColumnIfMissing(         db,         \"bitbrowser_profiles\",         \"lastObservedTabCount\",         \"lastObservedTabCount INTEGER CHECK (last"
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 215526,
+    "func": "?",
+    "snippet": "edUrl\", \"lastObservedUrl TEXT\");       addColumnIfMissing(db, \"bitbrowser_profiles\", \"lastObservedTitle\", \"lastObservedTitle TEXT\");       addColumnIfMissing(         db,         \"bitbrowser_profiles\",         \"lastObservedTabCount\",         \"lastObservedTabCount INTEGER CHECK (lastObservedTabCount IS NULL OR lastObservedTabCount >= 0)\"       );       addColumnIfMissing(         db,         \"bitbr"
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 215741,
+    "func": "?",
+    "snippet": "ObservedTabCount\",         \"lastObservedTabCount INTEGER CHECK (lastObservedTabCount IS NULL OR lastObservedTabCount >= 0)\"       );       addColumnIfMissing(         db,         \"bitbrowser_profiles\",         \"lastObservedPlatform\",         `lastObservedPlatform TEXT NOT NULL DEFAULT 'unknown' CHECK (lastObservedPlatform IN ('xhs', 'douyin', 'channels', 'wechat', 'unknown'))`       );       addCo"
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 215980,
+    "func": "?",
+    "snippet": "   `lastObservedPlatform TEXT NOT NULL DEFAULT 'unknown' CHECK (lastObservedPlatform IN ('xhs', 'douyin', 'channels', 'wechat', 'unknown'))`       );       addColumnIfMissing(db, \"bitbrowser_profiles\", \"lastObservedAt\", \"lastObservedAt TEXT\");       addColumnIfMissing(         db,         \"bitbrowser_profiles\",         \"lastWindowCheckResult\",         `lastWindowCheckResult TEXT NOT NULL DEFAULT '"
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 216091,
+    "func": "?",
+    "snippet": "nels', 'wechat', 'unknown'))`       );       addColumnIfMissing(db, \"bitbrowser_profiles\", \"lastObservedAt\", \"lastObservedAt TEXT\");       addColumnIfMissing(         db,         \"bitbrowser_profiles\",         \"lastWindowCheckResult\",         `lastWindowCheckResult TEXT NOT NULL DEFAULT 'unknown' CHECK (lastWindowCheckResult IN ('passed', 'warning', 'failed', 'unknown'))`       );       addColumnI"
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 216325,
+    "func": "?",
+    "snippet": "         `lastWindowCheckResult TEXT NOT NULL DEFAULT 'unknown' CHECK (lastWindowCheckResult IN ('passed', 'warning', 'failed', 'unknown'))`       );       addColumnIfMissing(db, \"bitbrowser_profiles\", \"lastWindowCheckMessage\", \"lastWindowCheckMessage TEXT\");       addColumnIfMissing(         db,         \"platform_accounts\",         \"lastDetectionResult\",         `lastDetectionResult TEXT NOT NULL"
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 217357,
+    "func": "?",
+    "snippet": "tectedProfileUrl\", \"lastDetectedProfileUrl TEXT\");       addColumnIfMissing(db, \"platform_accounts\", \"boundBitProfileId\", \"boundBitProfileId TEXT\");       db.exec(`         UPDATE bitbrowser_profiles         SET importMethod = CASE           WHEN source = 'api' THEN 'sync'           ELSE 'legacy_manual'         END         WHERE importMethod = 'legacy_manual';          UPDATE platform_accounts    "
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 218886,
+    "func": "?",
+    "snippet": "= 'strict' AND (stableId IS NOT NULL OR profileUrl IS NOT NULL) THEN lastVerifiedBitProfileId             ELSE boundBitProfileId           END;          CREATE INDEX IF NOT EXISTS bitbrowser_profiles_ignored_idx           ON bitbrowser_profiles (ignoredAt, updatedAt DESC)           WHERE deletedAt IS NULL;          CREATE INDEX IF NOT EXISTS bitbrowser_profiles_observed_idx           ON bitbrowser"
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 218931,
+    "func": "?",
+    "snippet": "leUrl IS NOT NULL) THEN lastVerifiedBitProfileId             ELSE boundBitProfileId           END;          CREATE INDEX IF NOT EXISTS bitbrowser_profiles_ignored_idx           ON bitbrowser_profiles (ignoredAt, updatedAt DESC)           WHERE deletedAt IS NULL;          CREATE INDEX IF NOT EXISTS bitbrowser_profiles_observed_idx           ON bitbrowser_profiles (lastObservedPlatform, lastObserved"
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 219050,
+    "func": "?",
+    "snippet": "X IF NOT EXISTS bitbrowser_profiles_ignored_idx           ON bitbrowser_profiles (ignoredAt, updatedAt DESC)           WHERE deletedAt IS NULL;          CREATE INDEX IF NOT EXISTS bitbrowser_profiles_observed_idx           ON bitbrowser_profiles (lastObservedPlatform, lastObservedAt DESC)           WHERE deletedAt IS NULL AND ignoredAt IS NULL;          CREATE INDEX IF NOT EXISTS platform_accounts"
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 219096,
+    "func": "?",
+    "snippet": "x           ON bitbrowser_profiles (ignoredAt, updatedAt DESC)           WHERE deletedAt IS NULL;          CREATE INDEX IF NOT EXISTS bitbrowser_profiles_observed_idx           ON bitbrowser_profiles (lastObservedPlatform, lastObservedAt DESC)           WHERE deletedAt IS NULL AND ignoredAt IS NULL;          CREATE INDEX IF NOT EXISTS platform_accounts_detection_idx           ON platform_accounts "
+  },
+  {
+    "kw": "timezone",
+    "offset": 220616,
+    "func": "?",
+    "snippet": "]' CHECK (json_valid(platformsJson)),           publishMode TEXT NOT NULL CHECK (publishMode IN ('manual_confirm', 'auto_publish')),           scheduledAt TEXT NOT NULL,           timezone TEXT,           status TEXT NOT NULL DEFAULT 'scheduled' CHECK (status IN ('scheduled', 'queued', 'running', 'needs_manual', 'completed', 'partial_success', 'failed', 'missed', 'cancelled', 'ignored', 'dispatche"
+  },
+  {
+    "kw": "timezone",
+    "offset": 221655,
+    "func": "?",
+    "snippet": "%M:%fZ', 'now'))         );          INSERT INTO schedule_plans_next (           id, draftId, titleSnapshot, targetSnapshotJson, platformsJson,           publishMode, scheduledAt, timezone, status, jobId, lastRunAt,           dispatchStartedAt, finishedAt, dispatchAttemptCount, lastErrorCode,           lastErrorMessage, autoDispatchReason, deletedAt, createdAt, updatedAt         )         SELECT  "
+  },
+  {
+    "kw": "timezone",
+    "offset": 237125,
+    "func": "?",
+    "snippet": "CHECK (json_valid(platformsJson)),         publishMode TEXT NOT NULL CHECK (publishMode IN ${PLATFORM_DRAFT_PUBLISH_MODE_CHECK_VALUES}),         scheduledAt TEXT NOT NULL,         timezone TEXT,         status TEXT NOT NULL DEFAULT 'scheduled' CHECK (status IN ('scheduled', 'queued', 'running', 'needs_manual', 'completed', 'partial_success', 'failed', 'missed', 'cancelled', 'ignored', 'dispatched'"
+  },
+  {
+    "kw": "timezone",
+    "offset": 238145,
+    "func": "?",
+    "snippet": "Z', 'now'))       );        INSERT INTO schedule_plans_next (         id, draftId, titleSnapshot, contentMode, targetSnapshotJson, platformsJson,         publishMode, scheduledAt, timezone, status, jobId, lastRunAt,         dispatchStartedAt, finishedAt, dispatchAttemptCount, lastErrorCode,         lastErrorMessage, autoDispatchReason, deletedAt, createdAt, updatedAt       )       SELECT         $"
+  },
+  {
+    "kw": "timezone",
+    "offset": 238959,
+    "func": "?",
+    "snippet": "nColumns, \"publishMode\", \"'manual_confirm'\")},         ${value(schedulePlanColumns, \"scheduledAt\", \"strftime('%Y-%m-%dT%H:%M:%fZ', 'now')\")},         ${value(schedulePlanColumns, \"timezone\", \"NULL\")},         ${value(schedulePlanColumns, \"status\", \"'scheduled'\")},         ${value(schedulePlanColumns, \"jobId\", \"NULL\")},         ${value(schedulePlanColumns, \"lastRunAt\", \"NULL\")},         ${value(sch"
+  },
+  {
+    "kw": "timezone",
+    "offset": 249362,
+    "func": "statusValue",
+    "snippet": "scheduled'\";       db.exec(`         INSERT INTO schedule_plans_next (           id, draftId, titleSnapshot, targetSnapshotJson, platformsJson,           publishMode, scheduledAt, timezone, status, jobId, lastRunAt,           dispatchStartedAt, finishedAt, dispatchAttemptCount, lastErrorCode,           lastErrorMessage, autoDispatchReason, deletedAt, createdAt, updatedAt         )         SELECT  "
+  },
+  {
+    "kw": "timezone",
+    "offset": 249962,
+    "func": "?",
+    "snippet": "ue(\"platformsJson\", \"'[]'\")},           ${value(\"publishMode\", \"'manual_confirm'\")},           ${value(\"scheduledAt\", \"strftime('%Y-%m-%dT%H:%M:%fZ', 'now')\")},           ${value(\"timezone\", \"NULL\")},           ${statusValue},           ${value(\"jobId\", \"NULL\")},           ${value(\"lastRunAt\", \"NULL\")},           ${value(\"dispatchStartedAt\", \"NULL\")},           ${value(\"finishedAt\", \"NULL\")},     "
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 370689,
+    "func": "rows",
+    "snippet": "At IS NULL\");     }     const where = conditions.length > 0 ? `WHERE ${conditions.join(\" AND \")}` : \"\";     const rows = this.db.prepare(       `           SELECT *           FROM bitbrowser_profiles           ${where}           ORDER BY updatedAt DESC, createdAt DESC         `     ).all();     return rows.map(mapBitBrowserProfileRow);   }   getProfile(id2, options = {}) {     const conditions = ["
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 371173,
+    "func": "row",
+    "snippet": "eteFilter());     }     if (!options.includeIgnored) {       conditions.push(\"ignoredAt IS NULL\");     }     const row = this.db.prepare(       `           SELECT *           FROM bitbrowser_profiles           WHERE ${conditions.join(\" AND \")}           LIMIT 1         `     ).get(id2);     return row ? mapBitBrowserProfileRow(row) : null;   }   getProfileOrThrow(id2) {     const profile = this.ge"
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 372076,
+    "func": "now",
+    "snippet": "Id);     const existing = this.getActiveProfileByBitProfileId(bitProfileId);     const now = this.nowIso();     if (existing) {       this.db.prepare(         `             UPDATE bitbrowser_profiles             SET displayName = ?, importMethod = 'legacy_manual', updatedAt = ?             WHERE id = ? AND deletedAt IS NULL AND ignoredAt IS NULL           `       ).run(displayName, now, existing.i"
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 372437,
+    "func": "id2",
+    "snippet": "     ).run(displayName, now, existing.id);       return this.getProfileOrThrow(existing.id);     }     const id2 = randomUUID();     this.db.prepare(       `           INSERT INTO bitbrowser_profiles (             id, bitProfileId, displayName, source, importMethod, createdAt, updatedAt           )           VALUES (?, ?, ?, 'manual', 'legacy_manual', ?, ?)         `     ).run(id2, bitProfileId, d"
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 373428,
+    "func": "nextStatus",
+    "snippet": "   const nextStatus = existing.status === \"unknown\" || existing.status === \"error\" ? \"available\" : existing.status;           this.db.prepare(             `                 UPDATE bitbrowser_profiles                 SET                   displayName = ?,                   source = 'api',                   importMethod = CASE                     WHEN importMethod = 'verified_id' THEN 'verified_id' "
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 374149,
+    "func": "?",
+    "snippet": "IS NULL               `           ).run(displayName, nextStatus, now, now, now, existing.id);         } else {           this.db.prepare(             `                 INSERT INTO bitbrowser_profiles (                   id, bitProfileId, displayName, source, importMethod, status, remoteStatus, lastRemoteCheckedAt, apiUpdatedAt, createdAt, updatedAt                 )                 VALUES (?, ?, ?"
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 374716,
+    "func": "placeholders",
+    "snippet": "      if (fetchedBitProfileIds.length > 0) {         const placeholders = fetchedBitProfileIds.map(() => \"?\").join(\", \");         this.db.prepare(           `               UPDATE bitbrowser_profiles               SET remoteStatus = 'missing', lastRemoteCheckedAt = ?, updatedAt = ?               WHERE deletedAt IS NULL AND bitProfileId NOT IN (${placeholders})             `         ).run(now, now,"
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 375036,
+    "func": "placeholders",
+    "snippet": " AND bitProfileId NOT IN (${placeholders})             `         ).run(now, now, ...fetchedBitProfileIds);       } else {         this.db.prepare(           `               UPDATE bitbrowser_profiles               SET remoteStatus = 'missing', lastRemoteCheckedAt = ?, updatedAt = ?               WHERE deletedAt IS NULL             `         ).run(now, now);       }     });     upsert();     return"
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 375789,
+    "func": "nextStatus",
+    "snippet": "sting) {       const nextStatus = existing.status === \"unknown\" || existing.status === \"error\" ? \"available\" : existing.status;       this.db.prepare(         `             UPDATE bitbrowser_profiles             SET               displayName = ?,               source = 'api',               importMethod = 'verified_id',               status = ?,               remoteStatus = 'available',            "
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 376459,
+    "func": "id2",
+    "snippet": ", nextStatus, now, now, now, existing.id);       return this.getProfileOrThrow(existing.id);     }     const id2 = randomUUID();     this.db.prepare(       `           INSERT INTO bitbrowser_profiles (             id, bitProfileId, displayName, source, importMethod, status, remoteStatus, lastRemoteCheckedAt, apiUpdatedAt, createdAt, updatedAt           )           VALUES (?, ?, ?, 'api', 'verified"
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 377058,
+    "func": "runtimeStatus",
+    "snippet": "his.getProfileOrThrow(id2);     const now = this.nowIso();     const runtimeStatus = getRuntimeStatusFromProfileStatus(input.status);     this.db.prepare(       `           UPDATE bitbrowser_profiles           SET             httpEndpoint = ?,             wsEndpoint = ?,             debugPort = ?,             status = ?,             runtimeStatus = ?,             lastError = ?,             lastOpe"
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 378346,
+    "func": "now",
+    "snippet": "this.getProfileOrThrow(id2);   }   updateObservedResult(id2, input) {     this.getProfileOrThrow(id2);     const now = this.nowIso();     this.db.prepare(       `           UPDATE bitbrowser_profiles           SET             lastObservedUrl = ?,             lastObservedTitle = ?,             lastObservedTabCount = ?,             lastObservedPlatform = ?,             lastObservedAt = ?,           "
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 379475,
+    "func": "now",
+    "snippet": "，不能从工具移除。\", {         profileId: id2,         boundIdentityId: profile.boundIdentityId       });     }     const now = this.nowIso();     this.db.prepare(       `           UPDATE bitbrowser_profiles           SET ignoredAt = ?, ignoredReason = ?, updatedAt = ?           WHERE id = ? AND deletedAt IS NULL         `     ).run(now, reason, now, id2);     return this.getProfile(id2, { includeIgnored:"
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 380058,
+    "func": "now",
+    "snippet": "DES.BITBROWSER_PROFILE_NOT_FOUND, \"未找到这个 BitBrowser 窗口本地记录。\", {         profileId: id2       });     }     const now = this.nowIso();     this.db.prepare(       `           UPDATE bitbrowser_profiles           SET ignoredAt = NULL, ignoredReason = NULL, updatedAt = ?           WHERE id = ? AND deletedAt IS NULL         `     ).run(now, id2);     return this.getProfileOrThrow(id2);   }   deleteLoca"
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 380642,
+    "func": "now",
+    "snippet": "直接删除本地记录。\", {         profileId: id2,         boundIdentityId: profile.boundIdentityId       });     }     const now = this.nowIso();     this.db.prepare(       `           UPDATE bitbrowser_profiles           SET deletedAt = ?, updatedAt = ?           WHERE id = ? AND deletedAt IS NULL         `     ).run(now, now, id2);     return this.getProfile(id2, { includeDeleted: true }) ?? profile;   }   "
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 381157,
+    "func": "row",
+    "snippet": "oftDeleteFilter()];     if (!options.includeIgnored) {       conditions.push(\"ignoredAt IS NULL\");     }     const row = this.db.prepare(       `           SELECT *           FROM bitbrowser_profiles           WHERE ${conditions.join(\" AND \")}           LIMIT 1         `     ).get(bitProfileId);     return row ? mapBitBrowserProfileRow(row) : null;   } } function normalizeBitProfileId(value) {   c"
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 385651,
+    "func": "create",
+    "snippet": "          VALUES (?, ?, ?, ?, ?, ?, ?)           `       ).run(identityId, name, groupName, profile.bitProfileId, 1, now, now);       this.db.prepare(         `             UPDATE bitbrowser_profiles             SET boundIdentityId = ?, updatedAt = ?             WHERE id = ? AND deletedAt IS NULL AND ignoredAt IS NULL           `       ).run(identityId, now, profile.id);     });     try {       cr"
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 387580,
+    "func": "remove",
+    "snippet": "etedAt = ?, updatedAt = ?             WHERE identityId = ? AND deletedAt IS NULL           `       ).run(now, now, identityId);       this.db.prepare(         `             UPDATE bitbrowser_profiles             SET boundIdentityId = NULL, updatedAt = ?             WHERE bitProfileId = ? AND deletedAt IS NULL           `       ).run(now, existing.bitProfileId);     });     remove();     return {  "
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 388310,
+    "func": "row",
+    "snippet": "    remoteStatus,             boundIdentityId,             ignoredAt,             lastRemoteCheckedAt,             lastObservedAt,             lastWindowCheckResult           FROM bitbrowser_profiles           WHERE id = ? AND deletedAt IS NULL           LIMIT 1         `     ).get(profileId);     if (!row) {       throw new IpcDomainError(ERROR_CODES.BITBROWSER_PROFILE_NOT_FOUND, \"未找到可绑定的 BitBrow"
+  },
+  {
+    "kw": "bitbrowser_profiles",
+    "offset": 390765,
+    "func": "?",
+    "snippet": "ge,         bp.deletedAt AS profileDeletedAt,         bp.createdAt AS profileCreatedAt,         bp.updatedAt AS profileUpdatedAt       FROM operation_identities oi       LEFT JOIN bitbrowser_profiles bp         ON bp.bitProfileId = oi.bitProfileId        AND bp.deletedAt IS NULL     `;   } } function normalizeIdentityName(value) {   const name = value.trim();   if (!name) {     throw new IpcDomain"
+  },
+  {
+    "kw": "timezone",
+    "offset": 472538,
+    "func": "now",
+    "snippet": "       `             INSERT INTO schedule_plans (               id, draftId, titleSnapshot, targetSnapshotJson, platformsJson,               contentMode, publishMode, scheduledAt, timezone, status, createdAt, updatedAt             )             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)           `       ).run(         id2,         input.draftId,         input.titleSnapshot,         JSON.stringif"
+  },
+  {
+    "kw": "timezone",
+    "offset": 472928,
+    "func": "?",
+    "snippet": "N.stringify(input.targets),         JSON.stringify(input.platforms),         input.contentMode ?? \"image_text\",         input.publishMode,         input.scheduledAt,         input.timezone ?? null,         \"scheduled\",         now,         now       );     } catch (error) {       if (isSqliteConstraintError(error)) {         throw new IpcDomainError(ERROR_CODES.SCHEDULE_PLAN_DUPLICATED, \"同一草稿只能保留一"
+  },
+  {
+    "kw": "canvas",
+    "offset": 654361,
+    "func": "values",
+    "snippet": "ew_v1 */ ${BILIBILI_DOM_HELPERS}     const dialogs=Array.from(document.querySelectorAll('.bcc-dialog')).filter(visible);     if(dialogs.length!==1)return null;     const values=[],canvases=Array.from(dialogs[0].querySelectorAll('canvas')).filter(visible);     // The active crop canvas takes precedence over a library/selected-image thumbnail.     for(const canvas of canvases) {       if(!canvas.wid"
+  },
+  {
+    "kw": "canvas",
+    "offset": 654410,
+    "func": "values",
+    "snippet": "s=Array.from(document.querySelectorAll('.bcc-dialog')).filter(visible);     if(dialogs.length!==1)return null;     const values=[],canvases=Array.from(dialogs[0].querySelectorAll('canvas')).filter(visible);     // The active crop canvas takes precedence over a library/selected-image thumbnail.     for(const canvas of canvases) {       if(!canvas.width||!canvas.height)return null;       try { const"
+  },
+  {
+    "kw": "canvas",
+    "offset": 654460,
+    "func": "values",
+    "snippet": "g')).filter(visible);     if(dialogs.length!==1)return null;     const values=[],canvases=Array.from(dialogs[0].querySelectorAll('canvas')).filter(visible);     // The active crop canvas takes precedence over a library/selected-image thumbnail.     for(const canvas of canvases) {       if(!canvas.width||!canvas.height)return null;       try { const pixels=canvas.getContext('2d').getImageData(0,0,c"
+  },
+  {
+    "kw": "canvas",
+    "offset": 654539,
+    "func": "values",
+    "snippet": "],canvases=Array.from(dialogs[0].querySelectorAll('canvas')).filter(visible);     // The active crop canvas takes precedence over a library/selected-image thumbnail.     for(const canvas of canvases) {       if(!canvas.width||!canvas.height)return null;       try { const pixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;let hash=2166136261;for(let i=0;i<pixels.length"
+  },
+  {
+    "kw": "canvas",
+    "offset": 654549,
+    "func": "values",
+    "snippet": "=Array.from(dialogs[0].querySelectorAll('canvas')).filter(visible);     // The active crop canvas takes precedence over a library/selected-image thumbnail.     for(const canvas of canvases) {       if(!canvas.width||!canvas.height)return null;       try { const pixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;let hash=2166136261;for(let i=0;i<pixels.length;i+=31)has"
+  },
+  {
+    "kw": "canvas",
+    "offset": 654571,
+    "func": "values",
+    "snippet": ".querySelectorAll('canvas')).filter(visible);     // The active crop canvas takes precedence over a library/selected-image thumbnail.     for(const canvas of canvases) {       if(!canvas.width||!canvas.height)return null;       try { const pixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;let hash=2166136261;for(let i=0;i<pixels.length;i+=31)hash=Math.imul(hash^pixel"
+  },
+  {
+    "kw": "canvas",
+    "offset": 654586,
+    "func": "values",
+    "snippet": "ll('canvas')).filter(visible);     // The active crop canvas takes precedence over a library/selected-image thumbnail.     for(const canvas of canvases) {       if(!canvas.width||!canvas.height)return null;       try { const pixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;let hash=2166136261;for(let i=0;i<pixels.length;i+=31)hash=Math.imul(hash^pixels[i],16777619);"
+  },
+  {
+    "kw": "canvas",
+    "offset": 654638,
+    "func": "pixels",
+    "snippet": "p canvas takes precedence over a library/selected-image thumbnail.     for(const canvas of canvases) {       if(!canvas.width||!canvas.height)return null;       try { const pixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;let hash=2166136261;for(let i=0;i<pixels.length;i+=31)hash=Math.imul(hash^pixels[i],16777619);values.push(String(hash>>>0)); } catch { return null"
+  },
+  {
+    "kw": "canvas",
+    "offset": 654679,
+    "func": "pixels",
+    "snippet": "selected-image thumbnail.     for(const canvas of canvases) {       if(!canvas.width||!canvas.height)return null;       try { const pixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;let hash=2166136261;for(let i=0;i<pixels.length;i+=31)hash=Math.imul(hash^pixels[i],16777619);values.push(String(hash>>>0)); } catch { return null; }     }     if(!canvases.length)for(con"
+  },
+  {
+    "kw": "canvas",
+    "offset": 654692,
+    "func": "pixels",
+    "snippet": "e thumbnail.     for(const canvas of canvases) {       if(!canvas.width||!canvas.height)return null;       try { const pixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;let hash=2166136261;for(let i=0;i<pixels.length;i+=31)hash=Math.imul(hash^pixels[i],16777619);values.push(String(hash>>>0)); } catch { return null; }     }     if(!canvases.length)for(const image of A"
+  },
+  {
+    "kw": "canvas",
+    "offset": 654876,
+    "func": "i",
+    "snippet": "as.height).data;let hash=2166136261;for(let i=0;i<pixels.length;i+=31)hash=Math.imul(hash^pixels[i],16777619);values.push(String(hash>>>0)); } catch { return null; }     }     if(!canvases.length)for(const image of Array.from(dialogs[0].querySelectorAll('img')).filter(visible))if(image.complete&&image.naturalWidth>0)values.push(image.currentSrc||image.src);     if(!values.length)return null;let ha"
+  },
+  {
+    "kw": "canvas",
+    "offset": 660930,
+    "func": "dialogs",
+    "snippet": "{ ${BILIBILI_DOM_HELPERS} const dialogs=Array.from(document.querySelectorAll('.bcc-dialog')).filter(visible);return dialogs.length===1&&Array.from(dialogs[0].querySelectorAll('img,canvas')).some(e=>visible(e)&&(e.tagName==='CANVAS'?e.width>0:e.complete&&e.naturalWidth>0)) })()`, 3e4, 250);       await ctx.controller.waitForExpression(`(() => { const current=${buildBilibiliCoverPreviewExpression()}"
+  },
+  {
+    "kw": "fingerprint",
+    "offset": 707796,
+    "func": "results",
+    "snippet": " results = await controller.evaluateInFrameContexts(buildChannelsVideoCoverFingerprintExpression(kind), this.coverOwners.get(controller) ?? CHANNELS_VIDEO_FRAME_TARGET);     const fingerprints = [...new Set(results.map((item) => item.value).filter(Boolean))];     return fingerprints.length === 1 ? fingerprints[0] : null;   }   async clickVideoCoverTrigger(controller, kind) {     const results = aw"
+  },
+  {
+    "kw": "fingerprint",
+    "offset": 707887,
+    "func": "fingerprints",
+    "snippet": "ssion(kind), this.coverOwners.get(controller) ?? CHANNELS_VIDEO_FRAME_TARGET);     const fingerprints = [...new Set(results.map((item) => item.value).filter(Boolean))];     return fingerprints.length === 1 ? fingerprints[0] : null;   }   async clickVideoCoverTrigger(controller, kind) {     const results = await controller.evaluateInFrameContexts(buildResolveChannelsVideoCoverTriggerExpression(kind"
+  },
+  {
+    "kw": "fingerprint",
+    "offset": 707915,
+    "func": "fingerprints",
+    "snippet": "s.get(controller) ?? CHANNELS_VIDEO_FRAME_TARGET);     const fingerprints = [...new Set(results.map((item) => item.value).filter(Boolean))];     return fingerprints.length === 1 ? fingerprints[0] : null;   }   async clickVideoCoverTrigger(controller, kind) {     const results = await controller.evaluateInFrameContexts(buildResolveChannelsVideoCoverTriggerExpression(kind), CHANNELS_VIDEO_FRAME_TARG"
+  },
+  {
+    "kw": "canvas",
+    "offset": 758112,
+    "func": "renderedMedia",
+    "snippet": "= 'true'     }));     const bodyText = document.body?.innerText || '';     const hasRenderedImage = (root) => {       const renderedMedia = Array.from(root.querySelectorAll?.('img,canvas') || [])         .some((element) => {           if (!isVisible(element)) return false;           const rect = element.getBoundingClientRect();           if (!rect || rect.width < 24 || rect.height < 24) return fal"
+  },
+  {
+    "kw": "canvas",
+    "offset": 767426,
+    "func": "renderedMedia",
+    "snippet": "true'       }));       const bodyText = doc.body?.innerText || '';       const hasRenderedImage = (root) => {         const renderedMedia = Array.from(root.querySelectorAll?.('img,canvas') || [])           .some((element) => {             if (!isVisible(element)) return false;             const rect = element.getBoundingClientRect();             if (!rect || rect.width < 24 || rect.height < 24) re"
+  },
+  {
+    "kw": "fingerprint",
+    "offset": 775409,
+    "func": "marker",
+    "snippet": "-cover-wrap')).filter(isVisible).length === 0;   })()`; } function buildChannelsVideoCoverFingerprintExpression(kind) {   return `(() => {     const marker = 'channels_video_cover_fingerprint_v1';     const kind = ${JSON.stringify(kind)};     ${CHANNELS_VIDEO_COVER_DOM_HELPERS}     const roots = Array.from(document.querySelectorAll('.' + kind + '-cover-wrap')).filter(isVisible);     const images ="
+  },
+  {
+    "kw": "canvas",
+    "offset": 806870,
+    "func": "?",
+    "snippet": "ouyinCoverCanvasFingerprintExpression()}) !== null`, 3e4, 500);     } catch {       throw new IpcDomainError(ERROR_CODES.PAGE_CHANGED, \"封面编辑画面还没加载好，请打开页面看看。\", { reasonCode: \"cover_canvas_not_ready\", timeoutMs: 3e4 });     }     const previousCanvas = await controller.evaluate(buildDouyinCoverCanvasFingerprintExpression());     onStage?.(\"cover_upload\");     const marked = await controller.evaluate"
+  },
+  {
+    "kw": "canvas",
+    "offset": 810073,
+    "func": "proof",
+    "snippet": "pcDomainError(ERROR_CODES.NEEDS_MANUAL, \"原发布页面已经刷新或切换，不能接着确认封面，请在页面上处理。\", { reasonCode: \"original_page_changed\" });     }     if (proof.phase === \"ready_to_confirm\") {       const canvas = await controller.evaluate(buildDouyinCoverCanvasFingerprintExpression());       if (canvas !== proof.selectedCanvas || !await controller.evaluate(buildDouyinVideoCoverReadyExpression(proof.previousCanvas))) {   "
+  },
+  {
+    "kw": "canvas",
+    "offset": 810166,
+    "func": "canvas",
+    "snippet": "inal_page_changed\" });     }     if (proof.phase === \"ready_to_confirm\") {       const canvas = await controller.evaluate(buildDouyinCoverCanvasFingerprintExpression());       if (canvas !== proof.selectedCanvas || !await controller.evaluate(buildDouyinVideoCoverReadyExpression(proof.previousCanvas))) {         throw new IpcDomainError(ERROR_CODES.NEEDS_MANUAL, \"封面编辑内容已经变化，请在原页面检查。\", { reasonCode:"
+  },
+  {
+    "kw": "fingerprint",
+    "offset": 855456,
+    "func": "marker",
+    "snippet": "ouyin-skip-landscape-cover', 'true');     return true;   })()`; } function buildDouyinVideoCoverFingerprintExpression() {   return `(() => {     const marker = 'douyin_video_cover_fingerprint_v1';     const roots = Array.from(document.querySelectorAll('[class^=\"coverControl-\"]')).filter(element => {       const rect = element.getBoundingClientRect(), style = getComputedStyle(element);       return"
+  },
+  {
+    "kw": "canvas",
+    "offset": 857988,
+    "func": "hasPreview",
+    "snippet": "abled/u.test(String(element.className || ''));       return isVisible(element) && text === '完成' && !disabled;     });     const hasPreview = Array.from(root.querySelectorAll('img, canvas, video')).some(isVisible);     const text = clean(root.innerText || root.textContent);     const uploadFailed = /上传失败|处理失败|格式不支持|封面图片不符合/u.test(text);     const stillProcessing = /上传中|处理中|检测中|正在上传|正在处理/u.test(text"
+  },
+  {
+    "kw": "canvas",
+    "offset": 858282,
+    "func": "readySignal",
+    "snippet": "ed = /上传失败|处理失败|格式不支持|封面图片不符合/u.test(text);     const stillProcessing = /上传中|处理中|检测中|正在上传|正在处理/u.test(text);     const readySignal = /重新上传|封面检测|竖封面预览|横封面预览/u.test(text);     const canvasFingerprint = ${buildDouyinCoverCanvasFingerprintExpression()};     const customImageRendered = canvasFingerprint !== null && canvasFingerprint !== ${JSON.stringify(previousCanvas)};     return uploadWasRequested &"
+  },
+  {
+    "kw": "canvas",
+    "offset": 858384,
+    "func": "customImageRendered",
+    "snippet": "text);     const readySignal = /重新上传|封面检测|竖封面预览|横封面预览/u.test(text);     const canvasFingerprint = ${buildDouyinCoverCanvasFingerprintExpression()};     const customImageRendered = canvasFingerprint !== null && canvasFingerprint !== ${JSON.stringify(previousCanvas)};     return uploadWasRequested && !uploadFailed && !stillProcessing && finishButtons.length === 1 && customImageRendered && (inputHasF"
+  },
+  {
+    "kw": "canvas",
+    "offset": 858414,
+    "func": "customImageRendered",
+    "snippet": " /重新上传|封面检测|竖封面预览|横封面预览/u.test(text);     const canvasFingerprint = ${buildDouyinCoverCanvasFingerprintExpression()};     const customImageRendered = canvasFingerprint !== null && canvasFingerprint !== ${JSON.stringify(previousCanvas)};     return uploadWasRequested && !uploadFailed && !stillProcessing && finishButtons.length === 1 && customImageRendered && (inputHasFile || hasPreview || readySign"
+  },
+  {
+    "kw": "canvas",
+    "offset": 860888,
+    "func": "marker",
+    "snippet": "  buttons[0].setAttribute(marker, 'true');     return true;   })()`; } function buildDouyinCoverCanvasFingerprintExpression() {   return `(() => {     const marker = 'douyin_cover_canvas_fingerprint_v1';     const canvases = Array.from(document.querySelectorAll('.dy-creator-content-modal canvas.lower-canvas, #dy-creator-content-modal-body canvas.lower-canvas')).filter(canvas => {       const rect "
+  },
+  {
+    "kw": "fingerprint",
+    "offset": 860895,
+    "func": "marker",
+    "snippet": "ns[0].setAttribute(marker, 'true');     return true;   })()`; } function buildDouyinCoverCanvasFingerprintExpression() {   return `(() => {     const marker = 'douyin_cover_canvas_fingerprint_v1';     const canvases = Array.from(document.querySelectorAll('.dy-creator-content-modal canvas.lower-canvas, #dy-creator-content-modal-body canvas.lower-canvas')).filter(canvas => {       const rect = canva"
+  },
+  {
+    "kw": "canvas",
+    "offset": 860922,
+    "func": "marker",
+    "snippet": "'true');     return true;   })()`; } function buildDouyinCoverCanvasFingerprintExpression() {   return `(() => {     const marker = 'douyin_cover_canvas_fingerprint_v1';     const canvases = Array.from(document.querySelectorAll('.dy-creator-content-modal canvas.lower-canvas, #dy-creator-content-modal-body canvas.lower-canvas')).filter(canvas => {       const rect = canvas.getBoundingClientRect(), "
+  },
+  {
+    "kw": "canvas",
+    "offset": 860997,
+    "func": "canvases",
+    "snippet": "rintExpression() {   return `(() => {     const marker = 'douyin_cover_canvas_fingerprint_v1';     const canvases = Array.from(document.querySelectorAll('.dy-creator-content-modal canvas.lower-canvas, #dy-creator-content-modal-body canvas.lower-canvas')).filter(canvas => {       const rect = canvas.getBoundingClientRect(), style = getComputedStyle(canvas);       return rect.width > 300 && rect.hei"
+  },
+  {
+    "kw": "canvas",
+    "offset": 861010,
+    "func": "canvases",
+    "snippet": "n() {   return `(() => {     const marker = 'douyin_cover_canvas_fingerprint_v1';     const canvases = Array.from(document.querySelectorAll('.dy-creator-content-modal canvas.lower-canvas, #dy-creator-content-modal-body canvas.lower-canvas')).filter(canvas => {       const rect = canvas.getBoundingClientRect(), style = getComputedStyle(canvas);       return rect.width > 300 && rect.height > 0 && st"
+  },
+  {
+    "kw": "canvas",
+    "offset": 861049,
+    "func": "canvases",
+    "snippet": "er = 'douyin_cover_canvas_fingerprint_v1';     const canvases = Array.from(document.querySelectorAll('.dy-creator-content-modal canvas.lower-canvas, #dy-creator-content-modal-body canvas.lower-canvas')).filter(canvas => {       const rect = canvas.getBoundingClientRect(), style = getComputedStyle(canvas);       return rect.width > 300 && rect.height > 0 && style.display !== 'none' && style.visibil"
+  },
+  {
+    "kw": "canvas",
+    "offset": 861062,
+    "func": "canvases",
+    "snippet": "cover_canvas_fingerprint_v1';     const canvases = Array.from(document.querySelectorAll('.dy-creator-content-modal canvas.lower-canvas, #dy-creator-content-modal-body canvas.lower-canvas')).filter(canvas => {       const rect = canvas.getBoundingClientRect(), style = getComputedStyle(canvas);       return rect.width > 300 && rect.height > 0 && style.display !== 'none' && style.visibility !== 'hidd"
+  },
+  {
+    "kw": "canvas",
+    "offset": 861079,
+    "func": "canvases",
+    "snippet": "erprint_v1';     const canvases = Array.from(document.querySelectorAll('.dy-creator-content-modal canvas.lower-canvas, #dy-creator-content-modal-body canvas.lower-canvas')).filter(canvas => {       const rect = canvas.getBoundingClientRect(), style = getComputedStyle(canvas);       return rect.width > 300 && rect.height > 0 && style.display !== 'none' && style.visibility !== 'hidden';     });     "
+  },
+  {
+    "kw": "canvas",
+    "offset": 861110,
+    "func": "rect",
+    "snippet": " = Array.from(document.querySelectorAll('.dy-creator-content-modal canvas.lower-canvas, #dy-creator-content-modal-body canvas.lower-canvas')).filter(canvas => {       const rect = canvas.getBoundingClientRect(), style = getComputedStyle(canvas);       return rect.width > 300 && rect.height > 0 && style.display !== 'none' && style.visibility !== 'hidden';     });     if (canvases.length !== 1) retu"
+  },
+  {
+    "kw": "canvas",
+    "offset": 861167,
+    "func": "rect",
+    "snippet": "ent-modal canvas.lower-canvas, #dy-creator-content-modal-body canvas.lower-canvas')).filter(canvas => {       const rect = canvas.getBoundingClientRect(), style = getComputedStyle(canvas);       return rect.width > 300 && rect.height > 0 && style.display !== 'none' && style.visibility !== 'hidden';     });     if (canvases.length !== 1) return null;     try {       const canvas = canvases[0], pixe"
+  },
+  {
+    "kw": "canvas",
+    "offset": 861303,
+    "func": "rect",
+    "snippet": "ndingClientRect(), style = getComputedStyle(canvas);       return rect.width > 300 && rect.height > 0 && style.display !== 'none' && style.visibility !== 'hidden';     });     if (canvases.length !== 1) return null;     try {       const canvas = canvases[0], pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;       let hash = 2166136261;       for (let i = 0; i "
+  },
+  {
+    "kw": "canvas",
+    "offset": 861361,
+    "func": "rect",
+    "snippet": " return rect.width > 300 && rect.height > 0 && style.display !== 'none' && style.visibility !== 'hidden';     });     if (canvases.length !== 1) return null;     try {       const canvas = canvases[0], pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;       let hash = 2166136261;       for (let i = 0; i < pixels.length; i += 31) hash = Math.imul(hash ^ pixels[i"
+  },
+  {
+    "kw": "canvas",
+    "offset": 861370,
+    "func": "canvas",
+    "snippet": "ect.width > 300 && rect.height > 0 && style.display !== 'none' && style.visibility !== 'hidden';     });     if (canvases.length !== 1) return null;     try {       const canvas = canvases[0], pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;       let hash = 2166136261;       for (let i = 0; i < pixels.length; i += 31) hash = Math.imul(hash ^ pixels[i], 167776"
+  },
+  {
+    "kw": "canvas",
+    "offset": 861392,
+    "func": "canvas",
+    "snippet": "t.height > 0 && style.display !== 'none' && style.visibility !== 'hidden';     });     if (canvases.length !== 1) return null;     try {       const canvas = canvases[0], pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;       let hash = 2166136261;       for (let i = 0; i < pixels.length; i += 31) hash = Math.imul(hash ^ pixels[i], 16777619);       return (has"
+  },
+  {
+    "kw": "canvas",
+    "offset": 861435,
+    "func": "canvas",
+    "snippet": " style.visibility !== 'hidden';     });     if (canvases.length !== 1) return null;     try {       const canvas = canvases[0], pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;       let hash = 2166136261;       for (let i = 0; i < pixels.length; i += 31) hash = Math.imul(hash ^ pixels[i], 16777619);       return (hash >>> 0).toString(16);     } catch { return"
+  },
+  {
+    "kw": "canvas",
+    "offset": 861449,
+    "func": "canvas",
+    "snippet": "ity !== 'hidden';     });     if (canvases.length !== 1) return null;     try {       const canvas = canvases[0], pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;       let hash = 2166136261;       for (let i = 0; i < pixels.length; i += 31) hash = Math.imul(hash ^ pixels[i], 16777619);       return (hash >>> 0).toString(16);     } catch { return null; }   })("
+  },
+  {
+    "kw": "canvas",
+    "offset": 915802,
+    "func": "media",
+    "snippet": ", [class*=\"cover\"], [class*=\"video\"]')).filter(isRendered);     const hasRenderedMedia = previewRoots.some((root) => {       const media = Array.from(root.querySelectorAll('video, canvas, img')).some(isRendered);       const backgroundReady = Array.from(root.querySelectorAll('*')).some((element) => {         if (!isRendered(element)) return false;         const backgroundImage = getComputedStyle(e"
+  },
+  {
+    "kw": "canvas",
+    "offset": 931212,
+    "func": "hasPreviewMedia",
+    "snippet": "note body.     const inputHasFile = Boolean(input?.files?.length > 0);     const hasPreviewMedia = dialogs.some((dialog) => {       return Array.from(dialog.querySelectorAll('img, canvas, video, [class*=\"crop\"], [class*=\"preview\"]')).some(isRendered);     });     const finishButtons = dialogs.flatMap((dialog) => Array.from(dialog.querySelectorAll('button, [role=\"button\"]')).filter((element) => {  "
+  },
+  {
+    "kw": "fingerprint",
+    "offset": 933670,
+    "func": "marker",
+    "snippet": "传封面|截取封面|裁剪|模版|贴纸|文字|滤镜|完成|确定/u.test(text);     });   })()`; } function buildXhsVideoCoverPreviewFingerprintExpression() {   return `(() => {     const marker = 'xhs_cover_preview_fingerprint_v1';     void marker;     const roots = Array.from(document.querySelectorAll('div.cover-plugin-preview')).filter((element) => {       const rect = element.getBoundingClientRect();       const style = getCompu"
+  },
+  {
+    "kw": "fingerprint",
+    "offset": 1076574,
+    "func": "initialTerminal",
+    "snippet": "itialSequence,         events: [this.createWatchEvent(\"snapshot\", initial, initialSequence, null)],         timedOut: false,         startedAt       });     }     if (parsedCursor.fingerprint !== initialFingerprint) {       return this.createWatchResult({         view: initial,         previousCursor: input.cursor ?? null,         sequence: initialSequence,         events: [this.createWatchEvent(\""
+  },
+  {
+    "kw": "fingerprint",
+    "offset": 1078127,
+    "func": "changed",
+    "snippet": "s.publishWatchBus?.getSequence(input.jobId) ?? initialSequence;     const changed = Boolean(wait?.signal) || currentSequence > afterSequence || currentFingerprint !== parsedCursor.fingerprint;     const event = changed ? this.createWatchEvent(\"repository_changed\", current, currentSequence, wait?.signal ?? null) : null;     return this.createWatchResult({       view: current,       previousCursor: "
+  },
+  {
+    "kw": "fingerprint",
+    "offset": 1081405,
+    "func": "?",
+    "snippet": "iled(input) {     return this.options.publishService.failTarget(input);   }   async waitForIdleForTests() {     await Promise.resolve();   }   createWatchResult(input) {     const fingerprint = createPublishJobFingerprint(input.view);     const nextCursor = createPublishJobWatchCursor(input.view.job.id, input.sequence, fingerprint);     return {       job: input.view,       events: input.events,  "
+  },
+  {
+    "kw": "fingerprint",
+    "offset": 1081546,
+    "func": "nextCursor",
+    "snippet": "  createWatchResult(input) {     const fingerprint = createPublishJobFingerprint(input.view);     const nextCursor = createPublishJobWatchCursor(input.view.job.id, input.sequence, fingerprint);     return {       job: input.view,       events: input.events,       cursor: input.previousCursor,       nextCursor,       sequence: input.sequence,       timedOut: input.timedOut,       waitedMs: Date.now"
+  },
+  {
+    "kw": "fingerprint",
+    "offset": 1084445,
+    "func": "createPublishJobWatchCursor",
+    "snippet": "ally {       this.activeRuns.delete(input.jobId);     }   } } const PUBLISH_JOB_WATCH_CURSOR_PREFIX = \"publish-job-watch:v1\"; function createPublishJobWatchCursor(jobId, sequence, fingerprint) {   return `${PUBLISH_JOB_WATCH_CURSOR_PREFIX}:${encodeURIComponent(jobId)}:${sequence}:${fingerprint}`; } function parsePublishJobWatchCursor(cursor) {   const parts = cursor.split(\":\");   if (parts.length "
+  },
+  {
+    "kw": "fingerprint",
+    "offset": 1084548,
+    "func": "createPublishJobWatchCursor",
+    "snippet": "publish-job-watch:v1\"; function createPublishJobWatchCursor(jobId, sequence, fingerprint) {   return `${PUBLISH_JOB_WATCH_CURSOR_PREFIX}:${encodeURIComponent(jobId)}:${sequence}:${fingerprint}`; } function parsePublishJobWatchCursor(cursor) {   const parts = cursor.split(\":\");   if (parts.length !== 5 || `${parts[0]}:${parts[1]}` !== PUBLISH_JOB_WATCH_CURSOR_PREFIX) {     throw new IpcDomainError("
+  },
+  {
+    "kw": "fingerprint",
+    "offset": 1085369,
+    "func": "jobId",
+    "snippet": "AYLOAD, \"watch cursor 格式无效。\");   }   if (!jobId) {     throw new IpcDomainError(ERROR_CODES.IPC_INVALID_PAYLOAD, \"watch cursor 格式无效。\");   }   return {     jobId,     sequence,     fingerprint: parts[4]   }; } function createPublishJobFingerprint(view) {   const payload = {     job: {       id: view.job.id,       status: view.job.status,       completedCount: view.job.completedCount,       enqueued"
+  },
+  {
+    "kw": "proxy",
+    "offset": 1089870,
+    "func": "SENSITIVE_KEY_PATTERN",
+    "snippet": "L_KEY_PATTERN = /(^|_|\\b)(url|profileurl|accountprobeurl|currenturl|pageurl|finalurl)($|_|\\b)/iu; const SENSITIVE_KEY_PATTERN = /(cookie|authorization|token|secret|password|passwd|proxyPassword|proxy_password|appsecret|authorizer_token|mcpKey)/iu; const PATH_KEY_PATTERN = /(path|storageKey|absolutePath|originalAbsolutePath|filePath)/iu; const ACCOUNT_DISPLAY_KEY_PATTERN = /(accountDisplayName|disp"
+  },
+  {
+    "kw": "proxy",
+    "offset": 1089884,
+    "func": "SENSITIVE_KEY_PATTERN",
+    "snippet": "= /(^|_|\\b)(url|profileurl|accountprobeurl|currenturl|pageurl|finalurl)($|_|\\b)/iu; const SENSITIVE_KEY_PATTERN = /(cookie|authorization|token|secret|password|passwd|proxyPassword|proxy_password|appsecret|authorizer_token|mcpKey)/iu; const PATH_KEY_PATTERN = /(path|storageKey|absolutePath|originalAbsolutePath|filePath)/iu; const ACCOUNT_DISPLAY_KEY_PATTERN = /(accountDisplayName|displayName|avatar"
+  },
+  {
+    "kw": "timezone",
+    "offset": 1102765,
+    "func": "?",
+    "snippet": "     contentMode: schedule.plan.contentMode,       platforms: schedule.platforms,       publishMode: schedule.plan.publishMode,       scheduledAt: schedule.plan.scheduledAt,       timezone: schedule.plan.timezone,       minutesUntilDue: schedule.minutesUntilDue,       missedByMinutes: schedule.missedByMinutes,       jobId: schedule.plan.jobId,       lastRunAt: schedule.plan.lastRunAt,       dispat"
+  },
+  {
+    "kw": "timezone",
+    "offset": 1102789,
+    "func": "?",
+    "snippet": "le.plan.contentMode,       platforms: schedule.platforms,       publishMode: schedule.plan.publishMode,       scheduledAt: schedule.plan.scheduledAt,       timezone: schedule.plan.timezone,       minutesUntilDue: schedule.minutesUntilDue,       missedByMinutes: schedule.missedByMinutes,       jobId: schedule.plan.jobId,       lastRunAt: schedule.plan.lastRunAt,       dispatchStartedAt: schedule.pl"
+  },
+  {
+    "kw": "timezone",
+    "offset": 1109462,
+    "func": "events",
+    "snippet": "schedule.platforms       }     }),     createTimelineEvent(schedule.plan.scheduledAt, \"schedule_due_at\", \"计划发布时间\", {       status: schedule.derivedStatus,       details: {         timezone: schedule.plan.timezone,         minutesUntilDue: schedule.minutesUntilDue,         missedByMinutes: schedule.missedByMinutes       }     })   ];   if (schedule.plan.dispatchStartedAt) {     events.push(       c"
+  },
+  {
+    "kw": "timezone",
+    "offset": 1109486,
+    "func": "events",
+    "snippet": " }     }),     createTimelineEvent(schedule.plan.scheduledAt, \"schedule_due_at\", \"计划发布时间\", {       status: schedule.derivedStatus,       details: {         timezone: schedule.plan.timezone,         minutesUntilDue: schedule.minutesUntilDue,         missedByMinutes: schedule.missedByMinutes       }     })   ];   if (schedule.plan.dispatchStartedAt) {     events.push(       createTimelineEvent(sched"
+  },
+  {
+    "kw": "proxy",
+    "offset": 1215469,
+    "func": "isSensitiveMcpLogKey",
+    "snippet": ")       ])     );   }   return sanitizePublishEvidenceTextForAi(String(value)); } function isSensitiveMcpLogKey(key) {   return /(cookie|authorization|token|secret|password|passwd|proxyPassword|proxy_password|appsecret|authorizer_token|mcpKey)/i.test(     key   ); } function isPathLikeMcpLogKey(key) {   const normalized = key.toLowerCase();   return normalized.includes(\"path\") || normalized === \"s"
+  },
+  {
+    "kw": "proxy",
+    "offset": 1215483,
+    "func": "isSensitiveMcpLogKey",
+    "snippet": " );   }   return sanitizePublishEvidenceTextForAi(String(value)); } function isSensitiveMcpLogKey(key) {   return /(cookie|authorization|token|secret|password|passwd|proxyPassword|proxy_password|appsecret|authorizer_token|mcpKey)/i.test(     key   ); } function isPathLikeMcpLogKey(key) {   const normalized = key.toLowerCase();   return normalized.includes(\"path\") || normalized === \"storagekey\"; } "
+  },
+  {
+    "kw": "timezone",
+    "offset": 1239945,
+    "func": "allowedActions",
+    "snippet": "chedulePlanActionable(view, allowedActions),     allowedActions,     platforms: view.platforms,     publishMode: view.plan.publishMode,     scheduledAt: view.plan.scheduledAt,     timezone: view.plan.timezone,     jobId: view.plan.jobId,     minutesUntilDue: view.minutesUntilDue,     missedByMinutes: view.missedByMinutes,     dispatchAttemptCount: view.plan.dispatchAttemptCount,     autoDispatchRe"
+  },
+  {
+    "kw": "timezone",
+    "offset": 1239965,
+    "func": "allowedActions",
+    "snippet": "e(view, allowedActions),     allowedActions,     platforms: view.platforms,     publishMode: view.plan.publishMode,     scheduledAt: view.plan.scheduledAt,     timezone: view.plan.timezone,     jobId: view.plan.jobId,     minutesUntilDue: view.minutesUntilDue,     missedByMinutes: view.missedByMinutes,     dispatchAttemptCount: view.plan.dispatchAttemptCount,     autoDispatchReason: view.plan.auto"
+  },
+  {
+    "kw": "fingerprint",
+    "offset": 1263470,
+    "func": "hash$1",
+    "snippet": "    default:       return ERROR_CODES.ACCOUNT_MANAGEMENT_CHECK_REQUIRED;   } } const hash$1 = (value) => createHash(\"sha256\").update(JSON.stringify(value)).digest(\"hex\"); function fingerprintDraftPublish(detail, platforms, mediaRoot, includeWechatArticleCover = platforms.includes(\"wechat\")) {   const { title, body, tagsRaw, contentMode, coverImageId } = detail.draft;   const relevant = getRelevant"
+  },
+  {
+    "kw": "fingerprint",
+    "offset": 1276134,
+    "func": "detail",
+    "snippet": "_CODES.BATCH_PLATFORM_UNSUPPORTED, \"视频不支持公众号，整篇未通过。\");     publish.inspectCreateJob({ draftId: id2, ...config, executionMode: \"platform\", runMode: \"runNow\" }, ownJobId);     const fingerprint = fingerprintDraftPublish(detail, config.targets.map((t) => t.platform), mediaRoot);     return { draftId: id2, title: detail.draft.title.slice(0, 500), contentMode: detail.draft.contentMode, ...fingerprint }"
+  },
+  {
+    "kw": "fingerprint",
+    "offset": 1276148,
+    "func": "fingerprint",
+    "snippet": "LATFORM_UNSUPPORTED, \"视频不支持公众号，整篇未通过。\");     publish.inspectCreateJob({ draftId: id2, ...config, executionMode: \"platform\", runMode: \"runNow\" }, ownJobId);     const fingerprint = fingerprintDraftPublish(detail, config.targets.map((t) => t.platform), mediaRoot);     return { draftId: id2, title: detail.draft.title.slice(0, 500), contentMode: detail.draft.contentMode, ...fingerprint };   }   functi"
+  },
+  {
+    "kw": "fingerprint",
+    "offset": 1276341,
+    "func": "fingerprint",
+    "snippet": "aftPublish(detail, config.targets.map((t) => t.platform), mediaRoot);     return { draftId: id2, title: detail.draft.title.slice(0, 500), contentMode: detail.draft.contentMode, ...fingerprint };   }   function resume(batch, item) {     if (!item.jobId) throw batchError(ERROR_CODES.BATCH_JOB_LINK_INVALID, \"原任务关联缺失。\");     const linked = receipts.job(item.jobId);     if (!linked || linked.draftId !="
+  },
+  {
+    "kw": "canvas",
+    "offset": 1360005,
+    "func": "?",
+    "snippet": "etails.requiredFields?.includes(\"title\") ? \"标题没有完整填进去，请打开页面检查一下。\" : \"正文没有完整填进去，请打开页面检查一下。\";     case \"cover_input_missing\":       return \"没找到上传封面的入口，可以打开页面补一下封面。\";     case \"cover_canvas_not_ready\":       return \"封面编辑画面还没加载好，请打开页面看看。\";     case \"cover_dialog_not_ready\":       return \"封面编辑窗口还没打开成功，可以到页面上检查一下。\";     case \"cover_apply_unconfirmed\":       return `${coverName}已经选好，但还没确认设置成功，请打开页面看看。`; "
+  },
+  {
+    "kw": "canvas",
+    "offset": 1365526,
+    "func": "reasons",
+    "snippet": "ambiguous\", \"upload_tab_not_ready\", \"control_missing\", \"control_ambiguous\", \"content_readback_mismatch\", \"tag_unconfirmed\", \"cover_input_missing\", \"cover_dialog_not_ready\", \"cover_canvas_not_ready\", \"cover_apply_unconfirmed\", \"media_pending_timeout\", \"media_upload_rejected\", \"required_fields_pending\", \"original_page_changed\", \"content_changed\", \"cover_selection_changed\", \"existing_content\", \"conte"
+  },
+  {
+    "kw": "fingerprint",
+    "offset": 1386234,
+    "func": "document",
+    "snippet": "hecking_login\", \"checking_login\");       await guard();       const document = await controller.evaluate(\"({url:location.href,documentEpoch:performance.timeOrigin})\");       const fingerprint = (id2) => createHash(\"sha256\").update(id2).digest(\"hex\").slice(0, 16);       const pageDiagnostic = recordOptionalDomEvidence(evidence, { jobId: target.jobId, targetId: target.id, attemptId: attempt.id, summ"
+  },
+  {
+    "kw": "fingerprint",
+    "offset": 1386582,
+    "func": "pageDiagnostic",
+    "snippet": "Id, targetId: target.id, attemptId: attempt.id, summary: JSON.stringify({ stage: \"bilibili_page_ownership\", mode: connection.mode, creationProof: connection.creationProof ? { tab: fingerprint(connection.creationProof.tabId), preexisting: connection.creationProof.preexistingTabIds.map(fingerprint), newIdVerified: true } : null, ...document }) });       if (pageDiagnostic) ids.push(pageDiagnostic.id"
+  },
+  {
+    "kw": "fingerprint",
+    "offset": 1386687,
+    "func": "pageDiagnostic",
+    "snippet": "\", mode: connection.mode, creationProof: connection.creationProof ? { tab: fingerprint(connection.creationProof.tabId), preexisting: connection.creationProof.preexistingTabIds.map(fingerprint), newIdVerified: true } : null, ...document }) });       if (pageDiagnostic) ids.push(pageDiagnostic.id);       step(payload.contentMode === \"video\" ? \"bilibili_upload_video\" : \"bilibili_upload_images\", \"uplo"
+  },
+  {
+    "kw": "fingerprint",
+    "offset": 1426828,
+    "func": "originalResumeInput",
+    "snippet": "ncies.mediaRoot,       tagPolicy: target.tagPolicy     });     let originalResumeInput = null;     if (payload.contentMode === \"video\") {       try {         originalResumeInput = fingerprintDraftPublish(draft, [\"douyin\"], this.dependencies.mediaRoot);       } catch {       }     }     const targetAccount = platformAccountRepository.getAccountOrThrow(target.platformAccountId);     publishRepositor"
+  },
+  {
+    "kw": "fingerprint",
+    "offset": 1453129,
+    "func": "current",
+    "snippet": "target.bitProfileId || !target.platformAccountId || !target.operationIdentityId) throw new IpcDomainError(ERROR_CODES.NEEDS_MANUAL, \"原任务的内容或账号记录已变化，请在原页面处理。\");     const current = fingerprintDraftPublish(draft, [\"douyin\"], this.dependencies.mediaRoot);     if (current.expectedRevision !== record.expectedRevision || current.expectedMaterialSignature !== record.expectedMaterialSignature) throw new I"
+  },
+  {
+    "kw": "fingerprint",
+    "offset": 1496610,
+    "func": "prepareWechatCoverUploadAsset",
+    "snippet": "_CODES.WECHAT_COVER_UPLOAD_FAILED, \"公众号素材文件不存在或不可读取，已阻断同步。\", {       filename: input.asset.filename,       mediaAssetId: input.asset.id,       purpose: \"cover\"     });   }   const fingerprint = createHash(\"sha256\").update(     JSON.stringify({       assetId: input.asset.id,       crop: input.crop,       mtimeMs: sourceStats.mtimeMs,       size: sourceStats.size,       sourcePath: input.sourcePath,"
+  },
+  {
+    "kw": "fingerprint",
+    "offset": 1496974,
+    "func": "filename",
+    "snippet": "       sourcePath: input.sourcePath,       version: \"wechat-cover-jpeg-v1\"     })   ).digest(\"hex\").slice(0, 16);   const filename = buildGeneratedWechatCoverFilename(input.asset, fingerprint);   const storage = resolveWechatGeneratedCoverStorage(input.mediaRoot, input.draftId, filename);   try {     const renderCoverJpeg = input.renderCoverJpeg ?? renderWechatCoverJpeg;     const jpegBytes = awai"
+  },
+  {
+    "kw": "fingerprint",
+    "offset": 1499655,
+    "func": "?",
+    "snippet": ",         outputExtension: sourceExtension,         outputFilename: input.asset.filename,         sourceBytes: sourceStats.size,         sourceExtension       }     };   }   const fingerprint = createHash(\"sha256\").update(     JSON.stringify({       assetId: input.asset.id,       hardLimitBytes: WECHAT_INLINE_IMAGE_HARD_LIMIT_BYTES,       maxWidths: WECHAT_INLINE_IMAGE_MAX_WIDTHS,       mtimeMs: s"
+  },
+  {
+    "kw": "fingerprint",
+    "offset": 1500224,
+    "func": "filename",
+    "snippet": "NE_IMAGE_TARGET_BYTES,       version: WECHAT_INLINE_NORMALIZATION_VERSION     })   ).digest(\"hex\").slice(0, 16);   const filename = buildGeneratedWechatInlineFilename(input.asset, fingerprint);   const storage = resolveWechatGeneratedInlineStorage(input.mediaRoot, input.draftId, filename);   const renderInlineImageJpeg = input.renderInlineImageJpeg ?? renderWechatInlineImageJpeg;   let selected = "
+  },
+  {
+    "kw": "fingerprint",
+    "offset": 1506753,
+    "func": "buildGeneratedWechatCoverFilename",
+    "snippet": "     };   }   return {     filePath: join(tmpdir(), \"liuliangfeng-wechat-inline\", draftId, filename),     storageKey: null   }; } function buildGeneratedWechatCoverFilename(asset, fingerprint) {   const sourceName = parse(asset.filename || basename(asset.absolutePath)).name;   const safeName = sanitizeFilename(sourceName).slice(0, 48) || \"wechat-cover\";   return `${safeName}-wechat-cover-${fingerp"
+  },
+  {
+    "kw": "fingerprint",
+    "offset": 1506966,
+    "func": "safeName",
+    "snippet": " = parse(asset.filename || basename(asset.absolutePath)).name;   const safeName = sanitizeFilename(sourceName).slice(0, 48) || \"wechat-cover\";   return `${safeName}-wechat-cover-${fingerprint}.jpg`; } function buildGeneratedWechatInlineFilename(asset, fingerprint) {   const sourceName = parse(asset.filename || basename(asset.absolutePath)).name;   const safeName = sanitizeFilename(sourceName).slic"
+  },
+  {
+    "kw": "fingerprint",
+    "offset": 1507038,
+    "func": "buildGeneratedWechatInlineFilename",
+    "snippet": "afeName = sanitizeFilename(sourceName).slice(0, 48) || \"wechat-cover\";   return `${safeName}-wechat-cover-${fingerprint}.jpg`; } function buildGeneratedWechatInlineFilename(asset, fingerprint) {   const sourceName = parse(asset.filename || basename(asset.absolutePath)).name;   const safeName = sanitizeFilename(sourceName).slice(0, 48) || \"wechat-inline\";   return `${safeName}-wechat-inline-${finge"
+  },
+  {
+    "kw": "fingerprint",
+    "offset": 1507253,
+    "func": "safeName",
+    "snippet": " parse(asset.filename || basename(asset.absolutePath)).name;   const safeName = sanitizeFilename(sourceName).slice(0, 48) || \"wechat-inline\";   return `${safeName}-wechat-inline-${fingerprint}.jpg`; } function sanitizeFilename(value) {   return value.replace(/[<>:\"/\\\\|?*\\x00-\\x1f]+/gu, \"-\").replace(/\\s+/gu, \"-\").replace(/^-+|-+$/gu, \"\"); } function buildCenteredWechatCoverCrop(dimensions) {   if ("
+  },
+  {
+    "kw": "fingerprint",
+    "offset": 1541872,
+    "func": "current",
+    "snippet": "ry.getDraft(target.draftId);       if (!draft || owned.tabId !== recovery.data.tabId) throw new IpcDomainError(ERROR_CODES.NEEDS_MANUAL, \"原发布页面已丢失，请到平台核对。\");       const current = fingerprintDraftPublish(draft, [\"douyin\"], this.dependencies.mediaRoot);       if (current.expectedRevision !== recovery.data.expectedRevision || current.expectedMaterialSignature !== recovery.data.expectedMaterialSignat"
+  },
+  {
+    "kw": "fingerprint",
+    "offset": 1565428,
+    "func": "usesArticleCover",
+    "snippet": "     }     }   }   retryMaterialSignature(draft, target) {     const usesArticleCover = normalizeWechatDraftKind(target.platform, target.wechatDraftKind) === \"article\";     return fingerprintDraftPublish(draft, [target.platform], this.mediaRoot, usesArticleCover).expectedMaterialSignature;   }   retryTarget(input, enqueue) {     const repo = this.publishRepository;     return repo.runInTransaction"
+  },
+  {
+    "kw": "fingerprint",
+    "offset": 1568078,
+    "func": "signature",
+    "snippet": "tMaterialSignature !== \"string\") return review();       try {         const signature = metadata.inputMaterialSignatureVersion === 2 ? this.retryMaterialSignature(draft, target) : fingerprintDraftPublish(draft, [target.platform]).expectedMaterialSignature;         if (signature !== metadata.inputMaterialSignature) return review();       } catch {         return review();       }       const job = "
+  },
+  {
+    "kw": "timezone",
+    "offset": 1601300,
+    "func": "created",
+    "snippet": "Snapshot: draft.draft.title,         contentMode: draft.draft.contentMode,         targets,         platforms,         publishMode: input.publishMode,         scheduledAt,         timezone: input.timezone ?? getLocalTimezone()       });       this.draftRepository.updateDraft(draft.draft.id, {         scheduleId: created.id       });       return created;     });     return this.toView(plan);   }  "
+  },
+  {
+    "kw": "timezone",
+    "offset": 1601316,
+    "func": "created",
+    "snippet": "draft.title,         contentMode: draft.draft.contentMode,         targets,         platforms,         publishMode: input.publishMode,         scheduledAt,         timezone: input.timezone ?? getLocalTimezone()       });       this.draftRepository.updateDraft(draft.draft.id, {         scheduleId: created.id       });       return created;     });     return this.toView(plan);   }   listPlans(input"
+  }
+]

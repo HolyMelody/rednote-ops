@@ -1,0 +1,224 @@
+{
+  "partition": "W1",
+  "owner_note": "邮箱 yinsheng508@gmail.com 公开足迹核查，取证 2026-12-23 14:20–14:35 CST。只采公开可回读信息，未登录、未付费、未绕验证码；未采集住址/身份证/私人手机号/家庭成员，未使用撞库、泄露库、社工库、付费人肉平台。既有事实引自 C/E 分区与 04 小红书实测，本分区只做邮箱反查。归属判断分级：邮箱↔GitHub 账号↔扩展作者 confirmed；账号↔自然人股东尹胜 probable，无实名同页证据，不越级。",
+  "facts": [
+    {
+      "key": "github-commit-search-email",
+      "value": "GitHub 提交检索 author-email:yinsheng508@gmail.com 命中 51 条，全部落在账号 yinsheng508-byte（id 226522152）名下 11 个公开仓库；署名 yinxinhe 46 条、yinsheng508-byte 5 条；时间 2025-09-01 → 2026-12-02；未发现该邮箱出现在其他账号或组织名下仓库。",
+      "source_url": "https://api.github.com/search/commits?q=author-email:yinsheng508@gmail.com",
+      "fetched_at": "2026-12-23 14:21 CST",
+      "confidence": "confirmed",
+      "quote": "commit.author.name \"yinxinhe\", email yinsheng508@gmail.com; author.login yinsheng508-byte"
+    },
+    {
+      "key": "github-profile-fields",
+      "value": "GitHub 账号 yinsheng508-byte 注册于 2025-08-14，15 个公开仓库；name/email/company/blog/location 均为空；无公开组织；无公开 gist；公开事件仅涉自有仓库。",
+      "source_url": "https://api.github.com/users/yinsheng508-byte",
+      "fetched_at": "2026-12-23 14:21 CST",
+      "confidence": "confirmed",
+      "quote": "login yinsheng508-byte; id 226522152; name/email/company/blog/location empty; public_repos 15"
+    },
+    {
+      "key": "github-core-repo-author-emails",
+      "value": "核心仓库提交枚举：yinxinhe <yinsheng508@gmail.com> 见于 liuliangfeng-app-releases、ppt-skill-v3-codex-editable、ai-project-template、feishu-xhs-field-shortcu；xhs-selection-platform 的 6 条提交使用 noreply 226522152+yinsheng508-byte@users.noreply.github.com；未枚举到第二协作人邮箱。",
+      "source_url": "https://api.github.com/repos/yinsheng508-byte/xhs-selection-platform/commits",
+      "fetched_at": "2026-12-23 14:23 CST",
+      "confidence": "confirmed",
+      "quote": "yinxinhe <yinsheng508@gmail.com>; noreply 226522152+yinsheng508-byte@users.noreply.github.com"
+    },
+    {
+      "key": "chrome-store-developer-email",
+      "value": "Chrome 网上应用店官方详情页将 yinsheng508@gmail.com 列为扩展「流量蜂小红书采集助手」（ID anglfaefjceecjicpddeidjdfdmpgeac）开发者联系邮箱，作者署名 yinsheng508；crxsoso 镜像内嵌 developerEmail 同字段。",
+      "source_url": "https://chromewebstore.google.com/detail/流量蜂小红书采集助手/anglfaefjceecjicpddeidjdfdmpgeac",
+      "fetched_at": "2026-12-23 14:31 CST",
+      "confidence": "confirmed",
+      "quote": "developerEmail:\"yinsheng508@gmail.com\"; author Person name yinsheng508"
+    },
+    {
+      "key": "chrome-store-sibling-emails-excluded",
+      "value": "商店页同页另出现 liyuluntire@gmail.com、ratbox666@gmail.com，上下文为推荐扩展「小红书 Seeker」「小红书采集助手-Redhelper」作者字段，与本目标无关，已排除。",
+      "source_url": "https://www.crxsoso.com/webstore/detail/anglfaefjceecjicpddeidjdfdmpgeac",
+      "fetched_at": "2026-12-23 14:27 CST",
+      "confidence": "confirmed",
+      "quote": "author:\"liyuluntire@gmail.com\" 小红书 Seeker; ratbox666@gmail.com Redhelper"
+    },
+    {
+      "key": "privacy-page-contact",
+      "value": "扩展隐私政策页 caiji.liuliangfeng.com/privacy/ 公开联系方式仅为微信 xhtea613，页面未留任何邮箱。",
+      "source_url": "https://caiji.liuliangfeng.com/privacy/",
+      "fetched_at": "2026-12-23 14:28 CST",
+      "confidence": "confirmed",
+      "quote": "联系我们：微信：xhtea613"
+    },
+    {
+      "key": "brand-attachment-probable",
+      "value": "该账号发布物属流量蜂工具链：扩展主机权限含 key.liuliangfeng.com；发布仓 README 标题「流量蜂工具下载」，挂矩阵发布工作台 1.7.0 与虚拟笔记工具 2.1.0 两个 dmg；选品仓与 data 站健康检查 service=xhs-selection-platform 同名同版本号。品牌归属沿用 E 分区 probable。",
+      "source_url": "https://github.com/yinsheng508-byte/liuliangfeng-app-releases",
+      "fetched_at": "2026-12-23 14:26 CST",
+      "confidence": "probable",
+      "quote": "README 标题「流量蜂工具下载」；xhs-selection-platform 与线上 health service 同名"
+    },
+    {
+      "key": "yinxinhe-name-mismatch",
+      "value": "提交署名 yinxinhe 与小红书号「尹星河 Ai 虚拟版」拼音对应；该号与股东尹胜（持股 30%）的对应在 04 分区记 probable。公开侧无页面把 yinsheng508/该邮箱与实名同页写出；yinxinhe 与登记名「尹胜」拼音不一致，存在异名待解。",
+      "source_url": "https://api.github.com/search/commits?q=author-email:yinsheng508@gmail.com",
+      "fetched_at": "2026-12-23 14:21 CST",
+      "confidence": "probable",
+      "quote": "署名 yinxinhe；小红书号「尹星河 Ai 虚拟版」；股东尹胜 30%，对应 probable"
+    },
+    {
+      "key": "npm-no-package",
+      "value": "npm 维护者/账号检索 yinsheng508、yinxinhe、author:yinsheng508 均 0 结果；注册表用户 couchdb yinsheng508 / yinsheng508-byte 返回 401（不存在）。",
+      "source_url": "https://registry.npmjs.org/-/v1/search?text=maintainer:yinsheng508&size=20",
+      "fetched_at": "2026-12-23 14:20 CST",
+      "confidence": "confirmed",
+      "quote": "{\"objects\":[],\"total\":0}"
+    },
+    {
+      "key": "pypi-blocked",
+      "value": "PyPI 检索页被客户端 JS 挑战拦截，列表不可回读；通用搜索引擎 site: 检索未命中以该 handle/邮箱发布的包。",
+      "source_url": "https://pypi.org/search/?q=yinsheng508",
+      "fetched_at": "2026-12-23 14:22 CST",
+      "confidence": "推测",
+      "quote": "页面标题 Client Challenge；未取得包作者字段"
+    },
+    {
+      "key": "crates-no-crate",
+      "value": "crates.io crate 检索 yinsheng508 0 条；用户接口 404。",
+      "source_url": "https://crates.io/api/v1/crates?q=yinsheng508&per_page=20",
+      "fetched_at": "2026-12-23 14:22 CST",
+      "confidence": "confirmed",
+      "quote": "{\"crates\":[],\"meta\":{\"total\":0}}"
+    },
+    {
+      "key": "dockerhub-no-image",
+      "value": "Docker Hub 仓库检索 yinsheng508 / yinxinhe 均 0 条；用户命名空间 yinsheng508、yinxinhe 均 404。",
+      "source_url": "https://hub.docker.com/v2/search/repositories/?query=yinsheng508",
+      "fetched_at": "2026-12-23 14:22 CST",
+      "confidence": "confirmed",
+      "quote": "{\"count\":0,\"results\":[]}; /v2/users/yinsheng508/ 404"
+    },
+    {
+      "key": "gitee-no-user-repo",
+      "value": "Gitee 用户检索 yinsheng508 空数组；仓库检索 yinsheng508 空数组。",
+      "source_url": "https://gitee.com/api/v5/search/users?q=yinsheng508&per_page=20",
+      "fetched_at": "2026-12-23 14:22 CST",
+      "confidence": "confirmed",
+      "quote": "[]"
+    },
+    {
+      "key": "gravatar-no-account",
+      "value": "邮箱小写去空格 MD5 4deb1390e3711c2bad56ce46822a39c3；profile JSON 404、头像 ?d=404 404，未注册 Gravatar。",
+      "source_url": "https://gravatar.com/4deb1390e3711c2bad56ce46822a39c3.json",
+      "fetched_at": "2026-12-23 14:22 CST",
+      "confidence": "confirmed",
+      "quote": "HTTP 404 profile; avatar 404 d=404"
+    },
+    {
+      "key": "keybase-no-user",
+      "value": "Keybase 用户 yinsheng508 不存在（code 205 NOT_FOUND）。",
+      "source_url": "https://keybase.io/_/api/1.0/user/lookup.json?username=yinsheng508",
+      "fetched_at": "2026-12-23 14:28 CST",
+      "confidence": "confirmed",
+      "quote": "{\"status\":{\"code\":205,\"desc\":\"yinsheng508: user not found\"}}"
+    },
+    {
+      "key": "rdap-registrant-email-masked",
+      "value": "liuliangfeng.com 注册人邮箱经 DNSPod 隐私代理隐藏为 dnsabuse@tencent.com，未暴露个人邮箱；注册商 DNSPod Inc.，注册 2025-11-19；公开 whois/备案记录均不含目标邮箱。",
+      "source_url": "https://rdap.verisign.com/com/v1/domain/liuliangfeng.com",
+      "fetched_at": "2026-12-23 14:23 CST",
+      "confidence": "confirmed",
+      "quote": "registrant email dnsabuse@tencent.com; registrar DNSPod Inc.; 2025-11-19"
+    },
+    {
+      "key": "search-engine-no-hit",
+      "value": "精确字符串 \"yinsheng508@gmail.com\" 通用搜索引擎 0 命中；yinsheng508 仅命中 Chrome 扩展镜像聚合页（crxsoso、chrome-stats），其余为 YINSHENG/508 无关噪声。",
+      "source_url": "https://chrome-stats.com/d/anglfaefjceecjicpddeidjdfdmpgeac",
+      "fetched_at": "2026-12-23 14:29 CST",
+      "confidence": "confirmed",
+      "quote": "作者：yinsheng508; 扩展 流量蜂小红书采集助手"
+    },
+    {
+      "key": "public-communities-no-footprint",
+      "value": "知乎、贴吧、小红书、公众号、掘金、CSDN、论坛、Reddit、StackOverflow 等公开网页检索，未发现以 yinsheng508/该邮箱注册或署名的可回读账号；站内数据不在公开网页索引内，未进入站内检索。",
+      "source_url": "https://www.google.com/search?q=%22yinsheng508%22+%E7%9F%A5%E4%B9%8E+OR+%E8%B4%B4%E5%90%A7+OR+%E5%B0%8F%E7%BA%A2%E4%B9%A6",
+      "fetched_at": "2026-12-23 14:29 CST",
+      "confidence": "推测",
+      "quote": "公开网页检索无可回读账号；站内未进入，边界排除"
+    },
+    {
+      "key": "attribution-summary",
+      "value": "邮箱↔GitHub 账号↔扩展作者 confirmed；账号↔自然人股东尹胜 probable（handle yinsheng 对应尹胜拼音、发布物属品牌工具链；缺实名同页证据，提交名 yinxinhe 与登记名拼音不一致）；账号↔裴明亮/「裴同学玩AI」无绑定证据；真实姓名与其他联系方式未核实，不推测。",
+      "source_url": "https://github.com/yinsheng508-byte",
+      "fetched_at": "2026-12-23 14:31 CST",
+      "confidence": "probable",
+      "quote": "账号↔尹胜 probable；与 PeiJingbobo 簇无交叉字符串"
+    }
+  ],
+  "dead_ends": [
+    {
+      "target": "crt.sh 证书透明度日志（liuliangfeng.com 与邮箱 SAN）",
+      "blocked_by": "crt.sh 连续返回 502 Bad Gateway，本次网络不可达",
+      "tried": [
+        "https://crt.sh/?q=liuliangfeng.com&output=json",
+        "https://crt.sh/?q=yinsheng508@gmail.com&output=json",
+        "2026-12-23 14:23、14:25 两次重试"
+      ]
+    },
+    {
+      "target": "PyPI 包作者邮箱/署名字段",
+      "blocked_by": "检索页被客户端 JS 挑战（Client Challenge）拦截，列表不可回读；PyPI 无公开邮箱反查接口",
+      "tried": [
+        "https://pypi.org/search/?q=yinsheng508",
+        "通用搜索引擎 site:pypi.org 检索"
+      ]
+    },
+    {
+      "target": "GitHub 关注/粉丝列表与跨账号关注关系",
+      "blocked_by": "匿名 API 限流 403（rate limit）",
+      "tried": [
+        "https://api.github.com/users/yinsheng508-byte/followers",
+        "https://api.github.com/users/yinsheng508-byte/following"
+      ]
+    },
+    {
+      "target": "GitHub 代码文本内邮箱（README/Issue/PR 正文、非默认分支）",
+      "blocked_by": "代码搜索需登录；search/commits 仅索引默认分支",
+      "tried": [
+        "提交检索 API author-email",
+        "xhs-selection-platform 与 liuliangfeng-app-releases README 原文直读，正文无邮箱"
+      ]
+    },
+    {
+      "target": "GitHub 资料页原始 JSON 本地留存",
+      "blocked_by": "匿名 API 后续触发 403 限流；资料字段已在限流前一次成功读取",
+      "tried": [
+        "重试 https://api.github.com/users/yinsheng508-byte",
+        "orgs/gists/events 接口"
+      ]
+    },
+    {
+      "target": "公众号/小红书/抖音/视频号站内账号与主体绑定；GitLab 公开检索",
+      "blocked_by": "站内数据不在公开网页索引，部分需 App 内查看；GitLab 搜索 API 匿名 401；按边界不进入站内、不抓登录态",
+      "tried": [
+        "通用搜索引擎多关键词检索",
+        "平台搜索外壳",
+        "https://gitlab.com/api/v4/search?scope=users&search=yinsheng508",
+        "https://gitlab.com/api/v4/search?scope=projects&search=yinsheng508"
+      ]
+    },
+    {
+      "target": "域名注册人联系邮箱（whois/备案）",
+      "blocked_by": "DNSPod 隐私代理隐藏注册人邮箱；工信部备案公共查询需滑块验证码，备案字段由聚合页与官网页脚互证（C 分区已完成）",
+      "tried": [
+        "RDAP Verisign com 接口",
+        "备案主体引自 C 分区 §2.3"
+      ]
+    },
+    {
+      "target": "邮箱在泄露/社工库中的出现记录",
+      "blocked_by": "按任务边界排除：不使用泄露数据库、社工库、付费人肉平台",
+      "tried": []
+    }
+  ]
+}

@@ -1,0 +1,610 @@
+{
+  "partition": "W2",
+  "owner_note": "主体深挖：工商/知识产权/备案域名/用人/收口渠道。只采公开信息；未登录、未付费、未绕验证码。聚合平台口径低于官方公示系统，冲突已并列标注。",
+  "facts": [
+    {
+      "key": "company_name",
+      "value": "成都流量蜂文化传媒有限公司（英文名 Chengdu Flow Bee Culture Media Co., Ltd.）",
+      "source_url": "https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html?from=doubao",
+      "fetched_at": "2026-12-23 14:25 CST",
+      "confidence": "confirmed",
+      "quote": "成都流量蜂文化传媒有限公司"
+    },
+    {
+      "key": "uscc",
+      "value": "统一社会信用代码 91510100MAED2K3K2D",
+      "source_url": "https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html?from=doubao",
+      "fetched_at": "2026-12-23 14:25 CST",
+      "confidence": "confirmed",
+      "quote": "统一社会信用代码：91510100MAED2K3K2D"
+    },
+    {
+      "key": "reg_no_org_code",
+      "value": "工商注册号 510109003937518；组织机构代码 MAED2K3K2",
+      "source_url": "https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html?from=doubao",
+      "fetched_at": "2026-12-23 14:25 CST",
+      "confidence": "confirmed",
+      "quote": "工商注册号 510109003937518 / 组织机构代码 MAED2K3K2"
+    },
+    {
+      "key": "establish_date",
+      "value": "成立 2025-03-11（核准/发照，水滴/信用中国/BOSS/爱企查口径）；企查查/启信宝登记口径 2025-03-10，两口径并存。",
+      "source_url": "https://m.qcc.com/firm/5d0380461e39488dbcc3387bf7045c7e.html",
+      "fetched_at": "2026-12-23 14:26 CST",
+      "confidence": "confirmed",
+      "quote": "成立于2025-03-11"
+    },
+    {
+      "key": "business_term",
+      "value": "营业期限 2025-03-11 至 无固定期限",
+      "source_url": "https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html?from=doubao",
+      "fetched_at": "2026-12-23 14:25 CST",
+      "confidence": "confirmed",
+      "quote": "2025-03-11 至 无固定期限"
+    },
+    {
+      "key": "reg_capital",
+      "value": "注册资本 100 万元人民币（水滴 capital_num:100）",
+      "source_url": "https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html?from=doubao",
+      "fetched_at": "2026-12-23 14:25 CST",
+      "confidence": "confirmed",
+      "quote": "100万人民币"
+    },
+    {
+      "key": "paid_in_capital",
+      "value": "实缴 1.8005 万人民币（水滴 real_capital:1.8005万人民币，页面展示 1.80 万；实缴年度 2025）；企查查实缴字段打码。",
+      "source_url": "https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html?from=doubao",
+      "fetched_at": "2026-12-23 14:25 CST",
+      "confidence": "confirmed",
+      "quote": "real_capital:1.8005万人民币；实缴资本 1.80万人民币"
+    },
+    {
+      "key": "legal_representative",
+      "value": "法定代表人/董事 杨豪；企查查标签：实际控制人、最终受益人、大股东。",
+      "source_url": "https://m.qcc.com/firm/5d0380461e39488dbcc3387bf7045c7e.html",
+      "fetched_at": "2026-12-23 14:26 CST",
+      "confidence": "confirmed",
+      "quote": "杨豪 董事；Tags 实际控制人/最终受益人/大股东"
+    },
+    {
+      "key": "operating_status",
+      "value": "存续（在营、开业、在册）；BOSS/爱企查标开业。",
+      "source_url": "https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html?from=doubao",
+      "fetched_at": "2026-12-23 14:25 CST",
+      "confidence": "confirmed",
+      "quote": "存续（在营、开业、在册）"
+    },
+    {
+      "key": "company_type",
+      "value": "有限责任公司（自然人投资或控股）",
+      "source_url": "https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html?from=doubao",
+      "fetched_at": "2026-12-23 14:25 CST",
+      "confidence": "confirmed",
+      "quote": "有限责任公司（自然人投资或控股）"
+    },
+    {
+      "key": "industry",
+      "value": "文化艺术业（水滴）；文艺创作与表演（国标行业，启信宝/BOSS）；企查查细分标签归直播电商行业（平台归类口径）。",
+      "source_url": "https://m.qixin.com/company/a9fab263-1f65-4904-9af3-2cad554b1e77",
+      "fetched_at": "2026-12-23 14:27 CST",
+      "confidence": "confirmed",
+      "quote": "所属行业 文艺创作与表演"
+    },
+    {
+      "key": "registered_address",
+      "value": "中国(四川)自由贸易试验区成都高新区吉庆四路188号1栋1单元6层603号。",
+      "source_url": "https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html?from=doubao",
+      "fetched_at": "2026-12-23 14:25 CST",
+      "confidence": "confirmed",
+      "quote": "成都高新区吉庆四路188号1栋1单元6层603号"
+    },
+    {
+      "key": "address_label_conflict",
+      "value": "企查查 Area County 标武侯区；登记机关为成都高新区市场监督管理局；工商联系电话地区码标南充。注册地址文字以高新区吉庆四路为准，三套标签并存。",
+      "source_url": "https://m.qcc.com/firm/5d0380461e39488dbcc3387bf7045c7e.html",
+      "fetched_at": "2026-12-23 14:26 CST",
+      "confidence": "probable",
+      "quote": "Area.County=武侯区；TelArea=南充"
+    },
+    {
+      "key": "registration_authority",
+      "value": "成都高新区市场监督管理局；行政许可有效期 2025-03-11 至 2099-12-31，准予设立/开业/变更登记。",
+      "source_url": "https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html?from=doubao",
+      "fetched_at": "2026-12-23 14:25 CST",
+      "confidence": "confirmed",
+      "quote": "机关/部门：成都高新区市场监督管理局"
+    },
+    {
+      "key": "scale_tags",
+      "value": "小微企业/微型企业（企查查标签）；未融资（BOSS 自填）；互联网行业。",
+      "source_url": "https://m.zhipin.com/companys/c36810554711cddd0nR529q1GVU~.html",
+      "fetched_at": "2026-12-23 14:30 CST",
+      "confidence": "confirmed",
+      "quote": "0-20人 · 互联网 · 未融资"
+    },
+    {
+      "key": "business_scope",
+      "value": "一般项目：文艺创作；技术服务/开发/咨询/交流/转让/推广；信息系统集成与运行维护；家用电器/零配件/电子产品销售；家用电器安装；五金零售批发；会议展览；数字内容制作（不含出版发行）；专业设计；广告设计/代理/平面设计/制作/发布；摄影扩印；摄像视频制作；家居用品/日用百货/木制品/建材/纸制品/皮革/针纺织品/金属工具/玩具/包装材料销售；互联网销售（除许可商品）；教育咨询（不含涉许可培训）。",
+      "source_url": "https://m.qcc.com/firm/5d0380461e39488dbcc3387bf7045c7e.html",
+      "fetched_at": "2026-12-23 14:26 CST",
+      "confidence": "confirmed",
+      "quote": "经营范围：一般项目：文艺创作；技术服务、技术开发……教育咨询服务（不含涉许可审批的教育培训活动）"
+    },
+    {
+      "key": "insurance_count",
+      "value": "参保 0 人（2025 年报口径；水滴 insurance_amount:0人/insurance_year:2025，企查查参保人数=0）。",
+      "source_url": "https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html?from=doubao",
+      "fetched_at": "2026-12-23 14:25 CST",
+      "confidence": "confirmed",
+      "quote": "insurance_amount:0人, insurance_year:2025；参保人数为 0"
+    },
+    {
+      "key": "staff_disclosure",
+      "value": "人员规模企业选择不公示（employee_no:企业选择不公示）；年报明细需登录。",
+      "source_url": "https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html?from=doubao",
+      "fetched_at": "2026-12-23 14:25 CST",
+      "confidence": "confirmed",
+      "quote": "employee_no:企业选择不公示"
+    },
+    {
+      "key": "annual_report",
+      "value": "2025 年度报告；公示日期 2026-06-09（启信宝 reportYear:2025, reportDate:2026-06-09）；年报明细未登录读取。",
+      "source_url": "https://m.qixin.com/company/a9fab263-1f65-4904-9af3-2cad554b1e77",
+      "fetched_at": "2026-12-23 14:27 CST",
+      "confidence": "probable",
+      "quote": "reportYear:2025, reportDate:2026-06-09"
+    },
+    {
+      "key": "change_history",
+      "value": "未见法定代表人/股东/注册地址/经营范围变更记录（启信宝 changeRecordInfo.total=0；企查查 HistoryDataList=[]）。官方公示系统验证码未直读。",
+      "source_url": "https://m.qixin.com/company/a9fab263-1f65-4904-9af3-2cad554b1e77",
+      "fetched_at": "2026-12-23 14:27 CST",
+      "confidence": "probable",
+      "quote": "changeRecordInfo.total:0；HistoryDataList:[]"
+    },
+    {
+      "key": "risk_records",
+      "value": "司法案件 0、被执行人 0、经营异常 0、行政处罚 0、失信 0、限高 0、股权出质 0、股权冻结 0、立案 0、裁判文书 0、税务违法 0（水滴 judicial_count:0；启信宝 abnormal.items=[]）。聚合口径，官方库未直读；检索未发现不等于不存在。",
+      "source_url": "https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html?from=doubao",
+      "fetched_at": "2026-12-23 14:25 CST",
+      "confidence": "probable",
+      "quote": "judicial_count:0；abnormal.items:[]"
+    },
+    {
+      "key": "permits_qualification_funding",
+      "value": "行政许可 1（营业执照）；资质证书 0；融资信息 0。",
+      "source_url": "https://m.qcc.com/firm/5d0380461e39488dbcc3387bf7045c7e.html",
+      "fetched_at": "2026-12-23 14:26 CST",
+      "confidence": "confirmed",
+      "quote": "融资信息 0；行政许可 1；资质证书 0；作品著作权 0"
+    },
+    {
+      "key": "shareholder_yanghao",
+      "value": "杨豪 持股 51.00%，认缴 51 万元，实缴 1.8005 万元（2025 年度口径）；法定代表人/董事/实控人/最终受益人/大股东。",
+      "source_url": "https://m.qixin.com/shareholders/a9fab263-1f65-4904-9af3-2cad554b1e77",
+      "fetched_at": "2026-12-23 14:27 CST",
+      "confidence": "confirmed",
+      "quote": "StockPercentValue:51；FinalBenefitPercent:51.00%"
+    },
+    {
+      "key": "shareholder_yinsheng",
+      "value": "尹胜 持股 30%（启信宝旧录口径；本轮企查查该股东持股打码未直读），认缴 30 万元，实缴未公示；最终受益人之一。",
+      "source_url": "https://m.qixin.com/shareholders/a9fab263-1f65-4904-9af3-2cad554b1e77",
+      "fetched_at": "2026-12-23 14:27 CST",
+      "confidence": "probable",
+      "quote": "尹胜；最终受益人；比例来自启信宝，企查查 StockPercent=******"
+    },
+    {
+      "key": "shareholder_peimingliang",
+      "value": "裴明亮 持股 19.00%，认缴 19 万元（认缴到期日 2030-03-09，出资方式货币），实缴未公示；自然人股东。",
+      "source_url": "https://m.qcc.com/firm/5d0380461e39488dbcc3387bf7045c7e.html",
+      "fetched_at": "2026-12-23 14:26 CST",
+      "confidence": "confirmed",
+      "quote": "StockPercentValue:19；ShouldCapi:19；ShoudDate:2030-03-09；RealCapi 空"
+    },
+    {
+      "key": "trademark_count",
+      "value": "以本公司为申请人的注册商标 0 件（启信宝 brandsInfo.total=0；企查查/水滴未见商标记录）。官方商标局库验证码未直读。",
+      "source_url": "https://m.qixin.com/company/a9fab263-1f65-4904-9af3-2cad554b1e77",
+      "fetched_at": "2026-12-23 14:27 CST",
+      "confidence": "probable",
+      "quote": "brandsInfo.items:[], total:0"
+    },
+    {
+      "key": "software_copyright_count",
+      "value": "软件著作权登记 0 件（启信宝 softwareCopyrightList.total=0；企查查/水滴未见软著条目）。版权保护中心官方库未直读。",
+      "source_url": "https://m.qixin.com/company/a9fab263-1f65-4904-9af3-2cad554b1e77",
+      "fetched_at": "2026-12-23 14:27 CST",
+      "confidence": "probable",
+      "quote": "softwareCopyrightList.total:0"
+    },
+    {
+      "key": "patent_count",
+      "value": "专利 0 件（启信宝 patentList.total=0）。专利局检索系统未直读。",
+      "source_url": "https://m.qixin.com/company/a9fab263-1f65-4904-9af3-2cad554b1e77",
+      "fetched_at": "2026-12-23 14:27 CST",
+      "confidence": "probable",
+      "quote": "patentList.total:0"
+    },
+    {
+      "key": "work_copyright_count",
+      "value": "作品著作权 0 件（企查查公开页计数）。",
+      "source_url": "https://m.qcc.com/firm/5d0380461e39488dbcc3387bf7045c7e.html",
+      "fetched_at": "2026-12-23 14:26 CST",
+      "confidence": "probable",
+      "quote": "作品著作权 0"
+    },
+    {
+      "key": "qualification_count",
+      "value": "资质证书 0 件（企查查公开页计数）。",
+      "source_url": "https://m.qcc.com/firm/5d0380461e39488dbcc3387bf7045c7e.html",
+      "fetched_at": "2026-12-23 14:26 CST",
+      "confidence": "confirmed",
+      "quote": "资质证书 0"
+    },
+    {
+      "key": "trademark_dalangfeng",
+      "value": "同名「流量蜂」38-通讯服务商标，注册号 90367891，申请人广州大狼蜂信息科技有限公司；申请 2026-03-03（水滴记 2026-03-04），2026-10-12/14 注册公告，专用期 2026-10-14 至 2036-10-13；代理机构郑州壹号财务服务有限公司。与成都主体无绑定证据。",
+      "source_url": "https://m.qcc.com/brandDetail/b6387436e7de4b4c327886f7978aeb5e.html",
+      "fetched_at": "2026-12-23 14:28 CST",
+      "confidence": "confirmed",
+      "quote": "商标 流量蜂；注册号 90367891；申请人 广州大狼蜂信息科技有限公司；使用期限 2026-10-14 至 2036-10-13"
+    },
+    {
+      "key": "trademark_hundun",
+      "value": "同名「流量蜂」09-科学仪器 38089105、35-广告销售 38089109，申请人杭州混沌文化发展有限公司，2019-05-09 申请，已注册。与成都主体无绑定证据。",
+      "source_url": "https://shuidi.cn/company-d8f517a5e63994eab2441dd5a53140a1.html?from=doubao",
+      "fetched_at": "2026-12-23 14:28 CST",
+      "confidence": "confirmed",
+      "quote": "2019-05-09 流量蜂 38089105 09 已注册；38089109 35 已注册"
+    },
+    {
+      "key": "icp_main_number",
+      "value": "主体备案号 蜀ICP备2025174114号。",
+      "source_url": "https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html?from=doubao",
+      "fetched_at": "2026-12-23 14:25 CST",
+      "confidence": "confirmed",
+      "quote": "主体备案号 蜀ICP备2025174114号"
+    },
+    {
+      "key": "icp_site_number",
+      "value": "网站备案号 蜀ICP备2025174114号-1。",
+      "source_url": "https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html?from=doubao",
+      "fetched_at": "2026-12-23 14:25 CST",
+      "confidence": "confirmed",
+      "quote": "网站备案号 蜀ICP备2025174114号-1"
+    },
+    {
+      "key": "icp_domain",
+      "value": "备案域名 liuliangfeng.com（水滴 icp_website 仅列此 1 个）。",
+      "source_url": "https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html?from=doubao",
+      "fetched_at": "2026-12-23 14:25 CST",
+      "confidence": "confirmed",
+      "quote": "域名 liuliangfeng.com"
+    },
+    {
+      "key": "icp_audit_date",
+      "value": "审核时间 2025-12-01；备案创建 2025-12-01 13:21:07；备案更新 2026-03-12 15:52:37。",
+      "source_url": "https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html?from=doubao",
+      "fetched_at": "2026-12-23 14:25 CST",
+      "confidence": "confirmed",
+      "quote": "审核时间 2025-12-01；创建 2025-12-01 13:21:07；更新 2026-03-12 15:52:37"
+    },
+    {
+      "key": "police_beian",
+      "value": "川公网安备51011402001007号，仅采集站页脚展示，链接 beian.gov.cn recordcode=51011402001007；官网根域页脚未展示；公安备案主体未在官方页直读。",
+      "source_url": "https://caiji.liuliangfeng.com/",
+      "fetched_at": "2026-12-23 14:32 CST",
+      "confidence": "probable",
+      "quote": "川公网安备51011402001007号"
+    },
+    {
+      "key": "domain_registration",
+      "value": "liuliangfeng.com 注册于 2025-11-19，注册商 DNSPod，腾讯云 DNS。",
+      "source_url": "https://urlscan.io/domain/liuliangfeng.com",
+      "fetched_at": "2026-12-23 10:52 CST（A 分区记录，本轮引用）",
+      "confidence": "confirmed",
+      "quote": "liuliangfeng.com 2025-11-19 注册，DNSPod"
+    },
+    {
+      "key": "mini_program_app_filing",
+      "value": "公开聚合仅列 1 个网站备案号；未检索到该主体名下小程序或 App 备案记录。MIIT 官方查询需验证码，未直读全量；未见不等于不存在。",
+      "source_url": "https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html?from=doubao",
+      "fetched_at": "2026-12-23 14:35 CST",
+      "confidence": "probable",
+      "quote": "icp_website 仅 liuliangfeng.com 1 条"
+    },
+    {
+      "key": "alternate_tld",
+      "value": "liuliangfeng.cn / liuliangfeng.com.cn / liuliangfeng.net 均 NXDOMAIN。",
+      "source_url": "本机 DNS 解析",
+      "fetched_at": "2026-12-23 14:36 CST",
+      "confidence": "confirmed",
+      "quote": "三个备选后缀解析均失败"
+    },
+    {
+      "key": "ct_subdomains",
+      "value": "CT 日志子域：liuliangfeng.com/www→110.40.201.89（腾讯云）；data→1.117.60.101；ai→124.222.245.65；caiji/key/publish→110.40.201.89；xhsapi→110.40.201.89（连接重置）；cdn/cdnai/dl.caiji→182.247.251.197/119.86.11.140（CDN 边缘，403）；hemiao/caiwu→1.117.60.101。",
+      "source_url": "https://api.certspotter.com/v1/issuances?domain=liuliangfeng.com&include_subdomains=true&expand=dns_names",
+      "fetched_at": "2026-12-23 14:31 CST",
+      "confidence": "confirmed",
+      "quote": "dns_names: xhsapi/caiji/publish/cdn/cdnai/data/hemiao/caiwu/key/liuliangfeng.com/ai/dl.caiji"
+    },
+    {
+      "key": "subdomain_hemiao",
+      "value": "hemiao.liuliangfeng.com「何苗摄影工作台」：胶片色层回退、相机原色预览、反推强度/饱和/亮度/黑位/高光/肤色/锐度调整、JPG 质量导出；静态站 Last-Modified 2026-08-30；与教辅主线无公开文案关联。",
+      "source_url": "https://hemiao.liuliangfeng.com/",
+      "fetched_at": "2026-12-23 14:33 CST",
+      "confidence": "confirmed",
+      "quote": "title 何苗摄影工作台；胶片色层回退 · 相机原色预览"
+    },
+    {
+      "key": "subdomain_caiwu",
+      "value": "caiwu.liuliangfeng.com「流量蜂财务数据」：描述为教育公司内部财务收入、支出、学员服务和待补全管理工作台；登录后可见。",
+      "source_url": "https://caiwu.liuliangfeng.com/",
+      "fetched_at": "2026-12-23 14:33 CST",
+      "confidence": "confirmed",
+      "quote": "title 流量蜂财务数据；教育公司内部财务收入、支出、学员服务和待补全管理工作台"
+    },
+    {
+      "key": "limyai_domain",
+      "value": "limyai.com：RDAP 注册 2025-02-15（早于公司成立），到期 2027-02-15，阿里云/万网 HiChina，NS DNS29/30.HICHINA.COM，注册人隐藏；CT 子域 label/mktvideo/note/wx/prenote/ruyi。归属未核实。",
+      "source_url": "https://rdap.verisign.com/com/v1/domain/limyai.com",
+      "fetched_at": "2026-12-23 14:34 CST",
+      "confidence": "probable",
+      "quote": "registration 2025-02-15；expiration 2027-02-15；registrar Alibaba Cloud HiChina"
+    },
+    {
+      "key": "weilv_liubaobao",
+      "value": "wx.limyai.com「微绿流量宝」AI 公众号运营平台 CMS：Next.js 落地页 + /dashboard 工作台（公众号创作/素材管理/发布中心/MD2Card/Ai 创作设置/智能体工作流/公众号管理/开放平台/购买入口/设置）；prenote/note 307 → tuiz.work（121.41.68.61 阿里云杭州，根站 403）。与成都主体无实名交叉证据，不并入主体资产。",
+      "source_url": "https://wx.limyai.com/doc",
+      "fetched_at": "2026-12-23 14:35 CST",
+      "confidence": "probable",
+      "quote": "微绿流量宝 AI驱动的智能公众号运营平台；dashboard 含 购买入口/开放平台/智能体工作流"
+    },
+    {
+      "key": "boss_job",
+      "value": "BOSS 直聘在招岗位 1 个：小红书电商运营；地点成都（工作地址新都区新城市购物广场）；经验不限、本科；不接受居家办公；要求有国内电商运营经验；发布人杨先生·创始人（probable 即杨豪）；更新 2026-11-22（快照 2026-11-23）；薪资区间公开页未回读。职责：店铺规划/营销、商品管理、持续运营、选品/上品/测品、图片笔记制作；JD 未暴露工程技术栈。",
+      "source_url": "https://m.zhipin.com/job_detail/387ff546b5ee35af03F62du_FFtT.html",
+      "fetched_at": "2026-12-23 14:30 CST",
+      "confidence": "confirmed",
+      "quote": "小红书电商运营；成都 经验不限 本科；不接受居家办公；杨先生 创始人；成都新都区新城市购物广场"
+    },
+    {
+      "key": "other_hiring_platforms",
+      "value": "猎聘/拉勾/脉脉/智联公开检索未命中该主体岗位；拉勾 Verification 人机校验拦截；猎聘命中均为无关传媒/公会公司；脉脉无公司公开主页。",
+      "source_url": "https://m.zhipin.com/companys/c36810554711cddd0nR529q1GVU~.html",
+      "fetched_at": "2026-12-23 14:38 CST",
+      "confidence": "probable",
+      "quote": "猎聘/拉勾/脉脉/智联无该主体可回读岗位"
+    },
+    {
+      "key": "team_size_evidence",
+      "value": "可数证据：参保 0 人（2025 年报）；年报人员规模不公示；BOSS 自填 0-20 人/未融资；在招 1 个运营岗、无技术岗；扩展公开用户 222（Crx 搜搜 2026-12-22；chrome-stats 217/198 旧口径不合并）；两个 Mac dmg 下载 190+35；GitHub 15 公开仓库、1 Release。自述 20 多家店/100+ 账号为单方 unverified。",
+      "source_url": "https://www.crxsoso.com/webstore/detail/anglfaefjceecjicpddeidjdfdmpgeac",
+      "fetched_at": "2026-12-23 14:40 CST",
+      "confidence": "confirmed",
+      "quote": "参保 0；0-20 人；扩展用户 222；dmg 下载 190/35"
+    },
+    {
+      "key": "self_vs_outsource",
+      "value": "公开代码集中在 yinsheng508-byte 账号族（选品平台/Skill 包/发布仓/扩展/飞书字段捷径），与线上服务同名同版本号互证；未见外协开发、外包团队或第三方技术服务商公开痕迹。技术侧大概率股东方自研，运营侧可能少量雇员/兼职/未参保用工；确切雇员人数无法推出。",
+      "source_url": "https://api.github.com/search/repositories?q=user%3Ayinsheng508-byte",
+      "fetched_at": "2026-12-23 14:40 CST",
+      "confidence": "probable",
+      "quote": "15 个公开仓库；xhs-selection-platform 与线上 health check 同名同版本号"
+    },
+    {
+      "key": "pricing_training_3880",
+      "value": "官网虚拟电商培训 3880 元/年（原文 3880/年）：赛道/商品定位、内容生产与发布节奏、获客漏斗、私域承接闭环。",
+      "source_url": "https://liuliangfeng.com/",
+      "fetched_at": "2026-12-23 14:42 CST",
+      "confidence": "confirmed",
+      "quote": "虚拟电商培训 3880/年"
+    },
+    {
+      "key": "pricing_peigao_19800",
+      "value": "官网获客陪跑 19800 元/3 个月（原文 19800/3个月）：指标对齐、账号体系、工具链配置交付、周度复盘迭代。",
+      "source_url": "https://liuliangfeng.com/",
+      "fetched_at": "2026-12-23 14:42 CST",
+      "confidence": "confirmed",
+      "quote": "获客陪跑 19800/3个月"
+    },
+    {
+      "key": "pricing_gongzhonghao_4580",
+      "value": "公众号 AI 虚拟陪跑 5.0，4580 元/半年（原文「AI 虚拟陪跑：【4580】元，服务周期半年」）。含核心课程 4 门 + 选品系统/Skill 永久免费 + 运营辅助工具 + 持续更新 + 随时电话/远程指导。",
+      "source_url": "05_客户面/客户面.md（004 第 301/305-313 行）",
+      "fetched_at": "2026-12-23 13:54 CST（05 分区回读，本轮引用）",
+      "confidence": "confirmed",
+      "quote": "AI 虚拟陪跑：【4580】元，服务周期半年"
+    },
+    {
+      "key": "pricing_points",
+      "value": "AI 站商品采集积分制：采集数量档 20/100/300；100 商品预计最多 100 积分；记录保留 30 天；积分单价与积分包价格未公开。",
+      "source_url": "https://ai.liuliangfeng.com/product-collection",
+      "fetched_at": "2026-12-23 14:43 CST",
+      "confidence": "probable",
+      "quote": "100 商品 · 预计最多 100 积分；采集数量 20/100/300；记录保留 30 天"
+    },
+    {
+      "key": "extension_free",
+      "value": "采集助手扩展落地页称完全免费使用；以关注公众号获取验证码为解锁条件；AI 改写需用户自带模型 API Key。是否另有付费档未核实。",
+      "source_url": "https://caiji.liuliangfeng.com/",
+      "fetched_at": "2026-12-23 14:32 CST",
+      "confidence": "probable",
+      "quote": "适用 Chrome / Edge 浏览器 · 完全免费使用"
+    },
+    {
+      "key": "payment_channels",
+      "value": "官网及各产品公开页面均未出现微信支付/支付宝商户号、支付网关或收款主体名称；用户协议 §4 写明收费以咨询确认与签署订单为准。成交收款在私域微信内完成，公开层无可回读支付凭证/订单页/商户名。",
+      "source_url": "https://liuliangfeng.com/terms",
+      "fetched_at": "2026-12-23 14:44 CST",
+      "confidence": "confirmed",
+      "quote": "涉及收费服务以咨询确认与签署订单中的条款为准"
+    },
+    {
+      "key": "third_party_platforms",
+      "value": "未见有赞、小鹅通、自有知识星球、小报童、千聊、荔枝微课、微店、淘宝/闲鱼/拼多多店铺等公开链接；全站 0 命中。",
+      "source_url": "https://liuliangfeng.com/",
+      "fetched_at": "2026-12-23 14:44 CST",
+      "confidence": "confirmed",
+      "quote": "全站扫描：有赞/小鹅通/知识星球/小报童/千聊/荔枝微课 均 NONE"
+    },
+    {
+      "key": "contact_wechat",
+      "value": "微信 gengxu04（官网主号，备注 AI工作流）；teaxh613（data 站/采集站）；xhtea613（扩展侧，与 teaxh613 是否同号未核实）。",
+      "source_url": "https://liuliangfeng.com/",
+      "fetched_at": "2026-12-23 14:42 CST",
+      "confidence": "confirmed",
+      "quote": "微信号：gengxu04；添加微信时请备注「AI工作流」"
+    },
+    {
+      "key": "contact_email",
+      "value": "开发者邮箱 yinsheng508@gmail.com（Chrome 扩展商店/Crx 搜搜公开元数据）。",
+      "source_url": "https://www.crxsoso.com/webstore/detail/anglfaefjceecjicpddeidjdfdmpgeac",
+      "fetched_at": "2026-12-23 14:41 CST",
+      "confidence": "confirmed",
+      "quote": "yinsheng508@gmail.com"
+    },
+    {
+      "key": "contact_qq_phone_form",
+      "value": "公开页面未见 QQ 号、客服电话或在线留言表单；工商留有联系电话（不转录号码）；水滴 phone_total:0、email_total:0。",
+      "source_url": "https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html?from=doubao",
+      "fetched_at": "2026-12-23 14:25 CST",
+      "confidence": "confirmed",
+      "quote": "phone_total:0；email_total:0"
+    },
+    {
+      "key": "distribution_policy",
+      "value": "公开层 0 命中代理/分销/合伙人/渠道合作/加盟/邀请码/推广员；未见公开分销政策、分佣比例或渠道招募入口。公众号正文仅见老学员复训/升级规则，无多级分销结构。私域内是否存在代理合作不可核实。",
+      "source_url": "https://liuliangfeng.com/",
+      "fetched_at": "2026-12-23 14:45 CST",
+      "confidence": "confirmed",
+      "quote": "全站扫描：代理/分销/合伙人/渠道合作/加盟 均 NONE"
+    },
+    {
+      "key": "delivery_mac_dmg",
+      "value": "GitHub Release macos-tools-2026.09.11，仅 Apple Silicon arm64 dmg ×2：矩阵发布工作台 1.7.0（143,313,505 字节，下载 35，sha256 b7177a3802b341f542e958b212d289d955171c559dfea1eb72279c04acf9c8c1）；虚拟笔记工具 2.1.0（282,521,228 字节，下载 190，sha256 f3f974e7311a811fba514cdc0b977cf99727b5ea3bf2103231c5e3dfd1fb862c）；另 SHA256SUMS.txt（233 字节，下载 13）。无 Windows .exe/.msi、无 Intel x64 dmg、无 Linux 包。",
+      "source_url": "https://github.com/yinsheng508-byte/liuliangfeng-app-releases/releases/tag/macos-tools-2026.09.11",
+      "fetched_at": "2026-12-23 14:39 CST",
+      "confidence": "confirmed",
+      "quote": "Liuliangfeng-1.7.0-Mac-Apple-Silicon.dmg 143313505 bytes download 35；liuliangfeng-virtual-note-tool-2.1.0.202609201250-arm64.dmg 282521228 bytes download 190"
+    },
+    {
+      "key": "delivery_extension",
+      "value": "Chrome/Edge 扩展 zip：腾讯 COS 广州桶 download-1300048599.cos.ap-guangzhou.myqcloud.com + CDN 镜像 dl.caiji.liuliangfeng.com；落地包名 流量蜂小红书采集助手_v2.6.1.zip，刷新标记 20260819-1756；商店 listing 版本 2.1.0（2026-02-15），两口径并存。",
+      "source_url": "https://caiji.liuliangfeng.com/",
+      "fetched_at": "2026-12-23 14:32 CST",
+      "confidence": "confirmed",
+      "quote": "DOWNLOAD_URL_COS https://download-1300048599.cos.ap-guangzhou.myqcloud.com/latest/流量蜂小红书采集助手_v2.6.1.zip?refresh=20260819-1756"
+    },
+    {
+      "key": "delivery_feishu",
+      "value": "飞书多维表格字段捷径「小红书扫码发布」，调 publish.liuliangfeng.com/api；另有飞书公开文档手册（采集扩展使用说明）。",
+      "source_url": "https://o7nsrridj4.feishu.cn/docx/TneadlCdHoBz07xasMuc4Sbonah",
+      "fetched_at": "2026-12-23 14:46 CST",
+      "confidence": "confirmed",
+      "quote": "o7nsrridj4.feishu.cn/docx/TneadlCdHoBz07xasMuc4Sbonah"
+    },
+    {
+      "key": "delivery_netdisk",
+      "value": "旧 B 分区记「安装包经网盘分发（提取码 6666）」；本轮公开落地页下载链为 COS/CDN zip，网盘链接与提取码 6666 未在公开页回读，降级未核实。",
+      "source_url": "https://caiji.liuliangfeng.com/",
+      "fetched_at": "2026-12-23 14:32 CST",
+      "confidence": "unverified",
+      "quote": "公开页未见网盘链接或提取码 6666"
+    },
+    {
+      "key": "second_growth_candidates",
+      "value": "第二增长点候选（法律绑定均未核实）：① 微绿流量宝公众号运营 SaaS（limyai/wx.limyai.com，独立定价 99/月、299/月、企业定制）；② hemiao 摄影后期工具；③ 自营小红书店群（教辅/虚拟资料）。",
+      "source_url": "https://wx.limyai.com/doc",
+      "fetched_at": "2026-12-23 14:35 CST",
+      "confidence": "推测",
+      "quote": "基础版 ¥99/月；专业版 ¥299/月；企业版定制"
+    }
+  ],
+  "dead_ends": [
+    {
+      "target": "MIIT 备案系统官方全量回读（含小程序/App 备案）",
+      "blocked_by": "beian.miit.gov.cn 滑块/图形验证码；主体详情需验证码",
+      "tried": ["水滴备案聚合页", "官网/采集站页脚互证", "爱站 icp 维护中", "chinaz 跳转更新页", "beianx 动态渲染页"]
+    },
+    {
+      "target": "商标/软著/专利官方库逐条回读",
+      "blocked_by": "国家商标局、版权保护中心、专利检索系统验证码/登录墙",
+      "tried": ["启信宝聚合计数", "企查查聚合计数", "水滴聚合页", "阿里云商标镜像（仅命中他人同名商标）"]
+    },
+    {
+      "target": "股东实缴明细、年报明细、自然人关联企业",
+      "blocked_by": "企查查/爱企查/启信宝登录墙或字段打码（RealCapi、持股比例 ******）",
+      "tried": ["水滴 JSON", "启信宝股东页", "爱企查自然人页交叉读取"]
+    },
+    {
+      "target": "BOSS 直聘岗位 JD 全文与薪资区间",
+      "blocked_by": "站点反爬，桌面/移动页均返回空（len 0）",
+      "tried": ["桌面 UA + Referer", "移动 UA", "搜索快照回读职责与标签"]
+    },
+    {
+      "target": "拉勾/猎聘/脉脉公司页与岗位",
+      "blocked_by": "拉勾 Verification 人机校验；猎聘/脉脉无该公司公开主页",
+      "tried": ["公开检索逐平台排查"]
+    },
+    {
+      "target": "飞书手册正文（含网盘/提取码线索）",
+      "blocked_by": "docx 前端 JS 渲染，直取 len 0",
+      "tried": ["手册链接记录", "未绕过登录"]
+    },
+    {
+      "target": "公众号主体、站内店铺与笔记",
+      "blocked_by": "微信生态站内数据不在公开网页索引；搜狗微信验证码",
+      "tried": ["通用检索", "未进入微信内查看"]
+    },
+    {
+      "target": "知识星球正文与成员资料",
+      "blocked_by": "付费社群，需加入",
+      "tried": ["仅读公开索引页摘要"]
+    },
+    {
+      "target": "limyai.com / tuiz.work 注册人归属",
+      "blocked_by": "RDAP 注册人隐藏；tuiz.work 根站 403",
+      "tried": ["RDAP", "CT 日志", "子域跳转", "IP 归属反查"]
+    }
+  ],
+  "corrections": [
+    {
+      "old": "2025 年报公示日期 2026-06-08（C 分区 §2.1，企查查快照口径）",
+      "new": "2026-06-09（启信宝 reportYear:2025, reportDate:2026-06-09）；水滴侧边栏 reportCount:0 未列日期。两平台日期差一天，以启信宝记录为准并并列。",
+      "evidence": "启信宝公司页 2026-12-23 回读 reportDate:2026-06-09；企查查 HistoryDataList:[]。"
+    },
+    {
+      "old": "备案子域仅列 data / ai / caiji / key（C 分区 §5.1；shop/api 记 NXDOMAIN）",
+      "new": "CT 日志补出 7 个旧未记子域：xhsapi、publish、cdn、cdnai、hemiao、caiwu、dl.caiji；hemiao=何苗摄影工作台，caiwu=流量蜂财务数据，publish/xhsapi=发布与 API 后端，cdn/cdnai/dl.caiji=静态资源与下载 CDN。",
+      "evidence": "certspotter CT 日志 2026-12-23 + 本机 DNS/HTTP 探测：hemiao/caiwu 200，publish 404，xhsapi 000，cdn 集群 403。"
+    },
+    {
+      "old": "「安装包经网盘分发（提取码 6666）」（B 分区 §3.1）",
+      "new": "公开落地页当前下载链为腾讯 COS 广州桶 + CDN 的 v2.6.1  zip（download-1300048599.cos.ap-guangzhou.myqcloud.com / dl.caiji.liuliangfeng.com）；网盘链接与提取码 6666 未在任何公开页回读，降级未核实。",
+      "evidence": "caiji.liuliangfeng.com 内嵌 DOWNLOAD_URL_COS/CDN 常量 2026-12-23 回读；飞书手册 JS 渲染未取到正文。"
+    },
+    {
+      "old": "扩展版本 2.1.0，最后更新 2026-02-15（E/B 分区，chrome-stats 口径）",
+      "new": "两口径并存：商店 listing 2.1.0（2026-02-15）；采集站落地包 v2.6.1（刷新标记 20260819-1756）。商店 listing 与落地包版本不一致，引用须注明来源。",
+      "evidence": "Crx 搜搜/chrome-stats 2026-12-23；caiji 落地页下载包名 v2.6.1。"
+    },
+    {
+      "old": "参保 0 人（C 分区 §4）",
+      "new": "复核维持参保 0 人（2025 年报口径）；补充人员规模企业选择不公示。参保 0 不等于实际雇员 0，不得据 0-20 人自填区间外推确切人数。",
+      "evidence": "水滴 JSON insurance_amount:0人/insurance_year:2025；企查查参保人数=0；employee_no:企业选择不公示。"
+    },
+    {
+      "old": "「公开页地区标签另有武侯区」（C 分区 §2.1 备注）",
+      "new": "三套标签并存并定位：登记机关=成都高新区市场监督管理局；企查查 Area County=武侯区；工商联系电话地区码=南充；营业执照地址文字=高新区吉庆四路 188 号。对外引用以地址文字为准，不把武侯区/南充写成注册地。",
+      "evidence": "企查查 JSON Area.County=武侯区、TelArea=南充；水滴登记机关字段 2026-12-23 回读。"
+    },
+    {
+      "old": "「成都主体公开页未见商标记录」（C 分区 §5.4，定性描述）",
+      "new": "量化为聚合口径：商标 0、软著 0、专利 0、作品著作权 0、资质证书 0；同名商标分属广州大狼蜂、杭州混沌文化，与本主体无绑定。",
+      "evidence": "启信宝 brandsInfo/softwareCopyrightList/patentList total=0；企查查作品著作权 0、资质证书 0 ｜ 2026-12-23。"
+    }
+  ]
+}

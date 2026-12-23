@@ -1,0 +1,219 @@
+{
+  "partition": "08_client_reverse",
+  "title": "流量蜂客户端逆向与AI流水线拆解",
+  "generated_at": "2026-12-23T15:20:00+08:00",
+  "method": "static-only: unpack dmg/asar/crx, read Info.plist/manifest/package.json/main+renderer JS; no execution, no login, no license bypass, no credential extraction",
+  "human_report": "D:\\RedNoteOps\\90_归档\\竞品调查\\08_客户端逆向\\流量蜂客户端逆向与AI流水线拆解.md",
+  "partition_files": {
+    "W1_email": "_work\\W1_邮箱足迹.md|.json",
+    "W2_subject": "_work\\W2_主体深挖.md|.json",
+    "W3_pipeline": "_work\\W3_AI流水线.md|.json",
+    "W4_extension": "_work\\W4_扩展拆解.md|.json",
+    "W5_publisher": "_work\\W5_发布工作台.md|.json",
+    "W6_note_tool": "_work\\W6_笔记工具.md|.json"
+  },
+  "packages": [
+    {
+      "product": "流量蜂矩阵发布工作台",
+      "version": "1.7.0",
+      "platform": "macOS arm64 (Electron)",
+      "file": "_dl\\Liuliangfeng-1.7.0-Mac-Apple-Silicon.dmg",
+      "size_bytes": 143313505,
+      "sha256": "b7177a3802b341f542e958b212d289d955171c559dfea1eb72279c04acf9c8c1",
+      "sha256_matches_official": true,
+      "npm_name": "liuliangfeng-desktop",
+      "key_deps": ["@hono/node-server@1.19.17", "@modelcontextprotocol/server@2.0.0", "@modelcontextprotocol/hono@2.0.0", "better-sqlite3@13.0.3", "hono@4.11.4", "sharp@0.35.3", "zod@4.2.1"],
+      "asar_extracted_to": "_work\\asar_A",
+      "asar_files": 1191,
+      "downloads_2026_12_23": 32
+    },
+    {
+      "product": "流量蜂虚拟笔记工具",
+      "version": "2.1.0",
+      "platform": "macOS arm64 (Electron)",
+      "file": "_dl\\liuliangfeng-virtual-note-tool-2.1.0-arm64.dmg",
+      "size_bytes": 282521228,
+      "sha256": "f3f974e7311a811fba514cdc0b977cf99727b5ea3bf2103231c5e3dfd1fb862c",
+      "sha256_matches_official": true,
+      "npm_name": "scene-image-tool-desktop",
+      "author": "yinxinhe",
+      "key_deps": ["@hyzyla/pdfium@^2.1.9", "skia-canvas@^3.0.8", "sharp@^0.33.4", "font-list@^2.0.2", "archiver@^6.0.2", "@simonwep/pickr@^1.9.1"],
+      "asar_extracted_to": "_work\\asar_B",
+      "asar_files": 5096,
+      "downloads_2026_12_23": 185,
+      "license_app_id": "biji_tool",
+      "input_parsing": "pdfium 整页栅格化（不抽结构，无 PPT 原生可编辑能力）",
+      "templates": {"compose": 6, "puzzle": 8, "total": 14, "builtin_and_user": true},
+      "export": "skia-canvas 绘制，强制 PNG，并发默认1封顶3，无逐条重试",
+      "dedup_artifacts": "未发现水印/EXIF改写/像素扰动/亮度色彩随机/文案改写",
+      "calls_ai_workstation": false
+    },
+    {
+      "product": "流量蜂小红书采集助手（Chrome 扩展）",
+      "version": "2.1.0 (store) / 2.6.1 (code evidence)",
+      "id": "anglfaefjceecjicpddeidjdfdmpgeac",
+      "manifest_version": 3,
+      "crx_obtained": false,
+      "code_evidence_package": "desktop_v2.6.1.zip (405296 bytes, 34 entries)",
+      "store_users": 222,
+      "developer_email": "yinsheng508@gmail.com",
+      "author": "yinsheng508"
+    }
+  ],
+  "release_channel": {
+    "repo": "https://github.com/yinsheng508-byte/liuliangfeng-app-releases",
+    "tag": "macos-tools-2026.09.11",
+    "published": "2026-09-10T16:22:35Z",
+    "assets": 3,
+    "has_windows_build": false,
+    "note": "只有 Apple Silicon 版，无 Windows 版；.gitignore 排除 *.dmg/*.zip，仓库内仅 README 与 .gitignore"
+  },
+  "answers": [
+    {
+      "q": "login",
+      "question": "登录态从哪来",
+      "conclusion": "BitBrowser 指纹浏览器窗口内的真实网页登录。App 不内嵌登录页、不提供 cookie/token 粘贴框；CDP 读 DOM 识别账号昵称/头像/stableId 并落库。平台会话不落 App 数据库（platform_accounts 无 cookie/token 列）；本机仅用 electron safeStorage 存 MCP 密钥、BitBrowser API Token、AI 工作站设备会话令牌。",
+      "confidence": "confirmed",
+      "evidence": [
+        {"file": "out\\main\\index.js", "locator": "offset 991300 PlatformAccountLoginBindingService.startLoginBinding"},
+        {"file": "out\\main\\index.js", "locator": "迁移 202608220006，CREATE TABLE platform_accounts（无 cookie/token/session 列）"},
+        {"file": "out\\main\\index.js", "locator": "SAFE_STORAGE_PREFIX=safeStorage:v1: / PLAINTEXT_FALLBACK_PREFIX=plain:v1:"},
+        {"file": "定向检索", "locator": "session.fromPartition=0, partition:=0, cookies.get/set=0"}
+      ]
+    },
+    {
+      "q": "publish",
+      "question": "发布走哪条路",
+      "conclusion": "BitBrowser 本地开放接口(http://127.0.0.1:54345) + CDP 直连真实创作中心页面的混合链路：/browser/open 开窗 → /json/list 取 webSocketDebuggerUrl → WebSocket CDP 用 Page.navigate/Runtime.evaluate/DOM.setFileInputFiles/Input.insertText/Input.dispatchMouseEvent 填表传图点发布。不直连平台私有接口（唯一 sns 路径是监听 edith.xiaohongshu.com query_transcode 判断转码完成）。公众号例外：走 ai.liuliangfeng.com 的 OAuth + 草稿任务轮询。",
+      "confidence": "confirmed",
+      "evidence": [
+        {"file": "out\\main\\index.js", "locator": "offset 50050 DEFAULT_BITBROWSER_LOCAL_API_URL"},
+        {"file": "out\\main\\index.js", "locator": "offset 271529/271658/271782 /browser/list /browser/open /browser/ports"},
+        {"file": "out\\main\\index.js", "locator": "offset 353181 XHS_CREATOR_HOME_URL/XHS_PUBLISH_URL"},
+        {"file": "out\\main\\index.js", "locator": "offset 554588/562120/578041 Page.navigate/DOM.setFileInputFiles/Input.insertText"},
+        {"file": "out\\main\\index.js", "locator": "offset 915155 edith.xiaohongshu.com 转码监听（只观察）"},
+        {"file": "out\\main\\index.js", "locator": "offset 1047000 /api/desktop/wechat-official/*-draft-jobs"}
+      ]
+    },
+    {
+      "q": "isolation",
+      "question": "多账号怎么隔离",
+      "conclusion": "operation_identities ↔ bitbrowser_profiles.bitProfileId 一一绑定，平台账号挂身份下；同一指纹窗口永远串行（全局并发 1–8 只按窗口计数），profile_execution_locks + manual_reservations 防并发。指纹/代理/UA/时区/canvas/webgl 全部外包给 BitBrowser，桌面端代码无任何代理或指纹伪造字段。",
+      "confidence": "confirmed",
+      "evidence": [
+        {"file": "out\\main\\index.js", "locator": "bitbrowser_profiles_bound_identity_active_uidx 唯一索引"},
+        {"file": "out\\main\\index.js", "locator": "offset 1539325 globalConcurrency clamp 1..8"},
+        {"file": "out\\renderer\\assets\\index-DARTDyhO.js", "locator": "「同一比特窗口仍永远串行」"},
+        {"file": "定向检索", "locator": "proxy*=0, userAgent=0, timezoneId=0, partition=0"}
+      ]
+    },
+    {
+      "q": "ratelimit",
+      "question": "频率与风控",
+      "conclusion": "只有固定退避与固定轮询：等锁 10s、报错 30s（无 jitter 不指数）、页面轮询 200/250/500/800ms、逐字输入 delayMs 可选、悬停 120ms、目标级 retryTarget 重入队。未发现每日/每号上限、随机间隔、拟人打字曲线、随机滚动点击、代理 IP 轮换、验证码/滑块自动过码。风控处理是状态识别→waiting_manual 转人工。",
+      "confidence": "confirmed",
+      "evidence": [
+        {"file": "out\\main\\index.js", "locator": "offset 1307305 deferJob; DEFAULT_LOCK_BACKOFF_MS=1e4, DEFAULT_ERROR_BACKOFF_MS=3e4"},
+        {"file": "out\\main\\index.js", "locator": "offset 577861 insertText(delayMs) 逐字切片+sleep"},
+        {"file": "out\\main\\index.js", "locator": "offset 351968 小红书阻断文案正则 → verify_required / risk_detected"},
+        {"file": "定向检索", "locator": "dailyLimit=0, maxPerDay=0, jitter=0, captcha solver=0"}
+      ]
+    },
+    {
+      "q": "dedup",
+      "question": "内容去重",
+      "conclusion": "基本没有。sharp 只做元数据读取、EXIF 方向旋转、白底 flatten、PNG/JPEG 编码、封面 extract+resize、正文图按宽缩放；无水印、无 composite、无 EXIF 重写、无像素扰动/哈希随机化。文案侧本地无任何模型调用或改写 prompt（prompt/model 命中均为 MCP 协议与 DB schema 命名）。唯一去重是标签校验。差异化生产在上游（笔记 Skill + AI 工作站）。",
+      "confidence": "confirmed",
+      "evidence": [
+        {"file": "out\\main\\index.js", "locator": "offset 498729 sharp rotate/flatten/png"},
+        {"file": "out\\main\\index.js", "locator": "offset 1504182/1505140 resize + jpeg(mozjpeg)"},
+        {"file": "定向检索", "locator": "watermark=0, composite=0, exif=0, rewrite=0, 改写=0"}
+      ]
+    },
+    {
+      "q": "shared_backend",
+      "question": "三个产品是否共用账号池与后端",
+      "conclusion": "授权层共用一台主机 key.liuliangfeng.com（/api/verify /api/activate，device_id/app_id/app_version/wechat_id/wechat_nickname，卡密 HT-XXXX-XXXX-XXXX），三个产品按 app_id 分权：发布端 liuliangfeng_publisher_desktop、笔记工具 biji_tool、采集扩展 caijizhushou —— 同一卡密/设备绑定/微信验证码池。数据面靠飞书表与 AI 工作站中转（base-api.feishu.cn / ai.liuliangfeng.com / prenote.limyai.com），不是共享账号库；笔记工具全包不调 ai 工作站。扩展商店文案的「扫码发布到小红书」无代码依据（publish.liuliangfeng.com 仅 manifest 声明，JS 零引用）。",
+      "confidence": "probable",
+      "evidence": [
+        {"file": "out\\main\\index.js", "locator": "offset 1729082 KEY_LICENSE_DEFAULT_BASE_URL / DESKTOP_LICENSE_APP_ID"},
+        {"file": "utils/api-client.js", "locator": "app_id=caijizhushou, device_id, /api/wechat/login"},
+        {"file": "background.js", "locator": "offset 6300/6476 base-api.feishu.cn records/batch_create"},
+        {"file": "manifest.json", "locator": "publish.liuliangfeng.com 仅在 host_permissions，包内 JS 无 fetch"}
+      ]
+    }
+  ],
+  "platforms": [
+    {"platform": "小红书", "entry": ["creator.xiaohongshu.com/new/home", "creator.xiaohongshu.com/publish/publish", "ros-upload.xiaohongshu.com/spectrum/"]},
+    {"platform": "抖音", "entry": ["creator.douyin.com/creator-micro/home", "/content/upload", "/content/publish", "/content/manage"]},
+    {"platform": "B站", "entry": ["member.bilibili.com/platform/upload/video/frame", "/york/videoup", "/upload-manager/article", "t.bilibili.com"]},
+    {"platform": "视频号", "entry": ["channels.weixin.qq.com/platform"]},
+    {"platform": "公众号", "entry": ["ai.liuliangfeng.com/api/desktop/wechat-official/*"]}
+  ],
+  "domains": {
+    "publisher_client": ["127.0.0.1:54345 (BitBrowser local API)", "127.0.0.1:17321 (内置 MCP Streamable HTTP /mcp, Bearer lf_mcp_*)", "ai.liuliangfeng.com", "key.liuliangfeng.com", "console.bitbrowser.net"],
+    "extension": ["www.xiaohongshu.com", "*.xhscdn.com", "*.xhscdn.net", "base-api.feishu.cn", "base-api.larksuite.com", "key.liuliangfeng.com (app_id=caijizhushou)", "ai.liuliangfeng.com", "staging-ai.liuliangfeng.com", "publish.liuliangfeng.com (仅声明)", "cdn.liuliangfeng.com (仅声明)", "*.myqcloud.com", "api.vectorengine.ai (仅声明)", "www.dmxapi.cn (仅声明)", "prenote.limyai.com (v2.1.0 时代，推舟AI)"],
+    "subject_subdomains": ["liuliangfeng.com", "data", "ai", "caiji", "key", "publish", "xhsapi", "cdn", "cdnai", "dl.caiji", "hemiao", "caiwu"]
+  },
+  "pipeline": {
+    "steps": [
+      {"step_id": "S1", "name": "选题/需求发现", "tool": "data 选品中心 + 关键词选题 Skill", "human_or_auto": "机采+人选", "criterion": "日增信号、档期匹配、客单价10-20元", "replicable": "有条件", "confidence": "confirmed"},
+      {"step_id": "S2", "name": "素材采集与对标拆解", "tool": "采集扩展三入口 + AI 工作站 + 飞书表", "human_or_auto": "机采+人核", "criterion": "字段可回溯、100-200条/次控风控", "replicable": "有条件", "confidence": "confirmed"},
+      {"step_id": "S3", "name": "改写成稿", "tool": "笔记 Skill / 资料包 Skill / PPT Skill", "human_or_auto": "机为主", "criterion": "标题正文标签齐、术语教材版本不错", "replicable": "能", "confidence": "confirmed"},
+      {"step_id": "S4", "name": "封面配图出图", "tool": "虚拟笔记工具 2.1.0", "human_or_auto": "机", "criterion": "不撞教材书皮、文字原生可编辑、10图/篇", "replicable": "能", "confidence": "confirmed"},
+      {"step_id": "S5", "name": "去重与合规校验", "tool": "人工审核（飞书表）", "human_or_auto": "人", "criterion": "出处/授权/二次加工三项台账", "replicable": "能", "confidence": "confirmed"},
+      {"step_id": "S6", "name": "排期入库", "tool": "飞书字段捷径 publish.liuliangfeng.com/api", "human_or_auto": "半自动", "criterion": "一篇一记录、幂等、PENDING/PUBLISHED", "replicable": "有条件", "confidence": "confirmed"},
+      {"step_id": "S7", "name": "发布", "tool": "扫码 / 矩阵工作台 / 商品笔记插件", "human_or_auto": "半自动", "criterion": "上架成功、商品挂链、评论钩子", "replicable": "部分不能", "confidence": "confirmed"},
+      {"step_id": "S8", "name": "数据回收复盘", "tool": "data 监控面板", "human_or_auto": "机采+人判", "criterion": "两次有效记录≥6h折算日增、可复算", "replicable": "能", "confidence": "confirmed"},
+      {"step_id": "S9", "name": "选品闭环与私域变现", "tool": "公众号 + 私域微信", "human_or_auto": "人", "criterion": "备注词分流可追、承诺合规", "replicable": "能(结构可借)", "confidence": "confirmed"}
+    ],
+    "conclusions": [
+      {"id": "B1", "text": "真正省人力的是 S3–S6 成稿-出图-入库-扫码这段；自述：实习生一天30篇 → 一份PPT 1-2小时30篇；AI 21分钟5篇50图；旧法稿定设计人工拖图。", "confidence": "probable"},
+      {"id": "B2", "text": "最容易崩的是 S5 合规 + S7 多号矩阵：已收法院传票（只卖几单的资料）、今年5家店被封、教材类侵权通知；平台同质化判定连换字体/换封面都能命。", "confidence": "confirmed"},
+      {"id": "B3", "text": "只抄三步：①选品时间序列与入榜规则 ②笔记 Skill 化生产线（人工只留审核） ③飞书表当内容正本+发布状态机。", "confidence": "confirmed"}
+    ],
+    "core_mechanism": "把一篇笔记拆成可复用中间物（资料包/版式模板/飞书一行/带状态任务），人只保留选题判断与事实授权核对；工程投入全在守护中间物管道，不在'更像人'。"
+  },
+  "subject": {
+    "company": "成都流量蜂文化传媒有限公司",
+    "uscc": "91510100MAED2K3K2D",
+    "founded": "2025-03-11",
+    "registered_capital": "100万元",
+    "paid_in": "1.8005万元",
+    "insured_employees_2025": 0,
+    "address": "成都高新区吉庆四路188号1栋1单元6层603号",
+    "shareholders": [
+      {"name": "杨豪", "pct": "51%", "role": "法定代表人/董事/实控人/大股东", "confidence": "confirmed"},
+      {"name": "尹胜", "pct": "30%", "role": "受益所有人", "confidence": "probable"},
+      {"name": "裴明亮", "pct": "19%", "role": "自然人股东", "confidence": "confirmed"}
+    ],
+    "ip": {"trademark": 0, "software_copyright": 0, "patent": 0, "caveat": "聚合口径，官方库验证码未直读"},
+    "icp": {"number": "蜀ICP备2025174114号-1", "domain": "liuliangfeng.com", "approved": "2025-12-01"},
+    "hiring": "BOSS直聘仅1个「小红书电商运营」岗（成都新都区），无技术岗",
+    "pricing": ["官网 3880元/年", "官网 19800元/3个月陪跑", "公众号 4580元/半年", "AI站积分制"],
+    "payment": "公开层无微信/支付宝商户号，无有赞/小鹅通等第三方成交链接；成交在私域微信",
+    "second_growth": ["limyai.com 微绿流量宝 SaaS 99/299月", "hemiao 摄影工具", "自营店群"],
+    "scale_judgement": "股东+少量兼职的微型班子（参保0人、无技术岗、扩展222用户、两包217次下载），非成建制团队"
+  },
+  "email": {
+    "email": "yinsheng508@gmail.com",
+    "confirmed": [
+      "GitHub yinsheng508-byte（id 226522152）提交作者邮箱：51 条提交/11 仓库，署名 yinxinhe 46 / yinsheng508-byte 5，2025-09-01→2026-12-02",
+      "Chrome 应用店「流量蜂小红书采集助手」开发者联系邮箱，作者 yinsheng508（官网页+crxsoso镜像一致）"
+    ],
+    "not_found": ["npm", "PyPI", "crates.io", "Docker Hub", "Gitee", "Gravatar", "Keybase", "搜索引擎精确串", "域名whois（DNSPod隐私代理）"],
+    "identity_link": "邮箱↔两个发布身份 confirmed；身份↔自然人无实名同页记录，署名 yinxinhe ≠ 登记名尹胜拼音，记 probable；与裴明亮账号簇无交叉"
+  },
+  "windows_plan": {
+    "replicable": ["素材采集(单账号只读)", "选品监控与入榜规则", "成稿(接大模型)", "出图(pdfium+canvas+模板)", "飞书表入库与状态机", "发布前 fixture 演练", "真实浏览器自动填表到发布按钮前"],
+    "red_lines": ["无人值守批量发布", "直调平台私有接口(/api/sns/web/*)", "伪造设备指纹/规模化指纹浏览器矩阵", "囤号租号批量注册代运营", "搬运换皮"],
+    "recommended_form": "Electron 套壳复用网页端会话 + 真实浏览器(独立user-data-dir)自动填好全部字段 → 人点发布；素材/封面/文案/排期/回收全自动，合规审核人工必过"
+  },
+  "dead_ends": [
+    "扩展 2.1.0 商店 CRX 未取到（clients2 被墙、crxsoso 走JS接口、zzzmh/crx4chrome 未收录），代码证据基于同家族 v2.6.1",
+    "服务端账号表是否合并采集/发布两类客户不可见",
+    "商标/软著/专利仅聚合口径 0",
+    "尹胜 30% 一手页打码",
+    "矩阵真实账号规模不可核验（自述20多家店/100+操盘手，公开侧0条可核实痕迹）"
+  ]
+}

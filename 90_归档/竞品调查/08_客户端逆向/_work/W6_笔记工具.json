@@ -1,0 +1,258 @@
+{
+  "partition": "W6",
+  "package": {
+    "path": "_dl/liuliangfeng-virtual-note-tool-2.1.0-arm64.dmg",
+    "extracted_app": "_work/extract_B/流量蜂虚拟笔记工具.app/",
+    "asar_root": "_work/asar_B/",
+    "sha256": "f3f974e7311a811fba514cdc0b977cf99727b5ea3bf2103231c5e3dfd1fb862c",
+    "size": 282521228,
+    "version": "2.1.0",
+    "author": "yinxinhe",
+    "name": "scene-image-tool-desktop"
+  },
+  "answers": [
+    {
+      "q": "input",
+      "conclusion": "支持文档 doc/docx/ppt/pptx/pdf 与图片 png/jpg/jpeg/webp/bmp/gif/tif/tiff（主进程另兼容 svg/ico/jfif/pjpeg/pjp/avif/apng）。PDF 用 @hyzyla/pdfium：ensurePdfium 懒加载并 init，loadDocument -> pages() -> page.render 逐页栅格化，产物是整页位图（RGBA 4 通道经 sharp 导出 PNG compressionLevel 1）。PPT/Word 先经 LibreOffice（platform darwin/win32 适配器）转 PDF 再栅格化；未抽取文本框/形状/母版等结构化元素，全包无 mammoth/pptx/docx 解析库，未发现 PPT 原生可编辑能力。缩放基准 (300*scale)/72，短边目标 2500/3300/4000/4800（scale 1/1.5/2/3 档），像素上限 60,000,000。",
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "file": "asar_B/services/dialog-file-service.js",
+          "locator": "line 137 / 249",
+          "snippet": "{ name: \"Documents\", extensions: [\"doc\", \"docx\", \"ppt\", \"pptx\", \"pdf\"] }\n{ name: \"Images\", extensions: [\"png\", \"jpg\", \"jpeg\", \"webp\", \"bmp\", \"gif\", \"tif\", \"tiff\"] }"
+        },
+        {
+          "file": "asar_B/main.js",
+          "locator": "line 48-65",
+          "snippet": "const allowedExtensions = new Set([\".doc\", \".docx\", \".ppt\", \".pptx\", \".pdf\"]);\nconst imageExtensions = new Set([\".png\", \".jpg\", \".jpeg\", \".webp\", \".bmp\", \".gif\", \".tif\", \".tiff\", \".svg\", \".ico\", \".jfif\", \".pjpeg\", \".pjp\", \".avif\", \".apng\"]);"
+        },
+        {
+          "file": "asar_B/main.js",
+          "locator": "line 5539-5552",
+          "snippet": "async function ensurePdfium() {\n  if (!pdfiumInitPromise) {\n    pdfiumInitPromise = (async () => {\n      if (!PDFiumLibrary) { ({ PDFiumLibrary } = require(\"@hyzyla/pdfium\")); }\n      if (!sharp) { sharp = require(\"sharp\"); }\n      return PDFiumLibrary.init();\n    })();\n  }\n  return pdfiumInitPromise;\n}"
+        },
+        {
+          "file": "asar_B/main.js",
+          "locator": "line 6122-6187",
+          "snippet": "const library = await ensurePdfium();\nconst document = await library.loadDocument(buffer);\nconst targetShortSide = getTargetShortSide(options.scale);\nconst maxPixels = 60_000_000;\nconst pages = Array.from(document.pages());\nconst rendered = await page.render({ scale: renderScale, render: async (renderOptions) => {\n  let pipeline = sharp(renderOptions.data, { raw: { width: renderOptions.width, height: renderOptions.height, channels: 4 }});\n  const processed = applyScale(pipeline, renderOptions.width, renderOptions.height, 1);\n  await processed.pipeline.png({ compressionLevel: 1 }).toFile(outputPath);\n  return Buffer.alloc(0);\n}});"
+        },
+        {
+          "file": "asar_B/main.js",
+          "locator": "line 5687-5693",
+          "snippet": "function getTargetShortSide(scale) {\n  const key = Number(scale);\n  if (key >= 3) return 4800;\n  if (key >= 2) return 4000;\n  if (key >= 1.5) return 3300;\n  return 2500;\n}"
+        }
+      ]
+    },
+    {
+      "q": "template",
+      "conclusion": "两套模板族，均为内置资源 + 用户可自建。compose（场景合成）：内置 assets/compose-templates/manifest.json 6 套（PPT模板1-4、手持word模板1-2），schema 字段 id/name/backgroundRef/backgroundName/backgroundWidth/backgroundHeight/points[4]{xRatio,yRatio}/opacity(0-100)/blendMode(normal|multiply|screen|overlay|soft-light)/thumbnailRef/createdAt/updatedAt/source；points 为透视四边形四角比例，素材图按四点透视贴入，无文本占位符/字体/边距；用户自建落 userData/Scene-Composer/templates.json。puzzle（拼图/课件）：内置 assets/puzzle-templates/manifest.json(version 3) 8 套，schema 为 puzzles[]{id,name,backgroundMode,backgroundPath,backgroundColor,canvasSize{w,h},slots[]{id,x,y,w,h,layerIndex,zOrder,fillOrder,style{borderRadius,borderWidth,borderColor,shadow,lockAspect},crop},images[],texts[]{id,type,content,x,y,width,rotation,createdAt,zOrder,style{fontFamily,fontSize,fontWeight,fontStyle,color,textAlign,letterSpacing,lineHeight,strokeWidth,strokeColor,shadowColor,shadowBlur,shadowOffsetX,shadowOffsetY}},shapes[]}；变量绑定：slots.fillOrder 把源图按序填入槽位，texts 为渲染端可编辑文本块；用户自建落 userData/PPT-Stitcher/templates.json。",
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "file": "asar_B/services/compose-template-service.js",
+          "locator": "line 9-11 / 189-213",
+          "snippet": "const BACKGROUND_REF_PATTERN = /^backgrounds\\/asset-[a-f0-9]{64}\\.png$/;\nconst THUMBNAIL_REF_PATTERN = /^template-thumbs\\/thumb-[a-f0-9]{40}\\.png$/;\nconst BLEND_MODES = new Set([\"normal\", \"multiply\", \"screen\", \"overlay\", \"soft-light\"]);\n// sanitizeTemplateCore 返回: name, backgroundRef, backgroundName, backgroundWidth, backgroundHeight, points, opacity(0-100), blendMode, thumbnailRef, createdAt, updatedAt"
+        },
+        {
+          "file": "asar_B/services/compose-template-service.js",
+          "locator": "line 76-78",
+          "snippet": "const root = () => path.join(app.getPath(\"userData\"), \"Scene-Composer\");\nconst templateFile = () => path.join(root(), \"templates.json\");\nconst backgroundDir = () => path.join(root(), \"backgrounds\");"
+        },
+        {
+          "file": "asar_B/assets/puzzle-templates/manifest.json",
+          "locator": "line 19-40 / 163-178",
+          "snippet": "\"canvasSize\": { \"w\": 1242, \"h\": 1656 },\n\"slots\": [ { \"id\": \"builtin-courseware-template-01-slot-1-1\", \"x\": 27, \"y\": 21, \"w\": 1042, \"h\": 586, \"layerIndex\": 1, \"zOrder\": 1, \"fillOrder\": 0, \"style\": { \"borderRadius\": 22, \"borderWidth\": 6, \"borderColor\": \"#ffffff\", \"shadow\": true, \"lockAspect\": true }, \"crop\": null } ]\n// texts[].style: fontFamily, fontSize, fontWeight, fontStyle, color, textAlign, letterSpacing, lineHeight, strokeWidth, strokeColor, shadowColor, shadowBlur, shadowOffsetX, shadowOffsetY"
+        },
+        {
+          "file": "asar_B/main.js",
+          "locator": "line 2480-2498 / 2779-2786",
+          "snippet": "function getPuzzleDataDir() { return path.join(app.getPath(\"userData\"), \"PPT-Stitcher\"); }\nfunction getPuzzleTemplateFile() { return path.join(getPuzzleDataDir(), \"templates.json\"); }\n// writeTemplatesFile 原子写: 临时 .tmp -> rename 到 templates.json"
+        }
+      ]
+    },
+    {
+      "q": "render",
+      "conclusion": "画布库 skia-canvas（getCanvasLib: createCanvas/loadImage/FontLibrary）。尺寸封顶 PUZZLE_MAX_DIMENSION 8192px（env SCENE_PUZZLE_MAX_DIMENSION）、PUZZLE_MAX_PIXELS 60M（env SCENE_PUZZLE_MAX_PIXELS）、预览约 36M，超限按 scale*0.98 迭代降级。导出格式强制 PNG（outputFormat 锁死 png，非 png 仅记日志），无 jpg/webp 导出链路；PNG compressionLevel 1；jpeg quality 100 仅出现在 xhs-product 下载归一化。批量入口 IPC puzzle:generate（tasks 数组），输出目录 模板名_时间戳，文件名 ${templateName}_${index}.png。并发 resolvePuzzleExportConcurrency：默认 1；env SCENE_PUZZLE_EXPORT_CONCURRENCY；auto 仅 win32 且 taskCount>=8、maxPixels<=6M、空闲内存>=2048MB -> 2；解析值封顶 3；continueOnError=false -> 1。拼图生成链路无逐条自动重试，失败项进 failedItems；LibreOffice 转 PDF 有自身重试（runPptToPdfWithRetry，env SCENE_PPT_RETRY_COUNT）。渲染缓存：文件 48 项/96MB、画布 48 项/192MB、派生 128 项/64MB。",
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "file": "asar_B/main.js",
+          "locator": "line 125-131",
+          "snippet": "const PUZZLE_RENDER_FILE_CACHE_MAX_ITEMS = 48;\nconst PUZZLE_RENDER_FILE_CACHE_MAX_BYTES = 96 * 1024 * 1024;\nconst PUZZLE_RENDER_CANVAS_CACHE_MAX_ITEMS = 48;\nconst PUZZLE_RENDER_CANVAS_CACHE_MAX_BYTES = 192 * 1024 * 1024;\nconst PUZZLE_RENDER_DERIVED_CACHE_MAX_ITEMS = 128;\nconst PUZZLE_RENDER_DERIVED_CACHE_MAX_BYTES = 64 * 1024 * 1024;\nconst PUZZLE_EXPORT_AUTO_MIN_FREE_MEMORY_MB = 2048;"
+        },
+        {
+          "file": "asar_B/main.js",
+          "locator": "line 1978-2031",
+          "snippet": "const DEFAULT_PUZZLE_MAX_DIMENSION = 8192;\nconst DEFAULT_PUZZLE_MAX_PIXELS = 60 * 1000 * 1000;\n// PUZZLE_MAX_DIMENSION <- env SCENE_PUZZLE_MAX_DIMENSION; PUZZLE_MAX_PIXELS <- env SCENE_PUZZLE_MAX_PIXELS"
+        },
+        {
+          "file": "asar_B/main.js",
+          "locator": "line 4197-4228",
+          "snippet": "function resolvePuzzleRenderPlan(canvasSize, requestedScale = 1, scene = \"generate\") {\n  const pixelLimit = scene === \"preview\" ? PUZZLE_PREVIEW_MAX_PIXELS : PUZZLE_MAX_PIXELS;\n  const dimensionScale = Math.min(PUZZLE_MAX_DIMENSION / sourceW, PUZZLE_MAX_DIMENSION / sourceH);\n  const pixelScale = Math.sqrt(pixelLimit / (sourceW * sourceH));\n  let scale = Math.min(baseScale, dimensionScale, pixelScale);\n  while ((width > PUZZLE_MAX_DIMENSION || height > PUZZLE_MAX_DIMENSION || pixels > pixelLimit) && scale > 0.01) {\n    scale *= 0.98; width = Math.max(1, Math.round(sourceW * scale)); height = Math.max(1, Math.round(sourceH * scale)); pixels = width * height;\n  }"
+        },
+        {
+          "file": "asar_B/main.js",
+          "locator": "line 4602-4619 / 4701-4703",
+          "snippet": "const outputFormat = \"png\";\nif (payload?.outputFormat && payload.outputFormat !== \"png\") { logToRenderer(2, \"拼图导出格式已强制为 PNG\"); }\nconst outputScale = Number(payload?.outputScale) || 1;\nfileName = `${templateName}_${nextIndex}.${outputFormat}`;"
+        },
+        {
+          "file": "asar_B/main.js",
+          "locator": "line 4270-4295",
+          "snippet": "function resolvePuzzleExportConcurrency(tasks, options = {}) {\n  if (options.continueOnError === false) return 1;\n  const envValue = String(process.env.SCENE_PUZZLE_EXPORT_CONCURRENCY || \"\").trim().toLowerCase();\n  if (!envValue || envValue === \"1\" || envValue === \"false\" || envValue === \"off\") return 1;\n  if (envValue === \"auto\") { return process.platform === \"win32\" && taskCount >= 8 && maxPixels <= 6000000 && freeMemoryMB >= PUZZLE_EXPORT_AUTO_MIN_FREE_MEMORY_MB ? 2 : 1; }\n  const parsed = Math.round(Number(envValue));\n  return Math.max(1, Math.min(3, Number.isFinite(parsed) ? parsed : 1));\n}"
+        },
+        {
+          "file": "asar_B/main.js",
+          "locator": "line 4663 / 6243-6257",
+          "snippet": "let count = 0;\nconst failedItems = [];\n// runPptToPdfWithRetry: env SCENE_PPT_RETRY_COUNT, maxAttempts = retryCount + 1; 拼图链路无逐条重试"
+        }
+      ]
+    },
+    {
+      "q": "dedup",
+      "conclusion": "加水印/去水印：未发现（watermark/水印 0 命中）。改 EXIF/元数据：未发现（仅 sharp .metadata() 读取宽高，无 .exif() 写入）。像素级哈希扰动/微调：未发现（Math.random 仅用于导入素材文件名/背景 id，不改像素）。亮度/对比度/饱和度/色相调整：未发现。文案随机化/同义词/AI 改写：未发现（仅有顺序/随机取图的 UI 模式，无 prompt/model/改写链）。改尺寸：有（渲染计划按 8192px/60M 封顶自动降级；xhs 下载归一化转 JPEG）。改文件名：有（模板名_序号.png；xhs 主图_001.jpg/详情图_001.jpg）。图片去重：有限——仅文件夹扫描内图片去重（scanFeishuNoteFolders dedupedCount）与剪贴板载荷哈希（hashClipboardPayload），未见成品图内容哈希去重或跨账号复用判定。",
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "file": "asar_B/main.js",
+          "locator": "line 1600 / 3502 / 3544",
+          "snippet": "metadata = await ensureSharp()(sourceBuffer, { failOn: \"none\" }).metadata();\n// 全包仅 .metadata() 读取; 无 .exif() 写入, 无元数据回填"
+        },
+        {
+          "file": "asar_B/main.js",
+          "locator": "line 3716 / 3735 / 3755",
+          "snippet": "function hashClipboardPayload(value) { ... }\nhash = hashClipboardPayload(image.toPNG());\nhash: hashClipboardPayload(text)"
+        },
+        {
+          "file": "asar_B/main.js",
+          "locator": "line 8204 / 8262 / 8313",
+          "snippet": "let dedupedCount = 0;\ndedupedCount += 1;\n// 飞书笔记文件夹扫描内图片去重计数"
+        },
+        {
+          "file": "asar_B/main.js",
+          "locator": "line 9150-9162",
+          "snippet": "const jpgBuffer = await sharp(buffer).jpeg({ quality: 100 }).toBuffer();\nconst filePrefix = isDetailZone ? \"详情图\" : \"主图\";\nconst fileName = `${filePrefix}_${String(fileOrder).padStart(3, \"0\")}.jpg`;"
+        }
+      ]
+    },
+    {
+      "q": "feishu",
+      "conclusion": "直连飞书官方 Open API，非自研中转。默认域 https://base-api.feishu.cn。端点：fields 列表 /open-apis/bitable/v1/apps/{appToken}/tables/{tableId}/fields；records 列表 .../records（page_size 200 分页）；批量回写 .../records/batch_update（query ignore_consistency_check=true）；附件上传 /open-apis/drive/v1/medias/upload_all。鉴权 Authorization: Bearer ${token}，token 来自每次上传 payload，客户端不签发令牌，未见把令牌上传自有后端。落多维表格附件字段 type 17；parent_type 按扩展名 bitable_image/bitable_file；已有附件保留后追加。入口：feishu:uploadImages（module/note-folder）、feishu:uploadRandom、feishu:scanNoteFolders、feishu:cancel；parseBaseLink 从 /base/<id> 取 appToken，table/view 取 query。",
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "file": "asar_B/main.js",
+          "locator": "line 7948",
+          "snippet": "Authorization: `Bearer ${token}`,"
+        },
+        {
+          "file": "asar_B/main.js",
+          "locator": "line 7995 / 8007 / 8081 / 8091-8097",
+          "snippet": "path: `/open-apis/bitable/v1/apps/${appToken}/tables/${tableId}/fields`\npath: `/open-apis/bitable/v1/apps/${appToken}/tables/${tableId}/records`\npath: \"/open-apis/drive/v1/medias/upload_all\"\npath: `/open-apis/bitable/v1/apps/${appToken}/tables/${tableId}/records/batch_update`, query: { ignore_consistency_check: \"true\" }"
+        },
+        {
+          "file": "asar_B/main.js",
+          "locator": "line 8053-8056 / 8445-8447 / 8539-8545",
+          "snippet": "return imageExtensions.has(ext) ? \"bitable_image\" : \"bitable_file\";\nif (field.type !== 17) { return { ok: false, error: \"字段类型不是附件\" }; }\nfields: { [fieldName]: [...existingAttachments, ...rowFileTokens] }"
+        },
+        {
+          "file": "asar_B/main.js",
+          "locator": "line 7920-7931 / 8390",
+          "snippet": "function parseBaseLink(link) { const url = new URL(link); const baseMatch = url.pathname.match(/\\/base\\/([^/]+)/); const appToken = baseMatch[1]; const tableId = url.searchParams.get(\"table\"); const viewId = url.searchParams.get(\"view\"); }\nconst domain = payload?.domain || \"https://base-api.feishu.cn\";"
+        }
+      ]
+    },
+    {
+      "q": "account",
+      "conclusion": "授权后端 https://key.liuliangfeng.com，端点 /api/verify、/api/activate、/api/wechat/login。app_id = \"biji_tool\"（LICENSE_APP_ID）；载荷 key/device_id/app_id/app_version/wechat_id/wechat_nickname。设备绑定 generateDeviceId = MD5(mac-hostname-platform)，device_id 存 userData/license-config.json，有 device_mismatch/disabled 判定。微信登录为 6 位数字验证码，开关 WECHAT_LOGIN_GATE_ENABLED=false 当前休眠。免费额度每模块 30 次（export/compose/puzzle/upload/xhs），有 trial 体验版判定。全包 0 命中 ai.liuliangfeng.com，无 device-sessions/AI 工作站链路。对比 W5：app_id=liuliangfeng_publisher_desktop，同一 key.liuliangfeng.com verify/activate，并接 ai.liuliangfeng.com；对比 W4：app_id=caijizhushou，同一 key.liuliangfeng.com，AI 后端 ai.liuliangfeng.com / prenote.limyai.com。三家共用同一授权主机家族与卡密/设备绑定后端（服务端大概率共池），app_id 各不相同；W6 不含 W5 那套 AI 工作站会话链路。服务端是否同一账号体系仅凭客户端包无法确认（dead end）。",
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "file": "asar_B/services/license-service.js",
+          "locator": "line 7-19",
+          "snippet": "const LICENSE_FREE_LIMIT = 30;\nconst LICENSE_FREE_USAGE_MODULES = Object.freeze([\"export\", \"compose\", \"puzzle\", \"upload\", \"xhs\"]);\nconst LICENSE_APP_ID = \"biji_tool\";\nconst LICENSE_API_BASE = \"https://key.liuliangfeng.com\";\nconst LICENSE_VERIFY_ENDPOINT = \"/api/verify\";\nconst LICENSE_ACTIVATE_ENDPOINT = \"/api/activate\";\nconst WECHAT_LOGIN_ENDPOINT = \"/api/wechat/login\";\nconst WECHAT_LOGIN_GATE_ENABLED = false;"
+        },
+        {
+          "file": "asar_B/services/license-service.js",
+          "locator": "line 174-192 / 194-202",
+          "snippet": "const uniqueString = `${mac}-${hostname}-${platform}`;\nreturn cryptoModule.createHash(\"md5\").update(uniqueString).digest(\"hex\");\nfunction buildLicensePayload(key, deviceId, appVersion, extra = {}) {\n  return { key, device_id: deviceId, app_id: LICENSE_APP_ID, app_version: appVersion, ...extra };\n}"
+        },
+        {
+          "file": "asar_B/services/license-service.js",
+          "locator": "line 236-241 / 362-380",
+          "snippet": "buildLicensePayload(key, deviceId, appVersion, { wechat_id: wechatId, wechat_nickname: wechatNickname })\n// POST /api/wechat/login body: { code, with_version_check: false, device_id }"
+        },
+        {
+          "file": "asar_B/main.js",
+          "locator": "全包检索 ai.liuliangfeng.com",
+          "snippet": "ai.liuliangfeng.com 命中数 = 0（main.js / services / shared / platform / renderer 均无）"
+        }
+      ]
+    }
+  ],
+  "domains": [
+    { "host": "key.liuliangfeng.com", "role": "软件授权激活/校验/微信登录后端", "file": "services/license-service.js:11" },
+    { "host": "base-api.feishu.cn", "role": "飞书多维表格 Open API（字段/记录/批量回写/附件上传）", "file": "main.js:8390" },
+    { "host": "mall.xiaohongshu.com", "role": "商品详情 H5 API（xhs-product 采集模块）", "file": "services/xhs-product/h5-client.js:53" },
+    { "host": "mall-i2.xhscdn.com", "role": "商品图床（xhs-product）", "file": "services/xhs-product/manifest.js:141" },
+    { "host": "www.xiaohongshu.com", "role": "商品详情页 / Referer 兜底（xhs-product）", "file": "services/xhs-product/link.js:55" },
+    { "host": "www.libreoffice.org", "role": "能力检测页外链（非后端）", "file": "services/capability-service.js" },
+    { "host": "aka.ms", "role": "能力检测页外链（非后端）", "file": "services/capability-service.js:339" },
+    { "host": "code.jquery.com", "role": "renderer 前端库 CDN 引用", "file": "renderer/tool.html" },
+    { "host": "cdnjs.cloudflare.com", "role": "renderer 前端库 CDN 引用", "file": "renderer/tool.html" },
+    { "host": "www.w3.org", "role": "SVG 命名空间 URI（非网络请求）", "file": "main.js" }
+  ],
+  "templates": [
+    { "family": "compose", "id": "builtin-compose-ppt-template-01", "name": "PPT模板1", "generationMode": "single", "storage": "builtin assets/compose-templates; user copy -> userData/Scene-Composer/templates.json" },
+    { "family": "compose", "id": "builtin-compose-ppt-template-02", "name": "PPT模板2", "generationMode": "single", "storage": "builtin" },
+    { "family": "compose", "id": "builtin-compose-ppt-template-03", "name": "PPT模板3", "generationMode": "single", "storage": "builtin" },
+    { "family": "compose", "id": "builtin-compose-ppt-template-04", "name": "PPT模板4", "generationMode": "single", "storage": "builtin" },
+    { "family": "compose", "id": "builtin-compose-handheld-word-template-01", "name": "手持word模板1", "generationMode": "single", "storage": "builtin" },
+    { "family": "compose", "id": "builtin-compose-handheld-word-template-02", "name": "手持word模板2", "generationMode": "single", "storage": "builtin" },
+    { "family": "puzzle", "id": "builtin-courseware-template-01", "name": "PPT课件模板1", "generationMode": "single", "slots": 9, "texts": 2, "storage": "builtin assets/puzzle-templates; user copy -> userData/PPT-Stitcher/templates.json" },
+    { "family": "puzzle", "id": "builtin-courseware-template-02", "name": "PPT课件模板2", "generationMode": "single", "slots": 12, "texts": 2, "storage": "builtin" },
+    { "family": "puzzle", "id": "builtin-courseware-template-03", "name": "PPT课件模板3", "generationMode": "single", "slots": 2, "texts": 2, "storage": "builtin" },
+    { "family": "puzzle", "id": "builtin-courseware-template-04", "name": "PPT课件模板4", "generationMode": "single", "slots": 14, "texts": 0, "storage": "builtin" },
+    { "family": "puzzle", "id": "builtin-courseware-template-05", "name": "PPT课件模板5", "generationMode": "single", "slots": 5, "texts": 2, "storage": "builtin" },
+    { "family": "puzzle", "id": "builtin-courseware-template-06", "name": "PPT课件模板6", "generationMode": "single", "slots": 7, "texts": 2, "storage": "builtin" },
+    { "family": "puzzle", "id": "builtin-courseware-template-07", "name": "PPT课件模板7", "generationMode": "single", "slots": 2, "texts": 2, "storage": "builtin" },
+    { "family": "puzzle", "id": "builtin-word-layout-01", "name": "word模板1", "generationMode": "single", "slots": 1, "texts": 0, "storage": "builtin" }
+  ],
+  "ipc_channels": {
+    "invoke": [
+      "dialog:openFiles", "dialog:openFilesOrFolders", "dialog:openFolder", "dialog:openOutputFolder",
+      "dialog:openImageFolders", "app:getMeta", "settings:getAll", "settings:set",
+      "wechat:getStatus", "wechat:login", "scan:documents", "convert:documents", "convert:cancel",
+      "export:healthCheck", "capability:getAll", "office:healthCheck", "office:healthFix",
+      "dialog:openImageFolder", "dialog:openImageFile", "dialog:openImageFiles",
+      "dialog:openImageFilesOrFolder", "feishu:uploadRandom", "feishu:uploadImages",
+      "feishu:scanNoteFolders", "feishu:cancel", "file:save", "shell:openPath",
+      "puzzle:openTemplateLibrary", "dialog:selectSaveDirectory", "file:createDirectory",
+      "file:saveImage", "compose:loadTemplates", "compose:saveTemplates",
+      "compose:importBackground", "compose:readBackground", "compose:saveTemplateThumbnail",
+      "compose:readTemplateThumbnail", "puzzle:copyBackground", "puzzle:loadBackground",
+      "puzzle:loadBackgroundLibrary", "puzzle:importBackgroundAsset", "puzzle:deleteBackgroundAsset",
+      "puzzle:loadStickerLibrary", "puzzle:importStickerAsset", "puzzle:deleteStickerAsset",
+      "puzzle:readStickerThumbnail", "puzzle:copySticker", "puzzle:getClipboardSummary",
+      "puzzle:readClipboardImage", "puzzle:readClipboardText", "puzzle:writeClipboardText",
+      "puzzle:writeClipboardImage", "puzzle:scanImages", "puzzle:scanSubfolderGroups",
+      "puzzle:getAssetIndex", "puzzle:getReadiness", "puzzle:warmupReadiness",
+      "puzzle:refreshReadiness", "puzzle:checkFolderAccess", "puzzle:loadTemplates",
+      "puzzle:saveTemplates", "puzzle:deleteTemplate", "puzzle:saveTemplateThumbnail",
+      "puzzle:readTemplateThumbnail", "font:getSystemFonts", "font:getPuzzleFontCapabilities",
+      "puzzle:generate", "puzzle:renderExportPreview", "xhs:download", "xhs:collectProduct",
+      "xhs:acceptDomManifest", "xhs:failDomFallback", "xhs:getTaskReport", "xhs:cancel",
+      "license:getDeviceId", "license:getConfig", "license:saveConfig", "license:verify",
+      "license:activate", "license:checkUpdate", "app:getVersion", "shell:openExternal"
+    ],
+    "subscribe": [
+      "app-log", "convert:progress", "upload:progress", "xhs:progress", "puzzle:progress"
+    ]
+  },
+  "dead_ends": [
+    "archiver 在 package.json 声明（^6.0.2），但应用代码内未见 require/zip 写出；本构建是否存在整包 zip 导出功能未追踪到（NOT RUN）。",
+    "服务端账号池不可证：客户端仅存本地 license-config.json 与 device_id，未见后端集中托管账号池或跨产品同步令牌代码；W6 与 W5/W4 是否同一服务端账号体系需另取后端或抓包验证。",
+    "renderer 页面级文案未逐页审计：主流程（文档转换、拼图/合成出图、飞书上传、xhs 采集、授权）已覆盖，各页面按钮文案与本地配置键未逐项摘录。",
+    "xhs-product Cookie 为可选：采集下载可带 cookie/Referer 头，是否需要登录态取决于目标商品；代码侧未见 cookie 持久化到自有后端。",
+    "W6 不调用 AI 网关：全包 0 命中 ai.liuliangfeng.com，无 device-sessions/AI 工作站链路；不可把 W5 的 AI 会话能力套到本包。"
+  ]
+}

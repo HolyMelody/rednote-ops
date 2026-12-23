@@ -1,0 +1,1004 @@
+[
+  {
+    "kw": "redeem",
+    "offset": 5870,
+    "func": "?",
+    "snippet": "onRevoke: \"aiWorkstation:revoke\",   desktopLicenseGetStatus: \"desktopLicense:getStatus\",   desktopLicenseRefresh: \"desktopLicense:refresh\",   desktopLicenseRedeem: \"desktopLicense:redeem\",   wechatOfficialStartAuth: \"wechatOfficial:startAuth\",   wechatOfficialListAccounts: \"wechatOfficial:listAccounts\",   wechatOfficialBindIdentityAccount: \"wechatOfficial:bindIdentityAccount\",   wechatOfficialUnbi"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 40236,
+    "func": "AI_MCP_SERVER_STATUSES",
+    "snippet": "RAGES = [\"none\", \"safe_storage\", \"fallback_plaintext\", \"unavailable\"]; const AI_MCP_SERVER_STATUSES = [\"disabled\", \"stopped\", \"starting\", \"running\", \"port_in_use\", \"error\"]; const endpointPathSchema = z.string().trim().min(1).max(80).regex(/^\\/[A-Za-z0-9._~/-]*$/u, 'MCP endpoint path must start with \"/\" and contain only URL-safe path characters.'); const aiMcpKeySchema = z.string().trim().regex(ne"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 40327,
+    "func": "endpointPathSchema",
+    "snippet": "STATUSES = [\"disabled\", \"stopped\", \"starting\", \"running\", \"port_in_use\", \"error\"]; const endpointPathSchema = z.string().trim().min(1).max(80).regex(/^\\/[A-Za-z0-9._~/-]*$/u, 'MCP endpoint path must start with \"/\" and contain only URL-safe path characters.'); const aiMcpKeySchema = z.string().trim().regex(new RegExp(`^${AI_MCP_KEY_PREFIX}[A-Za-z0-9_-]{32,}$`, \"u\"), \"MCP key format is invalid.\"); c"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 40680,
+    "func": "aiMcpSettingsSaveRequestSchema",
+    "snippet": "{32,}$`, \"u\"), \"MCP key format is invalid.\"); const aiMcpSettingsSaveRequestSchema = z.object({   enabled: z.boolean(),   port: z.number().int().min(1024).max(65535).optional(),   endpointPath: endpointPathSchema.optional() }); const aiMcpStdioBridgeConfigSchema = z.object({   command: z.string().min(1),   args: z.array(z.string()),   env: z.object({     LIULIANGFENG_MCP_URL: z.string().url(),    "
+  },
+  {
+    "kw": "endpoint",
+    "offset": 40694,
+    "func": "aiMcpSettingsSaveRequestSchema",
+    "snippet": " \"MCP key format is invalid.\"); const aiMcpSettingsSaveRequestSchema = z.object({   enabled: z.boolean(),   port: z.number().int().min(1024).max(65535).optional(),   endpointPath: endpointPathSchema.optional() }); const aiMcpStdioBridgeConfigSchema = z.object({   command: z.string().min(1),   args: z.array(z.string()),   env: z.object({     LIULIANGFENG_MCP_URL: z.string().url(),     LIULIANGFENG_"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 41107,
+    "func": "aiMcpSettingsSchema",
+    "snippet": "teral(\"<MCP_KEY>\")   }) }); const aiMcpSettingsSchema = z.object({   enabled: z.boolean(),   host: z.literal(AI_MCP_DEFAULT_HOST),   port: z.number().int().min(1024).max(65535),   endpointPath: endpointPathSchema,   endpointUrl: z.string().url(),   protocolVersion: z.literal(AI_MCP_PROTOCOL_VERSION),   permissionMode: z.literal(AI_MCP_PERMISSION_MODE),   keyConfigured: z.boolean(),   keyStorage: z"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 41121,
+    "func": "aiMcpSettingsSchema",
+    "snippet": "Y>\")   }) }); const aiMcpSettingsSchema = z.object({   enabled: z.boolean(),   host: z.literal(AI_MCP_DEFAULT_HOST),   port: z.number().int().min(1024).max(65535),   endpointPath: endpointPathSchema,   endpointUrl: z.string().url(),   protocolVersion: z.literal(AI_MCP_PROTOCOL_VERSION),   permissionMode: z.literal(AI_MCP_PERMISSION_MODE),   keyConfigured: z.boolean(),   keyStorage: z.enum(AI_MCP_K"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 41143,
+    "func": "aiMcpSettingsSchema",
+    "snippet": "McpSettingsSchema = z.object({   enabled: z.boolean(),   host: z.literal(AI_MCP_DEFAULT_HOST),   port: z.number().int().min(1024).max(65535),   endpointPath: endpointPathSchema,   endpointUrl: z.string().url(),   protocolVersion: z.literal(AI_MCP_PROTOCOL_VERSION),   permissionMode: z.literal(AI_MCP_PERMISSION_MODE),   keyConfigured: z.boolean(),   keyStorage: z.enum(AI_MCP_KEY_STORAGES),   keyPre"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 41791,
+    "func": "aiMcpConnectionInstructionResultSchema",
+    "snippet": ",   stdioBridge: aiMcpStdioBridgeConfigSchema }); z.object({   settings: aiMcpSettingsSchema,   key: aiMcpKeySchema }); const aiMcpConnectionInstructionResultSchema = z.object({   endpointUrl: z.string().url(),   keyFingerprint: z.string().min(1),   copiedAt: z.string().datetime() }); z.object({   key: aiMcpKeySchema }); z.object({   valid: z.boolean(),   keyFingerprint: z.string().nullable() }); "
+  },
+  {
+    "kw": "license",
+    "offset": 42189,
+    "func": "APP_LOG_CATEGORIES",
+    "snippet": "; const APP_LOG_LEVELS = [\"info\", \"warn\", \"error\"]; const APP_LOG_ORIGINS = [\"system\", \"human\", \"ai\"]; const APP_LOG_CATEGORIES = [   \"ipc\",   \"publish\",   \"schedule\",   \"mcp\",   \"license\",   \"media\",   \"account\",   \"browser\",   \"database\",   \"settings\",   \"system\" ]; const APP_LOG_DIAGNOSTIC_SEVERITIES = [\"info\", \"notice\", \"warning\", \"error\"]; const APP_OPEN_PATH_KEYS = [\"userData\", \"data\", \"conf"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 50246,
+    "func": "BITBROWSER_HEALTH_STATUSES",
+    "snippet": ":54345\"; const BITBROWSER_HEALTH_STATUSES = [   \"unconfigured\",   \"ok\",   \"not_running\",   \"timeout\",   \"request_failed\",   \"invalid_response\",   \"unsafe_url\",   \"auth_failed\",   \"endpoint_missing\",   \"business_failed\" ]; const BITBROWSER_PROFILE_SOURCES = [\"api\", \"manual\"]; const BITBROWSER_PROFILE_IMPORT_METHODS = [\"sync\", \"verified_id\", \"legacy_manual\"]; const BITBROWSER_PROFILE_STATUSES = [\"un"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 50983,
+    "func": "BITBROWSER_PROFILE_INSPECTION_STATUSES",
+    "snippet": "\"unknown\"]; const BITBROWSER_WINDOW_CHECK_RESULTS = [\"passed\", \"warning\", \"failed\", \"unknown\"]; const BITBROWSER_PROFILE_INSPECTION_STATUSES = [   \"passed\",   \"open_failed\",   \"no_endpoint\",   \"unsafe_endpoint\",   \"invalid_response\",   \"no_tabs\",   \"timeout\",   \"request_failed\" ]; const BITBROWSER_PROFILE_LIST_STATUSES = [   \"ok\",   \"unsafe_url\",   \"request_failed\",   \"invalid_response\",   \"timeou"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 51004,
+    "func": "BITBROWSER_PROFILE_INSPECTION_STATUSES",
+    "snippet": "BROWSER_WINDOW_CHECK_RESULTS = [\"passed\", \"warning\", \"failed\", \"unknown\"]; const BITBROWSER_PROFILE_INSPECTION_STATUSES = [   \"passed\",   \"open_failed\",   \"no_endpoint\",   \"unsafe_endpoint\",   \"invalid_response\",   \"no_tabs\",   \"timeout\",   \"request_failed\" ]; const BITBROWSER_PROFILE_LIST_STATUSES = [   \"ok\",   \"unsafe_url\",   \"request_failed\",   \"invalid_response\",   \"timeout\",   \"auth_failed\", "
+  },
+  {
+    "kw": "endpoint",
+    "offset": 51227,
+    "func": "BITBROWSER_PROFILE_LIST_STATUSES",
+    "snippet": "\",   \"timeout\",   \"request_failed\" ]; const BITBROWSER_PROFILE_LIST_STATUSES = [   \"ok\",   \"unsafe_url\",   \"request_failed\",   \"invalid_response\",   \"timeout\",   \"auth_failed\",   \"endpoint_missing\",   \"business_failed\" ]; const BITBROWSER_CDP_SMOKE_STATUSES = [   \"cdp_ok\",   \"no_endpoint\",   \"unsafe_endpoint\",   \"request_failed\",   \"invalid_response\",   \"timeout\" ]; const BITBROWSER_API_KEY_STORAG"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 51327,
+    "func": "BITBROWSER_CDP_SMOKE_STATUSES",
+    "snippet": "rl\",   \"request_failed\",   \"invalid_response\",   \"timeout\",   \"auth_failed\",   \"endpoint_missing\",   \"business_failed\" ]; const BITBROWSER_CDP_SMOKE_STATUSES = [   \"cdp_ok\",   \"no_endpoint\",   \"unsafe_endpoint\",   \"request_failed\",   \"invalid_response\",   \"timeout\" ]; const BITBROWSER_API_KEY_STORAGE_MODES = [\"none\", \"safe_storage\", \"session_only\", \"unavailable\"]; const BITBROWSER_READINESS_STATUS"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 51348,
+    "func": "BITBROWSER_CDP_SMOKE_STATUSES",
+    "snippet": "d\",   \"invalid_response\",   \"timeout\",   \"auth_failed\",   \"endpoint_missing\",   \"business_failed\" ]; const BITBROWSER_CDP_SMOKE_STATUSES = [   \"cdp_ok\",   \"no_endpoint\",   \"unsafe_endpoint\",   \"request_failed\",   \"invalid_response\",   \"timeout\" ]; const BITBROWSER_API_KEY_STORAGE_MODES = [\"none\", \"safe_storage\", \"session_only\", \"unavailable\"]; const BITBROWSER_READINESS_STATUSES = [\"pass\", \"warnin"
+  },
+  {
+    "kw": "license",
+    "offset": 59058,
+    "func": "desktopLicenseStateSchema",
+    "snippet": "CE_STATUSES = [\"unknown\", \"active\", \"disabled\"]; const DESKTOP_LICENSE_STATE_SOURCES = [\"none\", \"server\", \"cache\", \"offline_grace\"]; const desktopLicenseStateSchema = z.object({   licenseStatus: z.enum(DESKTOP_LICENSE_STATUSES),   accountStatus: z.enum(DESKTOP_LICENSE_ACCOUNT_STATUSES),   deviceStatus: z.enum(DESKTOP_LICENSE_DEVICE_STATUSES),   source: z.enum(DESKTOP_LICENSE_STATE_SOURCES),   canU"
+  },
+  {
+    "kw": "redeem",
+    "offset": 59537,
+    "func": "desktopLicenseStateSchema",
+    "snippet": ",   checkedAt: z.string().datetime().nullable(),   activatedAt: z.string().datetime().nullable(),   codeId: z.string().nullable(),   expiresAt: z.string().datetime().nullable(),   redeemedAt: z.string().datetime().nullable(),   startsAt: z.string().datetime().nullable(),   daysRemaining: z.number().int().nullable(),   offlineGraceSeconds: z.number().int().nonnegative(),   message: z.string().nulla"
+  },
+  {
+    "kw": "ai.liuliangfeng.com",
+    "offset": 78354,
+    "func": "AI_WORKSTATION_DEFAULT_BASE_URL",
+    "snippet": "(1) }); const schedulePlanDispatchNowResultSchema = z.object({   schedule: schedulePlanViewSchema,   job: publishJobViewSchema }); const AI_WORKSTATION_DEFAULT_BASE_URL = \"https://ai.liuliangfeng.com\"; const AI_WORKSTATION_BASE_URL_SOURCES = [\"default\", \"custom\"]; const SYSTEM_SETTING_LIMITS = {   globalConcurrency: {     min: 1,     max: 8   },   manualWaitTimeoutMinutes: {     min: 1,     max: 1"
+  },
+  {
+    "kw": "baseUrl",
+    "offset": 80837,
+    "func": "aiWorkstationConnectionStateSchema",
+    "snippet": "CLE_DRAFT_JOB_STAGES = [   \"CREATED\",   \"UPLOADING_COVER\",   \"UPLOADING_INLINE_IMAGES\",   \"CREATING_DRAFT\",   \"FINISHED\" ]; const aiWorkstationConnectionStateSchema = z.object({   baseUrl: z.string().url(),   baseUrlSource: z.enum([\"default\", \"custom\"]),   desktopDeviceName: z.string().min(1),   linkedAt: z.string().datetime().nullable(),   linkedUserDisplayName: z.string().nullable(),   lastCheck"
+  },
+  {
+    "kw": "baseUrl",
+    "offset": 80866,
+    "func": "aiWorkstationConnectionStateSchema",
+    "snippet": "REATED\",   \"UPLOADING_COVER\",   \"UPLOADING_INLINE_IMAGES\",   \"CREATING_DRAFT\",   \"FINISHED\" ]; const aiWorkstationConnectionStateSchema = z.object({   baseUrl: z.string().url(),   baseUrlSource: z.enum([\"default\", \"custom\"]),   desktopDeviceName: z.string().min(1),   linkedAt: z.string().datetime().nullable(),   linkedUserDisplayName: z.string().nullable(),   lastCheckedAt: z.string().datetime().n"
+  },
+  {
+    "kw": "redeem",
+    "offset": 110613,
+    "func": "ACTION_BY_CHANNEL_ACTION",
+    "snippet": "nueTarget: \"continue\",   confirmTarget: \"confirm\",   failTarget: \"fail\",   cancelJob: \"cancel\",   pollDeviceSession: \"poll\",   startDeviceSession: \"start\",   refresh: \"refresh\",   redeem: \"redeem\",   revoke: \"revoke\",   openPath: \"open\",   chooseStorageRoot: \"choose\",   copyEndpoint: \"copy\",   copyConnectionInstruction: \"copy\",   saveSettings: \"save\",   resetKey: \"reset\" }; const CHANNEL_PREFIX_ME"
+  },
+  {
+    "kw": "redeem",
+    "offset": 110622,
+    "func": "ACTION_BY_CHANNEL_ACTION",
+    "snippet": ": \"continue\",   confirmTarget: \"confirm\",   failTarget: \"fail\",   cancelJob: \"cancel\",   pollDeviceSession: \"poll\",   startDeviceSession: \"start\",   refresh: \"refresh\",   redeem: \"redeem\",   revoke: \"revoke\",   openPath: \"open\",   chooseStorageRoot: \"choose\",   copyEndpoint: \"copy\",   copyConnectionInstruction: \"copy\",   saveSettings: \"save\",   resetKey: \"reset\" }; const CHANNEL_PREFIX_META = {   "
+  },
+  {
+    "kw": "license",
+    "offset": 111209,
+    "func": "CHANNEL_PREFIX_META",
+    "snippet": "\", subject: \"publish_job\" },   schedule: { category: \"schedule\", subject: \"schedule_plan\" },   media: { category: \"media\", subject: \"media_asset\" },   desktopLicense: { category: \"license\", subject: \"desktop_license\" },   aiWorkstation: { category: \"license\", subject: \"ai_workstation\" },   aiMcp: { category: \"mcp\", subject: \"mcp_configuration\" },   wechatOfficial: { category: \"account\", subject: \""
+  },
+  {
+    "kw": "license",
+    "offset": 111237,
+    "func": "CHANNEL_PREFIX_META",
+    "snippet": "   schedule: { category: \"schedule\", subject: \"schedule_plan\" },   media: { category: \"media\", subject: \"media_asset\" },   desktopLicense: { category: \"license\", subject: \"desktop_license\" },   aiWorkstation: { category: \"license\", subject: \"ai_workstation\" },   aiMcp: { category: \"mcp\", subject: \"mcp_configuration\" },   wechatOfficial: { category: \"account\", subject: \"wechat_official\" },   platfo"
+  },
+  {
+    "kw": "license",
+    "offset": 111279,
+    "func": "CHANNEL_PREFIX_META",
+    "snippet": "ct: \"schedule_plan\" },   media: { category: \"media\", subject: \"media_asset\" },   desktopLicense: { category: \"license\", subject: \"desktop_license\" },   aiWorkstation: { category: \"license\", subject: \"ai_workstation\" },   aiMcp: { category: \"mcp\", subject: \"mcp_configuration\" },   wechatOfficial: { category: \"account\", subject: \"wechat_official\" },   platformAccount: { category: \"account\", subject:"
+  },
+  {
+    "kw": "workstation",
+    "offset": 111302,
+    "func": "CHANNEL_PREFIX_META",
+    "snippet": "  media: { category: \"media\", subject: \"media_asset\" },   desktopLicense: { category: \"license\", subject: \"desktop_license\" },   aiWorkstation: { category: \"license\", subject: \"ai_workstation\" },   aiMcp: { category: \"mcp\", subject: \"mcp_configuration\" },   wechatOfficial: { category: \"account\", subject: \"wechat_official\" },   platformAccount: { category: \"account\", subject: \"platform_account\" }, "
+  },
+  {
+    "kw": "endpoint",
+    "offset": 170139,
+    "func": "config",
+    "snippet": "(input, this.getStoredConfig());     const savedAt = (/* @__PURE__ */ new Date()).toISOString();     const config = {       enabled: parsed.enabled,       port: parsed.port,       endpointPath: parsed.endpointPath     };     this.settingsRepository.setValue(SETTINGS_KEYS$4.config, JSON.stringify(config));     this.settingsRepository.setValue(SETTINGS_KEYS$4.updatedAt, savedAt);     return this.get"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 170160,
+    "func": "config",
+    "snippet": "dConfig());     const savedAt = (/* @__PURE__ */ new Date()).toISOString();     const config = {       enabled: parsed.enabled,       port: parsed.port,       endpointPath: parsed.endpointPath     };     this.settingsRepository.setValue(SETTINGS_KEYS$4.config, JSON.stringify(config));     this.settingsRepository.setValue(SETTINGS_KEYS$4.updatedAt, savedAt);     return this.getSettings();   }   get"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 174665,
+    "func": "defaultConfig",
+    "snippet": "key));     this.settingsRepository.setValue(SETTINGS_KEYS$4.updatedAt, savedAt);   } } function defaultConfig() {   return {     enabled: false,     port: AI_MCP_DEFAULT_PORT,     endpointPath: AI_MCP_DEFAULT_ENDPOINT_PATH   }; } function parseSettingsSaveRequest(input, fallback) {   try {     const parsed = aiMcpSettingsSaveRequestSchema.parse(input);     return {       enabled: parsed.enabled,  "
+  },
+  {
+    "kw": "endpoint",
+    "offset": 174932,
+    "func": "parsed",
+    "snippet": "ut, fallback) {   try {     const parsed = aiMcpSettingsSaveRequestSchema.parse(input);     return {       enabled: parsed.enabled,       port: parsed.port ?? fallback.port,       endpointPath: normalizeEndpointPath(parsed.endpointPath ?? fallback.endpointPath)     };   } catch (error) {     throw new IpcDomainError(ERROR_CODES.SETTINGS_INVALID, \"本地 AI 控制配置不合法。\", error);   } } function toSettings("
+  },
+  {
+    "kw": "endpoint",
+    "offset": 174975,
+    "func": "parsed",
+    "snippet": "aiMcpSettingsSaveRequestSchema.parse(input);     return {       enabled: parsed.enabled,       port: parsed.port ?? fallback.port,       endpointPath: normalizeEndpointPath(parsed.endpointPath ?? fallback.endpointPath)     };   } catch (error) {     throw new IpcDomainError(ERROR_CODES.SETTINGS_INVALID, \"本地 AI 控制配置不合法。\", error);   } } function toSettings(config, keyState, updatedAt) {   const endp"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 175000,
+    "func": "parsed",
+    "snippet": "chema.parse(input);     return {       enabled: parsed.enabled,       port: parsed.port ?? fallback.port,       endpointPath: normalizeEndpointPath(parsed.endpointPath ?? fallback.endpointPath)     };   } catch (error) {     throw new IpcDomainError(ERROR_CODES.SETTINGS_INVALID, \"本地 AI 控制配置不合法。\", error);   } } function toSettings(config, keyState, updatedAt) {   const endpointUrl = `http://${AI_MC"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 175191,
+    "func": "toSettings",
+    "snippet": "h)     };   } catch (error) {     throw new IpcDomainError(ERROR_CODES.SETTINGS_INVALID, \"本地 AI 控制配置不合法。\", error);   } } function toSettings(config, keyState, updatedAt) {   const endpointUrl = `http://${AI_MCP_DEFAULT_HOST}:${config.port}${config.endpointPath}`;   return {     enabled: config.enabled,     host: AI_MCP_DEFAULT_HOST,     port: config.port,     endpointPath: config.endpointPath,    "
+  },
+  {
+    "kw": "endpoint",
+    "offset": 175259,
+    "func": "endpointUrl",
+    "snippet": "ES.SETTINGS_INVALID, \"本地 AI 控制配置不合法。\", error);   } } function toSettings(config, keyState, updatedAt) {   const endpointUrl = `http://${AI_MCP_DEFAULT_HOST}:${config.port}${config.endpointPath}`;   return {     enabled: config.enabled,     host: AI_MCP_DEFAULT_HOST,     port: config.port,     endpointPath: config.endpointPath,     endpointUrl,     protocolVersion: AI_MCP_PROTOCOL_VERSION,     perm"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 175373,
+    "func": "endpointUrl",
+    "snippet": "dpointUrl = `http://${AI_MCP_DEFAULT_HOST}:${config.port}${config.endpointPath}`;   return {     enabled: config.enabled,     host: AI_MCP_DEFAULT_HOST,     port: config.port,     endpointPath: config.endpointPath,     endpointUrl,     protocolVersion: AI_MCP_PROTOCOL_VERSION,     permissionMode: AI_MCP_PERMISSION_MODE,     keyConfigured: keyState.configured,     keyStorage: keyState.storage,     "
+  },
+  {
+    "kw": "endpoint",
+    "offset": 175394,
+    "func": "endpointUrl",
+    "snippet": "{AI_MCP_DEFAULT_HOST}:${config.port}${config.endpointPath}`;   return {     enabled: config.enabled,     host: AI_MCP_DEFAULT_HOST,     port: config.port,     endpointPath: config.endpointPath,     endpointUrl,     protocolVersion: AI_MCP_PROTOCOL_VERSION,     permissionMode: AI_MCP_PERMISSION_MODE,     keyConfigured: keyState.configured,     keyStorage: keyState.storage,     keyPreview: keyState."
+  },
+  {
+    "kw": "endpoint",
+    "offset": 175412,
+    "func": "endpointUrl",
+    "snippet": "ST}:${config.port}${config.endpointPath}`;   return {     enabled: config.enabled,     host: AI_MCP_DEFAULT_HOST,     port: config.port,     endpointPath: config.endpointPath,     endpointUrl,     protocolVersion: AI_MCP_PROTOCOL_VERSION,     permissionMode: AI_MCP_PERMISSION_MODE,     keyConfigured: keyState.configured,     keyStorage: keyState.storage,     keyPreview: keyState.key ? previewKey(k"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 175884,
+    "func": "?",
+    "snippet": "eyState.key) : null,     serverStatus: config.enabled ? \"stopped\" : \"disabled\",     serverError: null,     startedAt: null,     updatedAt,     stdioBridge: createStdioBridgeConfig(endpointUrl)   }; } function createStdioBridgeConfig(endpointUrl) {   return {     command: \"node\",     args: [resolveStdioBridgeScriptPath()],     env: {       LIULIANGFENG_MCP_URL: endpointUrl,       LIULIANGFENG_MCP_K"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 175937,
+    "func": "createStdioBridgeConfig",
+    "snippet": " ? \"stopped\" : \"disabled\",     serverError: null,     startedAt: null,     updatedAt,     stdioBridge: createStdioBridgeConfig(endpointUrl)   }; } function createStdioBridgeConfig(endpointUrl) {   return {     command: \"node\",     args: [resolveStdioBridgeScriptPath()],     env: {       LIULIANGFENG_MCP_URL: endpointUrl,       LIULIANGFENG_MCP_KEY: \"<MCP_KEY>\"     }   }; } function resolveStdioBri"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 176067,
+    "func": "createStdioBridgeConfig",
+    "snippet": "pointUrl)   }; } function createStdioBridgeConfig(endpointUrl) {   return {     command: \"node\",     args: [resolveStdioBridgeScriptPath()],     env: {       LIULIANGFENG_MCP_URL: endpointUrl,       LIULIANGFENG_MCP_KEY: \"<MCP_KEY>\"     }   }; } function resolveStdioBridgeScriptPath() {   const candidates = [     process.resourcesPath ? join(process.resourcesPath, \"cli\", STDIO_BRIDGE_SCRIPT_NAME) "
+  },
+  {
+    "kw": "endpoint",
+    "offset": 178936,
+    "func": "keyResult",
+    "snippet": "INVALID,         \"本机 MCP 密钥未处于受保护存储，暂不能复制长期配置。请恢复系统安全存储后重试。\"       );     }     try {       this.clipboard.writeText(         buildAiMcpPersistentConnectionInstruction({           endpointUrl: keyResult.settings.endpointUrl,           key: keyResult.key         })       );     } catch (error) {       throw new IpcDomainError(ERROR_CODES.SETTINGS_INVALID, \"无法写入系统剪贴板，请检查系统权限后重试。\", error);     }     "
+  },
+  {
+    "kw": "endpoint",
+    "offset": 178968,
+    "func": "keyResult",
+    "snippet": "护存储，暂不能复制长期配置。请恢复系统安全存储后重试。\"       );     }     try {       this.clipboard.writeText(         buildAiMcpPersistentConnectionInstruction({           endpointUrl: keyResult.settings.endpointUrl,           key: keyResult.key         })       );     } catch (error) {       throw new IpcDomainError(ERROR_CODES.SETTINGS_INVALID, \"无法写入系统剪贴板，请检查系统权限后重试。\", error);     }     return {       endpointUrl: keyR"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 179171,
+    "func": "?",
+    "snippet": "key: keyResult.key         })       );     } catch (error) {       throw new IpcDomainError(ERROR_CODES.SETTINGS_INVALID, \"无法写入系统剪贴板，请检查系统权限后重试。\", error);     }     return {       endpointUrl: keyResult.settings.endpointUrl,       keyFingerprint: keyResult.settings.keyFingerprint,       copiedAt: (/* @__PURE__ */ new Date()).toISOString()     };   } } function buildAiMcpPersistentConnectionInstruc"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 179203,
+    "func": "?",
+    "snippet": "    );     } catch (error) {       throw new IpcDomainError(ERROR_CODES.SETTINGS_INVALID, \"无法写入系统剪贴板，请检查系统权限后重试。\", error);     }     return {       endpointUrl: keyResult.settings.endpointUrl,       keyFingerprint: keyResult.settings.keyFingerprint,       copiedAt: (/* @__PURE__ */ new Date()).toISOString()     };   } } function buildAiMcpPersistentConnectionInstruction(input) {   return [     \"请把"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 179600,
+    "func": "buildAiMcpPersistentConnectionInstruction",
+    "snippet": "\"请把下面的 Flow 本地 MCP 配置为你自己的“用户级、持久化” MCP / 连接器条目，并完成只读验证。\",     \"\",     \"这是同一台电脑上的本地服务，不是项目或团队共享配置。\",     `稳定 server id：${MCP_SERVER_ID}`,     \"传输：Streamable HTTP\",     `地址：${input.endpointUrl}`,     `认证头：Authorization: Bearer ${input.key}`,     \"\",     \"执行要求：\",     \"1. 仅使用你自身原生的 MCP / 连接器管理能力，把该条目保存到当前用户的长期配置或凭据存储；优先使用持久化凭据存储或用户级配置中的静态认证头。不要写入仓库、项目、团队共享配置，也不要只放在本次会话、shell 或临时环境变量中。\",     \"2. 先检查同 "
+  },
+  {
+    "kw": "endpoint",
+    "offset": 269410,
+    "func": "settings",
+    "snippet": ".output,     handler: () => {       const settings = decorateSettings(getServerManager(), createAiMcpAuthService().getSettings());       try {         clipboard.writeText(settings.endpointUrl);       } catch (error) {         throw new IpcDomainError(ERROR_CODES.SETTINGS_INVALID, \"无法写入系统剪贴板，请检查系统权限后重试。\", error);       }       return settings;     }   });   registerIpcHandler({     channel: IPC_CHA"
+  },
+  {
+    "kw": "baseUrl",
+    "offset": 273638,
+    "func": "buildBitBrowserEndpoint$1",
+    "snippet": "-Type\": \"application/json\"     };     if (this.config.apiKey) {       headers[\"x-api-key\"] = this.config.apiKey;     }     return headers;   } } function buildBitBrowserEndpoint$1(baseUrl, pathname) {   return new URL(pathname, `${baseUrl}/`).toString(); } async function safeReadJson$1(response) {   try {     return await response.json();   } catch {     return null;   } } function summarizeBitBro"
+  },
+  {
+    "kw": "baseUrl",
+    "offset": 273689,
+    "func": "buildBitBrowserEndpoint$1",
+    "snippet": "ig.apiKey) {       headers[\"x-api-key\"] = this.config.apiKey;     }     return headers;   } } function buildBitBrowserEndpoint$1(baseUrl, pathname) {   return new URL(pathname, `${baseUrl}/`).toString(); } async function safeReadJson$1(response) {   try {     return await response.json();   } catch {     return null;   } } function summarizeBitBrowserApiPayload(payload) {   if (!payload || typeof "
+  },
+  {
+    "kw": "endpoint",
+    "offset": 275292,
+    "func": "message",
+    "snippet": "lApiError({       kind: \"auth_failed\",       httpStatus,       message,       payload     });   }   if (httpStatus === 404) {     return new BitBrowserLocalApiError({       kind: \"endpoint_missing\",       httpStatus,       message,       payload     });   }   return new BitBrowserLocalApiError({     kind: \"http_error\",     httpStatus,     message,     payload   }); } function isAbortError$1(error)"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 285885,
+    "func": "payload",
+    "snippet": " client.openProfile(         {           id: profile.bitProfileId,           queue: true         },         input.timeoutMs ?? DEFAULT_PROFILE_OPEN_TIMEOUT_MS       );       const endpoints = extractOpenEndpoints(payload);       if (!endpoints) {         const updated2 = repository.updateOpenResult(profile.id, {           status: \"error\",           httpEndpoint: profile.httpEndpoint,           wsE"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 285939,
+    "func": "endpoints",
+    "snippet": "itProfileId,           queue: true         },         input.timeoutMs ?? DEFAULT_PROFILE_OPEN_TIMEOUT_MS       );       const endpoints = extractOpenEndpoints(payload);       if (!endpoints) {         const updated2 = repository.updateOpenResult(profile.id, {           status: \"error\",           httpEndpoint: profile.httpEndpoint,           wsEndpoint: profile.wsEndpoint,           debugPort: prof"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 286625,
+    "func": "updated",
+    "snippet": " ?? \"BitBrowser 打开窗口返回结构异常。\",           openedAt         };       }       const updated = repository.updateOpenResult(profile.id, {         status: \"opened\",         httpEndpoint: endpoints.httpEndpoint,         wsEndpoint: endpoints.wsEndpoint,         debugPort: endpoints.debugPort,         lastError: null       });       return {         ok: true,         profile: updated,         httpEndpoint:"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 286669,
+    "func": "updated",
+    "snippet": "edAt         };       }       const updated = repository.updateOpenResult(profile.id, {         status: \"opened\",         httpEndpoint: endpoints.httpEndpoint,         wsEndpoint: endpoints.wsEndpoint,         debugPort: endpoints.debugPort,         lastError: null       });       return {         ok: true,         profile: updated,         httpEndpoint: updated.httpEndpoint,         wsEndpoint: u"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 286710,
+    "func": "updated",
+    "snippet": "ed = repository.updateOpenResult(profile.id, {         status: \"opened\",         httpEndpoint: endpoints.httpEndpoint,         wsEndpoint: endpoints.wsEndpoint,         debugPort: endpoints.debugPort,         lastError: null       });       return {         ok: true,         profile: updated,         httpEndpoint: updated.httpEndpoint,         wsEndpoint: updated.wsEndpoint,         message: \"已调用 "
+  },
+  {
+    "kw": "endpoint",
+    "offset": 288104,
+    "func": "updated",
+    "snippet": "updated = repository.updateCdpResult(profile.id, {         status: \"error\",         lastError: \"请先打开窗口，拿到调试端点后再测试。\"       });       return {         ok: false,         status: \"no_endpoint\",         profile: updated,         browser: null,         tabCount: null,         message: updated.lastError ?? \"缺少 CDP HTTP 端点。\",         checkedAt       };     }     if (!isLocalhostUrl(httpEndpoint)) {      "
+  },
+  {
+    "kw": "endpoint",
+    "offset": 288539,
+    "func": "updated",
+    "snippet": "dpResult(profile.id, {         status: \"error\",         lastError: \"CDP HTTP 端点不是 127.0.0.1 / localhost，已阻止测试。\"       });       return {         ok: false,         status: \"unsafe_endpoint\",         profile: updated,         browser: null,         tabCount: null,         message: updated.lastError ?? \"CDP HTTP 端点不安全。\",         checkedAt       };     }     try {       const timeoutMs = input.timeou"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 292205,
+    "func": "updated",
+    "snippet": "inspectedAt,         lastWindowCheckResult: \"failed\",         lastWindowCheckMessage: message       });       return buildInspectionResult({         ok: false,         status: \"no_endpoint\",         profile: updated,         message,         inspectedAt       });     }     if (!isLocalhostUrl(httpEndpoint)) {       const message = \"CDP HTTP 端点不是 127.0.0.1 / localhost，已阻止窗口检测。\";       const updated"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 292689,
+    "func": "updated",
+    "snippet": "ectedAt,         lastWindowCheckResult: \"failed\",         lastWindowCheckMessage: message       });       return buildInspectionResult({         ok: false,         status: \"unsafe_endpoint\",         profile: updated,         message,         inspectedAt       });     }     try {       const timeoutMs = input.timeoutMs ?? DEFAULT_CDP_TIMEOUT_MS;       const versionPayload = await getJsonWithTimeout"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 297084,
+    "func": "portsPayload",
+    "snippet": "te().apiKey     });   }   async findLiveProfileEndpoints(client, bitProfileId, timeoutMs) {     try {       const portsPayload = await client.listOpenPorts(timeoutMs);       const endpoints = extractLiveProfileEndpoints(bitProfileId, portsPayload);       if (endpoints) {         return endpoints;       }     } catch (error) {       if (!isIgnorableLiveProbeError(error)) {         throw error;     "
+  },
+  {
+    "kw": "endpoint",
+    "offset": 297163,
+    "func": "endpoints",
+    "snippet": "timeoutMs) {     try {       const portsPayload = await client.listOpenPorts(timeoutMs);       const endpoints = extractLiveProfileEndpoints(bitProfileId, portsPayload);       if (endpoints) {         return endpoints;       }     } catch (error) {       if (!isIgnorableLiveProbeError(error)) {         throw error;       }     }     return null;   }   async verifySavedProfileEndpoint(profile, time"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 297191,
+    "func": "endpoints",
+    "snippet": " const portsPayload = await client.listOpenPorts(timeoutMs);       const endpoints = extractLiveProfileEndpoints(bitProfileId, portsPayload);       if (endpoints) {         return endpoints;       }     } catch (error) {       if (!isIgnorableLiveProbeError(error)) {         throw error;       }     }     return null;   }   async verifySavedProfileEndpoint(profile, timeoutMs) {     const httpEndpo"
+  },
+  {
+    "kw": "baseUrl",
+    "offset": 302851,
+    "func": "buildBitBrowserEndpoint",
+    "snippet": "| !(\"safeStorage\" in electronModule)) {       return null;     }     return electronModule.safeStorage ?? null;   } catch {     return null;   } } function buildBitBrowserEndpoint(baseUrl, pathname) {   return new URL(pathname, `${baseUrl}/`).toString(); } async function getJsonWithTimeout(url, timeoutMs) {   const controller = new AbortController();   const timer = setTimeout(() => controller.abo"
+  },
+  {
+    "kw": "baseUrl",
+    "offset": 302902,
+    "func": "buildBitBrowserEndpoint",
+    "snippet": "n null;     }     return electronModule.safeStorage ?? null;   } catch {     return null;   } } function buildBitBrowserEndpoint(baseUrl, pathname) {   return new URL(pathname, `${baseUrl}/`).toString(); } async function getJsonWithTimeout(url, timeoutMs) {   const controller = new AbortController();   const timer = setTimeout(() => controller.abort(), timeoutMs);   try {     const response = awai"
+  },
+  {
+    "kw": "bitbrowser.net",
+    "offset": 309023,
+    "func": "isBitBrowserConsoleUrl",
+    "snippet": "://\") || rawUrl.startsWith(\"chrome-extension://\") || rawUrl === \"about:blank\"; } function isBitBrowserConsoleUrl(rawUrl) {   try {     return new URL(rawUrl).hostname === \"console.bitbrowser.net\";   } catch {     return false;   } } function truncateForStorage(value, maxLength) {   if (!value) {     return null;   }   return value.length > maxLength ? value.slice(0, maxLength) : value; } function "
+  },
+  {
+    "kw": "endpoint",
+    "offset": 310455,
+    "func": "itemProfileId",
+    "snippet": " const itemProfileId = firstStringValue(item, [\"id\", \"browserId\", \"profileId\", \"userId\", \"seq\"]);       if (itemProfileId !== bitProfileId) {         continue;       }       const endpoints = extractEndpointsFromRuntimeValue(item);       if (endpoints) {         return endpoints;       }     }   }   for (const [key, value] of Object.entries(data)) {     if (key !== bitProfileId || Array.isArray(va"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 310517,
+    "func": "endpoints",
+    "snippet": "d\", \"profileId\", \"userId\", \"seq\"]);       if (itemProfileId !== bitProfileId) {         continue;       }       const endpoints = extractEndpointsFromRuntimeValue(item);       if (endpoints) {         return endpoints;       }     }   }   for (const [key, value] of Object.entries(data)) {     if (key !== bitProfileId || Array.isArray(value)) {       continue;     }     const endpoints = extractEnd"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 310545,
+    "func": "endpoints",
+    "snippet": "seq\"]);       if (itemProfileId !== bitProfileId) {         continue;       }       const endpoints = extractEndpointsFromRuntimeValue(item);       if (endpoints) {         return endpoints;       }     }   }   for (const [key, value] of Object.entries(data)) {     if (key !== bitProfileId || Array.isArray(value)) {       continue;     }     const endpoints = extractEndpointsFromRuntimeValue(value"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 310715,
+    "func": "endpoints",
+    "snippet": "   return endpoints;       }     }   }   for (const [key, value] of Object.entries(data)) {     if (key !== bitProfileId || Array.isArray(value)) {       continue;     }     const endpoints = extractEndpointsFromRuntimeValue(value);     if (endpoints) {       return endpoints;     }   }   return null; } function extractEndpointsFromRuntimeValue(value) {   if (typeof value === \"number\" && Number.is"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 310776,
+    "func": "endpoints",
+    "snippet": "ue] of Object.entries(data)) {     if (key !== bitProfileId || Array.isArray(value)) {       continue;     }     const endpoints = extractEndpointsFromRuntimeValue(value);     if (endpoints) {       return endpoints;     }   }   return null; } function extractEndpointsFromRuntimeValue(value) {   if (typeof value === \"number\" && Number.isFinite(value)) {     return {       httpEndpoint: normalizeCd"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 310802,
+    "func": "endpoints",
+    "snippet": ")) {     if (key !== bitProfileId || Array.isArray(value)) {       continue;     }     const endpoints = extractEndpointsFromRuntimeValue(value);     if (endpoints) {       return endpoints;     }   }   return null; } function extractEndpointsFromRuntimeValue(value) {   if (typeof value === \"number\" && Number.isFinite(value)) {     return {       httpEndpoint: normalizeCdpHttpEndpoint(`127.0.0.1:$"
+  },
+  {
+    "kw": "bitbrowser.net",
+    "offset": 313704,
+    "func": "url",
+    "snippet": "e;   }   const urlValue = firstStringValue(item, [\"url\"]);   if (!urlValue) {     return false;   }   try {     const url = new URL(urlValue);     return url.hostname === \"console.bitbrowser.net\" && url.searchParams.get(\"id\") === bitProfileId;   } catch {     return false;   } } function extractBrowserName(payload) {   if (!isRecord$8(payload)) {     return null;   }   return firstStringValue(payl"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 316744,
+    "func": "mapLocalApiErrorToHealthStatus",
+    "snippet": "ning\" : \"request_failed\";   }   if (error.kind === \"timeout\") {     return \"timeout\";   }   if (error.kind === \"auth_failed\") {     return \"auth_failed\";   }   if (error.kind === \"endpoint_missing\") {     return \"endpoint_missing\";   }   if (error.kind === \"business_failed\") {     return \"business_failed\";   }   if (error.kind === \"invalid_response\") {     return \"invalid_response\";   }   return i"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 316777,
+    "func": "mapLocalApiErrorToHealthStatus",
+    "snippet": "f (error.kind === \"timeout\") {     return \"timeout\";   }   if (error.kind === \"auth_failed\") {     return \"auth_failed\";   }   if (error.kind === \"endpoint_missing\") {     return \"endpoint_missing\";   }   if (error.kind === \"business_failed\") {     return \"business_failed\";   }   if (error.kind === \"invalid_response\") {     return \"invalid_response\";   }   return isConnectionRefused(error) ? \"not_"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 317342,
+    "func": "mapLocalApiErrorToProfileListStatus",
+    "snippet": "eout\" : \"request_failed\";   }   if (error.kind === \"timeout\") {     return \"timeout\";   }   if (error.kind === \"auth_failed\") {     return \"auth_failed\";   }   if (error.kind === \"endpoint_missing\") {     return \"endpoint_missing\";   }   if (error.kind === \"business_failed\") {     return \"business_failed\";   }   if (error.kind === \"invalid_response\") {     return \"invalid_response\";   }   return \""
+  },
+  {
+    "kw": "endpoint",
+    "offset": 317792,
+    "func": "getProfileListErrorMessage",
+    "snippet": "sage(status, error) {   if (status === \"timeout\") {     return \"比特窗口列表请求超时。\";   }   if (status === \"auth_failed\") {     return \"比特窗口访问令牌验证失败，请检查访问令牌或清空后重试。\";   }   if (status === \"endpoint_missing\") {     return \"当前比特窗口版本暂不支持窗口列表，请检查版本或接口地址。\";   }   if (status === \"business_failed\") {     return error instanceof Error ? `比特窗口列表返回失败：${error.message}` : \"比特窗口列表返回失败。\";   }   if (status === \"invalid_r"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 318435,
+    "func": "getProfileImportErrorMessage",
+    "snippet": "sage(error);   }   if (error.kind === \"timeout\") {     return \"比特窗口同步请求超时。\";   }   if (error.kind === \"auth_failed\") {     return \"比特窗口访问令牌验证失败，无法同步窗口。\";   }   if (error.kind === \"endpoint_missing\") {     return \"当前比特窗口版本暂不支持窗口列表，无法同步窗口。\";   }   if (error.kind === \"business_failed\") {     return `比特窗口同步返回失败：${error.message}`;   }   if (error.kind === \"invalid_response\") {     return \"比特窗口同步返回异常。\";"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 319039,
+    "func": "getOpenProfileErrorMessage",
+    "snippet": "sage(error);   }   if (error.kind === \"timeout\") {     return \"打开比特窗口请求超时。\";   }   if (error.kind === \"auth_failed\") {     return \"比特窗口访问令牌验证失败，无法打开窗口。\";   }   if (error.kind === \"endpoint_missing\") {     return \"当前比特窗口版本暂不支持打开窗口，请检查版本或接口地址。\";   }   if (error.kind === \"business_failed\") {     const payloadCode = isRecord$8(error.payload) ? error.payload.code : null;     if (payloadCode === 50406 |"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 319760,
+    "func": "getHealthErrorMessage",
+    "snippet": "。\";   }   if (status === \"not_running\") {     return \"比特窗口可能未启动，或本地服务端口未开放。\";   }   if (status === \"auth_failed\") {     return \"比特窗口访问令牌验证失败，请检查访问令牌或清空后重试。\";   }   if (status === \"endpoint_missing\") {     return \"当前比特窗口版本暂不支持连接检查，请检查版本或接口地址。\";   }   if (status === \"business_failed\") {     return error instanceof Error ? `比特窗口本地服务返回失败：${error.message}` : \"比特窗口本地服务返回失败。\";   }   if (status === \"inval"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 320221,
+    "func": "isIgnorableLiveProbeError",
+    "snippet": "r instanceof Error ? `比特窗口本地服务请求失败：${error.message}` : \"比特窗口本地服务请求失败。\"; } function isIgnorableLiveProbeError(error) {   return isBitBrowserLocalApiError(error) && (error.kind === \"endpoint_missing\" || error.kind === \"business_failed\" || error.kind === \"invalid_response\" || error.kind === \"http_error\"); } const WEB_PUBLISH_PLATFORMS = [\"xhs\", \"douyin\", \"channels\", \"bilibili\"]; function isWebPublish"
+  },
+  {
+    "kw": "WebSocket",
+    "offset": 551564,
+    "func": "FRAME_ELEMENT_OBJECT_GROUP",
+    "snippet": " {     this.httpEndpoint = normalizeLocalCdpHttpEndpoint(options.httpEndpoint);     this.allowUrl = options.allowUrl;     this.transportFactory = options.transportFactory ?? createWebSocketCdpTransport;     const fetcher = options.fetchJson ?? fetchJson;     this.fetchJson = (url, init) => {       this.assertNotCancelled();       return fetcher(url, init);     };   }   async listTabs() {     const"
+  },
+  {
+    "kw": "WebSocket",
+    "offset": 554001,
+    "func": "?",
+    "snippet": "se,       reused: true     };   }   async connectToTab(tab) {     if (!tab.webSocketDebuggerUrl) {       throw new IpcDomainError(ERROR_CODES.PLATFORM_CDP_UNAVAILABLE, \"CDP tab 缺少 WebSocket 调试端点。\", {         tabId: tab.id,         url: tab.url       });     }     this.transport = await this.transportFactory(tab.webSocketDebuggerUrl);     this.activeTab = tab;     this.executionContexts.clear();   "
+  },
+  {
+    "kw": "WebSocket",
+    "offset": 571718,
+    "func": "remove",
+    "snippet": "w();     const remove = [       transport.onEvent(\"Network.requestWillBeSent\", (params) => {         if (typeof params.requestId !== \"string\") return;         if (params.type === \"WebSocket\" || params.type === \"EventSource\") return;         pending.add(params.requestId);         observedRequestCount += 1;         lastActivityAt = Date.now();       }),       transport.onEvent(\"Network.loadingFinish"
+  },
+  {
+    "kw": "EventSource",
+    "offset": 571749,
+    "func": "remove",
+    "snippet": " transport.onEvent(\"Network.requestWillBeSent\", (params) => {         if (typeof params.requestId !== \"string\") return;         if (params.type === \"WebSocket\" || params.type === \"EventSource\") return;         pending.add(params.requestId);         observedRequestCount += 1;         lastActivityAt = Date.now();       }),       transport.onEvent(\"Network.loadingFinished\", (params) => {         if ("
+  },
+  {
+    "kw": "endpoint",
+    "offset": 596590,
+    "func": "event",
+    "snippet": "Runtime.releaseObjectGroup\", {         objectGroup: FRAME_ELEMENT_OBJECT_GROUP       });     } catch {     }   }   async createTab(url) {     this.assertAllowedUrl(url);     const endpoint = buildCdpEndpoint(this.httpEndpoint, `/json/new?${encodeURIComponent(url)}`);     let payload;     try {       payload = await this.fetchJson(endpoint, { method: \"PUT\" });     } catch {       payload = await th"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 596742,
+    "func": "endpoint",
+    "snippet": "tAllowedUrl(url);     const endpoint = buildCdpEndpoint(this.httpEndpoint, `/json/new?${encodeURIComponent(url)}`);     let payload;     try {       payload = await this.fetchJson(endpoint, { method: \"PUT\" });     } catch {       payload = await this.fetchJson(endpoint);     }     if (!isCdpTabInfo(payload)) {       throw new IpcDomainError(ERROR_CODES.PLATFORM_CDP_UNAVAILABLE, \"CDP 创建 tab 返回结构异常。"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 596823,
+    "func": "endpoint",
+    "snippet": "/new?${encodeURIComponent(url)}`);     let payload;     try {       payload = await this.fetchJson(endpoint, { method: \"PUT\" });     } catch {       payload = await this.fetchJson(endpoint);     }     if (!isCdpTabInfo(payload)) {       throw new IpcDomainError(ERROR_CODES.PLATFORM_CDP_UNAVAILABLE, \"CDP 创建 tab 返回结构异常。\");     }     return payload;   }   pickExistingAllowedTab(tabs, preferredUrl) { "
+  },
+  {
+    "kw": "WebSocket",
+    "offset": 597917,
+    "func": "tab",
+    "snippet": "DP tab 不是可控制页面。\", {         preferredTabId       });     }     if (!tab.webSocketDebuggerUrl) {       throw new IpcDomainError(ERROR_CODES.PLATFORM_CDP_UNAVAILABLE, \"指定 CDP tab 缺少 WebSocket 调试端点。\", {         preferredTabId       });     }     this.assertAllowedUrl(tab.url);     return tab;   }   async send(method, params) {     return this.requireTransport().send(method, params);   }   requireTran"
+  },
+  {
+    "kw": "WebSocket",
+    "offset": 614521,
+    "func": "create",
+    "snippet": "tern); } function matchesFramePattern(url, pattern) {   if (typeof pattern === \"string\") {     return url.includes(pattern);   }   return pattern.test(url); } async function createWebSocketCdpTransport(wsEndpoint) {   const WebSocketCtor = globalThis.WebSocket;   if (!WebSocketCtor) {     throw new IpcDomainError(ERROR_CODES.PLATFORM_CDP_UNAVAILABLE, \"当前 Node 运行时缺少 WebSocket，无法连接 CDP。\");   }   con"
+  },
+  {
+    "kw": "WebSocket",
+    "offset": 614565,
+    "func": "createWebSocketCdpTransport",
+    "snippet": "attern) {   if (typeof pattern === \"string\") {     return url.includes(pattern);   }   return pattern.test(url); } async function createWebSocketCdpTransport(wsEndpoint) {   const WebSocketCtor = globalThis.WebSocket;   if (!WebSocketCtor) {     throw new IpcDomainError(ERROR_CODES.PLATFORM_CDP_UNAVAILABLE, \"当前 Node 运行时缺少 WebSocket，无法连接 CDP。\");   }   const socket = new WebSocketCtor(wsEndpoint);  "
+  },
+  {
+    "kw": "WebSocket",
+    "offset": 614592,
+    "func": "WebSocketCtor",
+    "snippet": "ern === \"string\") {     return url.includes(pattern);   }   return pattern.test(url); } async function createWebSocketCdpTransport(wsEndpoint) {   const WebSocketCtor = globalThis.WebSocket;   if (!WebSocketCtor) {     throw new IpcDomainError(ERROR_CODES.PLATFORM_CDP_UNAVAILABLE, \"当前 Node 运行时缺少 WebSocket，无法连接 CDP。\");   }   const socket = new WebSocketCtor(wsEndpoint);   let nextId = 1;   let clos"
+  },
+  {
+    "kw": "WebSocket",
+    "offset": 614610,
+    "func": "WebSocketCtor",
+    "snippet": "{     return url.includes(pattern);   }   return pattern.test(url); } async function createWebSocketCdpTransport(wsEndpoint) {   const WebSocketCtor = globalThis.WebSocket;   if (!WebSocketCtor) {     throw new IpcDomainError(ERROR_CODES.PLATFORM_CDP_UNAVAILABLE, \"当前 Node 运行时缺少 WebSocket，无法连接 CDP。\");   }   const socket = new WebSocketCtor(wsEndpoint);   let nextId = 1;   let closed2 = false;   con"
+  },
+  {
+    "kw": "WebSocket",
+    "offset": 614709,
+    "func": "WebSocketCtor",
+    "snippet": "tCdpTransport(wsEndpoint) {   const WebSocketCtor = globalThis.WebSocket;   if (!WebSocketCtor) {     throw new IpcDomainError(ERROR_CODES.PLATFORM_CDP_UNAVAILABLE, \"当前 Node 运行时缺少 WebSocket，无法连接 CDP。\");   }   const socket = new WebSocketCtor(wsEndpoint);   let nextId = 1;   let closed2 = false;   const pending = /* @__PURE__ */ new Map();   const eventListeners = /* @__PURE__ */ new Map();   await"
+  },
+  {
+    "kw": "WebSocket",
+    "offset": 614757,
+    "func": "socket",
+    "snippet": "r = globalThis.WebSocket;   if (!WebSocketCtor) {     throw new IpcDomainError(ERROR_CODES.PLATFORM_CDP_UNAVAILABLE, \"当前 Node 运行时缺少 WebSocket，无法连接 CDP。\");   }   const socket = new WebSocketCtor(wsEndpoint);   let nextId = 1;   let closed2 = false;   const pending = /* @__PURE__ */ new Map();   const eventListeners = /* @__PURE__ */ new Map();   await new Promise((resolve2, reject) => {     const t"
+  },
+  {
+    "kw": "WebSocket",
+    "offset": 615122,
+    "func": "timer",
+    "snippet": "(resolve2, reject) => {     const timer = setTimeout(() => {       closed2 = true;       socket.close();       reject(new IpcDomainError(ERROR_CODES.PLATFORM_CDP_UNAVAILABLE, \"CDP WebSocket 连接超时。\"));     }, CDP_CONNECT_TIMEOUT_MS);     socket.addEventListener(\"open\", () => {       clearTimeout(timer);       resolve2();     });     socket.addEventListener(\"error\", () => {       clearTimeout(timer);"
+  },
+  {
+    "kw": "WebSocket",
+    "offset": 615418,
+    "func": "timer",
+    "snippet": "imer);       resolve2();     });     socket.addEventListener(\"error\", () => {       clearTimeout(timer);       reject(new IpcDomainError(ERROR_CODES.PLATFORM_CDP_UNAVAILABLE, \"CDP WebSocket 连接失败。\"));     });     socket.addEventListener(\"close\", () => {       clearTimeout(timer);       closed2 = true;       reject(new IpcDomainError(ERROR_CODES.PLATFORM_CDP_UNAVAILABLE, \"CDP WebSocket 连接已关闭。\"));   "
+  },
+  {
+    "kw": "WebSocket",
+    "offset": 615615,
+    "func": "?",
+    "snippet": ");     });     socket.addEventListener(\"close\", () => {       clearTimeout(timer);       closed2 = true;       reject(new IpcDomainError(ERROR_CODES.PLATFORM_CDP_UNAVAILABLE, \"CDP WebSocket 连接已关闭。\"));     });   });   const rejectPending = (error) => {     for (const callbacks of pending.values()) {       clearTimeout(callbacks.timer);       callbacks.reject(error);     }     pending.clear();   }; "
+  },
+  {
+    "kw": "WebSocket",
+    "offset": 615978,
+    "func": "rejectPending",
+    "snippet": "or);     }     pending.clear();   };   socket.addEventListener(\"error\", () => {     closed2 = true;     rejectPending(new IpcDomainError(ERROR_CODES.PLATFORM_CDP_UNAVAILABLE, \"CDP WebSocket 连接失败。\"));   });   socket.addEventListener(\"close\", () => {     closed2 = true;     rejectPending(new IpcDomainError(ERROR_CODES.PLATFORM_CDP_UNAVAILABLE, \"CDP WebSocket 连接已关闭。\"));   });   socket.addEventListene"
+  },
+  {
+    "kw": "WebSocket",
+    "offset": 616147,
+    "func": "rejectPending",
+    "snippet": "ABLE, \"CDP WebSocket 连接失败。\"));   });   socket.addEventListener(\"close\", () => {     closed2 = true;     rejectPending(new IpcDomainError(ERROR_CODES.PLATFORM_CDP_UNAVAILABLE, \"CDP WebSocket 连接已关闭。\"));   });   socket.addEventListener(\"message\", (event) => {     if (typeof event.data !== \"string\") {       return;     }     const message = safeParseJson(event.data);     if (!isRecord$7(message)) {   "
+  },
+  {
+    "kw": "WebSocket",
+    "offset": 617565,
+    "func": "listeners",
+    "snippet": "lete(method);         }       };     },     send(method, params) {       if (closed2) {         return Promise.reject(new IpcDomainError(ERROR_CODES.PLATFORM_CDP_UNAVAILABLE, \"CDP WebSocket 连接已关闭。\"));       }       const id2 = nextId++;       return new Promise((resolve2, reject) => {         const timer = setTimeout(() => {           pending.delete(id2);           reject(new IpcDomainError(ERROR_"
+  },
+  {
+    "kw": "baseUrl",
+    "offset": 619667,
+    "func": "buildCdpEndpoint",
+    "snippet": "m$/u.test(url.hostname);     return url.protocol === \"https:\" && uploadHost && url.pathname.startsWith(\"/spectrum/\");   } catch {     return false;   } } function buildCdpEndpoint(baseUrl, pathname) {   return new URL(pathname, `${baseUrl}/`).toString(); } function isCdpTabInfo(value) {   return isRecord$7(value) && typeof value.id === \"string\" && typeof value.type === \"string\" && typeof value.url"
+  },
+  {
+    "kw": "baseUrl",
+    "offset": 619718,
+    "func": "buildCdpEndpoint",
+    "snippet": "= \"https:\" && uploadHost && url.pathname.startsWith(\"/spectrum/\");   } catch {     return false;   } } function buildCdpEndpoint(baseUrl, pathname) {   return new URL(pathname, `${baseUrl}/`).toString(); } function isCdpTabInfo(value) {   return isRecord$7(value) && typeof value.id === \"string\" && typeof value.type === \"string\" && typeof value.url === \"string\" && (value.webSocketDebuggerUrl === vo"
+  },
+  {
+    "kw": "redeem",
+    "offset": 1044025,
+    "func": "?",
+    "snippet": "chema: IPC_SCHEMAS[IPC_CHANNELS.desktopLicenseRedeem].input,     outputSchema: IPC_SCHEMAS[IPC_CHANNELS.desktopLicenseRedeem].output,     handler: (input) => desktopLicenseService.redeem(input)   }); } const BEARER_TOKEN_PATTERN = /(\\bBearer\\s+)[A-Za-z0-9._~+\\/-]+=*/giu; function sanitizeWechatErrorMessage(value, fallback) {   const message = typeof value === \"string\" && value.trim() ? value : fal"
+  },
+  {
+    "kw": "baseUrl",
+    "offset": 1044466,
+    "func": "ASSET_UPLOAD_TIMEOUT_MS",
+    "snippet": "ge.replace(BEARER_TOKEN_PATTERN, \"$1<redacted>\")).slice(0, 500); } const DEFAULT_TIMEOUT_MS$1 = 3e4; const ASSET_UPLOAD_TIMEOUT_MS = 6e4; class AiWorkstationClient {   constructor(baseUrl) {     this.baseUrl = baseUrl;   }   baseUrl;   async startDeviceSession(input) {     const body = await this.requestJson(\"/api/desktop/device-sessions/start\", {       body: input,       method: \"POST\",       tok"
+  },
+  {
+    "kw": "baseUrl",
+    "offset": 1044486,
+    "func": "ASSET_UPLOAD_TIMEOUT_MS",
+    "snippet": "KEN_PATTERN, \"$1<redacted>\")).slice(0, 500); } const DEFAULT_TIMEOUT_MS$1 = 3e4; const ASSET_UPLOAD_TIMEOUT_MS = 6e4; class AiWorkstationClient {   constructor(baseUrl) {     this.baseUrl = baseUrl;   }   baseUrl;   async startDeviceSession(input) {     const body = await this.requestJson(\"/api/desktop/device-sessions/start\", {       body: input,       method: \"POST\",       token: null     });    "
+  },
+  {
+    "kw": "baseUrl",
+    "offset": 1044496,
+    "func": "ASSET_UPLOAD_TIMEOUT_MS",
+    "snippet": "N, \"$1<redacted>\")).slice(0, 500); } const DEFAULT_TIMEOUT_MS$1 = 3e4; const ASSET_UPLOAD_TIMEOUT_MS = 6e4; class AiWorkstationClient {   constructor(baseUrl) {     this.baseUrl = baseUrl;   }   baseUrl;   async startDeviceSession(input) {     const body = await this.requestJson(\"/api/desktop/device-sessions/start\", {       body: input,       method: \"POST\",       token: null     });     if (!body"
+  },
+  {
+    "kw": "baseUrl",
+    "offset": 1044511,
+    "func": "ASSET_UPLOAD_TIMEOUT_MS",
+    "snippet": ">\")).slice(0, 500); } const DEFAULT_TIMEOUT_MS$1 = 3e4; const ASSET_UPLOAD_TIMEOUT_MS = 6e4; class AiWorkstationClient {   constructor(baseUrl) {     this.baseUrl = baseUrl;   }   baseUrl;   async startDeviceSession(input) {     const body = await this.requestJson(\"/api/desktop/device-sessions/start\", {       body: input,       method: \"POST\",       token: null     });     if (!body.deviceCode || "
+  },
+  {
+    "kw": "baseUrl",
+    "offset": 1048822,
+    "func": "response",
+    "snippet": "ntroller();     const timeout = setTimeout(() => controller.abort(), options.timeoutMs ?? DEFAULT_TIMEOUT_MS$1);     try {       const response = await fetch(new URL(path, `${this.baseUrl}/`).toString(), {         body: options.body instanceof FormData ? options.body : options.body === void 0 ? void 0 : JSON.stringify(options.body),         headers: buildHeaders(options),         method: options.m"
+  },
+  {
+    "kw": "baseUrl",
+    "offset": 1059120,
+    "func": "effectiveStatus",
+    "snippet": "okenState.configured && tokenState.storage !== \"unavailable\" ? \"bound\" : tokenState.configured && tokenState.storage === \"unavailable\" ? \"invalid\" : \"unbound\");     return {       baseUrl: settings.aiWorkstationBaseUrl,       baseUrlSource: settings.aiWorkstationBaseUrlSource,       desktopDeviceName: settings.desktopDeviceName,       lastCheckedAt: tokenState.lastCheckedAt,       linkedAt: tokenS"
+  },
+  {
+    "kw": "baseUrl",
+    "offset": 1059166,
+    "func": "effectiveStatus",
+    "snippet": " \"unavailable\" ? \"bound\" : tokenState.configured && tokenState.storage === \"unavailable\" ? \"invalid\" : \"unbound\");     return {       baseUrl: settings.aiWorkstationBaseUrl,       baseUrlSource: settings.aiWorkstationBaseUrlSource,       desktopDeviceName: settings.desktopDeviceName,       lastCheckedAt: tokenState.lastCheckedAt,       linkedAt: tokenState.linkedAt,       linkedUserDisplayName: to"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 1071042,
+    "func": "serverInfo",
+    "snippet": "ilities(),     instructions: AI_MCP_SERVER_INSTRUCTIONS,     serverInfo,     _meta: {       \"io.modelcontextprotocol/serverInfo\": serverInfo,       \"liuliangfeng/aiMcp\": {         endpointUrl: input.settings.endpointUrl,         permissionMode: AI_MCP_PERMISSION_MODE,         primaryProtocolVersion: AI_MCP_PRIMARY_PROTOCOL_VERSION,         supportedProtocolVersions: [...AI_MCP_SUPPORTED_PROTOCOL_V"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 1071070,
+    "func": "serverInfo",
+    "snippet": " AI_MCP_SERVER_INSTRUCTIONS,     serverInfo,     _meta: {       \"io.modelcontextprotocol/serverInfo\": serverInfo,       \"liuliangfeng/aiMcp\": {         endpointUrl: input.settings.endpointUrl,         permissionMode: AI_MCP_PERMISSION_MODE,         primaryProtocolVersion: AI_MCP_PRIMARY_PROTOCOL_VERSION,         supportedProtocolVersions: [...AI_MCP_SUPPORTED_PROTOCOL_VERSIONS],         serverStat"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 1072027,
+    "func": "protocolVersion",
+    "snippet": "ilities(),     serverInfo,     instructions: AI_MCP_SERVER_INSTRUCTIONS,     _meta: {       \"io.modelcontextprotocol/serverInfo\": serverInfo,       \"liuliangfeng/aiMcp\": {         endpointUrl: input.settings.endpointUrl,         permissionMode: AI_MCP_PERMISSION_MODE,         primaryProtocolVersion: AI_MCP_PRIMARY_PROTOCOL_VERSION,         supportedProtocolVersions: [...AI_MCP_SUPPORTED_PROTOCOL_V"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 1072055,
+    "func": "protocolVersion",
+    "snippet": "   instructions: AI_MCP_SERVER_INSTRUCTIONS,     _meta: {       \"io.modelcontextprotocol/serverInfo\": serverInfo,       \"liuliangfeng/aiMcp\": {         endpointUrl: input.settings.endpointUrl,         permissionMode: AI_MCP_PERMISSION_MODE,         primaryProtocolVersion: AI_MCP_PRIMARY_PROTOCOL_VERSION,         supportedProtocolVersions: [...AI_MCP_SUPPORTED_PROTOCOL_VERSIONS],         requestedP"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 1074188,
+    "func": "settings",
+    "snippet": "_MCP_SERVER_NAME,         displayName: AI_MCP_SERVER_DISPLAY_NAME,         version: this.options.serverVersion       },       transport: {         type: \"streamable_http\",         endpointUrl: settings.endpointUrl,         protocolVersion: settings.protocolVersion       },       auth: {         type: \"bearer\",         keyConfigured: settings.keyConfigured,         keyFingerprint: settings.keyFinge"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 1074210,
+    "func": "settings",
+    "snippet": "    displayName: AI_MCP_SERVER_DISPLAY_NAME,         version: this.options.serverVersion       },       transport: {         type: \"streamable_http\",         endpointUrl: settings.endpointUrl,         protocolVersion: settings.protocolVersion       },       auth: {         type: \"bearer\",         keyConfigured: settings.keyConfigured,         keyFingerprint: settings.keyFingerprint       },       "
+  },
+  {
+    "kw": "endpoint",
+    "offset": 1252908,
+    "func": "SERVER_START_GRACE_MS",
+    "snippet": "  publishWatchBus: options.runtime.aiPublishWatchBus,       getScheduleDispatcher: options.getScheduleDispatcher     });   }   options;   httpServer = null;   mcpHandler = null;   endpointKey = null;   status = \"disabled\";   serverError = null;   startedAt = null;   syncPromise = null;   mutationCache = new InMemoryAiControlMutationCache();   publishSupervisor;   async syncWithSettings() {     if "
+  },
+  {
+    "kw": "endpoint",
+    "offset": 1254079,
+    "func": "handler",
+    "snippet": " }   async stop(nextStatus = \"stopped\") {     const server = this.httpServer;     const handler = this.mcpHandler;     this.httpServer = null;     this.mcpHandler = null;     this.endpointKey = null;     this.startedAt = null;     this.serverError = null;     if (handler) {       await handler.close();     }     if (server) {       await closeHttpServer(server);     }     this.options.runtime.aiBr"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 1255218,
+    "func": "?",
+    "snippet": "? \"port_in_use\" : \"error\");       this.serverError = getServerErrorMessage(error);       logError(         \"ai_mcp_server_start_failed\",         {           actor: \"AI\",           endpointUrl: settings.endpointUrl,           status: this.status,           error         },         { origin: \"ai\" }       );       return this.decorateSettings(this.options.runtime.aiMcpAuthService.getSettings());     "
+  },
+  {
+    "kw": "endpoint",
+    "offset": 1255240,
+    "func": "?",
+    "snippet": "or\");       this.serverError = getServerErrorMessage(error);       logError(         \"ai_mcp_server_start_failed\",         {           actor: \"AI\",           endpointUrl: settings.endpointUrl,           status: this.status,           error         },         { origin: \"ai\" }       );       return this.decorateSettings(this.options.runtime.aiMcpAuthService.getSettings());     }   }   async start(se"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 1255698,
+    "func": "mcpHandler",
+    "snippet": "is.createMcpServer(), {       legacy: \"stateless\",       onerror: (error) => {         logError(           \"ai_mcp_handler_error\",           {             actor: \"AI\",             endpointUrl: settings.endpointUrl,             error           },           { origin: \"ai\" }         );       }     });     const app2 = createMcpHonoApp({ host: settings.host });     app2.all(settings.endpointPath, asyn"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 1255720,
+    "func": "mcpHandler",
+    "snippet": "{       legacy: \"stateless\",       onerror: (error) => {         logError(           \"ai_mcp_handler_error\",           {             actor: \"AI\",             endpointUrl: settings.endpointUrl,             error           },           { origin: \"ai\" }         );       }     });     const app2 = createMcpHonoApp({ host: settings.host });     app2.all(settings.endpointPath, async (context) => {      "
+  },
+  {
+    "kw": "endpoint",
+    "offset": 1255900,
+    "func": "app2",
+    "snippet": "endpointUrl,             error           },           { origin: \"ai\" }         );       }     });     const app2 = createMcpHonoApp({ host: settings.host });     app2.all(settings.endpointPath, async (context) => {       const auth = this.authorize(context.req.raw);       if (auth instanceof Response) {         return auth;       }       const parsedBody = getHonoParsedBody(context);       const n"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 1256603,
+    "func": "nakedResponse",
+    "snippet": "ound(       (context) => context.json(         {           jsonrpc: \"2.0\",           id: null,           error: {             code: NOT_FOUND_ERROR_CODE,             message: \"MCP endpoint not found.\"           }         },         404       )     );     const httpServer = createAdaptorServer({       fetch: app2.fetch,       hostname: settings.host     });     this.httpServer = httpServer;     thi"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 1256929,
+    "func": "httpServer",
+    "snippet": " hostname: settings.host     });     this.httpServer = httpServer;     this.mcpHandler = mcpHandler;     await listenHttpServer(httpServer, settings.port, settings.host);     this.endpointKey = createEndpointKey(settings);     this.status = \"running\";     this.serverError = null;     this.startedAt = (/* @__PURE__ */ new Date()).toISOString();     logInfo(       \"ai_mcp_server_started\",       {   "
+  },
+  {
+    "kw": "endpoint",
+    "offset": 1257176,
+    "func": "httpServer",
+    "snippet": "ng\";     this.serverError = null;     this.startedAt = (/* @__PURE__ */ new Date()).toISOString();     logInfo(       \"ai_mcp_server_started\",       {         actor: \"AI\",         endpointUrl: settings.endpointUrl,         protocolVersion: settings.protocolVersion       },       { origin: \"ai\" }     );   }   createMcpServer() {     const server = new McpServer(       {         name: AI_MCP_SERVER_"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 1257198,
+    "func": "httpServer",
+    "snippet": "ror = null;     this.startedAt = (/* @__PURE__ */ new Date()).toISOString();     logInfo(       \"ai_mcp_server_started\",       {         actor: \"AI\",         endpointUrl: settings.endpointUrl,         protocolVersion: settings.protocolVersion       },       { origin: \"ai\" }     );   }   createMcpServer() {     const server = new McpServer(       {         name: AI_MCP_SERVER_NAME,         version:"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 1260241,
+    "func": "?",
+    "snippet": "or: \"AI\",         keyFingerprint: verification.keyFingerprint       }     };   }   isRunningFor(settings) {     return Boolean(this.httpServer && this.status === \"running\" && this.endpointKey === createEndpointKey(settings));   } } function createEndpointKey(settings) {   return `${settings.host}:${settings.port}${settings.endpointPath}`; } function getHonoParsedBody(context) {   return context.ge"
+  },
+  {
+    "kw": "endpoint",
+    "offset": 1260386,
+    "func": "createEndpointKey",
+    "snippet": " this.status === \"running\" && this.endpointKey === createEndpointKey(settings));   } } function createEndpointKey(settings) {   return `${settings.host}:${settings.port}${settings.endpointPath}`; } function getHonoParsedBody(context) {   return context.get(\"parsedBody\"); } function listenHttpServer(server, port, host) {   return new Promise((resolve2, reject) => {     const timeout = setTimeout(()"
+  },
+  {
+    "kw": "workstation",
+    "offset": 1516594,
+    "func": "steps",
+    "snippet": "lIntervalMs ?? DEFAULT_POLL_INTERVAL_MS;   }   dependencies;   maxPolls;   pollIntervalMs;   async run(target, attempt, _settings) {     const steps = [\"prechecking\", \"checking_ai_workstation_connection\"];     const { aiWorkstationService, publishRepository } = this.dependencies;     const isStopping = () => Boolean(publishRepository.getTargetOrThrow(target.id).progress?.cancelRequestedAt);     co"
+  },
+  {
+    "kw": "workstation",
+    "offset": 1517059,
+    "func": "assertNotStopping",
+    "snippet": " Error(\"公众号任务已收到停止请求。\");     };     try {       publishRepository.updateTargetState({         targetId: target.id,         status: \"prechecking\",         currentStep: \"checking_ai_workstation_connection\",         statusDetail: null,         lastErrorCode: null,         lastErrorMessage: null,         manualReservationId: null       });       publishRepository.updateAttemptSteps(attempt.id, steps);"
+  },
+  {
+    "kw": "workstation",
+    "offset": 1549352,
+    "func": "attempt",
+    "snippet": "teTargetState({         targetId: target.id,         status: \"prechecking\",         currentStep: target.platform === \"wechat\" && target.executionMode === \"platform\" ? \"checking_ai_workstation_connection\" : target.platform === \"wechat\" ? \"wechat_fixture_stub\" : \"no_profile_fixture_stub\",         statusDetail: null,         lastErrorCode: null,         lastErrorMessage: null,         manualReservati"
+  },
+  {
+    "kw": "key.liuliangfeng.com",
+    "offset": 1729090,
+    "func": "KEY_LICENSE_DEFAULT_BASE_URL",
+    "snippet": "age\" in electronModule)) {       return null;     }     return electronModule.safeStorage ?? null;   } catch {     return null;   } } const KEY_LICENSE_DEFAULT_BASE_URL = \"https://key.liuliangfeng.com\"; const DESKTOP_LICENSE_APP_ID = \"liuliangfeng_publisher_desktop\"; const DEFAULT_TIMEOUT_MS = 15e3; class KeyLicenseClient {   constructor(baseUrl = KEY_LICENSE_DEFAULT_BASE_URL, options = {}) {     "
+  },
+  {
+    "kw": "baseUrl",
+    "offset": 1729250,
+    "func": "DEFAULT_TIMEOUT_MS",
+    "snippet": "BASE_URL = \"https://key.liuliangfeng.com\"; const DESKTOP_LICENSE_APP_ID = \"liuliangfeng_publisher_desktop\"; const DEFAULT_TIMEOUT_MS = 15e3; class KeyLicenseClient {   constructor(baseUrl = KEY_LICENSE_DEFAULT_BASE_URL, options = {}) {     this.baseUrl = baseUrl;     this.timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;   }   baseUrl;   timeoutMs;   async verify(input) {     return this.reques"
+  },
+  {
+    "kw": "baseUrl",
+    "offset": 1729315,
+    "func": "DEFAULT_TIMEOUT_MS",
+    "snippet": "APP_ID = \"liuliangfeng_publisher_desktop\"; const DEFAULT_TIMEOUT_MS = 15e3; class KeyLicenseClient {   constructor(baseUrl = KEY_LICENSE_DEFAULT_BASE_URL, options = {}) {     this.baseUrl = baseUrl;     this.timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;   }   baseUrl;   timeoutMs;   async verify(input) {     return this.requestJson(\"/api/verify\", {       app_id: input.appId,       app_versi"
+  },
+  {
+    "kw": "baseUrl",
+    "offset": 1729325,
+    "func": "DEFAULT_TIMEOUT_MS",
+    "snippet": "liuliangfeng_publisher_desktop\"; const DEFAULT_TIMEOUT_MS = 15e3; class KeyLicenseClient {   constructor(baseUrl = KEY_LICENSE_DEFAULT_BASE_URL, options = {}) {     this.baseUrl = baseUrl;     this.timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;   }   baseUrl;   timeoutMs;   async verify(input) {     return this.requestJson(\"/api/verify\", {       app_id: input.appId,       app_version: input."
+  },
+  {
+    "kw": "baseUrl",
+    "offset": 1729402,
+    "func": "DEFAULT_TIMEOUT_MS",
+    "snippet": "censeClient {   constructor(baseUrl = KEY_LICENSE_DEFAULT_BASE_URL, options = {}) {     this.baseUrl = baseUrl;     this.timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;   }   baseUrl;   timeoutMs;   async verify(input) {     return this.requestJson(\"/api/verify\", {       app_id: input.appId,       app_version: input.appVersion,       device_id: input.deviceId,       key: input.key     });   }"
+  },
+  {
+    "kw": "baseUrl",
+    "offset": 1730125,
+    "func": "response",
+    "snippet": "st controller = new AbortController();     const timeout = setTimeout(() => controller.abort(), this.timeoutMs);     try {       const response = await fetch(new URL(path, `${this.baseUrl}/`).toString(), {         body: JSON.stringify(body),         headers: {           \"content-type\": \"application/json\"         },         method: \"POST\",         signal: controller.signal       });       const pay"
+  },
+  {
+    "kw": "redeem",
+    "offset": 1734547,
+    "func": "response",
+    "snippet": "fy\"       });     } catch (error) {       if (isNetworkUnavailable(error)) {         return this.createOfflineFallbackState(keyState);       }       throw error;     }   }   async redeem(input) {     const activationCode = input.activationCode.trim();     const now = this.now();     const response = await this.keyLicenseClient.activate({       ...this.createBaseRequest(activationCode),       wecha"
+  },
+  {
+    "kw": "license",
+    "offset": 1735193,
+    "func": "state",
+    "snippet": "),       now,       requestKind: \"activate\"     });     if (!response.success || !state.canUseProtectedFeatures) {       throw createLicenseResponseError(response, state, \"desktop_license.redeem\");     }     this.keyStore.saveKey(activationCode, now.toISOString());     this.saveState(state);     return state;   }   async assertCanUseProtectedFeature(featureName = \"protected_feature\") {     const k"
+  },
+  {
+    "kw": "redeem",
+    "offset": 1735201,
+    "func": "state",
+    "snippet": " now,       requestKind: \"activate\"     });     if (!response.success || !state.canUseProtectedFeatures) {       throw createLicenseResponseError(response, state, \"desktop_license.redeem\");     }     this.keyStore.saveKey(activationCode, now.toISOString());     this.saveState(state);     return state;   }   async assertCanUseProtectedFeature(featureName = \"protected_feature\") {     const keyState "
+  },
+  {
+    "kw": "license",
+    "offset": 1737394,
+    "func": "emptyState",
+    "snippet": "te) {     const emptyState = createEmptyLicenseState(this.now());     if (keyState.configured) {       return {         ...emptyState,         codeId: keyState.keyPreview,         licenseStatus: \"unknown\",         message: \"已保存授权密钥，但当前系统无法读取，请重新输入授权密钥完成校验。\"       };     }     return emptyState;   }   createOfflineFallbackState(keyState) {     if (!keyState.key) {       return this.createMissingKey"
+  },
+  {
+    "kw": "license",
+    "offset": 1737817,
+    "func": "cachedState",
+    "snippet": "    const cachedState = this.readCachedState();     if (!cachedState) {       return {         ...createEmptyLicenseState(this.now()),         codeId: keyState.keyPreview,         licenseStatus: \"unknown\",         message: \"无法连接授权服务器，请联网后再校验软件授权。\"       };     }     const normalized = this.normalizeCachedState(cachedState);     if (this.canUseOfflineGrace(normalized)) {       return {         ...n"
+  },
+  {
+    "kw": "license",
+    "offset": 1738056,
+    "func": "normalized",
+    "snippet": "校验软件授权。\"       };     }     const normalized = this.normalizeCachedState(cachedState);     if (this.canUseOfflineGrace(normalized)) {       return {         ...normalized,         licenseStatus: \"offline_grace\",         source: \"offline_grace\",         canUseProtectedFeatures: true,         message: \"当前无法连接授权服务器，软件处于离线宽限中，请尽快联网完成授权校验。\"       };     }     return {       ...normalized,       canUseP"
+  },
+  {
+    "kw": "license",
+    "offset": 1738502,
+    "func": "checkedAt",
+    "snippet": "ized.message ?? \"无法连接授权服务器，请联网后再校验软件授权。\"     };   }   canUseOfflineGrace(state) {     const checkedAt = parseDate(state.checkedAt);     if (!checkedAt || !canUseServerStatus(state.licenseStatus)) {       return false;     }     const now = this.now();     const graceMs = state.offlineGraceSeconds * 1e3;     const expiresAt = parseDate(state.expiresAt);     if (expiresAt && now.getTime() >= expires"
+  },
+  {
+    "kw": "license",
+    "offset": 1739616,
+    "func": "baseState",
+    "snippet": "es: false,     checkedAt: nowIso,     codeId: context.keyPreview,     daysRemaining: calculateDaysRemaining(expiresAt, context.now),     deviceStatus: \"active\",     expiresAt,     licenseStatus: response.success ? \"active\" : mapFailedKeyStatus(code),     message: response.message || null,     offlineGraceSeconds: DEFAULT_OFFLINE_GRACE_SECONDS,     redeemedAt: context.existingState?.redeemedAt ?? ("
+  },
+  {
+    "kw": "redeem",
+    "offset": 1739786,
+    "func": "baseState",
+    "snippet": "esAt,     licenseStatus: response.success ? \"active\" : mapFailedKeyStatus(code),     message: response.message || null,     offlineGraceSeconds: DEFAULT_OFFLINE_GRACE_SECONDS,     redeemedAt: context.existingState?.redeemedAt ?? (context.requestKind === \"activate\" ? nowIso : null),     serverNow,     source: \"server\",     startsAt: context.existingState?.startsAt ?? null   };   if (code === \"devic"
+  },
+  {
+    "kw": "redeem",
+    "offset": 1739821,
+    "func": "baseState",
+    "snippet": "uccess ? \"active\" : mapFailedKeyStatus(code),     message: response.message || null,     offlineGraceSeconds: DEFAULT_OFFLINE_GRACE_SECONDS,     redeemedAt: context.existingState?.redeemedAt ?? (context.requestKind === \"activate\" ? nowIso : null),     serverNow,     source: \"server\",     startsAt: context.existingState?.startsAt ?? null   };   if (code === \"device_disabled\") {     baseState.device"
+  },
+  {
+    "kw": "license",
+    "offset": 1740355,
+    "func": "expiresAt",
+    "snippet": "eturn normalizeLicenseStateForLocalClock(baseState, context.now); } function normalizeLicenseStateForLocalClock(state, now) {   const expiresAt = parseDate(state.expiresAt);   let licenseStatus = state.licenseStatus;   let daysRemaining = state.daysRemaining;   let message = state.message;   if (expiresAt) {     const remainingMs = expiresAt.getTime() - now.getTime();     daysRemaining = Math.max("
+  },
+  {
+    "kw": "license",
+    "offset": 1740377,
+    "func": "licenseStatus",
+    "snippet": "StateForLocalClock(baseState, context.now); } function normalizeLicenseStateForLocalClock(state, now) {   const expiresAt = parseDate(state.expiresAt);   let licenseStatus = state.licenseStatus;   let daysRemaining = state.daysRemaining;   let message = state.message;   if (expiresAt) {     const remainingMs = expiresAt.getTime() - now.getTime();     daysRemaining = Math.max(0, Math.ceil(remaining"
+  },
+  {
+    "kw": "license",
+    "offset": 1740673,
+    "func": "remainingMs",
+    "snippet": "t remainingMs = expiresAt.getTime() - now.getTime();     daysRemaining = Math.max(0, Math.ceil(remainingMs / (24 * 60 * 60 * 1e3)));     if (remainingMs <= 0 && canUseServerStatus(licenseStatus)) {       licenseStatus = \"expired\";       message = \"软件授权已过期，请联系管理员续费。\";     } else if (remainingMs > 0 && remainingMs <= EXPIRING_SOON_MS && licenseStatus === \"active\") {       licenseStatus = \"expiring_s"
+  },
+  {
+    "kw": "license",
+    "offset": 1740697,
+    "func": "remainingMs",
+    "snippet": "t.getTime() - now.getTime();     daysRemaining = Math.max(0, Math.ceil(remainingMs / (24 * 60 * 60 * 1e3)));     if (remainingMs <= 0 && canUseServerStatus(licenseStatus)) {       licenseStatus = \"expired\";       message = \"软件授权已过期，请联系管理员续费。\";     } else if (remainingMs > 0 && remainingMs <= EXPIRING_SOON_MS && licenseStatus === \"active\") {       licenseStatus = \"expiring_soon\";       message = me"
+  },
+  {
+    "kw": "license",
+    "offset": 1740830,
+    "func": "remainingMs",
+    "snippet": " && canUseServerStatus(licenseStatus)) {       licenseStatus = \"expired\";       message = \"软件授权已过期，请联系管理员续费。\";     } else if (remainingMs > 0 && remainingMs <= EXPIRING_SOON_MS && licenseStatus === \"active\") {       licenseStatus = \"expiring_soon\";       message = message ?? \"软件授权快到期了，请及时续费。\";     }   }   const canUseProtectedFeatures = state.accountStatus === \"active\" && state.deviceStatus === \"a"
+  },
+  {
+    "kw": "license",
+    "offset": 1740866,
+    "func": "remainingMs",
+    "snippet": ")) {       licenseStatus = \"expired\";       message = \"软件授权已过期，请联系管理员续费。\";     } else if (remainingMs > 0 && remainingMs <= EXPIRING_SOON_MS && licenseStatus === \"active\") {       licenseStatus = \"expiring_soon\";       message = message ?? \"软件授权快到期了，请及时续费。\";     }   }   const canUseProtectedFeatures = state.accountStatus === \"active\" && state.deviceStatus === \"active\" && (licenseStatus === \"active"
+  },
+  {
+    "kw": "license",
+    "offset": 1741061,
+    "func": "canUseProtectedFeatures",
+    "snippet": " \"expiring_soon\";       message = message ?? \"软件授权快到期了，请及时续费。\";     }   }   const canUseProtectedFeatures = state.accountStatus === \"active\" && state.deviceStatus === \"active\" && (licenseStatus === \"active\" || licenseStatus === \"expiring_soon\" || licenseStatus === \"offline_grace\");   return {     ...state,     canUseProtectedFeatures,     daysRemaining,     licenseStatus,     message   }; } functi"
+  },
+  {
+    "kw": "license",
+    "offset": 1741091,
+    "func": "canUseProtectedFeatures",
+    "snippet": "e = message ?? \"软件授权快到期了，请及时续费。\";     }   }   const canUseProtectedFeatures = state.accountStatus === \"active\" && state.deviceStatus === \"active\" && (licenseStatus === \"active\" || licenseStatus === \"expiring_soon\" || licenseStatus === \"offline_grace\");   return {     ...state,     canUseProtectedFeatures,     daysRemaining,     licenseStatus,     message   }; } function createEmptyLicenseState(now"
+  },
+  {
+    "kw": "license",
+    "offset": 1741128,
+    "func": "canUseProtectedFeatures",
+    "snippet": " }   }   const canUseProtectedFeatures = state.accountStatus === \"active\" && state.deviceStatus === \"active\" && (licenseStatus === \"active\" || licenseStatus === \"expiring_soon\" || licenseStatus === \"offline_grace\");   return {     ...state,     canUseProtectedFeatures,     daysRemaining,     licenseStatus,     message   }; } function createEmptyLicenseState(now) {   return {     accountStatus: \"un"
+  },
+  {
+    "kw": "license",
+    "offset": 1741241,
+    "func": "canUseProtectedFeatures",
+    "snippet": "licenseStatus === \"active\" || licenseStatus === \"expiring_soon\" || licenseStatus === \"offline_grace\");   return {     ...state,     canUseProtectedFeatures,     daysRemaining,     licenseStatus,     message   }; } function createEmptyLicenseState(now) {   return {     accountStatus: \"unknown\",     activatedAt: null,     canUseProtectedFeatures: false,     checkedAt: null,     codeId: null,     day"
+  },
+  {
+    "kw": "license",
+    "offset": 1741533,
+    "func": "createEmptyLicenseState",
+    "snippet": "\",     activatedAt: null,     canUseProtectedFeatures: false,     checkedAt: null,     codeId: null,     daysRemaining: null,     deviceStatus: \"unknown\",     expiresAt: null,     licenseStatus: \"inactive\",     message: \"软件还未激活，请输入授权密钥。\",     offlineGraceSeconds: DEFAULT_OFFLINE_GRACE_SECONDS,     redeemedAt: null,     serverNow: null,     source: \"none\",     startsAt: null   }; } function createL"
+  },
+  {
+    "kw": "redeem",
+    "offset": 1741652,
+    "func": "createEmptyLicenseState",
+    "snippet": " null,     deviceStatus: \"unknown\",     expiresAt: null,     licenseStatus: \"inactive\",     message: \"软件还未激活，请输入授权密钥。\",     offlineGraceSeconds: DEFAULT_OFFLINE_GRACE_SECONDS,     redeemedAt: null,     serverNow: null,     source: \"none\",     startsAt: null   }; } function createLicenseResponseError(response, state, featureName) {   return new IpcDomainError(     mapKeyLicenseBusinessCode(inferKey"
+  },
+  {
+    "kw": "license",
+    "offset": 1742015,
+    "func": "createLicenseResponseError",
+    "snippet": "   mapKeyLicenseBusinessCode(inferKeyLicenseCode(response)),     state.message ?? \"授权密钥或激活信息不可用，请检查后重试。\",     {       code: inferKeyLicenseCode(response),       featureName,       licenseStatus: state.licenseStatus,       source: state.source     }   ); } function createLicenseGateError(state, featureName) {   const detail = {     featureName,     licenseStatus: state.licenseStatus,     source: st"
+  },
+  {
+    "kw": "license",
+    "offset": 1742036,
+    "func": "createLicenseResponseError",
+    "snippet": "essCode(inferKeyLicenseCode(response)),     state.message ?? \"授权密钥或激活信息不可用，请检查后重试。\",     {       code: inferKeyLicenseCode(response),       featureName,       licenseStatus: state.licenseStatus,       source: state.source     }   ); } function createLicenseGateError(state, featureName) {   const detail = {     featureName,     licenseStatus: state.licenseStatus,     source: state.source   };   if "
+  },
+  {
+    "kw": "license",
+    "offset": 1742185,
+    "func": "detail",
+    "snippet": "me,       licenseStatus: state.licenseStatus,       source: state.source     }   ); } function createLicenseGateError(state, featureName) {   const detail = {     featureName,     licenseStatus: state.licenseStatus,     source: state.source   };   if (state.licenseStatus === \"device_disabled\" || state.licenseStatus === \"account_disabled\" || state.accountStatus === \"disabled\" || state.deviceStatus "
+  },
+  {
+    "kw": "license",
+    "offset": 1742206,
+    "func": "detail",
+    "snippet": "us: state.licenseStatus,       source: state.source     }   ); } function createLicenseGateError(state, featureName) {   const detail = {     featureName,     licenseStatus: state.licenseStatus,     source: state.source   };   if (state.licenseStatus === \"device_disabled\" || state.licenseStatus === \"account_disabled\" || state.accountStatus === \"disabled\" || state.deviceStatus === \"disabled\") {    "
+  },
+  {
+    "kw": "license",
+    "offset": 1742263,
+    "func": "detail",
+    "snippet": "   ); } function createLicenseGateError(state, featureName) {   const detail = {     featureName,     licenseStatus: state.licenseStatus,     source: state.source   };   if (state.licenseStatus === \"device_disabled\" || state.licenseStatus === \"account_disabled\" || state.accountStatus === \"disabled\" || state.deviceStatus === \"disabled\") {     return new IpcDomainError(ERROR_CODES.DESKTOP_LICENSE_DI"
+  },
+  {
+    "kw": "license",
+    "offset": 1742308,
+    "func": "detail",
+    "snippet": ", featureName) {   const detail = {     featureName,     licenseStatus: state.licenseStatus,     source: state.source   };   if (state.licenseStatus === \"device_disabled\" || state.licenseStatus === \"account_disabled\" || state.accountStatus === \"disabled\" || state.deviceStatus === \"disabled\") {     return new IpcDomainError(ERROR_CODES.DESKTOP_LICENSE_DISABLED, state.message ?? \"当前授权不可用，请联系管理员。\", d"
+  },
+  {
+    "kw": "license",
+    "offset": 1742552,
+    "func": "detail",
+    "snippet": "\"disabled\" || state.deviceStatus === \"disabled\") {     return new IpcDomainError(ERROR_CODES.DESKTOP_LICENSE_DISABLED, state.message ?? \"当前授权不可用，请联系管理员。\", detail);   }   if (state.licenseStatus === \"expired\") {     return new IpcDomainError(ERROR_CODES.DESKTOP_LICENSE_EXPIRED, state.message ?? \"软件授权已过期，请联系管理员续费。\", detail);   }   return new IpcDomainError(     ERROR_CODES.DESKTOP_LICENSE_REQUIRED, "
+  }
+]

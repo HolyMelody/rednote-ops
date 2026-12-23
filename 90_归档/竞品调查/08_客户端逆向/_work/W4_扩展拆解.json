@@ -1,0 +1,214 @@
+{
+  "partition": "W4",
+  "package": {
+    "path": "D:\\RedNoteOps\\30_数据\\竞品仓库镜像\\liuliangfeng-app-releases\\_dl\\ext\\desktop_v2.6.1.zip",
+    "sha256": "bdd94c40242bde46765ac2dccf9369a966167570f76a43ba7aa2112c7aef0983",
+    "size": 405296,
+    "version": "2.6.1 (桌面分发包；商店本体 CRX v2.1.0 未取得，代码结论以同家族 v2.6.1 包为准)",
+    "manifest_version": 3,
+    "note": "商店 crxId anglfaefjceecjicpddeidjdfdmpgeac，名称「流量蜂小红书采集助手」，商店版本 2.1.0；本地解包包为桌面分发的扩展结构 v2.6.1，文件名与商店 manifest 声明一致。"
+  },
+  "facts": [
+    {
+      "key": "商店元信息",
+      "value": "名称「流量蜂小红书采集助手」；商店版本 2.1.0；Manifest V3；标注 790KiB、222 位用户；开发者 yinsheng508 <yinsheng508@gmail.com>；更新时间戳 1771120173；update_url 为 clients2.google.com/service/update2/crx。",
+      "evidence_file": "crxsoso_detail.html (__NUXT__.detail)",
+      "evidence_snippet": "crxId:\"anglfaefjceecjicpddeidjdfdmpgeac\",version:\"2.1.0\",manifestVersion:3,size:\"790KiB\",activeInstallCount:222",
+      "confidence": "confirmed"
+    },
+    {
+      "key": "v2.1.0 扩展权限",
+      "value": "permissions: downloads, storage, sidePanel, cookies, clipboardWrite, tabs, alarms；host_permissions: *.xiaohongshu.com、*.xhscdn.com、*.xhscdn.net、base-api.feishu.cn、base-api.larksuite.com、key.liuliangfeng.com、prenote.limyai.com。",
+      "evidence_file": "crxsoso_detail.html (__NUXT__.manifest)",
+      "evidence_snippet": "\"permissions\":[\"downloads\",\"storage\",\"sidePanel\",\"cookies\",\"clipboardWrite\",\"tabs\",\"alarms\"]; \"host_permissions\":[...,\"*://key.liuliangfeng.com/*\",\"https://prenote.limyai.com/*\"]",
+      "confidence": "confirmed"
+    },
+    {
+      "key": "v2.1.0 内容脚本与后台",
+      "value": "document_start 注入 inject-observer-hijack.js；随后注入 content.js、content-quick-actions-v2.js，匹配 www.xiaohongshu.com；background service_worker=background.js；side_panel=sidebar.html。",
+      "evidence_file": "crxsoso_detail.html (__NUXT__.manifest)",
+      "evidence_snippet": "content_scripts:[{matches:[\"*://www.xiaohongshu.com/*\"],js:[\"inject-observer-hijack.js\"],run_at:\"document_start\"},{js:[\"content.js\",\"content-quick-actions-v2.js\"]}]; background:{\"service_worker\":\"background.js\"}",
+      "confidence": "confirmed"
+    },
+    {
+      "key": "v2.6.1 包结构",
+      "value": "34 条目，明文可读 JS（无二次 webpack/vite 打包）；含 background.js、content.js、content-quick-actions-v2.js、sidebar.js/sidebar.html、xhs-message-contract.js、xhs-detail-service.js、utils/api-client.js、utils/auth-manager.js 等；内置 jszip.min.js。",
+      "evidence_file": "desktop_v2.6.1/manifest.json",
+      "evidence_snippet": "\"manifest_version\":3,\"version\":\"2.6.1\",\"background\":{\"service_worker\":\"background.js\"},\"side_panel\":{\"default_path\":\"sidebar.html\"}",
+      "confidence": "confirmed"
+    },
+    {
+      "key": "v2.6.1 新增后端域",
+      "value": "host_permissions 新增 ai.liuliangfeng.com、publish.liuliangfeng.com、cdn.liuliangfeng.com、*.myqcloud.com、api.vectorengine.ai、www.dmxapi.cn；并注入 ai/staging-ai/publish.liuliangfeng.com 页面。",
+      "evidence_file": "desktop_v2.6.1/manifest.json",
+      "evidence_snippet": "\"https://ai.liuliangfeng.com/*\",\"https://publish.liuliangfeng.com/*\",\"https://cdn.liuliangfeng.com/*\",\"https://*.myqcloud.com/*\",\"https://api.vectorengine.ai/*\",\"https://www.dmxapi.cn/*\"",
+      "confidence": "confirmed"
+    },
+    {
+      "key": "授权后端与账号池",
+      "value": "扩展与桌面客户端共用授权后端 key.liuliangfeng.com：app_id=caijizhushou，device_id 绑定；POST /api/wechat/login {code,app_id,app_version,with_version_check,device_id}，GET /api/user/info 带 Bearer token。key 后台另暴露 /api/verify、/api/activate，卡密格式 HT-XXXX-XXXX-XXXX。",
+      "evidence_file": "desktop_v2.6.1/utils/api-client.js; vendor_js/key_app.js",
+      "evidence_snippet": "API_BASE:'https://key.liuliangfeng.com',APP_ID:'caijizhushou'; request('/api/wechat/login',{body:{code,app_id,app_version,with_version_check,device_id}}); GET /api/user/info",
+      "confidence": "confirmed"
+    },
+    {
+      "key": "本地凭据存放",
+      "value": "chrome.storage.local 键：wechat_auth（access_token/user/expires_at）、device_id、skipped_version、feishuConfig（personalBaseToken/表格配置）、fieldConfig、xhsAccounts/xhs_accounts、currentAccountIndex、heartbeatState、captureTaskContext、downloadArchive。",
+      "evidence_file": "desktop_v2.6.1/utils/auth-manager.js; desktop_v2.6.1/background.js",
+      "evidence_snippet": "STORAGE_KEYS:{AUTH:'wechat_auth',DEVICE_ID:'device_id',SKIPPED_VERSION:'skipped_version'}; storageData=[...,'feishuConfig']; TASK_CONTEXT_KEY='captureTaskContext'; DOWNLOAD_ARCHIVE_KEY='downloadArchive'",
+      "confidence": "confirmed"
+    },
+    {
+      "key": "飞书同步实现",
+      "value": "经后台代理写飞书多维表格：按表格域名选 base-api.feishu.cn / base-api.larksuite.com，POST /open-apis/bitable/v1/apps/{appToken}/tables/{tableId}/records/batch_create，Bearer 为本地 personalBaseToken。",
+      "evidence_file": "desktop_v2.6.1/background.js",
+      "evidence_snippet": "url=`https://${apiDomain}/open-apis/bitable/v1/apps/${appToken}/tables/${tableId}/records/batch_create`; headers Authorization:Bearer ${token}",
+      "confidence": "confirmed"
+    },
+    {
+      "key": "AI 工作站流程",
+      "value": "AI 改写/视频文案走自有工作站：内容脚本经 background 打开 ai.liuliangfeng.com（v2.1.0 对应 prenote.limyai.com），注入脚本同源调 PUT /api/xhs-cookie、POST /api/ingest、POST /api/video-transcript/import、POST /api/video-transcript/tasks。",
+      "evidence_file": "desktop_v2.6.1/content-ai-workstation.js; desktop_v2.6.1/background.js",
+      "evidence_snippet": "AI_WORKSTATION_ORIGIN='https://ai.liuliangfeng.com'; fetch('/api/ingest'...); fetch('/api/video-transcript/tasks'...); fetch('/api/xhs-cookie',{method:'PUT'})",
+      "confidence": "confirmed"
+    },
+    {
+      "key": "AI 模型路由",
+      "value": "扩展代码不直连大模型官方 API，包内无 openai/anthropic/volces/doubao/deepseek 等模型名；模型推理在自有工作站后端。vectorengine.ai、dmxapi.cn 仅在 manifest 声明，包内 JS 无调用点，疑似供工作站桥接经后台代理使用。",
+      "evidence_file": "desktop_v2.6.1/manifest.json; desktop_v2.6.1/background.js",
+      "evidence_snippet": "grep 模型名 0 命中；manifest 仅列 \"https://api.vectorengine.ai/*\",\"https://www.dmxapi.cn/*\"",
+      "confidence": "probable"
+    },
+    {
+      "key": "商店 AI 文案",
+      "value": "商店描述称「支持豆包、Claude、Gemini 等主流 AI 模型」「扫码发布到小红书」，属二手文案；包内未见模型名单与发布动作，未获代码佐证。",
+      "evidence_file": "crxsoso_detail.html (__NUXT__.detail.description)",
+      "evidence_snippet": "- 支持豆包、Claude、Gemini等主流AI模型; - 扫码发布到小红书",
+      "confidence": "推测"
+    },
+    {
+      "key": "小红书侧调用范围",
+      "value": "唯一读取的小红书 API 为 GET /api/sns/web/v1/user/selfinfo（校验当前账号）；未匹配 creator.xiaohongshu.com；grep 无 draft/compose/发布 POST。",
+      "evidence_file": "desktop_v2.6.1/background.js; desktop_v2.6.1/xhs-account-service.js",
+      "evidence_snippet": "fetch('https://www.xiaohongshu.com/api/sns/web/v1/user/selfinfo',...)",
+      "confidence": "confirmed"
+    },
+    {
+      "key": "notes_pre_post 性质",
+      "value": "代码中的 notes_pre_post 仅作为小红书 CDN 媒体桶名正则（图片/视频 URL 归一化），不是发布接口。",
+      "evidence_file": "desktop_v2.6.1/background.js; desktop_v2.6.1/xhs-shared.js",
+      "evidence_snippet": "stableBucketRe=/^(?:notes_pre_post|note_pre_post|note_pre_post_uhdr|notes_uhdr|spectrum|comment)$/i",
+      "confidence": "confirmed"
+    },
+    {
+      "key": "发布能力判定",
+      "value": "本包代码未见扩展侧自动发布到小红书的依据：无创作中心注入、无发布接口写入。publish.liuliangfeng.com 仅出现在 manifest 声明与注入匹配，包内 JS 无引用；若有发布能力，更可能由独立 publish 站 Web 端完成，扩展仅做账号/Cookie 桥接。",
+      "evidence_file": "desktop_v2.6.1/manifest.json; desktop_v2.6.1/background.js",
+      "evidence_snippet": "publish.liuliangfeng.com 仅 manifest.json:24/73/84；background.js 无 fetch/跳转引用",
+      "confidence": "推测"
+    },
+    {
+      "key": "采集字段",
+      "value": "采集字段：url、title、content、tags、author、authorId、publishDate、noteType、likes、collects、comments、shares、coverImageUrl、imageUrls、videoUrl、captureTime。",
+      "evidence_file": "desktop_v2.6.1/xhs-detail-service.js",
+      "evidence_snippet": "url,title,content,tags,author,authorId,publishDate,noteType,likes,collects,comments,shares,coverImageUrl,imageUrls,videoUrl,captureTime",
+      "confidence": "confirmed"
+    },
+    {
+      "key": "页面注入按钮",
+      "value": "笔记详情页：复制笔记信息 / 同步飞书 / 下载笔记 / AI改写 / 提取文案；博主主页：复制博主信息 / 采集博主笔记。无「发布」按钮。",
+      "evidence_file": "desktop_v2.6.1/content-quick-actions-v2.js",
+      "evidence_snippet": "createButton(...,'复制笔记信息'); ...,'同步飞书'); ...,'下载笔记'); ...,'AI改写'); ...,'提取文案'",
+      "confidence": "confirmed"
+    },
+    {
+      "key": "后台标签懒加载劫持",
+      "value": "inject-observer-hijack.js 在 document_start 替换 IntersectionObserver，隐藏标签页对笔记卡片强制 isIntersecting=true、intersectionRatio=1，使后台批量采集时懒加载媒体可加载。",
+      "evidence_file": "desktop_v2.6.1/inject-observer-hijack.js",
+      "evidence_snippet": "isIntersecting:true, intersectionRatio:1; TARGET_SELECTORS=['.note-item','.feed-card','.note-card','.waterfall-item','.note-list-item']",
+      "confidence": "confirmed"
+    },
+    {
+      "key": "数据工作台旁证",
+      "value": "data.liuliangfeng.com 为独立 Vue3 工作台，同域 /api/v1 商品/店铺数据，运营/学员登录；未见与扩展共用令牌的代码依据。",
+      "evidence_file": "vendor_js/data_request.js; vendor_js/data_index.js",
+      "evidence_snippet": "new URL(e,window.location.origin); /^\\/api\\/v1\\/[\\w/:-]+$/",
+      "confidence": "probable"
+    }
+  ],
+  "domains": [
+    {"domain": "www.xiaohongshu.com", "purpose": "小红书官方：采集页面宿主；只读 API /api/sns/web/v1/user/selfinfo", "evidence": "background.js:2506/3928/3975"},
+    {"domain": "*.xhscdn.com", "purpose": "小红书官方 CDN：笔记图片/视频资源（sns-img-*、sns-video-*、mall-i2）", "evidence": "xhs-shared.js; sidebar.js; background.js"},
+    {"domain": "*.xhscdn.net", "purpose": "小红书官方备用 CDN", "evidence": "manifest.json host_permissions"},
+    {"domain": "base-api.feishu.cn", "purpose": "飞书官方（国内）：多维表格记录 batch_create 写入", "evidence": "background.js:6300/6476"},
+    {"domain": "base-api.larksuite.com", "purpose": "飞书官方（国际）：多维表格记录写入", "evidence": "background.js:6473-6476"},
+    {"domain": "key.liuliangfeng.com", "purpose": "扩展自有：授权/卡密/微信验证码登录后端，设备绑定", "evidence": "utils/api-client.js:4/36/53"},
+    {"domain": "ai.liuliangfeng.com", "purpose": "扩展自有：AI 工作站后端，导入笔记/Cookie 同步/视频文案任务", "evidence": "background.js:38/3485; content-ai-workstation.js:94/115/143/172"},
+    {"domain": "staging-ai.liuliangfeng.com", "purpose": "扩展自有：AI 工作站预发环境（仅 manifest 注入匹配，包内 JS 未直连）", "evidence": "manifest.json:72/83"},
+    {"domain": "publish.liuliangfeng.com", "purpose": "扩展自有：发布工作台域（待证）；仅 manifest 声明与注入匹配，包内 JS 无引用", "evidence": "manifest.json:24/73/84"},
+    {"domain": "cdn.liuliangfeng.com", "purpose": "扩展自有：静态/资源 CDN（仅 manifest 声明）", "evidence": "manifest.json:25"},
+    {"domain": "*.myqcloud.com", "purpose": "腾讯云 COS 对象存储（仅 manifest 声明）", "evidence": "manifest.json:26"},
+    {"domain": "api.vectorengine.ai", "purpose": "第三方 AI 中转（仅 manifest 声明，包内 JS 无调用点）", "evidence": "manifest.json:27"},
+    {"domain": "www.dmxapi.cn", "purpose": "第三方 AI 中转（仅 manifest 声明，包内 JS 无调用点）", "evidence": "manifest.json:28"},
+    {"domain": "prenote.limyai.com", "purpose": "扩展自有 AI 后端（推舟AI，Next.js/BetterAuth）；v2.1.0 host_permission，v2.6.1 包内已不见，疑似由 ai.liuliangfeng.com 接替", "evidence": "crxsoso_detail.html __NUXT__.manifest; prenote_root.html"},
+    {"domain": "data.liuliangfeng.com", "purpose": "同家族 Web 数据工作台（旁证，非扩展本体代码）", "evidence": "vendor_js/data_request.js"},
+    {"domain": "caiji.liuliangfeng.com", "purpose": "产品门户/桌面包下载站/隐私协议与飞书帮助文档", "evidence": "caiji_home.html; caiji_privacy.html"},
+    {"domain": "liuliangfeng.com", "purpose": "品牌官网首页（Next.js）", "evidence": "llf_home.html"},
+    {"domain": "limyai.com / ruyi.limyai.com", "purpose": "AI 品牌站（旁证，与 prenote.limyai.com 同品牌）", "evidence": "limyai_root.html"}
+  ],
+  "messages": [
+    {"action": "LLF_API_REQUEST", "direction": "侧栏/内容脚本 -> background", "purpose": "统一 API 代理：后台 fetch {url,options,timeoutMs} 绕过 CORS", "evidence": "background.js:2066-2099", "confidence": "confirmed"},
+    {"action": "openAiWorkstationRewrite", "direction": "内容脚本 -> background", "purpose": "取当前笔记数据并打开 AI 工作站改写页", "evidence": "background.js:2103", "confidence": "confirmed"},
+    {"action": "openAiWorkstationVideoTranscript", "direction": "内容脚本 -> background", "purpose": "打开视频文案提取任务", "evidence": "background.js:2136", "confidence": "confirmed"},
+    {"action": "captureAiWorkstationProduct", "direction": "注入脚本 -> background", "purpose": "商品浏览器采集桥接", "evidence": "background.js:2162", "confidence": "confirmed"},
+    {"action": "consumeAiWorkstationImport", "direction": "注入脚本 -> background", "purpose": "读取待导入工作站的笔记载荷与小红书 Cookie", "evidence": "background.js:2173", "confidence": "confirmed"},
+    {"action": "completeAiWorkstationImport", "direction": "注入脚本 -> background", "purpose": "导入完成后清理临时记录", "evidence": "background.js:2184", "confidence": "confirmed"},
+    {"action": "openUpdateUrl", "direction": "任意 -> background", "purpose": "后台新标签打开规范化外链", "evidence": "background.js:2195", "confidence": "confirmed"},
+    {"action": "activateSearchTab / deactivateSearchTab", "direction": "内容脚本 -> background", "purpose": "标记/解除搜索标签页", "evidence": "background.js:2212/2238", "confidence": "confirmed"},
+    {"action": "resolveExistingXhsNoteTab", "direction": "内容脚本 -> background", "purpose": "定位已打开的笔记标签", "evidence": "background.js:2260", "confidence": "confirmed"},
+    {"action": "resolveXhsShortLink", "direction": "内容脚本 -> background", "purpose": "解析 xhslink 短链", "evidence": "background.js:2265", "confidence": "confirmed"},
+    {"action": "resolveNoteSeed / resolveNoteSeeds", "direction": "内容脚本 -> background", "purpose": "解析笔记种子（链接/ID/作者）", "evidence": "background.js:2270/2275", "confidence": "confirmed"},
+    {"action": "resolveNoteMedia / ensureMediaForOutput", "direction": "内容脚本 -> background", "purpose": "解析/补齐笔记媒体资源", "evidence": "background.js:2280/2285", "confidence": "confirmed"},
+    {"action": "syncCurrentXhsCookie", "direction": "内容脚本 -> background", "purpose": "同步当前小红书 Cookie", "evidence": "background.js:2290", "confidence": "confirmed"},
+    {"action": "getCurrentXhsAccount", "direction": "内容脚本 -> background", "purpose": "取当前小红书账号信息", "evidence": "background.js:2295", "confidence": "confirmed"},
+    {"action": "getAiWorkstationXhsCookie", "direction": "AI 工作站注入脚本 -> background", "purpose": "取要同步给工作站的小红书 Cookie", "evidence": "background.js:2300", "confidence": "confirmed"},
+    {"action": "validateCurrentXhsAccount", "direction": "内容脚本 -> background", "purpose": "校验当前账号有效性", "evidence": "background.js:2305", "confidence": "confirmed"},
+    {"action": "preflightDetailedCapture", "direction": "内容脚本 -> background", "purpose": "详细采集前预检", "evidence": "background.js:2310", "confidence": "confirmed"},
+    {"action": "markXhsAccountStatus", "direction": "内容脚本 -> background", "purpose": "标记账号状态（有效/失效/风控/账号不符）", "evidence": "background.js:2315", "confidence": "confirmed"},
+    {"action": "cleanupXhsAccounts / deleteXhsAccount", "direction": "侧栏 -> background", "purpose": "清理/删除已存小红书账号", "evidence": "background.js:2320/2325", "confidence": "confirmed"},
+    {"action": "downloadDetailedNote", "direction": "内容脚本 -> background", "purpose": "下载单篇笔记资源", "evidence": "background.js:2330", "confidence": "confirmed"},
+    {"action": "fetchNoteDetail", "direction": "内容脚本 -> background", "purpose": "经后台拉取笔记详情", "evidence": "background.js:2335", "confidence": "confirmed"},
+    {"action": "getCookies", "direction": "内容脚本 -> background", "purpose": "读 Cookie", "evidence": "background.js:2353", "confidence": "confirmed"},
+    {"action": "fetchFeishuApi", "direction": "内容脚本 -> background", "purpose": "代理调用飞书多维表格 API", "evidence": "background.js:2358", "confidence": "confirmed"},
+    {"action": "fetchResourceBlob", "direction": "内容脚本 -> background", "purpose": "下载资源为 Blob", "evidence": "background.js:2363", "confidence": "confirmed"},
+    {"action": "validateCookie", "direction": "内容脚本 -> background", "purpose": "校验 Cookie 有效性", "evidence": "background.js:2368", "confidence": "confirmed"},
+    {"action": "fetchUserInfo", "direction": "内容脚本 -> background", "purpose": "拉取用户信息", "evidence": "background.js:2373", "confidence": "confirmed"},
+    {"action": "startHeartbeat / stopHeartbeat", "direction": "侧栏 -> background", "purpose": "启动/停止采集心跳", "evidence": "background.js:2378/2386", "confidence": "confirmed"},
+    {"action": "captureAndSyncSingleNote", "direction": "内容脚本 -> background", "purpose": "采集单篇并直接同步飞书", "evidence": "background.js:2394", "confidence": "confirmed"},
+    {"action": "openSidebarForBlogger", "direction": "内容脚本 -> background", "purpose": "为博主页打开侧栏", "evidence": "background.js:2400", "confidence": "confirmed"},
+    {"action": "openSidePanel", "direction": "任意 -> background", "purpose": "打开侧边栏", "evidence": "background.js:2405", "confidence": "confirmed"},
+    {"action": "downloadNoteAsZipV2 / downloadNoteAsZip", "direction": "内容脚本 -> background", "purpose": "笔记打包 ZIP 下载（新旧两版）", "evidence": "background.js:2416/2440", "confidence": "confirmed"},
+    {"action": "captureLog", "direction": "任意 -> background", "purpose": "上报采集日志", "evidence": "background.js:2422", "confidence": "confirmed"},
+    {"action": "triggerSidebarDownload", "direction": "内容脚本 -> background", "purpose": "触发侧栏下载流程", "evidence": "background.js:2431", "confidence": "confirmed"},
+    {"action": "xhs.page.searchBatch", "direction": "background -> 内容脚本", "purpose": "下发关键词批量采集任务（keyword/batchNo/batchSize/filterConfig/accountSnapshot）", "evidence": "xhs-message-contract.js:188", "confidence": "confirmed"},
+    {"action": "xhs.content.ping / xhs.content.pong", "direction": "后台 <-> 内容脚本", "purpose": "存活/就绪探测", "evidence": "xhs-message-contract.js:215/230", "confidence": "confirmed"},
+    {"action": "xhs.page.batchResult", "direction": "内容脚本 -> 侧栏/后台", "purpose": "回传批量结果与诊断", "evidence": "xhs-message-contract.js:252", "confidence": "confirmed"},
+    {"action": "task.completed / task.paused / task.failed / task.canceled / task.batch_committed", "direction": "内容脚本 -> 侧栏", "purpose": "采集任务状态机；暂停码 AUTH_REQUIRED/COOKIE_MISSING/LOGIN_REQUIRED/ACCOUNT_MISMATCH/RISK_CONTROL", "evidence": "xhs-message-contract.js:18-30,125-171", "confidence": "confirmed"},
+    {"action": "LLF_AI_WORKSTATION_SYNC_COOKIE_REQUEST/RESPONSE", "direction": "工作站页面 <-> 注入脚本", "purpose": "同步小红书 Cookie 到工作站会话", "evidence": "content-ai-workstation.js:7-8,199-209,223-269", "confidence": "confirmed"},
+    {"action": "LLF_AI_WORKSTATION_PRODUCT_CAPTURE_REQUEST/RESPONSE", "direction": "工作站页面(MAIN) <-> 注入脚本", "purpose": "商品采集桥接；暴露 window.__AI_XHS_PRODUCT_CAPTURE__.captureProduct", "evidence": "ai-workstation-product-bridge-main.js:5-6,25-75", "confidence": "confirmed"}
+  ],
+  "dead_ends": [
+    {"route": "clients2.google.com/service/update2/crx", "result": "境内直连 204 空响应，不通", "status": "blocked"},
+    {"route": "api.crxsoso.com/chrome/dlink", "result": "GET 405；POST 明文/加密信封均 400「扩展ID和下载地址不能为空」；未打通", "status": "blocked", "evidence": "dlink_response.json"},
+    {"route": "api.crxsoso.com/chrome/crx, /chrome/offline, /parse/dlink", "result": "404 无此路由", "status": "blocked"},
+    {"route": "chrome.zzzmh.cn /info|/down|/detail/<id>", "result": "404；搜索页仅通用热门列表，无该扩展", "status": "blocked"},
+    {"route": "crx4chrome.com /extensions/<id>/", "result": "404；搜索忽略关键词", "status": "blocked"},
+    {"route": "Edge 商店 autocomplete / addons/detail / webstorebase/v1/crx", "result": "空列表；JS 壳 200；CRX 404", "status": "blocked"},
+    {"route": "crxfile.com/extension/<id>.html", "result": "404", "status": "blocked"},
+    {"route": "extensionbox.com", "result": "403 Cloudflare", "status": "blocked"},
+    {"route": "chrome-stats.com/d/<id>", "result": "403", "status": "blocked"},
+    {"route": "extfans.com", "result": "DNS 解析失败", "status": "blocked"},
+    {"route": "crxsoso CDN c2/e2.crxsoso.com/crx/<id>.crx", "result": "404 / 403，路径猜测未中", "status": "blocked"},
+    {"route": "dl.caiji.liuliangfeng.com/latest/...v2.6.1.zip", "result": "200 application/zip 405296B，取得并静态解包", "status": "success"}
+  ]
+}

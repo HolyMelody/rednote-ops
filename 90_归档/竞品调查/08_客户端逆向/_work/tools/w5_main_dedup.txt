@@ -1,0 +1,674 @@
+[
+  {
+    "kw": "model",
+    "offset": 885,
+    "func": "?",
+    "snippet": "ath, pathToFileURL } from \"node:url\"; import DatabaseConstructor from \"better-sqlite3\"; import { createAdaptorServer } from \"@hono/node-server\"; import { createMcpHonoApp } from \"@modelcontextprotocol/hono\"; import { createMcpHandler, McpServer } from \"@modelcontextprotocol/server\"; import { setImmediate as setImmediate$1 } from \"node:timers/promises\"; import __cjs_mod__ from \"node:module\"; const "
+  },
+  {
+    "kw": "model",
+    "offset": 959,
+    "func": "?",
+    "snippet": "ter-sqlite3\"; import { createAdaptorServer } from \"@hono/node-server\"; import { createMcpHonoApp } from \"@modelcontextprotocol/hono\"; import { createMcpHandler, McpServer } from \"@modelcontextprotocol/server\"; import { setImmediate as setImmediate$1 } from \"node:timers/promises\"; import __cjs_mod__ from \"node:module\"; const __filename = import.meta.filename; const __dirname = import.meta.dirname; "
+  },
+  {
+    "kw": "metadata",
+    "offset": 124905,
+    "func": "exportLogRecords",
+    "snippet": "RT_DEPTH = 8; let logFilePath = null; function configureLogger(paths) {   logFilePath = join(paths.logs, \"app.log\"); } async function exportLogRecords(input = {}, destinationPath, metadata = {}) {   const exportedAt = (/* @__PURE__ */ new Date()).toISOString();   const normalizedDestinationPath = destinationPath.trim();   if (!normalizedDestinationPath) {     throw new Error(\"导出文件路径不能为空。\");   }   "
+  },
+  {
+    "kw": "metadata",
+    "offset": 125322,
+    "func": "payload",
+    "snippet": "ait readLogRecords({     ...input,     limit: input.limit ?? MAX_LOG_LIMIT,     includeRoutine: input.includeRoutine ?? true   });   const payload = {     exportedAt,     appName: metadata.appName,     appVersion: metadata.appVersion,     exists: result.exists,     fileSizeBytes: result.fileSizeBytes,     readBytes: result.readBytes,     totalMatched: result.totalMatched,     truncated: result.tru"
+  },
+  {
+    "kw": "metadata",
+    "offset": 125356,
+    "func": "payload",
+    "snippet": "     limit: input.limit ?? MAX_LOG_LIMIT,     includeRoutine: input.includeRoutine ?? true   });   const payload = {     exportedAt,     appName: metadata.appName,     appVersion: metadata.appVersion,     exists: result.exists,     fileSizeBytes: result.fileSizeBytes,     readBytes: result.readBytes,     totalMatched: result.totalMatched,     truncated: result.truncated,     readAt: result.readAt,"
+  },
+  {
+    "kw": "metadata",
+    "offset": 184560,
+    "func": "MIGRATIONS",
+    "snippet": "'save_to_platform_draft')\"; const MIGRATIONS = [   {     id: \"202608220001\",     name: \"storage_baseline\",     up: (db) => {       db.exec(`         CREATE TABLE IF NOT EXISTS app_metadata (           key TEXT PRIMARY KEY,           value TEXT NOT NULL,           createdAt TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),           updatedAt TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%"
+  },
+  {
+    "kw": "metadata",
+    "offset": 184845,
+    "func": "MIGRATIONS",
+    "snippet": "LL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),           updatedAt TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))         );          INSERT OR IGNORE INTO app_metadata (key, value)         VALUES ('storageBaseline', 'ready');       `);     }   },   {     id: \"202608220002\",     name: \"draft_media_override_models\",     up: (db) => {       db.exec(`         CREATE TABLE IF NOT E"
+  },
+  {
+    "kw": "model",
+    "offset": 184993,
+    "func": "MIGRATIONS",
+    "snippet": "      INSERT OR IGNORE INTO app_metadata (key, value)         VALUES ('storageBaseline', 'ready');       `);     }   },   {     id: \"202608220002\",     name: \"draft_media_override_models\",     up: (db) => {       db.exec(`         CREATE TABLE IF NOT EXISTS drafts (           id TEXT PRIMARY KEY,           title TEXT NOT NULL DEFAULT '',           body TEXT NOT NULL DEFAULT '',           personalN"
+  },
+  {
+    "kw": "model",
+    "offset": 192457,
+    "func": "?",
+    "snippet": " NOT EXISTS platform_accounts_identity_idx           ON platform_accounts (identityId, updatedAt DESC);       `);     }   },   {     id: \"202608220007\",     name: \"publish_runtime_models\",     up: (db) => {       db.exec(`         CREATE TABLE IF NOT EXISTS publish_jobs (           id TEXT PRIMARY KEY,           draftId TEXT NOT NULL REFERENCES drafts(id) ON DELETE CASCADE,           titleSnapshot"
+  },
+  {
+    "kw": "model",
+    "offset": 199349,
+    "func": "?",
+    "snippet": "INDEX IF NOT EXISTS publish_evidence_target_idx           ON publish_evidence (targetId, createdAt DESC);       `);     }   },   {     id: \"202608220008\",     name: \"schedule_plan_models\",     up: (db) => {       db.exec(`         CREATE TABLE IF NOT EXISTS schedule_plans (           id TEXT PRIMARY KEY,           draftId TEXT NOT NULL REFERENCES drafts(id) ON DELETE CASCADE,           titleSnapsh"
+  },
+  {
+    "kw": "metadata",
+    "offset": 219472,
+    "func": "?",
+    "snippet": "   ON platform_accounts (lastDetectionResult, lastDetectionAt DESC)           WHERE deletedAt IS NULL;       `);     }   },   {     id: \"202608240013\",     name: \"platform_account_metadata\",     up: (db) => {       addColumnIfMissing(         db,         \"platform_accounts\",         \"platformMetadataJson\",         \"platformMetadataJson TEXT CHECK (platformMetadataJson IS NULL OR json_valid(platfor"
+  },
+  {
+    "kw": "model",
+    "offset": 219795,
+    "func": "?",
+    "snippet": "rmMetadataJson TEXT CHECK (platformMetadataJson IS NULL OR json_valid(platformMetadataJson))\"       );     }   },   {     id: \"202608240014\",     name: \"scheduled_publish_dispatch_models\",     up: (db) => {       addColumnIfMissing(         db,         \"platform_accounts\",         \"platformMetadataJson\",         \"platformMetadataJson TEXT CHECK (platformMetadataJson IS NULL OR json_valid(platformM"
+  },
+  {
+    "kw": "metadata",
+    "offset": 226954,
+    "func": "?",
+    "snippet": "     }   },   { id: \"202610310001\", name: \"bilibili_platform_and_options\", transaction: false, up: addBilibiliPlatformAndOptions },   { id: \"202611040001\", name: \"publish_progress_metadata\", up: (db) => addColumnIfMissing(db, \"publish_targets\", \"progressJson\", \"progressJson TEXT\") },   { id: \"202611050001\", name: \"wechat_independent_cover\", up: (db) => {     addColumnIfMissing(db, \"media_assets\", "
+  },
+  {
+    "kw": "metadata",
+    "offset": 417192,
+    "func": "stringifyPlatformMetadata",
+    "snippet": "Source: row.wechatOfficialBindingSource ?? null,     deletedAt: row.deletedAt,     createdAt: row.createdAt,     updatedAt: row.updatedAt   }; } function stringifyPlatformMetadata(metadata) {   if (!metadata) {     return null;   }   return JSON.stringify(platformAccountMetadataSchema.parse(metadata)); } function parsePlatformMetadata(raw) {   if (!raw) {     return null;   }   try {     const par"
+  },
+  {
+    "kw": "metadata",
+    "offset": 417211,
+    "func": "stringifyPlatformMetadata",
+    "snippet": "fficialBindingSource ?? null,     deletedAt: row.deletedAt,     createdAt: row.createdAt,     updatedAt: row.updatedAt   }; } function stringifyPlatformMetadata(metadata) {   if (!metadata) {     return null;   }   return JSON.stringify(platformAccountMetadataSchema.parse(metadata)); } function parsePlatformMetadata(raw) {   if (!raw) {     return null;   }   try {     const parsed = platformAccou"
+  },
+  {
+    "kw": "metadata",
+    "offset": 417304,
+    "func": "stringifyPlatformMetadata",
+    "snippet": " updatedAt: row.updatedAt   }; } function stringifyPlatformMetadata(metadata) {   if (!metadata) {     return null;   }   return JSON.stringify(platformAccountMetadataSchema.parse(metadata)); } function parsePlatformMetadata(raw) {   if (!raw) {     return null;   }   try {     const parsed = platformAccountMetadataSchema.safeParse(JSON.parse(raw));     return parsed.success ? parsed.data : null; "
+  },
+  {
+    "kw": "metadata",
+    "offset": 466031,
+    "func": "lock",
+    "snippet": "pectedAttemptId)) this.releaseProfileExecutionLock(lock.profileId, targetId, lock.ownerAttemptId);       this.releaseManualReservationForTarget(targetId, \"cancelled\");       const metadata = this.getTargetMetadata(targetId);       const resume = metadata.resumeIntent;       this.patchTargetMetadata(targetId, { executionStoppedAt: this.nowIso(), stopFailed: false, resumeOffer: false, ...resume ? { "
+  },
+  {
+    "kw": "metadata",
+    "offset": 466097,
+    "func": "resume",
+    "snippet": " targetId, lock.ownerAttemptId);       this.releaseManualReservationForTarget(targetId, \"cancelled\");       const metadata = this.getTargetMetadata(targetId);       const resume = metadata.resumeIntent;       this.patchTargetMetadata(targetId, { executionStoppedAt: this.nowIso(), stopFailed: false, resumeOffer: false, ...resume ? { resumeIntent: { ...resume, state: \"failed\" } } : {} }, false);    "
+  },
+  {
+    "kw": "metadata",
+    "offset": 470060,
+    "func": "mapTargetRow",
+    "snippet": "edAt ?? null,     enqueuedAt: row.enqueuedAt ?? null,     queueSource: row.queueSource ?? null   }; } function mapTargetRow(row) {   const { progressJson, ...record } = row;   let metadata;   try {     metadata = JSON.parse(progressJson ?? \"null\");   } catch {     metadata = null;   }   const progress = projectTargetProgress(metadata);   return {     ...record,     ...progress ? { progress } : {},"
+  },
+  {
+    "kw": "metadata",
+    "offset": 470082,
+    "func": "mapTargetRow",
+    "snippet": "euedAt: row.enqueuedAt ?? null,     queueSource: row.queueSource ?? null   }; } function mapTargetRow(row) {   const { progressJson, ...record } = row;   let metadata;   try {     metadata = JSON.parse(progressJson ?? \"null\");   } catch {     metadata = null;   }   const progress = projectTargetProgress(metadata);   return {     ...record,     ...progress ? { progress } : {},     contentMode: row."
+  },
+  {
+    "kw": "metadata",
+    "offset": 470145,
+    "func": "mapTargetRow",
+    "snippet": "e ?? null   }; } function mapTargetRow(row) {   const { progressJson, ...record } = row;   let metadata;   try {     metadata = JSON.parse(progressJson ?? \"null\");   } catch {     metadata = null;   }   const progress = projectTargetProgress(metadata);   return {     ...record,     ...progress ? { progress } : {},     contentMode: row.contentMode ?? \"image_text\",     bilibiliOptionsJson: row.bilib"
+  },
+  {
+    "kw": "metadata",
+    "offset": 470207,
+    "func": "progress",
+    "snippet": "ssJson, ...record } = row;   let metadata;   try {     metadata = JSON.parse(progressJson ?? \"null\");   } catch {     metadata = null;   }   const progress = projectTargetProgress(metadata);   return {     ...record,     ...progress ? { progress } : {},     contentMode: row.contentMode ?? \"image_text\",     bilibiliOptionsJson: row.bilibiliOptionsJson ?? null,     // A database opened before the po"
+  },
+  {
+    "kw": "sharp",
+    "offset": 498729,
+    "func": "file",
+    "snippet": "t.path);     if (!file.exists || !file.isFile || !file.isImage) throw new IpcDomainError(ERROR_CODES.MEDIA_MISSING, \"请选择存在的图片文件。\");     let bytes;     try {       const { default: sharp } = await import(\"sharp\");       const metadata = await sharp(file.absolutePath).metadata();       if ((metadata.pages ?? 1) > 1) throw new Error(\"animated\");       bytes = await sharp(file.absolutePath).rotate().f"
+  },
+  {
+    "kw": "sharp",
+    "offset": 498753,
+    "func": "file",
+    "snippet": "xists || !file.isFile || !file.isImage) throw new IpcDomainError(ERROR_CODES.MEDIA_MISSING, \"请选择存在的图片文件。\");     let bytes;     try {       const { default: sharp } = await import(\"sharp\");       const metadata = await sharp(file.absolutePath).metadata();       if ((metadata.pages ?? 1) > 1) throw new Error(\"animated\");       bytes = await sharp(file.absolutePath).rotate().flatten({ background: \"#f"
+  },
+  {
+    "kw": "metadata",
+    "offset": 498774,
+    "func": "file",
+    "snippet": " || !file.isImage) throw new IpcDomainError(ERROR_CODES.MEDIA_MISSING, \"请选择存在的图片文件。\");     let bytes;     try {       const { default: sharp } = await import(\"sharp\");       const metadata = await sharp(file.absolutePath).metadata();       if ((metadata.pages ?? 1) > 1) throw new Error(\"animated\");       bytes = await sharp(file.absolutePath).rotate().flatten({ background: \"#ffffff\" }).png().toBuf"
+  },
+  {
+    "kw": "sharp",
+    "offset": 498791,
+    "func": "metadata",
+    "snippet": ") throw new IpcDomainError(ERROR_CODES.MEDIA_MISSING, \"请选择存在的图片文件。\");     let bytes;     try {       const { default: sharp } = await import(\"sharp\");       const metadata = await sharp(file.absolutePath).metadata();       if ((metadata.pages ?? 1) > 1) throw new Error(\"animated\");       bytes = await sharp(file.absolutePath).rotate().flatten({ background: \"#ffffff\" }).png().toBuffer();     } catc"
+  },
+  {
+    "kw": "metadata",
+    "offset": 498816,
+    "func": "metadata",
+    "snippet": "r(ERROR_CODES.MEDIA_MISSING, \"请选择存在的图片文件。\");     let bytes;     try {       const { default: sharp } = await import(\"sharp\");       const metadata = await sharp(file.absolutePath).metadata();       if ((metadata.pages ?? 1) > 1) throw new Error(\"animated\");       bytes = await sharp(file.absolutePath).rotate().flatten({ background: \"#ffffff\" }).png().toBuffer();     } catch {       throw new IpcDo"
+  },
+  {
+    "kw": "metadata",
+    "offset": 498839,
+    "func": "metadata",
+    "snippet": "SING, \"请选择存在的图片文件。\");     let bytes;     try {       const { default: sharp } = await import(\"sharp\");       const metadata = await sharp(file.absolutePath).metadata();       if ((metadata.pages ?? 1) > 1) throw new Error(\"animated\");       bytes = await sharp(file.absolutePath).rotate().flatten({ background: \"#ffffff\" }).png().toBuffer();     } catch {       throw new IpcDomainError(ERROR_CODES.I"
+  },
+  {
+    "kw": "sharp",
+    "offset": 498914,
+    "func": "metadata",
+    "snippet": " } = await import(\"sharp\");       const metadata = await sharp(file.absolutePath).metadata();       if ((metadata.pages ?? 1) > 1) throw new Error(\"animated\");       bytes = await sharp(file.absolutePath).rotate().flatten({ background: \"#ffffff\" }).png().toBuffer();     } catch {       throw new IpcDomainError(ERROR_CODES.IPC_INVALID_PAYLOAD, \"图片无法处理，请使用静态 JPG、PNG 或 WebP 图片。\");     }     this.asse"
+  },
+  {
+    "kw": "sharp",
+    "offset": 500919,
+    "func": "?",
+    "snippet": "set && !isStandardMedia(asset)) throw new IpcDomainError(ERROR_CODES.IPC_INVALID_PAYLOAD, \"通用封面只能使用正文图片。\");     if (asset && input.cropMeta) {       try {         const { default: sharp } = await import(\"sharp\");         const meta = await sharp(resolveMediaAssetPath(this.managedMediaRoot, asset)).metadata();         const swap = input.cropMeta.coordinateSpace === \"oriented\" && (meta.orientation ?"
+  },
+  {
+    "kw": "sharp",
+    "offset": 500943,
+    "func": "?",
+    "snippet": "asset)) throw new IpcDomainError(ERROR_CODES.IPC_INVALID_PAYLOAD, \"通用封面只能使用正文图片。\");     if (asset && input.cropMeta) {       try {         const { default: sharp } = await import(\"sharp\");         const meta = await sharp(resolveMediaAssetPath(this.managedMediaRoot, asset)).metadata();         const swap = input.cropMeta.coordinateSpace === \"oriented\" && (meta.orientation ?? 1) >= 5;         const"
+  },
+  {
+    "kw": "sharp",
+    "offset": 500979,
+    "func": "meta",
+    "snippet": "OR_CODES.IPC_INVALID_PAYLOAD, \"通用封面只能使用正文图片。\");     if (asset && input.cropMeta) {       try {         const { default: sharp } = await import(\"sharp\");         const meta = await sharp(resolveMediaAssetPath(this.managedMediaRoot, asset)).metadata();         const swap = input.cropMeta.coordinateSpace === \"oriented\" && (meta.orientation ?? 1) >= 5;         const width = swap ? meta.height : meta.w"
+  },
+  {
+    "kw": "metadata",
+    "offset": 501038,
+    "func": "meta",
+    "snippet": "et && input.cropMeta) {       try {         const { default: sharp } = await import(\"sharp\");         const meta = await sharp(resolveMediaAssetPath(this.managedMediaRoot, asset)).metadata();         const swap = input.cropMeta.coordinateSpace === \"oriented\" && (meta.orientation ?? 1) >= 5;         const width = swap ? meta.height : meta.width;         const height = swap ? meta.width : meta.heigh"
+  },
+  {
+    "kw": "model",
+    "offset": 585833,
+    "func": "quad",
+    "snippet": "!candidate.nodeId || !candidate.backendNodeId) continue;       try {         const box = await this.send(\"DOM.getBoxModel\", { nodeId: candidate.nodeId });         const quad = box.model?.content;         if (!quad || quad.length !== 8) continue;         const x = ((quad[0] ?? NaN) + (quad[2] ?? NaN) + (quad[4] ?? NaN) + (quad[6] ?? NaN)) / 4;         const y = ((quad[1] ?? NaN) + (quad[3] ?? NaN) "
+  },
+  {
+    "kw": "model",
+    "offset": 630701,
+    "func": "normalized",
+    "snippet": "c (expected) => {     const normalized = ctx.mode === \"video\" ? expected.replace(/\\r\\n?/g, \"\\n\") : normalizeBilibiliEditorText(expected), b = JSON.stringify(normalized);     const model = `&& (${counterExpression})===${normalized.length}`;     try {       await ctx.controller.waitForExpression(`(() => {const raw=(${readExpression});if(raw===null)return false;const a=raw.replace(/\\\\r\\\\n?/g,'\\\\n')${"
+  },
+  {
+    "kw": "model",
+    "offset": 631097,
+    "func": "b",
+    "snippet": "')${ctx.mode === \"image_text\" ? \".replace(/[\\\\u200b\\\\ufeff]/g,'')\" : \"\"};const b=${b};return (a===b${ctx.mode === \"image_text\" ? \" || a.endsWith('\\\\n')&&a.slice(0,-1)===b\" : \"\"})${model}})()`, 3e3, 100);     } catch {       throw new IpcDomainError(ERROR_CODES.PAGE_CHANGED, expected === \"\" ? \"B站编辑器清空未确认，停止追加内容。\" : \"B站编辑器写入后语义回读不一致。\");     }     const actual = await ctx.controller.evaluate(readExpr"
+  },
+  {
+    "kw": "model",
+    "offset": 633386,
+    "func": "state",
+    "snippet": "iliEditor(state.body, \"\")) throw new IpcDomainError(ERROR_CODES.NEEDS_MANUAL, \"B站页面里已有内容，这次没有覆盖或重新上传。请打开页面检查一下。\", { reasonCode: \"existing_content\" });   if (!state.unique || state.modelCount !== 0) throw new IpcDomainError(ERROR_CODES.NEEDS_MANUAL, \"暂时没能确认B站编辑区的内容，请打开页面检查一下。\", { reasonCode: \"content_state_unknown\" }); } async function readBilibiliDynamicEditor(controller) {   const s = BILIBILI_DY"
+  },
+  {
+    "kw": "model",
+    "offset": 634293,
+    "func": "buttons",
+    "snippet": "t buttons=r?Array.from(r.querySelectorAll(${JSON.stringify(s.publish)})).filter(visible):[];return {unique:roots.length===1&&!!title&&!!body,title:title?.value??'',body:text(body),modelCount:/^\\\\d+$/.test(raw)?Number(raw):null,count:items.length,success:items.filter(x=>x.classList.contains('success')).length,errors:items.filter(x=>x.classList.contains('error')||x.classList.contains('failed')).leng"
+  },
+  {
+    "kw": "model",
+    "offset": 639592,
+    "func": "receipt",
+    "snippet": "s.dynamic.aiDeclaration : void 0);     const receipt = { mode: \"image_text\", titleMatches: s.title === payload.title, bodyMatches: matchesBilibiliEditor(s.body, payload.body) && s.modelCount === normalizeBilibiliEditorText(payload.body).length, mediaCount: s.count, mediaReady: s.success === payload.imagePaths.length && s.count === payload.imagePaths.length && !s.errors, settingsVerified: settings,"
+  },
+  {
+    "kw": "prompt",
+    "offset": 1070569,
+    "func": "createAiMcpCapabilities",
+    "snippet": "in(\"\\n\"); function createAiMcpCapabilities() {   return {     tools: {       listChanged: false     },     resources: {       listChanged: false,       subscribe: false     },     prompts: {       listChanged: false     }   }; } function createAiMcpDiscoverResult(input) {   const serverInfo = {     name: AI_MCP_SERVER_NAME,     version: input.serverVersion   };   return {     supportedVersions: [."
+  },
+  {
+    "kw": "model",
+    "offset": 1070958,
+    "func": "serverInfo",
+    "snippet": "ersions: [...AI_MCP_SUPPORTED_PROTOCOL_VERSIONS],     capabilities: createAiMcpCapabilities(),     instructions: AI_MCP_SERVER_INSTRUCTIONS,     serverInfo,     _meta: {       \"io.modelcontextprotocol/serverInfo\": serverInfo,       \"liuliangfeng/aiMcp\": {         endpointUrl: input.settings.endpointUrl,         permissionMode: AI_MCP_PERMISSION_MODE,         primaryProtocolVersion: AI_MCP_PRIMARY_"
+  },
+  {
+    "kw": "model",
+    "offset": 1071943,
+    "func": "protocolVersion",
+    "snippet": "PROTOCOL_VERSION;   return {     protocolVersion,     capabilities: createAiMcpCapabilities(),     serverInfo,     instructions: AI_MCP_SERVER_INSTRUCTIONS,     _meta: {       \"io.modelcontextprotocol/serverInfo\": serverInfo,       \"liuliangfeng/aiMcp\": {         endpointUrl: input.settings.endpointUrl,         permissionMode: AI_MCP_PERMISSION_MODE,         primaryProtocolVersion: AI_MCP_PRIMARY_"
+  },
+  {
+    "kw": "prompt",
+    "offset": 1119888,
+    "func": "NAKED_COMPAT_JSON_RPC_METHODS",
+    "snippet": "_METHODS = /* @__PURE__ */ new Set([   \"initialize\",   \"notifications/initialized\",   \"server/discover\",   \"tools/list\",   \"tools/call\",   \"resources/list\",   \"resources/read\",   \"prompts/list\",   \"prompts/get\" ]); const ACTIVE_MANUAL_RESERVATION_TARGET_STATUSES = /* @__PURE__ */ new Set([   \"waiting_confirm\",   \"needs_manual\",   \"published_unconfirmed\" ]); const publisherToolResultSchema = z.obje"
+  },
+  {
+    "kw": "prompt",
+    "offset": 1119906,
+    "func": "NAKED_COMPAT_JSON_RPC_METHODS",
+    "snippet": "URE__ */ new Set([   \"initialize\",   \"notifications/initialized\",   \"server/discover\",   \"tools/list\",   \"tools/call\",   \"resources/list\",   \"resources/read\",   \"prompts/list\",   \"prompts/get\" ]); const ACTIVE_MANUAL_RESERVATION_TARGET_STATUSES = /* @__PURE__ */ new Set([   \"waiting_confirm\",   \"needs_manual\",   \"published_unconfirmed\" ]); const publisherToolResultSchema = z.object({   ok: z.boole"
+  },
+  {
+    "kw": "prompt",
+    "offset": 1161691,
+    "func": "?",
+    "snippet": "cheHint: {           ttlMs: 0,           cacheScope: \"private\"         }       },       async (uri) => createPublisherResourceReadResult(uri.href, context)     );   }   for (const prompt of PUBLISHER_MCP_PROMPTS) {     server.registerPrompt(       prompt.name,       {         title: prompt.title,         description: prompt.description,         argsSchema: prompt.argsSchema       },       (args) ="
+  },
+  {
+    "kw": "prompt",
+    "offset": 1161759,
+    "func": "?",
+    "snippet": "   }       },       async (uri) => createPublisherResourceReadResult(uri.href, context)     );   }   for (const prompt of PUBLISHER_MCP_PROMPTS) {     server.registerPrompt(       prompt.name,       {         title: prompt.title,         description: prompt.description,         argsSchema: prompt.argsSchema       },       (args) => prompt.get(args, context)     );   } } async function handleNakedP"
+  },
+  {
+    "kw": "prompt",
+    "offset": 1161795,
+    "func": "?",
+    "snippet": "reatePublisherResourceReadResult(uri.href, context)     );   }   for (const prompt of PUBLISHER_MCP_PROMPTS) {     server.registerPrompt(       prompt.name,       {         title: prompt.title,         description: prompt.description,         argsSchema: prompt.argsSchema       },       (args) => prompt.get(args, context)     );   } } async function handleNakedPublisherRequest(request, parsedBody,"
+  },
+  {
+    "kw": "prompt",
+    "offset": 1161830,
+    "func": "?",
+    "snippet": "i.href, context)     );   }   for (const prompt of PUBLISHER_MCP_PROMPTS) {     server.registerPrompt(       prompt.name,       {         title: prompt.title,         description: prompt.description,         argsSchema: prompt.argsSchema       },       (args) => prompt.get(args, context)     );   } } async function handleNakedPublisherRequest(request, parsedBody, context) {   if (!isNakedJsonRpcRe"
+  },
+  {
+    "kw": "prompt",
+    "offset": 1161870,
+    "func": "?",
+    "snippet": " prompt of PUBLISHER_MCP_PROMPTS) {     server.registerPrompt(       prompt.name,       {         title: prompt.title,         description: prompt.description,         argsSchema: prompt.argsSchema       },       (args) => prompt.get(args, context)     );   } } async function handleNakedPublisherRequest(request, parsedBody, context) {   if (!isNakedJsonRpcRequest(request, parsedBody)) {     return"
+  },
+  {
+    "kw": "prompt",
+    "offset": 1161913,
+    "func": "?",
+    "snippet": "ver.registerPrompt(       prompt.name,       {         title: prompt.title,         description: prompt.description,         argsSchema: prompt.argsSchema       },       (args) => prompt.get(args, context)     );   } } async function handleNakedPublisherRequest(request, parsedBody, context) {   if (!isNakedJsonRpcRequest(request, parsedBody)) {     return null;   }   const id2 = getJsonRpcId(parse"
+  },
+  {
+    "kw": "prompt",
+    "offset": 1163697,
+    "func": "?",
+    "snippet": "PublisherResourcesListResult());   }   if (parsedBody.method === \"resources/read\") {     return handleNakedResourceRead(parsedBody, id2, context);   }   if (parsedBody.method === \"prompts/list\") {     return jsonRpcResultResponse(id2, createPublisherPromptsListResult());   }   if (parsedBody.method === \"prompts/get\") {     return handleNakedPromptGet(parsedBody, id2, context);   }   return null; }"
+  },
+  {
+    "kw": "prompt",
+    "offset": 1163822,
+    "func": "?",
+    "snippet": "dBody, id2, context);   }   if (parsedBody.method === \"prompts/list\") {     return jsonRpcResultResponse(id2, createPublisherPromptsListResult());   }   if (parsedBody.method === \"prompts/get\") {     return handleNakedPromptGet(parsedBody, id2, context);   }   return null; } function createPublisherToolsListResult() {   return {     tools: PUBLISHER_MCP_TOOLS.map((tool) => ({       name: tool.name"
+  },
+  {
+    "kw": "prompt",
+    "offset": 1164941,
+    "func": "createPublisherPromptsListResult",
+    "snippet": "      title: resource.title,       description: resource.description,       mimeType: resource.mimeType     }))   }; } function createPublisherPromptsListResult() {   return {     prompts: PUBLISHER_MCP_PROMPTS.map((prompt) => ({       name: prompt.name,       title: prompt.title,       description: prompt.description,       arguments: prompt.arguments     }))   }; } async function executePublishe"
+  },
+  {
+    "kw": "prompt",
+    "offset": 1164977,
+    "func": "createPublisherPromptsListResult",
+    "snippet": "escription: resource.description,       mimeType: resource.mimeType     }))   }; } function createPublisherPromptsListResult() {   return {     prompts: PUBLISHER_MCP_PROMPTS.map((prompt) => ({       name: prompt.name,       title: prompt.title,       description: prompt.description,       arguments: prompt.arguments     }))   }; } async function executePublisherTool(name, input, context) {   cons"
+  },
+  {
+    "kw": "prompt",
+    "offset": 1165003,
+    "func": "createPublisherPromptsListResult",
+    "snippet": "iption,       mimeType: resource.mimeType     }))   }; } function createPublisherPromptsListResult() {   return {     prompts: PUBLISHER_MCP_PROMPTS.map((prompt) => ({       name: prompt.name,       title: prompt.title,       description: prompt.description,       arguments: prompt.arguments     }))   }; } async function executePublisherTool(name, input, context) {   const startedAt = Date.now(); "
+  },
+  {
+    "kw": "prompt",
+    "offset": 1165029,
+    "func": "createPublisherPromptsListResult",
+    "snippet": "source.mimeType     }))   }; } function createPublisherPromptsListResult() {   return {     prompts: PUBLISHER_MCP_PROMPTS.map((prompt) => ({       name: prompt.name,       title: prompt.title,       description: prompt.description,       arguments: prompt.arguments     }))   }; } async function executePublisherTool(name, input, context) {   const startedAt = Date.now();   const tool = PUBLISHER_M"
+  },
+  {
+    "kw": "prompt",
+    "offset": 1165062,
+    "func": "createPublisherPromptsListResult",
+    "snippet": "nction createPublisherPromptsListResult() {   return {     prompts: PUBLISHER_MCP_PROMPTS.map((prompt) => ({       name: prompt.name,       title: prompt.title,       description: prompt.description,       arguments: prompt.arguments     }))   }; } async function executePublisherTool(name, input, context) {   const startedAt = Date.now();   const tool = PUBLISHER_MCP_TOOLS.find((candidate) => cand"
+  },
+  {
+    "kw": "prompt",
+    "offset": 1165099,
+    "func": "createPublisherPromptsListResult",
+    "snippet": "lt() {   return {     prompts: PUBLISHER_MCP_PROMPTS.map((prompt) => ({       name: prompt.name,       title: prompt.title,       description: prompt.description,       arguments: prompt.arguments     }))   }; } async function executePublisherTool(name, input, context) {   const startedAt = Date.now();   const tool = PUBLISHER_MCP_TOOLS.find((candidate) => candidate.name === name);   const service"
+  },
+  {
+    "kw": "prompt",
+    "offset": 1198517,
+    "func": "createPublisherCapabilitySnapshot",
+    "snippet": " === true     })),     resources: PUBLISHER_MCP_RESOURCES.map((resource) => ({       uri: resource.uri,       title: resource.title,       mimeType: resource.mimeType     })),     prompts: PUBLISHER_MCP_PROMPTS.map((prompt) => ({       name: prompt.name,       title: prompt.title,       arguments: prompt.arguments     })),     platforms: PLATFORMS.map((platform) => ({       platform,       label: "
+  },
+  {
+    "kw": "prompt",
+    "offset": 1198553,
+    "func": "createPublisherCapabilitySnapshot",
+    "snippet": "BLISHER_MCP_RESOURCES.map((resource) => ({       uri: resource.uri,       title: resource.title,       mimeType: resource.mimeType     })),     prompts: PUBLISHER_MCP_PROMPTS.map((prompt) => ({       name: prompt.name,       title: prompt.title,       arguments: prompt.arguments     })),     platforms: PLATFORMS.map((platform) => ({       platform,       label: PLATFORM_LOGIN_TARGETS[platform].lab"
+  },
+  {
+    "kw": "prompt",
+    "offset": 1198579,
+    "func": "createPublisherCapabilitySnapshot",
+    "snippet": "(resource) => ({       uri: resource.uri,       title: resource.title,       mimeType: resource.mimeType     })),     prompts: PUBLISHER_MCP_PROMPTS.map((prompt) => ({       name: prompt.name,       title: prompt.title,       arguments: prompt.arguments     })),     platforms: PLATFORMS.map((platform) => ({       platform,       label: PLATFORM_LOGIN_TARGETS[platform].label,       accountConfigura"
+  },
+  {
+    "kw": "prompt",
+    "offset": 1198605,
+    "func": "?",
+    "snippet": ": resource.uri,       title: resource.title,       mimeType: resource.mimeType     })),     prompts: PUBLISHER_MCP_PROMPTS.map((prompt) => ({       name: prompt.name,       title: prompt.title,       arguments: prompt.arguments     })),     platforms: PLATFORMS.map((platform) => ({       platform,       label: PLATFORM_LOGIN_TARGETS[platform].label,       accountConfiguration: \"manual_in_app\",    "
+  },
+  {
+    "kw": "prompt",
+    "offset": 1198636,
+    "func": "?",
+    "snippet": "source.title,       mimeType: resource.mimeType     })),     prompts: PUBLISHER_MCP_PROMPTS.map((prompt) => ({       name: prompt.name,       title: prompt.title,       arguments: prompt.arguments     })),     platforms: PLATFORMS.map((platform) => ({       platform,       label: PLATFORM_LOGIN_TARGETS[platform].label,       accountConfiguration: \"manual_in_app\",       creatorUrl: PLATFORM_LOGIN_T"
+  },
+  {
+    "kw": "prompt",
+    "offset": 1245688,
+    "func": "args",
+    "snippet": "rams?.arguments) ? params.arguments : {};   if (!name) {     return jsonRpcErrorResponse({       id: id2,       status: 400,       code: INVALID_PARAMS_ERROR_CODE,       message: \"prompts/get requires params.name.\"     });   }   const prompt = PUBLISHER_MCP_PROMPTS.find((candidate) => candidate.name === name);   if (!prompt) {     return jsonRpcErrorResponse({       id: id2,       status: 404,    "
+  },
+  {
+    "kw": "prompt",
+    "offset": 1245743,
+    "func": "args",
+    "snippet": "{     return jsonRpcErrorResponse({       id: id2,       status: 400,       code: INVALID_PARAMS_ERROR_CODE,       message: \"prompts/get requires params.name.\"     });   }   const prompt = PUBLISHER_MCP_PROMPTS.find((candidate) => candidate.name === name);   if (!prompt) {     return jsonRpcErrorResponse({       id: id2,       status: 404,       code: RESOURCE_NOT_FOUND_ERROR_CODE,       message: "
+  },
+  {
+    "kw": "prompt",
+    "offset": 1245827,
+    "func": "prompt",
+    "snippet": "VALID_PARAMS_ERROR_CODE,       message: \"prompts/get requires params.name.\"     });   }   const prompt = PUBLISHER_MCP_PROMPTS.find((candidate) => candidate.name === name);   if (!prompt) {     return jsonRpcErrorResponse({       id: id2,       status: 404,       code: RESOURCE_NOT_FOUND_ERROR_CODE,       message: `Unknown publisher prompt: ${name}.`     });   }   const parsedArgs = prompt.argsSch"
+  },
+  {
+    "kw": "prompt",
+    "offset": 1245982,
+    "func": "prompt",
+    "snippet": "e.name === name);   if (!prompt) {     return jsonRpcErrorResponse({       id: id2,       status: 404,       code: RESOURCE_NOT_FOUND_ERROR_CODE,       message: `Unknown publisher prompt: ${name}.`     });   }   const parsedArgs = prompt.argsSchema.safeParse(args);   if (!parsedArgs.success) {     return jsonRpcErrorResponse({       id: id2,       status: 400,       code: INVALID_PARAMS_ERROR_CODE"
+  },
+  {
+    "kw": "prompt",
+    "offset": 1246033,
+    "func": "parsedArgs",
+    "snippet": "pcErrorResponse({       id: id2,       status: 404,       code: RESOURCE_NOT_FOUND_ERROR_CODE,       message: `Unknown publisher prompt: ${name}.`     });   }   const parsedArgs = prompt.argsSchema.safeParse(args);   if (!parsedArgs.success) {     return jsonRpcErrorResponse({       id: id2,       status: 400,       code: INVALID_PARAMS_ERROR_CODE,       message: \"prompts/get arguments did not mat"
+  },
+  {
+    "kw": "prompt",
+    "offset": 1246220,
+    "func": "parsedArgs",
+    "snippet": "argsSchema.safeParse(args);   if (!parsedArgs.success) {     return jsonRpcErrorResponse({       id: id2,       status: 400,       code: INVALID_PARAMS_ERROR_CODE,       message: \"prompts/get arguments did not match argsSchema.\"     });   }   return jsonRpcResultResponse(id2, prompt.get(parsedArgs.data, context)); } function isNakedJsonRpcRequest(request, parsedBody) {   if (request.method.toUpper"
+  },
+  {
+    "kw": "prompt",
+    "offset": 1246317,
+    "func": "parsedArgs",
+    "snippet": "id: id2,       status: 400,       code: INVALID_PARAMS_ERROR_CODE,       message: \"prompts/get arguments did not match argsSchema.\"     });   }   return jsonRpcResultResponse(id2, prompt.get(parsedArgs.data, context)); } function isNakedJsonRpcRequest(request, parsedBody) {   if (request.method.toUpperCase() !== \"POST\" || request.headers.has(\"mcp-method\") || !isJsonRpcRequest(parsedBody)) {     re"
+  },
+  {
+    "kw": "prompt",
+    "offset": 1247093,
+    "func": "createRegistrySummary",
+    "snippet": "   return z.toJSONSchema(schema); } function createRegistrySummary() {   return {     toolCount: PUBLISHER_MCP_TOOLS.length,     resourceCount: PUBLISHER_MCP_RESOURCES.length,     promptCount: PUBLISHER_MCP_PROMPTS.length,     implementedTools: PUBLISHER_MCP_TOOLS.filter((tool) => tool.availability === \"implemented\").map((tool) => tool.name),     plannedTools: PUBLISHER_MCP_TOOLS.filter((tool) => "
+  },
+  {
+    "kw": "prompt",
+    "offset": 1257965,
+    "func": "?",
+    "snippet": "             ttlMs: 0,             cacheScope: \"private\"           },           \"resources/list\": {             ttlMs: 0,             cacheScope: \"private\"           },           \"prompts/list\": {             ttlMs: 0,             cacheScope: \"private\"           }         }       }     );     registerPublisherMcpSurface(server, this.createRegistryContext());     return server;   }   createRegistry"
+  },
+  {
+    "kw": "去重",
+    "offset": 1314391,
+    "func": "?",
+    "snippet": "eo ? 2e3 : 1e3}个UTF-16单元。`));   if (video && (f.tags.length < 1 || f.tags.length > 10 || f.tags.some((t) => t.length > 20))) issues.push(issue(\"BILIBILI_TAGS_INVALID\", \"B站视频需要1–10个去重标签，单标签最多20个UTF-16单元。\"));   const images = f.media.filter((a) => a.type === \"image\"), videos = f.media.filter((a) => a.type === \"video\");   const checkFile = (a) => {     const path = resolveMediaAssetPath(input.mediaRo"
+  },
+  {
+    "kw": "metadata",
+    "offset": 1493917,
+    "func": "preparedInline",
+    "snippet": "edInline.snapshot);     inlineUploads.push(       await uploadCheckedAsset({         asset: preparedInline.asset,         filePath: preparedInline.filePath,         input,         metadata: {           filename: asset.filename,           imageIndex: index + 1,           limitBytes: WECHAT_INLINE_IMAGE_HARD_LIMIT_BYTES,           mediaAssetId: asset.id,           normalizedBytes: preparedInline.sna"
+  },
+  {
+    "kw": "sharp",
+    "offset": 1504087,
+    "func": "renderWechatInlineImageJpeg",
+    "snippet": "pg\",       outputFilename: filename,       sourceBytes: sourceStats.size,       sourceExtension     }   }; } async function renderWechatInlineImageJpeg(input) {   const { default: sharp } = await import(\"sharp\");   return sharp(input.sourcePath, { failOn: \"none\" }).rotate().resize({     width: input.maxWidth,     withoutEnlargement: true   }).flatten({     background: \"#ffffff\"   }).jpeg({     moz"
+  },
+  {
+    "kw": "sharp",
+    "offset": 1504111,
+    "func": "renderWechatInlineImageJpeg",
+    "snippet": "e: filename,       sourceBytes: sourceStats.size,       sourceExtension     }   }; } async function renderWechatInlineImageJpeg(input) {   const { default: sharp } = await import(\"sharp\");   return sharp(input.sourcePath, { failOn: \"none\" }).rotate().resize({     width: input.maxWidth,     withoutEnlargement: true   }).flatten({     background: \"#ffffff\"   }).jpeg({     mozjpeg: true,     quality:"
+  },
+  {
+    "kw": "sharp",
+    "offset": 1504129,
+    "func": "renderWechatInlineImageJpeg",
+    "snippet": " sourceBytes: sourceStats.size,       sourceExtension     }   }; } async function renderWechatInlineImageJpeg(input) {   const { default: sharp } = await import(\"sharp\");   return sharp(input.sourcePath, { failOn: \"none\" }).rotate().resize({     width: input.maxWidth,     withoutEnlargement: true   }).flatten({     background: \"#ffffff\"   }).jpeg({     mozjpeg: true,     quality: input.quality   }"
+  },
+  {
+    "kw": "resize",
+    "offset": 1504182,
+    "func": "renderWechatInlineImageJpeg",
+    "snippet": "     }   }; } async function renderWechatInlineImageJpeg(input) {   const { default: sharp } = await import(\"sharp\");   return sharp(input.sourcePath, { failOn: \"none\" }).rotate().resize({     width: input.maxWidth,     withoutEnlargement: true   }).flatten({     background: \"#ffffff\"   }).jpeg({     mozjpeg: true,     quality: input.quality   }).toBuffer(); } async function renderWechatCoverJpeg("
+  },
+  {
+    "kw": "sharp",
+    "offset": 1504430,
+    "func": "renderWechatCoverJpeg",
+    "snippet": ").flatten({     background: \"#ffffff\"   }).jpeg({     mozjpeg: true,     quality: input.quality   }).toBuffer(); } async function renderWechatCoverJpeg(input) {   const { default: sharp } = await import(\"sharp\");   const metadata = await sharp(input.sourcePath, { failOn: \"none\" }).metadata();   if (!metadata.width || !metadata.height) {     throw new Error(\"image_decode_failed\");   }   const orien"
+  },
+  {
+    "kw": "sharp",
+    "offset": 1504454,
+    "func": "renderWechatCoverJpeg",
+    "snippet": "nd: \"#ffffff\"   }).jpeg({     mozjpeg: true,     quality: input.quality   }).toBuffer(); } async function renderWechatCoverJpeg(input) {   const { default: sharp } = await import(\"sharp\");   const metadata = await sharp(input.sourcePath, { failOn: \"none\" }).metadata();   if (!metadata.width || !metadata.height) {     throw new Error(\"image_decode_failed\");   }   const oriented = input.crop.coordin"
+  },
+  {
+    "kw": "metadata",
+    "offset": 1504471,
+    "func": "renderWechatCoverJpeg",
+    "snippet": ").jpeg({     mozjpeg: true,     quality: input.quality   }).toBuffer(); } async function renderWechatCoverJpeg(input) {   const { default: sharp } = await import(\"sharp\");   const metadata = await sharp(input.sourcePath, { failOn: \"none\" }).metadata();   if (!metadata.width || !metadata.height) {     throw new Error(\"image_decode_failed\");   }   const oriented = input.crop.coordinateSpace === \"ori"
+  },
+  {
+    "kw": "sharp",
+    "offset": 1504488,
+    "func": "metadata",
+    "snippet": "peg: true,     quality: input.quality   }).toBuffer(); } async function renderWechatCoverJpeg(input) {   const { default: sharp } = await import(\"sharp\");   const metadata = await sharp(input.sourcePath, { failOn: \"none\" }).metadata();   if (!metadata.width || !metadata.height) {     throw new Error(\"image_decode_failed\");   }   const oriented = input.crop.coordinateSpace === \"oriented\";   const s"
+  },
+  {
+    "kw": "metadata",
+    "offset": 1504532,
+    "func": "metadata",
+    "snippet": "oBuffer(); } async function renderWechatCoverJpeg(input) {   const { default: sharp } = await import(\"sharp\");   const metadata = await sharp(input.sourcePath, { failOn: \"none\" }).metadata();   if (!metadata.width || !metadata.height) {     throw new Error(\"image_decode_failed\");   }   const oriented = input.crop.coordinateSpace === \"oriented\";   const swap = oriented && (metadata.orientation ?? 1"
+  },
+  {
+    "kw": "metadata",
+    "offset": 1504551,
+    "func": "metadata",
+    "snippet": "function renderWechatCoverJpeg(input) {   const { default: sharp } = await import(\"sharp\");   const metadata = await sharp(input.sourcePath, { failOn: \"none\" }).metadata();   if (!metadata.width || !metadata.height) {     throw new Error(\"image_decode_failed\");   }   const oriented = input.crop.coordinateSpace === \"oriented\";   const swap = oriented && (metadata.orientation ?? 1) >= 5;   const cro"
+  },
+  {
+    "kw": "metadata",
+    "offset": 1504570,
+    "func": "metadata",
+    "snippet": "atCoverJpeg(input) {   const { default: sharp } = await import(\"sharp\");   const metadata = await sharp(input.sourcePath, { failOn: \"none\" }).metadata();   if (!metadata.width || !metadata.height) {     throw new Error(\"image_decode_failed\");   }   const oriented = input.crop.coordinateSpace === \"oriented\";   const swap = oriented && (metadata.orientation ?? 1) >= 5;   const cropRect = toPixelCrop"
+  },
+  {
+    "kw": "metadata",
+    "offset": 1504727,
+    "func": "swap",
+    "snippet": "f (!metadata.width || !metadata.height) {     throw new Error(\"image_decode_failed\");   }   const oriented = input.crop.coordinateSpace === \"oriented\";   const swap = oriented && (metadata.orientation ?? 1) >= 5;   const cropRect = toPixelCropRect(input.crop, {     height: swap ? metadata.width : metadata.height,     width: swap ? metadata.height : metadata.width   });   const image = sharp(input."
+  },
+  {
+    "kw": "metadata",
+    "offset": 1504828,
+    "func": "cropRect",
+    "snippet": "ented = input.crop.coordinateSpace === \"oriented\";   const swap = oriented && (metadata.orientation ?? 1) >= 5;   const cropRect = toPixelCropRect(input.crop, {     height: swap ? metadata.width : metadata.height,     width: swap ? metadata.height : metadata.width   });   const image = sharp(input.sourcePath, { failOn: \"none\" });   if (oriented) image.rotate();   return image.extract({     height:"
+  },
+  {
+    "kw": "metadata",
+    "offset": 1504845,
+    "func": "cropRect",
+    "snippet": "p.coordinateSpace === \"oriented\";   const swap = oriented && (metadata.orientation ?? 1) >= 5;   const cropRect = toPixelCropRect(input.crop, {     height: swap ? metadata.width : metadata.height,     width: swap ? metadata.height : metadata.width   });   const image = sharp(input.sourcePath, { failOn: \"none\" });   if (oriented) image.rotate();   return image.extract({     height: cropRect.height,"
+  },
+  {
+    "kw": "metadata",
+    "offset": 1504880,
+    "func": "cropRect",
+    "snippet": " const swap = oriented && (metadata.orientation ?? 1) >= 5;   const cropRect = toPixelCropRect(input.crop, {     height: swap ? metadata.width : metadata.height,     width: swap ? metadata.height : metadata.width   });   const image = sharp(input.sourcePath, { failOn: \"none\" });   if (oriented) image.rotate();   return image.extract({     height: cropRect.height,     left: cropRect.x,     top: cro"
+  },
+  {
+    "kw": "metadata",
+    "offset": 1504898,
+    "func": "cropRect",
+    "snippet": "nted && (metadata.orientation ?? 1) >= 5;   const cropRect = toPixelCropRect(input.crop, {     height: swap ? metadata.width : metadata.height,     width: swap ? metadata.height : metadata.width   });   const image = sharp(input.sourcePath, { failOn: \"none\" });   if (oriented) image.rotate();   return image.extract({     height: cropRect.height,     left: cropRect.x,     top: cropRect.y,     width"
+  },
+  {
+    "kw": "sharp",
+    "offset": 1504935,
+    "func": "image",
+    "snippet": "= 5;   const cropRect = toPixelCropRect(input.crop, {     height: swap ? metadata.width : metadata.height,     width: swap ? metadata.height : metadata.width   });   const image = sharp(input.sourcePath, { failOn: \"none\" });   if (oriented) image.rotate();   return image.extract({     height: cropRect.height,     left: cropRect.x,     top: cropRect.y,     width: cropRect.width   }).resize(input.ou"
+  },
+  {
+    "kw": "resize",
+    "offset": 1505140,
+    "func": "image",
+    "snippet": " failOn: \"none\" });   if (oriented) image.rotate();   return image.extract({     height: cropRect.height,     left: cropRect.x,     top: cropRect.y,     width: cropRect.width   }).resize(input.outputWidth, input.outputHeight, {     fit: \"fill\"   }).flatten({ background: \"#ffffff\" }).jpeg({     mozjpeg: true,     quality: 90   }).toBuffer(); } function toPixelCropRect(crop, dimensions) {   const wi"
+  },
+  {
+    "kw": "metadata",
+    "offset": 1513069,
+    "func": "stats",
+    "snippet": "e\");     }   } catch {     throw new IpcDomainError(errorCode, \"公众号素材文件不存在或不可读取，已阻断同步。\", {       filename: input.asset.filename,       mediaAssetId: input.asset.id,       ...input.metadata,       purpose: input.purpose     });   }   try {     return await input.input.uploadAsset({       asset: input.asset,       filePath,       purpose: input.purpose     });   } catch (error) {     if (error insta"
+  },
+  {
+    "kw": "metadata",
+    "offset": 1513467,
+    "func": "?",
+    "snippet": "tanceof IpcDomainError) {       throw new IpcDomainError(errorCode, error.message, {         filename: input.asset.filename,         mediaAssetId: input.asset.id,         ...input.metadata,         purpose: input.purpose       });     }     throw new IpcDomainError(errorCode, \"公众号素材上传失败。\", {       filename: input.asset.filename,       mediaAssetId: input.asset.id,       ...input.metadata,       pu"
+  },
+  {
+    "kw": "metadata",
+    "offset": 1513669,
+    "func": "?",
+    "snippet": "ose: input.purpose       });     }     throw new IpcDomainError(errorCode, \"公众号素材上传失败。\", {       filename: input.asset.filename,       mediaAssetId: input.asset.id,       ...input.metadata,       purpose: input.purpose     });   } } function buildContentHtml({ body, inlineUploads }) {   const paragraphs = body.split(/\\n{2,}/u).map((paragraph) => paragraph.trim()).filter(Boolean).map((paragraph) =>"
+  },
+  {
+    "kw": "metadata",
+    "offset": 1540637,
+    "func": "target",
+    "snippet": "meTarget(targetId, actionId) {     const repo = this.dependencies.publishRepository;     return repo.runInTransaction(() => {       const target = repo.getTargetOrThrow(targetId), metadata = repo.getTargetMetadata(targetId);       const existing = resumeIntentSchema.safeParse(metadata.resumeIntent);       if (existing.success && existing.data.actionId === actionId) return repo.getJobViewOrThrow(ta"
+  },
+  {
+    "kw": "metadata",
+    "offset": 1540734,
+    "func": "existing",
+    "snippet": "epo.runInTransaction(() => {       const target = repo.getTargetOrThrow(targetId), metadata = repo.getTargetMetadata(targetId);       const existing = resumeIntentSchema.safeParse(metadata.resumeIntent);       if (existing.success && existing.data.actionId === actionId) return repo.getJobViewOrThrow(target.jobId);       const recovery = coverResumeRecordSchema.safeParse(metadata.coverResume);     "
+  },
+  {
+    "kw": "metadata",
+    "offset": 1540927,
+    "func": "recovery",
+    "snippet": "meIntent);       if (existing.success && existing.data.actionId === actionId) return repo.getJobViewOrThrow(target.jobId);       const recovery = coverResumeRecordSchema.safeParse(metadata.coverResume);       const last = repo.listAttempts(targetId).at(-1);       if (target.platform !== \"douyin\" || target.contentMode !== \"video\" || target.executionMode !== \"platform\" || target.status !== \"needs_ma"
+  },
+  {
+    "kw": "metadata",
+    "offset": 1541195,
+    "func": "last",
+    "snippet": "target.platform !== \"douyin\" || target.contentMode !== \"video\" || target.executionMode !== \"platform\" || target.status !== \"needs_manual\" || target.progress?.cancelRequestedAt || !metadata.resumeOffer || !recovery.success || recovery.data.parentAttemptId !== last?.id || last.status !== \"failed\" || hasPublishCommitMarker(repo.listAttempts(targetId)) || !target.bitProfileId) {         throw new IpcD"
+  },
+  {
+    "kw": "metadata",
+    "offset": 1544397,
+    "func": "repo",
+    "snippet": "gWarn(\"publish_stop_not_acknowledged\", { targetId, error });   }   async runClaimedTarget(target, attempt, settings) {     this.activeTargets.add(target.id);     try {       const metadata = this.dependencies.publishRepository.getTargetMetadata(target.id);       if (metadata.resumeIntent) {         const intent = resumeIntentSchema.safeParse(metadata.resumeIntent);         const strategy = this.we"
+  },
+  {
+    "kw": "metadata",
+    "offset": 1544484,
+    "func": "metadata",
+    "snippet": "et(target, attempt, settings) {     this.activeTargets.add(target.id);     try {       const metadata = this.dependencies.publishRepository.getTargetMetadata(target.id);       if (metadata.resumeIntent) {         const intent = resumeIntentSchema.safeParse(metadata.resumeIntent);         const strategy = this.webPlatformStrategies.douyin;         if (!intent.success || intent.data.state !== \"runni"
+  },
+  {
+    "kw": "metadata",
+    "offset": 1544561,
+    "func": "intent",
+    "snippet": "y {       const metadata = this.dependencies.publishRepository.getTargetMetadata(target.id);       if (metadata.resumeIntent) {         const intent = resumeIntentSchema.safeParse(metadata.resumeIntent);         const strategy = this.webPlatformStrategies.douyin;         if (!intent.success || intent.data.state !== \"running\" || intent.data.attemptId !== attempt.id || target.platform !== \"douyin\" |"
+  },
+  {
+    "kw": "metadata",
+    "offset": 1565729,
+    "func": "target",
+    "snippet": "yTarget(input, enqueue) {     const repo = this.publishRepository;     return repo.runInTransaction(() => {       const target = repo.getTargetOrThrow(input.targetId);       const metadata = repo.getTargetMetadata(target.id);       const receipt = metadata.retryReceipt;       if (receipt && typeof receipt.jobId === \"string\") {         const previous = repo.getJobViewOrThrow(receipt.jobId);        "
+  },
+  {
+    "kw": "metadata",
+    "offset": 1565797,
+    "func": "receipt",
+    "snippet": "   return repo.runInTransaction(() => {       const target = repo.getTargetOrThrow(input.targetId);       const metadata = repo.getTargetMetadata(target.id);       const receipt = metadata.retryReceipt;       if (receipt && typeof receipt.jobId === \"string\") {         const previous = repo.getJobViewOrThrow(receipt.jobId);         if (previous.job.status === \"queued\" && !previous.job.enqueuedAt) e"
+  },
+  {
+    "kw": "metadata",
+    "offset": 1567885,
+    "func": "review",
+    "snippet": "ecodeBilibiliOptions(target.bilibiliOptionsJson)) return review();       if (!draft || !original.job.contentHash || hashDraftSnapshot(draft) !== original.job.contentHash || typeof metadata.inputMaterialSignature !== \"string\") return review();       try {         const signature = metadata.inputMaterialSignatureVersion === 2 ? this.retryMaterialSignature(draft, target) : fingerprintDraftPublish(dra"
+  },
+  {
+    "kw": "metadata",
+    "offset": 1567986,
+    "func": "signature",
+    "snippet": "contentHash || hashDraftSnapshot(draft) !== original.job.contentHash || typeof metadata.inputMaterialSignature !== \"string\") return review();       try {         const signature = metadata.inputMaterialSignatureVersion === 2 ? this.retryMaterialSignature(draft, target) : fingerprintDraftPublish(draft, [target.platform]).expectedMaterialSignature;         if (signature !== metadata.inputMaterialSig"
+  },
+  {
+    "kw": "metadata",
+    "offset": 1568181,
+    "func": "signature",
+    "snippet": "aterialSignatureVersion === 2 ? this.retryMaterialSignature(draft, target) : fingerprintDraftPublish(draft, [target.platform]).expectedMaterialSignature;         if (signature !== metadata.inputMaterialSignature) return review();       } catch {         return review();       }       const job = this.createJob({         draftId: target.draftId,         executionMode: target.executionMode,         "
+  },
+  {
+    "kw": "metadata",
+    "offset": 1586055,
+    "func": "?",
+    "snippet": "() {     this.publishRepository.recoverOrphanRuntimeState();     for (const job of this.publishRepository.listJobViews()) {       for (const target of job.targets) {         const metadata = this.publishRepository.getTargetMetadata(target.id);         const resume = metadata.resumeIntent;         if (metadata.resumeOffer === true || resume && (resume.state === \"queued\" || resume.state === \"running"
+  },
+  {
+    "kw": "metadata",
+    "offset": 1586142,
+    "func": "resume",
+    "snippet": ".publishRepository.listJobViews()) {       for (const target of job.targets) {         const metadata = this.publishRepository.getTargetMetadata(target.id);         const resume = metadata.resumeIntent;         if (metadata.resumeOffer === true || resume && (resume.state === \"queued\" || resume.state === \"running\")) {           this.publishRepository.patchTargetMetadata(target.id, { resumeOffer: fa"
+  },
+  {
+    "kw": "metadata",
+    "offset": 1586177,
+    "func": "resume",
+    "snippet": "{       for (const target of job.targets) {         const metadata = this.publishRepository.getTargetMetadata(target.id);         const resume = metadata.resumeIntent;         if (metadata.resumeOffer === true || resume && (resume.state === \"queued\" || resume.state === \"running\")) {           this.publishRepository.patchTargetMetadata(target.id, { resumeOffer: false, ...resume ? { resumeIntent: { "
+  },
+  {
+    "kw": "metadata",
+    "offset": 1596815,
+    "func": "getWechatBackendOpenBlocker",
+    "snippet": " isSupportedPlatformExecutionTarget(platform) {   return isWebPlatformExecutionTarget(platform) || platform === \"wechat\"; } function getWechatBackendOpenBlocker(account) {   const metadata = account.platformMetadata?.wechat;   const webLogin = metadata?.webLogin;   if (webLogin?.status !== \"logged_in\" && webLogin?.status !== \"login_mismatch\") {     return \"公众号草稿已创建，但该运营身份窗口还没有登录公众号后台。请先到账号管理登录后台并完"
+  },
+  {
+    "kw": "metadata",
+    "offset": 1596879,
+    "func": "webLogin",
+    "snippet": "atformExecutionTarget(platform) || platform === \"wechat\"; } function getWechatBackendOpenBlocker(account) {   const metadata = account.platformMetadata?.wechat;   const webLogin = metadata?.webLogin;   if (webLogin?.status !== \"logged_in\" && webLogin?.status !== \"login_mismatch\") {     return \"公众号草稿已创建，但该运营身份窗口还没有登录公众号后台。请先到账号管理登录后台并完成后台检测。\";   }   return null; } function assertRunNowOnly(runMode,"
+  }
+]

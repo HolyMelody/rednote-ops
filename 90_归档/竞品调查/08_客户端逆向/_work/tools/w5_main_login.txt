@@ -1,0 +1,632 @@
+[
+  {
+    "kw": "platformAccountDetect",
+    "offset": 3466,
+    "func": "?",
+    "snippet": "tyDelete: \"identity:delete\",   platformAccountList: \"platformAccount:list\",   platformAccountCreate: \"platformAccount:create\",   platformAccountUpdate: \"platformAccount:update\",   platformAccountDetect: \"platformAccount:detect\",   platformAccountDetectIdentity: \"platformAccount:detectIdentity\",   platformAccountDetectAll: \"platformAccount:detectAll\",   platformAccountStartLoginBinding: \"platformAc"
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 3517,
+    "func": "?",
+    "snippet": " \"platformAccount:list\",   platformAccountCreate: \"platformAccount:create\",   platformAccountUpdate: \"platformAccount:update\",   platformAccountDetect: \"platformAccount:detect\",   platformAccountDetectIdentity: \"platformAccount:detectIdentity\",   platformAccountDetectAll: \"platformAccount:detectAll\",   platformAccountStartLoginBinding: \"platformAccount:startLoginBinding\",   platformAccountStartRel"
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 3584,
+    "func": "?",
+    "snippet": "create\",   platformAccountUpdate: \"platformAccount:update\",   platformAccountDetect: \"platformAccount:detect\",   platformAccountDetectIdentity: \"platformAccount:detectIdentity\",   platformAccountDetectAll: \"platformAccount:detectAll\",   platformAccountStartLoginBinding: \"platformAccount:startLoginBinding\",   platformAccountStartRelogin: \"platformAccount:startRelogin\",   platformAccountCompleteLogi"
+  },
+  {
+    "kw": "startLoginBinding",
+    "offset": 3692,
+    "func": "?",
+    "snippet": "\",   platformAccountDetectIdentity: \"platformAccount:detectIdentity\",   platformAccountDetectAll: \"platformAccount:detectAll\",   platformAccountStartLoginBinding: \"platformAccount:startLoginBinding\",   platformAccountStartRelogin: \"platformAccount:startRelogin\",   platformAccountCompleteLoginBinding: \"platformAccount:completeLoginBinding\",   platformAccountCancelLoginBinding: \"platformAccount:canc"
+  },
+  {
+    "kw": "openLoginPage",
+    "offset": 4029,
+    "func": "?",
+    "snippet": "ng\",   platformAccountCancelLoginBinding: \"platformAccount:cancelLoginBinding\",   platformAccountDelete: \"platformAccount:delete\",   platformAccountOpenLoginPage: \"platformAccount:openLoginPage\",   publishPreflight: \"publish:preflight\",   publishCreateJob: \"publish:createJob\",   publishListJobs: \"publish:listJobs\",   publishGetJob: \"publish:getJob\",   publishStartJob: \"publish:startJob\",   publish"
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 62859,
+    "func": "platformAccountStatusSchema",
+    "snippet": "  \"expired\",   \"cancelled\",   \"mismatch\",   \"completed_strict\",   \"completed_soft\",   \"unsupported\" ]; const platformAccountStatusSchema = z.enum(PLATFORM_ACCOUNT_STATUSES); const platformAccountDetectionResultSchema = z.enum(PLATFORM_ACCOUNT_DETECTION_RESULTS); const platformAccountDetectionBlockedReasonSchema = z.enum(PLATFORM_ACCOUNT_DETECTION_BLOCKED_REASONS); const platformAccountDetectionBat"
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 62948,
+    "func": "platformAccountDetectionResultSchema",
+    "snippet": "supported\" ]; const platformAccountStatusSchema = z.enum(PLATFORM_ACCOUNT_STATUSES); const platformAccountDetectionResultSchema = z.enum(PLATFORM_ACCOUNT_DETECTION_RESULTS); const platformAccountDetectionBlockedReasonSchema = z.enum(PLATFORM_ACCOUNT_DETECTION_BLOCKED_REASONS); const platformAccountDetectionBatchScopeSchema = z.enum(PLATFORM_ACCOUNT_DETECTION_BATCH_SCOPES); const platformAccountDet"
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 63052,
+    "func": "platformAccountDetectionBlockedReasonSchema",
+    "snippet": "ntDetectionResultSchema = z.enum(PLATFORM_ACCOUNT_DETECTION_RESULTS); const platformAccountDetectionBlockedReasonSchema = z.enum(PLATFORM_ACCOUNT_DETECTION_BLOCKED_REASONS); const platformAccountDetectionBatchScopeSchema = z.enum(PLATFORM_ACCOUNT_DETECTION_BATCH_SCOPES); const platformAccountDetectionBatchItemStatusSchema = z.enum(PLATFORM_ACCOUNT_DETECTION_BATCH_ITEM_STATUSES); const platformAcco"
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 63150,
+    "func": "platformAccountDetectionBatchScopeSchema",
+    "snippet": "onBlockedReasonSchema = z.enum(PLATFORM_ACCOUNT_DETECTION_BLOCKED_REASONS); const platformAccountDetectionBatchScopeSchema = z.enum(PLATFORM_ACCOUNT_DETECTION_BATCH_SCOPES); const platformAccountDetectionBatchItemStatusSchema = z.enum(PLATFORM_ACCOUNT_DETECTION_BATCH_ITEM_STATUSES); const platformAccountBindingConfidenceSchema = z.enum(PLATFORM_ACCOUNT_BINDING_CONFIDENCES); const wechatOfficialAut"
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 65836,
+    "func": "platformAccountRecordSchema",
+    "snippet": ",   stableId: z.string().nullable(),   profileUrl: z.string().nullable(),   detectorVersion: z.string().nullable(),   lastDetectedAt: z.string().nullable(),   lastDetectionResult: platformAccountDetectionResultSchema,   lastDetectionMessage: z.string().nullable(),   lastDetectionAt: z.string().nullable(),   lastDetectedDisplayName: z.string().nullable(),   lastDetectedStableId: z.string().nullable"
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 67912,
+    "func": "platformAccountUpdateRequestSchema",
+    "snippet": "),   displayName: z.string().min(1).optional(),   status: platformAccountStatusSchema.optional(),   platformMetadata: platformAccountMetadataSchema.nullable().optional() }); const platformAccountDetectRequestSchema = z.object({   accountId: z.string().min(1),   timeoutMs: z.number().int().positive().max(12e4).optional(),   allowLeavingManualConfirmation: z.boolean().optional() }); const platformAc"
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 68122,
+    "func": "platformAccountDetectRequestSchema",
+    "snippet": "hema = z.object({   accountId: z.string().min(1),   timeoutMs: z.number().int().positive().max(12e4).optional(),   allowLeavingManualConfirmation: z.boolean().optional() }); const platformAccountDetectIdentityRequestSchema = z.object({   identityId: z.string().min(1),   timeoutMs: z.number().int().positive().max(12e4).optional(),   allowLeavingManualConfirmation: z.boolean().optional() }); const p"
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 68341,
+    "func": "platformAccountDetectIdentityRequestSchema",
+    "snippet": "ema = z.object({   identityId: z.string().min(1),   timeoutMs: z.number().int().positive().max(12e4).optional(),   allowLeavingManualConfirmation: z.boolean().optional() }); const platformAccountDetectAllRequestSchema = z.object({   timeoutMs: z.number().int().positive().max(12e4).optional(),   allowLeavingManualConfirmation: z.boolean().optional() }); const platformAccountDetectResultSchema = z.o"
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 68522,
+    "func": "platformAccountDetectAllRequestSchema",
+    "snippet": "latformAccountDetectAllRequestSchema = z.object({   timeoutMs: z.number().int().positive().max(12e4).optional(),   allowLeavingManualConfirmation: z.boolean().optional() }); const platformAccountDetectResultSchema = z.object({   ok: z.boolean(),   account: platformAccountRecordSchema,   identityId: z.string().min(1),   bitProfileId: z.string().nullable(),   profileDisplayName: z.string().nullable("
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 68860,
+    "func": "platformAccountDetectResultSchema",
+    "snippet": "tring().nullable(),   profileDisplayName: z.string().nullable(),   platform: z.enum(PLATFORMS),   detectUrl: z.string().min(1),   directNavigation: z.boolean(),   detectionResult: platformAccountDetectionResultSchema,   detectionMessage: z.string(),   detectedAt: z.string(),   detectorVersion: z.string().nullable(),   detectedDisplayName: z.string().nullable(),   detectedStableId: z.string().nulla"
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 69145,
+    "func": "?",
+    "snippet": "rVersion: z.string().nullable(),   detectedDisplayName: z.string().nullable(),   detectedStableId: z.string().nullable(),   detectedProfileUrl: z.string().nullable(),   blockedBy: platformAccountDetectionBlockedReasonSchema.nullable(),   requiresConfirmation: z.boolean(),   blockingTargetId: z.string().nullable(),   blockingJobId: z.string().nullable(),   blockingStatus: z.string().nullable() }); "
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 69371,
+    "func": "?",
+    "snippet": "llable(),   requiresConfirmation: z.boolean(),   blockingTargetId: z.string().nullable(),   blockingJobId: z.string().nullable(),   blockingStatus: z.string().nullable() }); const platformAccountDetectionBatchItemSchema = z.object({   accountId: z.string().min(1),   identityId: z.string().min(1),   platform: z.enum(PLATFORMS),   displayName: z.string(),   status: platformAccountDetectionBatchItemS"
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 69557,
+    "func": "platformAccountDetectionBatchItemSchema",
+    "snippet": "rmAccountDetectionBatchItemSchema = z.object({   accountId: z.string().min(1),   identityId: z.string().min(1),   platform: z.enum(PLATFORMS),   displayName: z.string(),   status: platformAccountDetectionBatchItemStatusSchema,   detectionResult: platformAccountDetectionResultSchema.nullable(),   message: z.string(),   result: platformAccountDetectResultSchema.nullable() }); const platformAccountDe"
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 69623,
+    "func": "platformAccountDetectionBatchItemSchema",
+    "snippet": "ng().min(1),   identityId: z.string().min(1),   platform: z.enum(PLATFORMS),   displayName: z.string(),   status: platformAccountDetectionBatchItemStatusSchema,   detectionResult: platformAccountDetectionResultSchema.nullable(),   message: z.string(),   result: platformAccountDetectResultSchema.nullable() }); const platformAccountDetectionBatchResultSchema = z.object({   ok: z.boolean(),   scope: "
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 69705,
+    "func": "platformAccountDetectionBatchItemSchema",
+    "snippet": "playName: z.string(),   status: platformAccountDetectionBatchItemStatusSchema,   detectionResult: platformAccountDetectionResultSchema.nullable(),   message: z.string(),   result: platformAccountDetectResultSchema.nullable() }); const platformAccountDetectionBatchResultSchema = z.object({   ok: z.boolean(),   scope: platformAccountDetectionBatchScopeSchema,   identityId: z.string().nullable(),   t"
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 69760,
+    "func": "platformAccountDetectionBatchItemSchema",
+    "snippet": "nBatchItemStatusSchema,   detectionResult: platformAccountDetectionResultSchema.nullable(),   message: z.string(),   result: platformAccountDetectResultSchema.nullable() }); const platformAccountDetectionBatchResultSchema = z.object({   ok: z.boolean(),   scope: platformAccountDetectionBatchScopeSchema,   identityId: z.string().nullable(),   total: z.number().int().nonnegative(),   passed: z.numbe"
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 69843,
+    "func": "platformAccountDetectionBatchResultSchema",
+    "snippet": "lable(),   message: z.string(),   result: platformAccountDetectResultSchema.nullable() }); const platformAccountDetectionBatchResultSchema = z.object({   ok: z.boolean(),   scope: platformAccountDetectionBatchScopeSchema,   identityId: z.string().nullable(),   total: z.number().int().nonnegative(),   passed: z.number().int().nonnegative(),   failed: z.number().int().nonnegative(),   skipped: z.num"
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 70158,
+    "func": "platformAccountDetectionBatchResultSchema",
+    "snippet": "ber().int().nonnegative(),   failed: z.number().int().nonnegative(),   skipped: z.number().int().nonnegative(),   startedAt: z.string(),   finishedAt: z.string(),   items: z.array(platformAccountDetectionBatchItemSchema) }); const platformAccountDeleteRequestSchema = z.object({   accountId: z.string().min(1) }); const platformAccountDeleteResultSchema = z.object({   deleted: z.boolean(),   account"
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 72787,
+    "func": "platformAccountCompleteLoginBindingResultSchema",
+    "snippet": "mAccountCompleteLoginBindingResultSchema = platformAccountLoginBindingSessionViewSchema.extend({   ok: z.boolean(),   account: platformAccountRecordSchema.nullable(),   detection: platformAccountDetectResultSchema.nullable(),   directNavigation: z.boolean() }); const platformAccountCancelLoginBindingResultSchema = platformAccountLoginBindingSessionViewSchema.extend({   ok: z.boolean() }); const SC"
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 93652,
+    "func": "?",
+    "snippet": "tformAccountRecordSchema   },   [IPC_CHANNELS.platformAccountUpdate]: {     input: platformAccountUpdateRequestSchema,     output: platformAccountRecordSchema   },   [IPC_CHANNELS.platformAccountDetect]: {     input: platformAccountDetectRequestSchema,     output: platformAccountDetectResultSchema   },   [IPC_CHANNELS.platformAccountDetectIdentity]: {     input: platformAccountDetectIdentityReques"
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 93689,
+    "func": "?",
+    "snippet": "CHANNELS.platformAccountUpdate]: {     input: platformAccountUpdateRequestSchema,     output: platformAccountRecordSchema   },   [IPC_CHANNELS.platformAccountDetect]: {     input: platformAccountDetectRequestSchema,     output: platformAccountDetectResultSchema   },   [IPC_CHANNELS.platformAccountDetectIdentity]: {     input: platformAccountDetectIdentityRequestSchema,     output: platformAccountD"
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 93737,
+    "func": "?",
+    "snippet": "atformAccountUpdateRequestSchema,     output: platformAccountRecordSchema   },   [IPC_CHANNELS.platformAccountDetect]: {     input: platformAccountDetectRequestSchema,     output: platformAccountDetectResultSchema   },   [IPC_CHANNELS.platformAccountDetectIdentity]: {     input: platformAccountDetectIdentityRequestSchema,     output: platformAccountDetectionBatchResultSchema   },   [IPC_CHANNELS.p"
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 93792,
+    "func": "?",
+    "snippet": "ccountRecordSchema   },   [IPC_CHANNELS.platformAccountDetect]: {     input: platformAccountDetectRequestSchema,     output: platformAccountDetectResultSchema   },   [IPC_CHANNELS.platformAccountDetectIdentity]: {     input: platformAccountDetectIdentityRequestSchema,     output: platformAccountDetectionBatchResultSchema   },   [IPC_CHANNELS.platformAccountDetectAll]: {     input: platformAccountD"
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 93837,
+    "func": "?",
+    "snippet": "ormAccountDetect]: {     input: platformAccountDetectRequestSchema,     output: platformAccountDetectResultSchema   },   [IPC_CHANNELS.platformAccountDetectIdentity]: {     input: platformAccountDetectIdentityRequestSchema,     output: platformAccountDetectionBatchResultSchema   },   [IPC_CHANNELS.platformAccountDetectAll]: {     input: platformAccountDetectAllRequestSchema,     output: platformAc"
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 93893,
+    "func": "?",
+    "snippet": "uestSchema,     output: platformAccountDetectResultSchema   },   [IPC_CHANNELS.platformAccountDetectIdentity]: {     input: platformAccountDetectIdentityRequestSchema,     output: platformAccountDetectionBatchResultSchema   },   [IPC_CHANNELS.platformAccountDetectAll]: {     input: platformAccountDetectAllRequestSchema,     output: platformAccountDetectionBatchResultSchema   },   [IPC_CHANNELS.pla"
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 93956,
+    "func": "?",
+    "snippet": "  [IPC_CHANNELS.platformAccountDetectIdentity]: {     input: platformAccountDetectIdentityRequestSchema,     output: platformAccountDetectionBatchResultSchema   },   [IPC_CHANNELS.platformAccountDetectAll]: {     input: platformAccountDetectAllRequestSchema,     output: platformAccountDetectionBatchResultSchema   },   [IPC_CHANNELS.platformAccountStartLoginBinding]: {     input: platformAccountSta"
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 93996,
+    "func": "?",
+    "snippet": "ntity]: {     input: platformAccountDetectIdentityRequestSchema,     output: platformAccountDetectionBatchResultSchema   },   [IPC_CHANNELS.platformAccountDetectAll]: {     input: platformAccountDetectAllRequestSchema,     output: platformAccountDetectionBatchResultSchema   },   [IPC_CHANNELS.platformAccountStartLoginBinding]: {     input: platformAccountStartLoginBindingRequestSchema,     output:"
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 94047,
+    "func": "?",
+    "snippet": "equestSchema,     output: platformAccountDetectionBatchResultSchema   },   [IPC_CHANNELS.platformAccountDetectAll]: {     input: platformAccountDetectAllRequestSchema,     output: platformAccountDetectionBatchResultSchema   },   [IPC_CHANNELS.platformAccountStartLoginBinding]: {     input: platformAccountStartLoginBindingRequestSchema,     output: platformAccountStartLoginBindingResultSchema   }, "
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 169395,
+    "func": "SAFE_STORAGE_PREFIX",
+    "snippet": "ds())   ].join(\"-\") + \".json\"; } const SETTINGS_KEYS$4 = {   config: \"aiMcp.config\",   keySecret: \"aiMcp.keySecret\",   updatedAt: \"aiMcp.updatedAt\" }; const SAFE_STORAGE_PREFIX = \"safeStorage:v1:\"; const PLAINTEXT_FALLBACK_PREFIX = \"plain:v1:\"; const RANDOM_KEY_BYTES = 32; const KEY_FINGERPRINT_LENGTH = 12; const STDIO_BRIDGE_SCRIPT_NAME = \"liuliangfeng-mcp-stdio.mjs\"; class AiMcpAuthService {   c"
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 172440,
+    "func": "raw",
+    "snippet": "et);     if (!raw) {       return {         key: null,         configured: false,         storage: \"none\"       };     }     if (raw.startsWith(SAFE_STORAGE_PREFIX)) {       const safeStorage = getSafeStorageAdapter$3();       if (!safeStorage?.isEncryptionAvailable()) {         return {           key: null,           configured: true,           storage: \"unavailable\"         };       }       try "
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 172492,
+    "func": "safeStorage",
+    "snippet": "l,         configured: false,         storage: \"none\"       };     }     if (raw.startsWith(SAFE_STORAGE_PREFIX)) {       const safeStorage = getSafeStorageAdapter$3();       if (!safeStorage?.isEncryptionAvailable()) {         return {           key: null,           configured: true,           storage: \"unavailable\"         };       }       try {         const decrypted = safeStorage.decryptStrin"
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 172688,
+    "func": "decrypted",
+    "snippet": "ncryptionAvailable()) {         return {           key: null,           configured: true,           storage: \"unavailable\"         };       }       try {         const decrypted = safeStorage.decryptString(Buffer.from(raw.slice(SAFE_STORAGE_PREFIX.length), \"base64\"));         const parsed = aiMcpKeySchema.safeParse(decrypted);         return parsed.success ? {           key: parsed.data,          "
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 174220,
+    "func": "state",
+    "snippet": "state.key,       storage: state.storage     };   }   migrateLegacyPlaintextKeyIfPossible(stored) {     if (stored.storage !== \"fallback_plaintext\") {       return;     }     const safeStorage = getSafeStorageAdapter$3();     if (!safeStorage?.isEncryptionAvailable()) {       return;     }     const savedAt = (/* @__PURE__ */ new Date()).toISOString();     this.settingsRepository.setValue(SETTINGS_"
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 174270,
+    "func": "safeStorage",
+    "snippet": "   migrateLegacyPlaintextKeyIfPossible(stored) {     if (stored.storage !== \"fallback_plaintext\") {       return;     }     const safeStorage = getSafeStorageAdapter$3();     if (!safeStorage?.isEncryptionAvailable()) {       return;     }     const savedAt = (/* @__PURE__ */ new Date()).toISOString();     this.settingsRepository.setValue(SETTINGS_KEYS$4.keySecret, encodeKeyForStorage(stored.key))"
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 177127,
+    "func": "encodeKeyForStorage",
+    "snippet": " return null;   }   const timestamp = Date.parse(value);   return Number.isNaN(timestamp) ? null : new Date(timestamp).toISOString(); } function encodeKeyForStorage(key) {   const safeStorage = getSafeStorageAdapter$3();   if (!safeStorage?.isEncryptionAvailable()) {     throw new IpcDomainError(       ERROR_CODES.SETTINGS_INVALID,       \"本机安全存储不可用，无法创建新的 MCP 密钥。请检查系统钥匙串或凭据服务后重试。\"     );   }   ret"
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 177175,
+    "func": "safeStorage",
+    "snippet": "(value);   return Number.isNaN(timestamp) ? null : new Date(timestamp).toISOString(); } function encodeKeyForStorage(key) {   const safeStorage = getSafeStorageAdapter$3();   if (!safeStorage?.isEncryptionAvailable()) {     throw new IpcDomainError(       ERROR_CODES.SETTINGS_INVALID,       \"本机安全存储不可用，无法创建新的 MCP 密钥。请检查系统钥匙串或凭据服务后重试。\"     );   }   return `${SAFE_STORAGE_PREFIX}${safeStorage.encrypt"
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 177376,
+    "func": "safeStorage",
+    "snippet": "tionAvailable()) {     throw new IpcDomainError(       ERROR_CODES.SETTINGS_INVALID,       \"本机安全存储不可用，无法创建新的 MCP 密钥。请检查系统钥匙串或凭据服务后重试。\"     );   }   return `${SAFE_STORAGE_PREFIX}${safeStorage.encryptString(key).toString(\"base64\")}`; } function fingerprintKey(key) {   return createHash(\"sha256\").update(key).digest(\"hex\").slice(0, KEY_FINGERPRINT_LENGTH); } function previewKey(key) {   return `${AI_"
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 178144,
+    "func": "electronModule",
+    "snippet": "ta.url); function getSafeStorageAdapter$3() {   try {     const electronModule = electronRequire$3(\"electron\");     if (!electronModule || typeof electronModule === \"string\" || !(\"safeStorage\" in electronModule)) {       return null;     }     return electronModule.safeStorage ?? null;   } catch {     return null;   } } const MCP_SERVER_ID = \"liuliangfeng-publisher\"; class AiMcpConnectionInstructi"
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 178230,
+    "func": "electronModule",
+    "snippet": "ronRequire$3(\"electron\");     if (!electronModule || typeof electronModule === \"string\" || !(\"safeStorage\" in electronModule)) {       return null;     }     return electronModule.safeStorage ?? null;   } catch {     return null;   } } const MCP_SERVER_ID = \"liuliangfeng-publisher\"; class AiMcpConnectionInstructionService {   constructor(authService, clipboard2) {     this.authService = authServic"
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 276143,
+    "func": "ENCRYPTED_API_KEY_PREFIX",
+    "snippet": "TIMEOUT_MS = 5e3; const DEFAULT_PROFILE_IMPORT_PAGE_SIZE = 500; const DEFAULT_PROFILE_OPEN_TIMEOUT_MS = 15e3; const DEFAULT_CDP_TIMEOUT_MS = 5e3; const ENCRYPTED_API_KEY_PREFIX = \"safeStorage:v1:\"; let sessionOnlyApiKey = null; class BitBrowserService {   constructor(settingsRepository, profileRepository = null) {     this.settingsRepository = settingsRepository;     this.profileRepository = profi"
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 298341,
+    "func": "encrypted",
+    "snippet": " getApiKeyState() {     const encrypted = this.settingsRepository.getValue(SETTINGS_KEYS$3.apiKeyEncrypted);     if (encrypted?.startsWith(ENCRYPTED_API_KEY_PREFIX)) {       const safeStorage = getSafeStorageAdapter$2();       if (!safeStorage?.isEncryptionAvailable()) {         return {           apiKey: null,           configured: true,           storage: \"unavailable\"         };       }       t"
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 298393,
+    "func": "safeStorage",
+    "snippet": "ngsRepository.getValue(SETTINGS_KEYS$3.apiKeyEncrypted);     if (encrypted?.startsWith(ENCRYPTED_API_KEY_PREFIX)) {       const safeStorage = getSafeStorageAdapter$2();       if (!safeStorage?.isEncryptionAvailable()) {         return {           apiKey: null,           configured: true,           storage: \"unavailable\"         };       }       try {         const raw = encrypted.slice(ENCRYPTED_A"
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 298671,
+    "func": "raw",
+    "snippet": "red: true,           storage: \"unavailable\"         };       }       try {         const raw = encrypted.slice(ENCRYPTED_API_KEY_PREFIX.length);         return {           apiKey: safeStorage.decryptString(Buffer.from(raw, \"base64\")),           configured: true,           storage: \"safe_storage\"         };       } catch {         return {           apiKey: null,           configured: true,        "
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 299471,
+    "func": "apiKey",
+    "snippet": "yInput?.trim() ?? \"\";     if (!apiKey) {       sessionOnlyApiKey = null;       this.settingsRepository.setValue(SETTINGS_KEYS$3.apiKeyEncrypted, \"\");       return;     }     const safeStorage = getSafeStorageAdapter$2();     if (safeStorage?.isEncryptionAvailable()) {       const encrypted = safeStorage.encryptString(apiKey).toString(\"base64\");       this.settingsRepository.setValue(SETTINGS_KEYS$"
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 299520,
+    "func": "safeStorage",
+    "snippet": "ssionOnlyApiKey = null;       this.settingsRepository.setValue(SETTINGS_KEYS$3.apiKeyEncrypted, \"\");       return;     }     const safeStorage = getSafeStorageAdapter$2();     if (safeStorage?.isEncryptionAvailable()) {       const encrypted = safeStorage.encryptString(apiKey).toString(\"base64\");       this.settingsRepository.setValue(SETTINGS_KEYS$3.apiKeyEncrypted, `${ENCRYPTED_API_KEY_PREFIX}${"
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 299584,
+    "func": "encrypted",
+    "snippet": "ETTINGS_KEYS$3.apiKeyEncrypted, \"\");       return;     }     const safeStorage = getSafeStorageAdapter$2();     if (safeStorage?.isEncryptionAvailable()) {       const encrypted = safeStorage.encryptString(apiKey).toString(\"base64\");       this.settingsRepository.setValue(SETTINGS_KEYS$3.apiKeyEncrypted, `${ENCRYPTED_API_KEY_PREFIX}${encrypted}`);       sessionOnlyApiKey = null;       return;     "
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 302676,
+    "func": "electronModule",
+    "snippet": "ta.url); function getSafeStorageAdapter$2() {   try {     const electronModule = electronRequire$2(\"electron\");     if (!electronModule || typeof electronModule === \"string\" || !(\"safeStorage\" in electronModule)) {       return null;     }     return electronModule.safeStorage ?? null;   } catch {     return null;   } } function buildBitBrowserEndpoint(baseUrl, pathname) {   return new URL(pathnam"
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 302762,
+    "func": "electronModule",
+    "snippet": "ronRequire$2(\"electron\");     if (!electronModule || typeof electronModule === \"string\" || !(\"safeStorage\" in electronModule)) {       return null;     }     return electronModule.safeStorage ?? null;   } catch {     return null;   } } function buildBitBrowserEndpoint(baseUrl, pathname) {   return new URL(pathname, `${baseUrl}/`).toString(); } async function getJsonWithTimeout(url, timeoutMs) {   "
+  },
+  {
+    "kw": "loginBinding",
+    "offset": 990467,
+    "func": "DEFAULT_LOGIN_BINDING_DETECTION_RETRY_INTERVAL_MS",
+    "snippet": ".displayName.localeCompare(right.displayName);   }); } const DEFAULT_LOGIN_BINDING_EXPIRES_MS = 30 * 60 * 1e3; const DEFAULT_LOGIN_BINDING_DETECTION_RETRY_INTERVAL_MS = 3e3; const loginBindingSessions = /* @__PURE__ */ new Map(); class PlatformAccountLoginBindingService {   constructor(dependencies) {     this.dependencies = dependencies;     this.detectionService = dependencies.detectionService ?"
+  },
+  {
+    "kw": "startLoginBinding",
+    "offset": 991300,
+    "func": "?",
+    "snippet": "llowUrl }) => dependencies.controllerFactory?.({         platform,         httpEndpoint,         allowUrl       }) : void 0     });   }   dependencies;   detectionService;   async startLoginBinding(input) {     const identity = this.dependencies.identityRepository.getIdentityOrThrow(input.identityId);     const target = PLATFORM_ACCOUNT_DETECTION_TARGETS[input.platform];     const startedAt = (/* "
+  },
+  {
+    "kw": "loginBinding",
+    "offset": 992578,
+    "func": "session",
+    "snippet": "onst session = {         ...baseSession,         status: \"duplicate\",         account: existingAccount,         message: \"这个运营身份下已经绑定了该平台账号，请使用重新登录流程，不能在添加账号时静默覆盖。\"       };       loginBindingSessions.set(session.sessionId, session);       this.logLoginBindingStartResult(session, false);       return buildStartResult(session, false);     }     if (!identity.profile) {       const session = {      "
+  },
+  {
+    "kw": "loginBinding",
+    "offset": 992915,
+    "func": "session",
+    "snippet": "   }     if (!identity.profile) {       const session = {         ...baseSession,         status: \"failed\",         message: \"运营身份绑定的真实 BitBrowser 窗口本地记录缺失，无法添加账号。\"       };       loginBindingSessions.set(session.sessionId, session);       this.logLoginBindingStartResult(session, false);       return buildStartResult(session, false);     }     try {       const navigationResult = await this.openAn"
+  },
+  {
+    "kw": "loginBinding",
+    "offset": 993596,
+    "func": "session",
+    "snippet": "t.loginTabId,         lastNavigationResult: navigationResult,         message: `已打开 ${identity.name} 的真实 BitBrowser 窗口，并跳转到${target.label}登录 / 创作者中心页面。请完成登录后再开始检测。`       };       loginBindingSessions.set(session.sessionId, session);       this.logLoginBindingStartResult(session, true);       return buildStartResult(session, true);     } catch (error) {       const session = {         ...baseSessi"
+  },
+  {
+    "kw": "loginBinding",
+    "offset": 993913,
+    "func": "session",
+    "snippet": "(session, true);     } catch (error) {       const session = {         ...baseSession,         status: \"failed\",         message: getLoginBindingErrorMessage(error)       };       loginBindingSessions.set(session.sessionId, session);       this.logLoginBindingStartResult(session, false);       return buildStartResult(session, false);     }   }   async startRelogin(input) {     const account = this"
+  },
+  {
+    "kw": "relogin",
+    "offset": 994985,
+    "func": "baseSession",
+    "snippet": "nUrl: target.loginUrl,       detectUrl: target.detectUrl,       status: \"started\",       message: \"\",       startedAt,       expiresAt,       directNavigation: false,       mode: \"relogin\",       expectedAccountId: account.id,       account,       detection: null,       completeResult: null,       loginTabId: null,       lastNavigationResult: null     };     if (!identity.profile) {       const se"
+  },
+  {
+    "kw": "loginBinding",
+    "offset": 995337,
+    "func": "session",
+    "snippet": "  };     if (!identity.profile) {       const session = {         ...baseSession,         status: \"failed\",         message: \"运营身份绑定的真实 BitBrowser 窗口本地记录缺失，无法重新登录。\"       };       loginBindingSessions.set(session.sessionId, session);       this.logLoginBindingStartResult(session, false);       return buildStartResult(session, false);     }     try {       const navigationResult = await this.openAn"
+  },
+  {
+    "kw": "loginBinding",
+    "offset": 996040,
+    "func": "session",
+    "snippet": "  lastNavigationResult: navigationResult,         message: `已打开 ${identity.name} 的真实 BitBrowser 窗口，并跳转到${target.label}登录 / 创作者中心页面。重新登录后会核对账号；如检测到另一账号，将用当前账号替换此绑定。`       };       loginBindingSessions.set(session.sessionId, session);       this.logLoginBindingStartResult(session, true);       return buildStartResult(session, true);     } catch (error) {       const session = {         ...baseSessi"
+  },
+  {
+    "kw": "relogin",
+    "offset": 997410,
+    "func": "result",
+    "snippet": "false);       session.completeResult = result;       this.logLoginBindingCompleted(session, result, Date.now() - startedAtMs);       return result;     }     if (session.mode === \"relogin\") {       const result = await this.completeReloginSession(session, input);       if (!result.detection?.blockedBy && result.status !== \"started\") {         session.completeResult = result;       }       this.log"
+  },
+  {
+    "kw": "startLoginBinding",
+    "offset": 1010903,
+    "func": "detail",
+    "snippet": "owedTab(loginUrl);     return createFallbackNavigationResult(tab, \"created\");   }   logLoginBindingStartResult(session, ok2) {     const detail = {       channel: \"platformAccount:startLoginBinding\",       platform: session.platform,       mode: session.mode,       status: session.status,       sessionRef: shortRef(session.sessionId),       identityRef: shortRef(session.identityId),       accountR"
+  },
+  {
+    "kw": "relogin",
+    "offset": 1014357,
+    "func": "?",
+    "snippet": "ame: evidence.hasDisplayName,       hasHardEvidence: evidence.hasHardEvidence,       strictAccepted: result.status === \"completed_strict\",       bindingReplaced: session.mode === \"relogin\" && Boolean(session.account && session.account.id !== session.expectedAccountId),       ok: result.ok,       durationMs: normalizeDurationMs(durationMs)     };     const writeLog = result.ok || result.status === "
+  },
+  {
+    "kw": "loginBinding",
+    "offset": 1016458,
+    "func": "session",
+    "snippet": "getConfig().localApiUrl,       bitProfileId,       verifiedAt: detectedAt,       detectorVersion     };   } } function getLoginBindingSessionOrThrow(sessionId) {   const session = loginBindingSessions.get(sessionId);   if (!session) {     throw new IpcDomainError(ERROR_CODES.PLATFORM_ACCOUNT_INVALID, \"登录绑定 session 不存在或已过期。\", {       sessionId     });   }   return session; } function buildStartResu"
+  },
+  {
+    "kw": "startLoginBinding",
+    "offset": 1022417,
+    "func": "?",
+    "snippet": "atchService({       accountRepository: this.accountRepository,       identityRepository: this.identityRepository,       detector: this.createDetectionService()     });   }   async startLoginBinding(input) {     return this.createLoginBindingService().startLoginBinding(input);   }   async startRelogin(input) {     return this.createLoginBindingService().startRelogin(input);   }   async completeLogi"
+  },
+  {
+    "kw": "startLoginBinding",
+    "offset": 1022488,
+    "func": "?",
+    "snippet": "entityRepository: this.identityRepository,       detector: this.createDetectionService()     });   }   async startLoginBinding(input) {     return this.createLoginBindingService().startLoginBinding(input);   }   async startRelogin(input) {     return this.createLoginBindingService().startRelogin(input);   }   async completeLoginBinding(input) {     return this.createLoginBindingService().completeL"
+  },
+  {
+    "kw": "openLoginPage",
+    "offset": 1023908,
+    "func": "?",
+    "snippet": "fileId,         verifiedAt: detection.checkedAt       } : void 0     });   }   deleteAccount(input) {     return this.accountRepository.deleteAccount(input.accountId);   }   async openLoginPage(input) {     const account = this.accountRepository.getAccountOrThrow(input.accountId);     const identity = this.identityRepository.getIdentityOrThrow(account.identityId);     const loginTarget = PLATFORM_"
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 1029398,
+    "func": "?",
+    "snippet": "EMAS[IPC_CHANNELS.platformAccountUpdate].output,     handler: (input) => createPlatformAccountService().updateAccount(input)   });   registerIpcHandler({     channel: IPC_CHANNELS.platformAccountDetect,     inputSchema: IPC_SCHEMAS[IPC_CHANNELS.platformAccountDetect].input,     outputSchema: IPC_SCHEMAS[IPC_CHANNELS.platformAccountDetect].output,     handler: (input) => createPlatformAccountServic"
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 1029463,
+    "func": "?",
+    "snippet": "put) => createPlatformAccountService().updateAccount(input)   });   registerIpcHandler({     channel: IPC_CHANNELS.platformAccountDetect,     inputSchema: IPC_SCHEMAS[IPC_CHANNELS.platformAccountDetect].input,     outputSchema: IPC_SCHEMAS[IPC_CHANNELS.platformAccountDetect].output,     handler: (input) => createPlatformAccountService().detectAccount(input)   });   registerIpcHandler({     channel"
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 1029536,
+    "func": "?",
+    "snippet": "terIpcHandler({     channel: IPC_CHANNELS.platformAccountDetect,     inputSchema: IPC_SCHEMAS[IPC_CHANNELS.platformAccountDetect].input,     outputSchema: IPC_SCHEMAS[IPC_CHANNELS.platformAccountDetect].output,     handler: (input) => createPlatformAccountService().detectAccount(input)   });   registerIpcHandler({     channel: IPC_CHANNELS.platformAccountDetectIdentity,     inputSchema: IPC_SCHEMA"
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 1029698,
+    "func": "?",
+    "snippet": "EMAS[IPC_CHANNELS.platformAccountDetect].output,     handler: (input) => createPlatformAccountService().detectAccount(input)   });   registerIpcHandler({     channel: IPC_CHANNELS.platformAccountDetectIdentity,     inputSchema: IPC_SCHEMAS[IPC_CHANNELS.platformAccountDetectIdentity].input,     outputSchema: IPC_SCHEMAS[IPC_CHANNELS.platformAccountDetectIdentity].output,     handler: (input) => cre"
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 1029771,
+    "func": "?",
+    "snippet": "createPlatformAccountService().detectAccount(input)   });   registerIpcHandler({     channel: IPC_CHANNELS.platformAccountDetectIdentity,     inputSchema: IPC_SCHEMAS[IPC_CHANNELS.platformAccountDetectIdentity].input,     outputSchema: IPC_SCHEMAS[IPC_CHANNELS.platformAccountDetectIdentity].output,     handler: (input) => createPlatformAccountService().detectIdentityAccounts(input)   });   registe"
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 1029852,
+    "func": "?",
+    "snippet": "    channel: IPC_CHANNELS.platformAccountDetectIdentity,     inputSchema: IPC_SCHEMAS[IPC_CHANNELS.platformAccountDetectIdentity].input,     outputSchema: IPC_SCHEMAS[IPC_CHANNELS.platformAccountDetectIdentity].output,     handler: (input) => createPlatformAccountService().detectIdentityAccounts(input)   });   registerIpcHandler({     channel: IPC_CHANNELS.platformAccountDetectAll,     inputSchema"
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 1030031,
+    "func": "?",
+    "snippet": ".platformAccountDetectIdentity].output,     handler: (input) => createPlatformAccountService().detectIdentityAccounts(input)   });   registerIpcHandler({     channel: IPC_CHANNELS.platformAccountDetectAll,     inputSchema: IPC_SCHEMAS[IPC_CHANNELS.platformAccountDetectAll].input,     outputSchema: IPC_SCHEMAS[IPC_CHANNELS.platformAccountDetectAll].output,     handler: (input) => createPlatformAcco"
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 1030099,
+    "func": "?",
+    "snippet": "tePlatformAccountService().detectIdentityAccounts(input)   });   registerIpcHandler({     channel: IPC_CHANNELS.platformAccountDetectAll,     inputSchema: IPC_SCHEMAS[IPC_CHANNELS.platformAccountDetectAll].input,     outputSchema: IPC_SCHEMAS[IPC_CHANNELS.platformAccountDetectAll].output,     handler: (input) => createPlatformAccountService().detectAllAccounts(input)   });   registerIpcHandler({  "
+  },
+  {
+    "kw": "platformAccountDetect",
+    "offset": 1030175,
+    "func": "?",
+    "snippet": "Handler({     channel: IPC_CHANNELS.platformAccountDetectAll,     inputSchema: IPC_SCHEMAS[IPC_CHANNELS.platformAccountDetectAll].input,     outputSchema: IPC_SCHEMAS[IPC_CHANNELS.platformAccountDetectAll].output,     handler: (input) => createPlatformAccountService().detectAllAccounts(input)   });   registerIpcHandler({     channel: IPC_CHANNELS.platformAccountStartLoginBinding,     inputSchema: "
+  },
+  {
+    "kw": "startLoginBinding",
+    "offset": 1030601,
+    "func": "?",
+    "snippet": "latformAccountStartLoginBinding].input,     outputSchema: IPC_SCHEMAS[IPC_CHANNELS.platformAccountStartLoginBinding].output,     handler: (input) => createPlatformAccountService().startLoginBinding(input)   });   registerIpcHandler({     channel: IPC_CHANNELS.platformAccountStartRelogin,     inputSchema: IPC_SCHEMAS[IPC_CHANNELS.platformAccountStartRelogin].input,     outputSchema: IPC_SCHEMAS[IPC"
+  },
+  {
+    "kw": "openLoginPage",
+    "offset": 1032233,
+    "func": "?",
+    "snippet": "ANNELS.platformAccountOpenLoginPage].input,     outputSchema: IPC_SCHEMAS[IPC_CHANNELS.platformAccountOpenLoginPage].output,     handler: (input) => createPlatformAccountService().openLoginPage(input)   }); } function registerPublishIpcHandlers({   publishPreflightService,   publishService,   publishDispatcher,   evidenceService,   desktopLicenseService }) {   registerIpcHandler({     channel: IPC"
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 1052510,
+    "func": "ENCRYPTED_TOKEN_PREFIX",
+    "snippet": "EYS$1 = {   desktopSessionTokenEncrypted: \"aiWorkstation.desktopSessionTokenEncrypted\",   desktopSessionMeta: \"aiWorkstation.desktopSessionMeta\" }; const ENCRYPTED_TOKEN_PREFIX = \"safeStorage:v1:\"; let sessionOnlyToken = null; let sessionOnlyMeta$1 = null; class AiWorkstationTokenStore {   constructor(settingsRepository) {     this.settingsRepository = settingsRepository;   }   settingsRepository;"
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 1052950,
+    "func": "encrypted",
+    "snippet": "tMeta();     const encrypted = this.settingsRepository.getValue(SETTINGS_KEYS$1.desktopSessionTokenEncrypted);     if (encrypted?.startsWith(ENCRYPTED_TOKEN_PREFIX)) {       const safeStorage = getSafeStorageAdapter$1();       if (!safeStorage?.isEncryptionAvailable()) {         return {           ...meta,           configured: true,           storage: \"unavailable\",           token: null         "
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 1053002,
+    "func": "safeStorage",
+    "snippet": "ry.getValue(SETTINGS_KEYS$1.desktopSessionTokenEncrypted);     if (encrypted?.startsWith(ENCRYPTED_TOKEN_PREFIX)) {       const safeStorage = getSafeStorageAdapter$1();       if (!safeStorage?.isEncryptionAvailable()) {         return {           ...meta,           configured: true,           storage: \"unavailable\",           token: null         };       }       try {         const raw = encrypted"
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 1053377,
+    "func": "raw",
+    "snippet": "    const raw = encrypted.slice(ENCRYPTED_TOKEN_PREFIX.length);         return {           ...meta,           configured: true,           storage: \"safe_storage\",           token: safeStorage.decryptString(Buffer.from(raw, \"base64\"))         };       } catch {         return {           ...meta,           configured: true,           storage: \"unavailable\",           token: null         };       } "
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 1054104,
+    "func": "meta",
+    "snippet": "t linkedAt = (/* @__PURE__ */ new Date()).toISOString();     const meta = {       lastCheckedAt: linkedAt,       linkedAt,       linkedUserDisplayName: \"AI 工作站账号\"     };     const safeStorage = getSafeStorageAdapter$1();     if (safeStorage?.isEncryptionAvailable()) {       const encrypted = safeStorage.encryptString(token).toString(\"base64\");       this.settingsRepository.setValue(SETTINGS_KEYS$1"
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 1054153,
+    "func": "safeStorage",
+    "snippet": "ring();     const meta = {       lastCheckedAt: linkedAt,       linkedAt,       linkedUserDisplayName: \"AI 工作站账号\"     };     const safeStorage = getSafeStorageAdapter$1();     if (safeStorage?.isEncryptionAvailable()) {       const encrypted = safeStorage.encryptString(token).toString(\"base64\");       this.settingsRepository.setValue(SETTINGS_KEYS$1.desktopSessionTokenEncrypted, `${ENCRYPTED_TOKEN"
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 1054217,
+    "func": "encrypted",
+    "snippet": "linkedAt,       linkedUserDisplayName: \"AI 工作站账号\"     };     const safeStorage = getSafeStorageAdapter$1();     if (safeStorage?.isEncryptionAvailable()) {       const encrypted = safeStorage.encryptString(token).toString(\"base64\");       this.settingsRepository.setValue(SETTINGS_KEYS$1.desktopSessionTokenEncrypted, `${ENCRYPTED_TOKEN_PREFIX}${encrypted}`);       this.settingsRepository.setValue(S"
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 1056501,
+    "func": "electronModule",
+    "snippet": "ta.url); function getSafeStorageAdapter$1() {   try {     const electronModule = electronRequire$1(\"electron\");     if (!electronModule || typeof electronModule === \"string\" || !(\"safeStorage\" in electronModule)) {       return null;     }     return electronModule.safeStorage ?? null;   } catch {     return null;   } } class AiWorkstationService {   constructor(settingsRepository) {     this.sett"
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 1056587,
+    "func": "electronModule",
+    "snippet": "ronRequire$1(\"electron\");     if (!electronModule || typeof electronModule === \"string\" || !(\"safeStorage\" in electronModule)) {       return null;     }     return electronModule.safeStorage ?? null;   } catch {     return null;   } } class AiWorkstationService {   constructor(settingsRepository) {     this.settingsRepository = settingsRepository;     this.settingsService = new SystemSettingsServ"
+  },
+  {
+    "kw": "cookies",
+    "offset": 1204814,
+    "func": "?",
+    "snippet": "_target_published\",       \"publisher.cdp_send\",       \"publisher.runtime_evaluate_any\",       \"publisher.attach_any_tab\",       \"publisher.navigate_any_url\",       \"publisher.read_cookies\",       \"publisher.read_local_storage\",       \"publisher.network_intercept\"     ]   }; } function getPublisherMcpToolNames() {   return PUBLISHER_MCP_TOOLS.map((tool) => tool.name); } function getPublisherMcpReso"
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 1725113,
+    "func": "ENCRYPTED_KEY_PREFIX",
+    "snippet": "const SETTINGS_KEYS = {   activationKeyEncrypted: \"desktopLicense.activationKeyEncrypted\",   activationKeyMeta: \"desktopLicense.activationKeyMeta\" }; const ENCRYPTED_KEY_PREFIX = \"safeStorage:v1:\"; let sessionOnlyKey = null; let sessionOnlyMeta = null; class DesktopLicenseKeyStore {   constructor(settingsRepository, safeStorageAdapter = getSafeStorageAdapter()) {     this.settingsRepository = sett"
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 1725251,
+    "func": "sessionOnlyMeta",
+    "snippet": "KeyMeta\" }; const ENCRYPTED_KEY_PREFIX = \"safeStorage:v1:\"; let sessionOnlyKey = null; let sessionOnlyMeta = null; class DesktopLicenseKeyStore {   constructor(settingsRepository, safeStorageAdapter = getSafeStorageAdapter()) {     this.settingsRepository = settingsRepository;     this.safeStorageAdapter = safeStorageAdapter;   }   settingsRepository;   safeStorageAdapter;   getState() {     const"
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 1725358,
+    "func": "sessionOnlyMeta",
+    "snippet": "= null; class DesktopLicenseKeyStore {   constructor(settingsRepository, safeStorageAdapter = getSafeStorageAdapter()) {     this.settingsRepository = settingsRepository;     this.safeStorageAdapter = safeStorageAdapter;   }   settingsRepository;   safeStorageAdapter;   getState() {     const meta = this.getMeta();     const encrypted = this.settingsRepository.getValue(SETTINGS_KEYS.activationKeyE"
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 1725379,
+    "func": "sessionOnlyMeta",
+    "snippet": "LicenseKeyStore {   constructor(settingsRepository, safeStorageAdapter = getSafeStorageAdapter()) {     this.settingsRepository = settingsRepository;     this.safeStorageAdapter = safeStorageAdapter;   }   settingsRepository;   safeStorageAdapter;   getState() {     const meta = this.getMeta();     const encrypted = this.settingsRepository.getValue(SETTINGS_KEYS.activationKeyEncrypted);     if (en"
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 1725427,
+    "func": "sessionOnlyMeta",
+    "snippet": "ry, safeStorageAdapter = getSafeStorageAdapter()) {     this.settingsRepository = settingsRepository;     this.safeStorageAdapter = safeStorageAdapter;   }   settingsRepository;   safeStorageAdapter;   getState() {     const meta = this.getMeta();     const encrypted = this.settingsRepository.getValue(SETTINGS_KEYS.activationKeyEncrypted);     if (encrypted?.startsWith(ENCRYPTED_KEY_PREFIX)) {    "
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 1725656,
+    "func": "encrypted",
+    "snippet": " = this.getMeta();     const encrypted = this.settingsRepository.getValue(SETTINGS_KEYS.activationKeyEncrypted);     if (encrypted?.startsWith(ENCRYPTED_KEY_PREFIX)) {       const safeStorage = this.safeStorageAdapter;       if (!safeStorage?.isEncryptionAvailable()) {         return {           ...meta,           configured: true,           key: null,           storage: \"unavailable\"         };  "
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 1725675,
+    "func": "safeStorage",
+    "snippet": "    const encrypted = this.settingsRepository.getValue(SETTINGS_KEYS.activationKeyEncrypted);     if (encrypted?.startsWith(ENCRYPTED_KEY_PREFIX)) {       const safeStorage = this.safeStorageAdapter;       if (!safeStorage?.isEncryptionAvailable()) {         return {           ...meta,           configured: true,           key: null,           storage: \"unavailable\"         };       }       try { "
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 1725706,
+    "func": "safeStorage",
+    "snippet": "ingsRepository.getValue(SETTINGS_KEYS.activationKeyEncrypted);     if (encrypted?.startsWith(ENCRYPTED_KEY_PREFIX)) {       const safeStorage = this.safeStorageAdapter;       if (!safeStorage?.isEncryptionAvailable()) {         return {           ...meta,           configured: true,           key: null,           storage: \"unavailable\"         };       }       try {         const raw = encrypted.s"
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 1725981,
+    "func": "key",
+    "snippet": "d: true,           key: null,           storage: \"unavailable\"         };       }       try {         const raw = encrypted.slice(ENCRYPTED_KEY_PREFIX.length);         const key = safeStorage.decryptString(Buffer.from(raw, \"base64\"));         return {           keyPreview: meta.keyPreview ?? createDesktopLicenseKeyPreview(key),           savedAt: meta.savedAt,           configured: true,          "
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 1726917,
+    "func": "meta",
+    "snippet": "w Date()).toISOString()) {     const normalizedKey = key.trim();     const meta = {       keyPreview: createDesktopLicenseKeyPreview(normalizedKey),       savedAt     };     const safeStorage = this.safeStorageAdapter;     if (safeStorage?.isEncryptionAvailable()) {       const encrypted = safeStorage.encryptString(normalizedKey).toString(\"base64\");       this.settingsRepository.setValue(SETTINGS_"
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 1726936,
+    "func": "safeStorage",
+    "snippet": "ng()) {     const normalizedKey = key.trim();     const meta = {       keyPreview: createDesktopLicenseKeyPreview(normalizedKey),       savedAt     };     const safeStorage = this.safeStorageAdapter;     if (safeStorage?.isEncryptionAvailable()) {       const encrypted = safeStorage.encryptString(normalizedKey).toString(\"base64\");       this.settingsRepository.setValue(SETTINGS_KEYS.activationKeyE"
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 1726964,
+    "func": "safeStorage",
+    "snippet": "Key = key.trim();     const meta = {       keyPreview: createDesktopLicenseKeyPreview(normalizedKey),       savedAt     };     const safeStorage = this.safeStorageAdapter;     if (safeStorage?.isEncryptionAvailable()) {       const encrypted = safeStorage.encryptString(normalizedKey).toString(\"base64\");       this.settingsRepository.setValue(SETTINGS_KEYS.activationKeyEncrypted, `${ENCRYPTED_KEY_P"
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 1727028,
+    "func": "encrypted",
+    "snippet": "ktopLicenseKeyPreview(normalizedKey),       savedAt     };     const safeStorage = this.safeStorageAdapter;     if (safeStorage?.isEncryptionAvailable()) {       const encrypted = safeStorage.encryptString(normalizedKey).toString(\"base64\");       this.settingsRepository.setValue(SETTINGS_KEYS.activationKeyEncrypted, `${ENCRYPTED_KEY_PREFIX}${encrypted}`);       this.settingsRepository.setValue(SET"
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 1728902,
+    "func": "electronModule",
+    "snippet": "t.meta.url); function getSafeStorageAdapter() {   try {     const electronModule = electronRequire(\"electron\");     if (!electronModule || typeof electronModule === \"string\" || !(\"safeStorage\" in electronModule)) {       return null;     }     return electronModule.safeStorage ?? null;   } catch {     return null;   } } const KEY_LICENSE_DEFAULT_BASE_URL = \"https://key.liuliangfeng.com\"; const DES"
+  },
+  {
+    "kw": "safeStorage",
+    "offset": 1728988,
+    "func": "electronModule",
+    "snippet": "ctronRequire(\"electron\");     if (!electronModule || typeof electronModule === \"string\" || !(\"safeStorage\" in electronModule)) {       return null;     }     return electronModule.safeStorage ?? null;   } catch {     return null;   } } const KEY_LICENSE_DEFAULT_BASE_URL = \"https://key.liuliangfeng.com\"; const DESKTOP_LICENSE_APP_ID = \"liuliangfeng_publisher_desktop\"; const DEFAULT_TIMEOUT_MS = 15e"
+  }
+]

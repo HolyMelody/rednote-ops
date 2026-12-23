@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>流量蜂采集助手 - 隐私政策</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            color: #333;
+        }
+        h1 {
+            color: #1a73e8;
+            border-bottom: 2px solid #1a73e8;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #1a73e8;
+            margin-top: 30px;
+        }
+        .update-date {
+            color: #666;
+            font-size: 14px;
+        }
+        .important {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>流量蜂采集助手 - 隐私政策</h1>
+    <p class="update-date">最后更新：2026年2月8日</p>
+
+    <h2>1. 概述</h2>
+    <p>流量蜂采集助手（以下简称"本扩展程序"）尊重并保护用户的隐私。本隐私政策说明我们如何收集、使用和保护您的信息。</p>
+
+    <h2>2. 信息收集</h2>
+    <p>本扩展程序仅在您的本地浏览器中存储以下信息：</p>
+    <ul>
+        <li><strong>小红书登录Cookie</strong>：用于访问小红书数据接口进行笔记采集</li>
+        <li><strong>飞书Personal Base Token</strong>：用于将采集数据同步到您的飞书多维表格</li>
+        <li><strong>AI模型API密钥</strong>：用于调用AI服务生成内容</li>
+        <li><strong>用户偏好设置</strong>：包括字段配置、采集任务记录等</li>
+    </ul>
+
+    <div class="important">
+        <strong>重要：</strong>所有上述数据仅保存在您的本地浏览器中，我们不会上传、存储或传输任何数据到我们的服务器。
+    </div>
+
+    <h2>3. 数据使用</h2>
+    <p>本扩展程序收集的数据仅用于以下目的：</p>
+    <ul>
+        <li>采集小红书平台的公开笔记数据</li>
+        <li>将采集数据导出为Excel文件</li>
+        <li>将采集数据同步到用户指定的飞书多维表格</li>
+        <li>使用AI服务生成内容改写</li>
+    </ul>
+
+    <h2>4. 第三方服务</h2>
+    <p>本扩展程序可能连接到以下第三方服务：</p>
+    <ul>
+        <li><strong>小红书</strong>（xiaohongshu.com）：数据采集来源</li>
+        <li><strong>飞书</strong>（feishu.cn）：数据同步目标</li>
+        <li><strong>AI服务提供商</strong>：用于内容生成（由用户自行配置API）</li>
+    </ul>
+    <p>这些第三方服务有各自的隐私政策，请您查阅相关平台的隐私条款。</p>
+
+    <h2>5. 数据安全</h2>
+    <p>我们建议您采取以下措施保护数据安全：</p>
+    <ul>
+        <li>定期更换Cookie和Token</li>
+        <li>不要在公共设备上使用本扩展程序</li>
+        <li>及时更新到最新版本</li>
+        <li>妥善保管API密钥</li>
+    </ul>
+
+    <h2>6. 用户权利</h2>
+    <p>您随时可以：</p>
+    <ul>
+        <li>在扩展程序设置中删除本地存储的所有数据</li>
+        <li>卸载本扩展程序以清除所有数据</li>
+        <li>停止使用任何功能</li>
+    </ul>
+
+    <h2>7. 儿童隐私</h2>
+    <p>本扩展程序不面向13岁以下儿童，我们不会故意收集儿童的个人信息。</p>
+
+    <h2>8. 隐私政策更新</h2>
+    <p>我们可能会不时更新本隐私政策。更新后的政策将在本页面发布，并在扩展程序更新时提醒用户。</p>
+
+    <h2>9. 合规声明</h2>
+    <ul>
+        <li>本扩展程序遵守Chrome网上应用店开发者计划政策</li>
+        <li>不会将用户数据用于已批准用途之外的其他用途</li>
+        <li>不会向第三方出售或传输用户数据</li>
+        <li>不会为确定信用度或实现贷款而使用用户数据</li>
+    </ul>
+
+    <h2>10. 联系我们</h2>
+    <p>如有隐私问题或疑虑，请通过以下方式联系我们：</p>
+    <ul>
+        <li>微信：xhtea613</li>
+        <li>官网：<a href="https://liuliangfeng.com">https://liuliangfeng.com</a></li>
+    </ul>
+
+    <hr style="margin: 40px 0;">
+    <p style="font-size: 14px; color: #666;">
+        使用本扩展程序即表示您同意本隐私政策。如果您不同意，请不要使用本扩展程序。
+    </p>
+</body>
+</html>
+

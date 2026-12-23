@@ -1,0 +1,56 @@
+{
+  "${ai_mcp_default_host": [
+    "http://${AI_MCP_DEFAULT_HOST"
+  ],
+  "${url.host": [
+    "http://${url.host"
+  ],
+  "${withoutprefix": [
+    "http://${withoutPrefix"
+  ],
+  "127.0.0.1:54345": [
+    "http://127.0.0.1:54345"
+  ],
+  "ai.liuliangfeng.com": [
+    "https://ai.liuliangfeng.com"
+  ],
+  "channels.weixin.qq.com": [
+    "https://channels.weixin.qq.com",
+    "https://channels.weixin.qq.com/micro/content/post/finderNewLifeCreate",
+    "https://channels.weixin.qq.com/platform",
+    "https://channels.weixin.qq.com/platform/post/create",
+    "https://channels.weixin.qq.com/platform/post/finderNewLifeCreate"
+  ],
+  "creator.douyin.com": [
+    "https://creator.douyin.com",
+    "https://creator.douyin.com/",
+    "https://creator.douyin.com/creator-micro/content/upload",
+    "https://creator.douyin.com/creator-micro/home"
+  ],
+  "creator.xiaohongshu.com": [
+    "https://creator.xiaohongshu.com",
+    "https://creator.xiaohongshu.com/",
+    "https://creator.xiaohongshu.com/new/home",
+    "https://creator.xiaohongshu.com/publish/publish",
+    "https://creator.xiaohongshu.com/publish/publish?from=homepage&target=video"
+  ],
+  "key.liuliangfeng.com": [
+    "https://key.liuliangfeng.com"
+  ],
+  "member.bilibili.com": [
+    "https://member.bilibili.com/platform/home",
+    "https://member.bilibili.com/platform/upload/video/frame"
+  ],
+  "mp.weixin.qq.com": [
+    "https://mp.weixin.qq.com",
+    "https://mp.weixin.qq.com/"
+  ],
+  "space.bilibili.com": [
+    "https://space.bilibili.com",
+    "https://space.bilibili.com/",
+    "https://space.bilibili.com/${id2"
+  ],
+  "t.bilibili.com": [
+    "https://t.bilibili.com/"
+  ]
+}

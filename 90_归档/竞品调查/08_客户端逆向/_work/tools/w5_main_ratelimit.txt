@@ -1,0 +1,1544 @@
+[
+  {
+    "kw": "random",
+    "offset": 566,
+    "func": "?",
+    "snippet": "/promises\"; import { sep, basename, join, dirname, isAbsolute, resolve, extname, relative, normalize, parse } from \"node:path\"; import { homedir, tmpdir } from \"node:os\"; import { randomBytes, timingSafeEqual, createHash, randomUUID } from \"node:crypto\"; import { createRequire } from \"node:module\"; import { fileURLToPath, pathToFileURL } from \"node:url\"; import DatabaseConstructor from \"better-sql"
+  },
+  {
+    "kw": "random",
+    "offset": 608,
+    "func": "?",
+    "snippet": "dirname, isAbsolute, resolve, extname, relative, normalize, parse } from \"node:path\"; import { homedir, tmpdir } from \"node:os\"; import { randomBytes, timingSafeEqual, createHash, randomUUID } from \"node:crypto\"; import { createRequire } from \"node:module\"; import { fileURLToPath, pathToFileURL } from \"node:url\"; import DatabaseConstructor from \"better-sqlite3\"; import { createAdaptorServer } from"
+  },
+  {
+    "kw": "retry",
+    "offset": 4500,
+    "func": "?",
+    "snippet": "irmTarget\",   publishFailTarget: \"publish:failTarget\",   publishSkipTarget: \"publish:skipTarget\",   publishContinueTarget: \"publish:continueTarget\",   publishRetryTarget: \"publish:retryTarget\",   publishResumeTarget: \"publish:resumeTarget\",   publishCancelJob: \"publish:cancelJob\",   publishGetEvidence: \"publish:getEvidence\",   publishOpenEvidence: \"publish:openEvidence\",   publishViewFixtureWindow"
+  },
+  {
+    "kw": "异常",
+    "offset": 107584,
+    "func": "MESSAGE_TITLES",
+    "snippet": "GET_NOT_WAITING_MANUAL: \"PUBLISH_TARGET_NOT_WAITING_MANUAL\",   AI_BROWSER_SESSION_NOT_FOUND: \"AI_BROWSER_SESSION_NOT_FOUND\" }; const MESSAGE_TITLES = {   ipc_invalid_payload: \"请求参数异常\",   ipc_invalid_response: \"本地服务响应异常\",   ipc_handler_succeeded: \"系统调用成功\",   ipc_handler_failed: \"本地服务调用失败\",   mcp_tool_succeeded: \"AI 调用成功\",   mcp_tool_failed: \"AI 调用失败\",   ai_mcp_server_started: \"本地 AI 控制已启动\",   ai_mc"
+  },
+  {
+    "kw": "异常",
+    "offset": 107620,
+    "func": "MESSAGE_TITLES",
+    "snippet": "GET_NOT_WAITING_MANUAL\",   AI_BROWSER_SESSION_NOT_FOUND: \"AI_BROWSER_SESSION_NOT_FOUND\" }; const MESSAGE_TITLES = {   ipc_invalid_payload: \"请求参数异常\",   ipc_invalid_response: \"本地服务响应异常\",   ipc_handler_succeeded: \"系统调用成功\",   ipc_handler_failed: \"本地服务调用失败\",   mcp_tool_succeeded: \"AI 调用成功\",   mcp_tool_failed: \"AI 调用失败\",   ai_mcp_server_started: \"本地 AI 控制已启动\",   ai_mcp_server_start_failed: \"本地 AI 控制启动失败"
+  },
+  {
+    "kw": "random",
+    "offset": 176829,
+    "func": "generateMcpKey",
+    "snippet": "Path(value) {   const normalized = value.trim();   return normalized.startsWith(\"/\") ? normalized : `/${normalized}`; } function generateMcpKey() {   return `${AI_MCP_KEY_PREFIX}${randomBytes(RANDOM_KEY_BYTES).toString(\"base64url\")}`; } function normalizeStoredDateTime(value) {   if (!value) {     return null;   }   const timestamp = Date.parse(value);   return Number.isNaN(timestamp) ? null : new"
+  },
+  {
+    "kw": "random",
+    "offset": 231522,
+    "func": "?",
+    "snippet": "edCount,         createdAt, startedAt, finishedAt, cancelledAt, errorCode, errorMessage, hiddenFromHistory       )       SELECT         ${value(publishJobColumns, \"id\", \"lower(hex(randomblob(16)))\")},         ${value(publishJobColumns, \"draftId\", \"''\")},         ${value(publishJobColumns, \"titleSnapshot\", \"''\")},         ${value(publishJobColumns, \"contentMode\", \"'image_text'\")},         ${value(p"
+  },
+  {
+    "kw": "random",
+    "offset": 231786,
+    "func": "?",
+    "snippet": "{value(publishJobColumns, \"titleSnapshot\", \"''\")},         ${value(publishJobColumns, \"contentMode\", \"'image_text'\")},         ${value(publishJobColumns, \"contentHash\", \"lower(hex(randomblob(16)))\")},         ${value(publishJobColumns, \"status\", \"'queued'\")},         ${value(publishJobColumns, \"publishMode\", \"'manual_confirm'\")},         ${value(publishJobColumns, \"executionMode\", \"'fixture'\")},  "
+  },
+  {
+    "kw": "random",
+    "offset": 235086,
+    "func": "?",
+    "snippet": "eservationId, lastEvidenceId,         lastErrorCode, lastErrorMessage, createdAt, startedAt, finishedAt       )       SELECT         ${value(publishTargetColumns, \"id\", \"lower(hex(randomblob(16)))\")},         ${value(publishTargetColumns, \"jobId\", \"''\")},         ${value(publishTargetColumns, \"draftId\", \"''\")},         ${value(publishTargetColumns, \"contentMode\", \"'image_text'\")},         ${value("
+  },
+  {
+    "kw": "random",
+    "offset": 238410,
+    "func": "?",
+    "snippet": "temptCount, lastErrorCode,         lastErrorMessage, autoDispatchReason, deletedAt, createdAt, updatedAt       )       SELECT         ${value(schedulePlanColumns, \"id\", \"lower(hex(randomblob(16)))\")},         ${value(schedulePlanColumns, \"draftId\", \"''\")},         ${value(schedulePlanColumns, \"titleSnapshot\", \"''\")},         ${value(schedulePlanColumns, \"contentMode\", \"'image_text'\")},         ${v"
+  },
+  {
+    "kw": "random",
+    "offset": 249616,
+    "func": "?",
+    "snippet": "t, dispatchAttemptCount, lastErrorCode,           lastErrorMessage, autoDispatchReason, deletedAt, createdAt, updatedAt         )         SELECT           ${value(\"id\", \"lower(hex(randomblob(16)))\")},           ${value(\"draftId\", \"''\")},           ${value(\"titleSnapshot\", \"''\")},           ${value(\"targetSnapshotJson\", \"'[]'\")},           ${value(\"platformsJson\", \"'[]'\")},           ${value(\"publi"
+  },
+  {
+    "kw": "异常",
+    "offset": 278241,
+    "func": "summary",
+    "snippet": "saveLastHealth({           ok: false,           status: \"invalid_response\",           localApiUrl,           isLocalhost,           httpStatus: null,           message: \"比特窗口本地服务返回异常，未能识别连接状态。\",           checkedAt: (/* @__PURE__ */ new Date()).toISOString(),           responseSummary: {             dataType: getValueType(payload)           }         });       }       const ok2 = isHealthSuccess(s"
+  },
+  {
+    "kw": "异常",
+    "offset": 280321,
+    "func": "extracted",
+    "snippet": "urn {           status: \"invalid_response\",           profiles: repository.listProfiles(listOptions),           remoteCount: null,           fetchedAt,           message: \"比特窗口列表返回异常，未能识别窗口数据。\"         };       }       const profiles = repository.upsertProfilesFromApi(extracted.profiles);       return {         status: \"ok\",         profiles: input.includeIgnored ? repository.listProfiles(listOpti"
+  },
+  {
+    "kw": "异常",
+    "offset": 281921,
+    "func": "extracted",
+    "snippet": "extracted = extractProfilesFromListPayload(payload);       if (!extracted) {         throw new IpcDomainError(           ERROR_CODES.BITBROWSER_PROFILE_INVALID,           \"比特窗口列表返回异常，无法确认这个窗口。\"         );       }       const matched = extracted.profiles.find((profile) => normalizeBitProfileIdForService(profile.bitProfileId) === bitProfileId);       if (!matched) {         throw new IpcDomainError("
+  },
+  {
+    "kw": "异常",
+    "offset": 286215,
+    "func": "updated2",
+    "snippet": ": \"error\",           httpEndpoint: profile.httpEndpoint,           wsEndpoint: profile.wsEndpoint,           debugPort: profile.debugPort,           lastError: \"BitBrowser 打开窗口返回结构异常，未识别 http / ws 调试端点。\"         });         return {           ok: false,           profile: updated2,           httpEndpoint: updated2.httpEndpoint,           wsEndpoint: updated2.wsEndpoint,           message: updated2"
+  },
+  {
+    "kw": "异常",
+    "offset": 286469,
+    "func": "updated2",
+    "snippet": "          profile: updated2,           httpEndpoint: updated2.httpEndpoint,           wsEndpoint: updated2.wsEndpoint,           message: updated2.lastError ?? \"BitBrowser 打开窗口返回结构异常。\",           openedAt         };       }       const updated = repository.updateOpenResult(profile.id, {         status: \"opened\",         httpEndpoint: endpoints.httpEndpoint,         wsEndpoint: endpoints.wsEndpoint"
+  },
+  {
+    "kw": "异常",
+    "offset": 289356,
+    "func": "updated2",
+    "snippet": "hot.tabCount;       if (!browser || tabCount === null) {         const updated2 = repository.updateCdpResult(profile.id, {           status: \"error\",           lastError: \"CDP 返回结构异常，未识别 Browser 或 tab 列表。\"         });         return {           ok: false,           status: \"invalid_response\",           profile: updated2,           browser,           tabCount,           message: updated2.lastError "
+  },
+  {
+    "kw": "异常",
+    "offset": 289588,
+    "func": "updated2",
+    "snippet": " {           ok: false,           status: \"invalid_response\",           profile: updated2,           browser,           tabCount,           message: updated2.lastError ?? \"CDP 返回结构异常。\",           checkedAt         };       }       repository.updateCdpResult(profile.id, {         status: \"cdp_ok\",         lastError: null       });       const updated = repository.updateObservedResult(profile.id, { "
+  },
+  {
+    "kw": "异常",
+    "offset": 293268,
+    "func": "message",
+    "snippet": "tMs);       const snapshot = buildCdpInspectionSnapshot(versionPayload, listPayload);       if (!snapshot.browser || snapshot.tabCount === null) {         const message = \"CDP 返回结构异常，未识别 Browser 或 tab 列表。\";         repository.updateCdpResult(opened.profile.id, {           status: \"error\",           lastError: message         });         const updated2 = repository.updateObservedResult(opened.profi"
+  },
+  {
+    "kw": "异常",
+    "offset": 302190,
+    "func": "getProfileRemoteAvailabilityBlockMessage",
+    "snippet": "   case \"available\":       return null;     case \"missing\":       return \"这个比特窗口不在当前 BitBrowser 窗口列表中。请先刷新比特窗口，或在 BitBrowser 中确认该窗口仍存在。\";     case \"error\":       return \"这个比特窗口最近同步异常。请先刷新比特窗口，确认本地服务和窗口列表正常后再打开。\";     case \"unknown\":     default:       return \"这个比特窗口尚未完成远端同步确认。请先刷新比特窗口后再打开。\";   } } function getBitBrowserSafetyWarning(rawUrl) {   return isLocalhostUrl(rawUrl) ? null : \"当前本地服务地址不是 12"
+  },
+  {
+    "kw": "异常",
+    "offset": 318044,
+    "func": "getProfileListErrorMessage",
+    "snippet": " (status === \"business_failed\") {     return error instanceof Error ? `比特窗口列表返回失败：${error.message}` : \"比特窗口列表返回失败。\";   }   if (status === \"invalid_response\") {     return \"比特窗口列表返回异常。\";   }   return getRequestFailedMessage(error); } function getProfileImportErrorMessage(error) {   if (!isBitBrowserLocalApiError(error)) {     return isAbortError(error) ? \"比特窗口同步请求超时。\" : getRequestFailedMessage(erro"
+  },
+  {
+    "kw": "异常",
+    "offset": 318650,
+    "func": "getProfileImportErrorMessage",
+    "snippet": "比特窗口版本暂不支持窗口列表，无法同步窗口。\";   }   if (error.kind === \"business_failed\") {     return `比特窗口同步返回失败：${error.message}`;   }   if (error.kind === \"invalid_response\") {     return \"比特窗口同步返回异常。\";   }   return getRequestFailedMessage(error); } function getOpenProfileErrorMessage(error) {   if (!isBitBrowserLocalApiError(error)) {     return isAbortError(error) ? \"打开比特窗口请求超时。\" : getRequestFailedMessage(error)"
+  },
+  {
+    "kw": "异常",
+    "offset": 320018,
+    "func": "getHealthErrorMessage",
+    "snippet": "us === \"business_failed\") {     return error instanceof Error ? `比特窗口本地服务返回失败：${error.message}` : \"比特窗口本地服务返回失败。\";   }   if (status === \"invalid_response\") {     return \"比特窗口本地服务返回异常。\";   }   return error instanceof Error ? `比特窗口本地服务请求失败：${error.message}` : \"比特窗口本地服务请求失败。\"; } function isIgnorableLiveProbeError(error) {   return isBitBrowserLocalApiError(error) && (error.kind === \"endpoint_missing\""
+  },
+  {
+    "kw": "风控",
+    "offset": 322074,
+    "func": "evaluateRuntimeAccountObservation",
+    "snippet": "要求重新登录。\"     };   }   if (detection.result === \"restricted\") {     return {       blocked: true,       statusDetail: \"RISK_DETECTED\",       message: detection.message || \"当前账号存在验证、风控或限制。\"     };   }   if (detection.source !== \"platform\") {     return { blocked: false, statusDetail: null, message: \"非平台来源账号观察仅供诊断。\" };   }   const observedKind = getStableIdKind(account.platform, detection.stableId); "
+  },
+  {
+    "kw": "验证码",
+    "offset": 343803,
+    "func": "text",
+    "snippet": " \"post_upload_ready\":     case \"ready_for_manual_publish\":     default:       return null;   } } function detectDouyinPageState(facts) {   const text = facts.bodyText;   if (/扫码登录|验证码登录|密码登录|请输入手机号|请输入验证码|登录即代表/u.test(text)) {     return \"login_required\";   }   if (/安全验证|实名验证|请完成验证|滑块|管理员微信|验证码/u.test(text)) {     return \"verify_required\";   }   if (/风险|违规|限制|账号异常|处罚|封禁/u.test(text)) {     return "
+  },
+  {
+    "kw": "验证码",
+    "offset": 343824,
+    "func": "text",
+    "snippet": "     case \"ready_for_manual_publish\":     default:       return null;   } } function detectDouyinPageState(facts) {   const text = facts.bodyText;   if (/扫码登录|验证码登录|密码登录|请输入手机号|请输入验证码|登录即代表/u.test(text)) {     return \"login_required\";   }   if (/安全验证|实名验证|请完成验证|滑块|管理员微信|验证码/u.test(text)) {     return \"verify_required\";   }   if (/风险|违规|限制|账号异常|处罚|封禁/u.test(text)) {     return \"risk_detected\";   } "
+  },
+  {
+    "kw": "滑块",
+    "offset": 343906,
+    "func": "text",
+    "snippet": "on detectDouyinPageState(facts) {   const text = facts.bodyText;   if (/扫码登录|验证码登录|密码登录|请输入手机号|请输入验证码|登录即代表/u.test(text)) {     return \"login_required\";   }   if (/安全验证|实名验证|请完成验证|滑块|管理员微信|验证码/u.test(text)) {     return \"verify_required\";   }   if (/风险|违规|限制|账号异常|处罚|封禁/u.test(text)) {     return \"risk_detected\";   }   if (facts.hasTitleInput || facts.hasDescriptionEditor || isDouyinPostEditorUrl(f"
+  },
+  {
+    "kw": "验证码",
+    "offset": 343915,
+    "func": "text",
+    "snippet": "DouyinPageState(facts) {   const text = facts.bodyText;   if (/扫码登录|验证码登录|密码登录|请输入手机号|请输入验证码|登录即代表/u.test(text)) {     return \"login_required\";   }   if (/安全验证|实名验证|请完成验证|滑块|管理员微信|验证码/u.test(text)) {     return \"verify_required\";   }   if (/风险|违规|限制|账号异常|处罚|封禁/u.test(text)) {     return \"risk_detected\";   }   if (facts.hasTitleInput || facts.hasDescriptionEditor || isDouyinPostEditorUrl(facts.url)"
+  },
+  {
+    "kw": "异常",
+    "offset": 343987,
+    "func": "text",
+    "snippet": "录|密码登录|请输入手机号|请输入验证码|登录即代表/u.test(text)) {     return \"login_required\";   }   if (/安全验证|实名验证|请完成验证|滑块|管理员微信|验证码/u.test(text)) {     return \"verify_required\";   }   if (/风险|违规|限制|账号异常|处罚|封禁/u.test(text)) {     return \"risk_detected\";   }   if (facts.hasTitleInput || facts.hasDescriptionEditor || isDouyinPostEditorUrl(facts.url)) {     if (facts.hasTitleInput && facts.hasDescriptionEditor && facts.p"
+  },
+  {
+    "kw": "验证码",
+    "offset": 351745,
+    "func": "hasLoginText",
+    "snippet": " const hasVideoIntent = videoUrlIntent || hasActiveVideoTab;   const hasImageIntent = hasActiveImageTab || !hasVideoIntent && hasImageUploadText;   const hasLoginText = /登录|扫码|手机号|验证码登录/u.test(text);   if (hasLoginText && !hasAccountEvidence) {     return \"login_required\";   }   const blockingText = facts.blockingSurfaceText ?? (facts.hasTitleInput || facts.hasContentEditor ? \"\" : text);   if (/安全"
+  },
+  {
+    "kw": "滑块",
+    "offset": 351968,
+    "func": "blockingText",
+    "snippet": "hasAccountEvidence) {     return \"login_required\";   }   const blockingText = facts.blockingSurfaceText ?? (facts.hasTitleInput || facts.hasContentEditor ? \"\" : text);   if (/安全验证|滑块|请完成验证|验证码(?!登录)/u.test(blockingText)) {     return \"verify_required\";   }   if (/账号异常|账号存在风险|存在安全风险|访问受限|发布受限|功能受限|操作受限|因违规|违规处罚|暂时无法发布|无法发布|内容违规|操作频繁/u.test(blockingText)) {     return \"risk_detected\";   }   if (fact"
+  },
+  {
+    "kw": "验证码",
+    "offset": 351977,
+    "func": "blockingText",
+    "snippet": "tEvidence) {     return \"login_required\";   }   const blockingText = facts.blockingSurfaceText ?? (facts.hasTitleInput || facts.hasContentEditor ? \"\" : text);   if (/安全验证|滑块|请完成验证|验证码(?!登录)/u.test(blockingText)) {     return \"verify_required\";   }   if (/账号异常|账号存在风险|存在安全风险|访问受限|发布受限|功能受限|操作受限|因违规|违规处罚|暂时无法发布|无法发布|内容违规|操作频繁/u.test(blockingText)) {     return \"risk_detected\";   }   if (facts.hasTitl"
+  },
+  {
+    "kw": "异常",
+    "offset": 352054,
+    "func": "blockingText",
+    "snippet": "ockingSurfaceText ?? (facts.hasTitleInput || facts.hasContentEditor ? \"\" : text);   if (/安全验证|滑块|请完成验证|验证码(?!登录)/u.test(blockingText)) {     return \"verify_required\";   }   if (/账号异常|账号存在风险|存在安全风险|访问受限|发布受限|功能受限|操作受限|因违规|违规处罚|暂时无法发布|无法发布|内容违规|操作频繁/u.test(blockingText)) {     return \"risk_detected\";   }   if (facts.hasTitleInput && facts.hasContentEditor) {     return \"ready\";   }   if (facts.hasIm"
+  },
+  {
+    "kw": "异常",
+    "offset": 367506,
+    "func": "runtimeErrors",
+    "snippet": "r((profile) => profile.runtimeStatus === \"error\").length;   if (missing > 0 || runtimeErrors > 0) {     return `已登记 ${profiles.length} 个窗口，其中 ${missing} 个远端缺失，${runtimeErrors} 个运行态异常。`;   }   return `已登记 ${profiles.length} 个窗口。`; } function getProfileInventoryActionHint(profiles) {   if (profiles.length === 0) {     return \"点击“刷新窗口”同步真实 BitBrowser 窗口。\";   }   if (profiles.some((profile) => profile"
+  },
+  {
+    "kw": "异常",
+    "offset": 367928,
+    "func": "getProfileInventoryActionHint",
+    "snippet": "ofile.remoteStatus === \"missing\")) {     return \"在当前 BitBrowser API 下恢复对应窗口，或重新绑定运营身份。\";   }   if (profiles.some((profile) => profile.runtimeStatus === \"error\")) {     return \"重新打开异常窗口后再执行连接检查。\";   }   if (profiles.some((profile) => profile.remoteStatus === \"missing\")) {     return \"清理无效本地记录，或确认是否换了 BitBrowser 环境。\";   }   if (profiles.some((profile) => profile.remoteStatus === \"unknown\")) {     re"
+  },
+  {
+    "kw": "random",
+    "offset": 369389,
+    "func": "created",
+    "snippet": ";   getInstallationId() {     const existing = this.readIdentityFile();     if (existing) {       return existing.installationId;     }     const created = {       installationId: randomUUID(),       createdAt: (/* @__PURE__ */ new Date()).toISOString()     };     mkdirSync(this.configDirectory, { recursive: true });     writeFileSync(this.getIdentityFilePath(), `${JSON.stringify(created, null, 2)"
+  },
+  {
+    "kw": "random",
+    "offset": 372372,
+    "func": "id2",
+    "snippet": " id = ? AND deletedAt IS NULL AND ignoredAt IS NULL           `       ).run(displayName, now, existing.id);       return this.getProfileOrThrow(existing.id);     }     const id2 = randomUUID();     this.db.prepare(       `           INSERT INTO bitbrowser_profiles (             id, bitProfileId, displayName, source, importMethod, createdAt, updatedAt           )           VALUES (?, ?, ?, 'manual'"
+  },
+  {
+    "kw": "random",
+    "offset": 374456,
+    "func": "?",
+    "snippet": "eckedAt, apiUpdatedAt, createdAt, updatedAt                 )                 VALUES (?, ?, ?, 'api', 'sync', 'available', 'available', ?, ?, ?, ?)               `           ).run(randomUUID(), bitProfileId, displayName, now, now, now, now);         }       }       if (fetchedBitProfileIds.length > 0) {         const placeholders = fetchedBitProfileIds.map(() => \"?\").join(\", \");         this.db.pr"
+  },
+  {
+    "kw": "random",
+    "offset": 376394,
+    "func": "id2",
+    "snippet": " id = ? AND deletedAt IS NULL           `       ).run(displayName, nextStatus, now, now, now, existing.id);       return this.getProfileOrThrow(existing.id);     }     const id2 = randomUUID();     this.db.prepare(       `           INSERT INTO bitbrowser_profiles (             id, bitProfileId, displayName, source, importMethod, status, remoteStatus, lastRemoteCheckedAt, apiUpdatedAt, createdAt, "
+  },
+  {
+    "kw": "random",
+    "offset": 384851,
+    "func": "identityId",
+    "snippet": " const groupName = normalizeGroupName(input.groupName);     const profile = this.getActiveProfileForBinding(input.profileId);     const now = this.nowIso();     const identityId = randomUUID();     assertProfileBindableForIdentity(profile, now);     if (profile.boundIdentityId) {       throw new IpcDomainError(ERROR_CODES.PROFILE_ALREADY_BOUND, \"这个 BitBrowser 窗口已经绑定了运营身份。\", {         profileId: pr"
+  },
+  {
+    "kw": "random",
+    "offset": 397287,
+    "func": "id2",
+    "snippet": "nt(input) {     this.assertActiveIdentity(input.identityId);     const displayName = normalizeAccountDisplayName(input.displayName);     const now = this.nowIso();     const id2 = randomUUID();     try {       this.db.prepare(         `             INSERT INTO platform_accounts (               id, identityId, platform, displayName, status, bindingConfidence, platformMetadataJson, createdAt, update"
+  },
+  {
+    "kw": "random",
+    "offset": 401760,
+    "func": "id2",
+    "snippet": "boundAt,           syncedAt,           bindingSource,           now,           existing.id         );         return this.getAccountOrThrow(existing.id);       }       const id2 = randomUUID();       const platformMetadataJson = stringifyPlatformMetadata(         buildWechatOfficialBindingMetadata(null, input.officialAccount, official, syncedAt)       );       this.db.prepare(         `           "
+  },
+  {
+    "kw": "random",
+    "offset": 435449,
+    "func": "jobId",
+    "snippet": "ction(work) {     return this.db.transaction(work)();   }   createJob(input) {     assertUniqueLogicalDestinations(input.targets);     const now = this.nowIso();     const jobId = randomUUID();     const supportsScheduleLink = this.hasPublishJobScheduleLink();     const supportsContentMode = this.hasColumn(\"publish_jobs\", \"contentMode\");     const contentMode = input.contentMode ?? \"image_text\";  "
+  },
+  {
+    "kw": "random",
+    "offset": 438138,
+    "func": "insertTarget",
+    "snippet": "omainError(ERROR_CODES.PLATFORM_ACCOUNT_INVALID, \"真实平台发布目标必须绑定运营身份和发布账号。\", {           platform: target.platform         });       }       insertTarget.run(         ...[           randomUUID(),           jobId,           input.draftId,           ...supportsTargetContentMode ? [contentMode] : [],           target.platform,           ...supportsWechatDraftKind ? [normalizeWechatDraftKind(target.plat"
+  },
+  {
+    "kw": "random",
+    "offset": 446112,
+    "func": "attemptId",
+    "snippet": "tempt(targetId, runnerId) {     const target = this.getTargetOrThrow(targetId);     const now = this.nowIso();     const attemptNo = target.attemptCount + 1;     const attemptId = randomUUID();     this.db.prepare(       `           INSERT INTO publish_attempts (             id, targetId, jobId, attemptNo, status, executionMode, dryRun, startedAt, runnerId           )           VALUES (?, ?, ?, ?,"
+  },
+  {
+    "kw": "random",
+    "offset": 451867,
+    "func": "id2",
+    "snippet": "targetId);     if (notify) this.emitChange({ kind: \"target_changed\", jobId: target.jobId, targetId });   }   createEvidence(input) {     const now = this.nowIso();     const id2 = randomUUID();     this.db.prepare(       `           INSERT INTO publish_evidence (             id, jobId, targetId, attemptId, type, filePath, summary, createdAt           )           VALUES (?, ?, ?, ?, ?, ?, ?, ?)    "
+  },
+  {
+    "kw": "random",
+    "offset": 455124,
+    "func": "id2",
+    "snippet": "profileId);     const existing = this.getActiveManualReservationByTarget(targetId);     if (existing) {       return existing;     }     const now = this.nowIso();     const id2 = randomUUID();     try {       this.db.prepare(         `             INSERT INTO manual_reservations (               id, profileId, ownerTargetId, reason, createdAt             )             VALUES (?, ?, ?, ?, ?)       "
+  },
+  {
+    "kw": "random",
+    "offset": 472279,
+    "func": "id2",
+    "snippet": "ends BaseRepository {   constructor(context) {     super(context);   }   runInTransaction(work) {     return this.db.transaction(work)();   }   createPlan(input) {     const id2 = randomUUID();     const now = this.nowIso();     try {       this.db.prepare(         `             INSERT INTO schedule_plans (               id, draftId, titleSnapshot, targetSnapshotJson, platformsJson,               "
+  },
+  {
+    "kw": "random",
+    "offset": 509357,
+    "func": "storageKey",
+    "snippet": "dMediaPath(mediaRoot, asset.storageKey);   }   return asset.absolutePath; } async function copyIntoManagedMediaStore(mediaRoot, draftId, file) {   const storageKey = `${draftId}/${randomUUID()}${file.extension}`;   const targetPath = resolveManagedMediaPath(mediaRoot, storageKey);   await mkdir(join(mediaRoot, draftId), { recursive: true });   await copyFile(file.absolutePath, targetPath);   retur"
+  },
+  {
+    "kw": "random",
+    "offset": 511515,
+    "func": "draftId",
+    "snippet": " } } class DraftRepository extends BaseRepository {   constructor(context) {     super(context);   }   createDraft(input = {}) {     const now = this.nowIso();     const draftId = randomUUID();     const tagsRaw = input.tagsRaw ?? \"\";     const contentMode = input.contentMode ?? \"image_text\";     if (this.hasColumn(\"drafts\", \"contentMode\")) {       this.db.prepare(         `             INSERT INT"
+  },
+  {
+    "kw": "random",
+    "offset": 516617,
+    "func": "assetId",
+    "snippet": "  updatedAt           )           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)         `       );       assets.forEach((asset, index) => {         const assetId = randomUUID();         insertMedia.run(           assetId,           draftId,           asset.type ?? \"image\",           asset.absolutePath,           asset.originalAbsolutePath ?? null,           asset.storageKey ?? null"
+  },
+  {
+    "kw": "random",
+    "offset": 525386,
+    "func": "?",
+    "snippet": "n,               coverImageId,               createdAt,               updatedAt             )             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)           `       ).run(         randomUUID(),         draftId,         input.platform,         input.enabled ? 1 : 0,         input.title ?? null,         input.body ?? null,         tagsRaw,         stringifyTags(tagsRaw),         input.coverImageId ?"
+  },
+  {
+    "kw": "random",
+    "offset": 526628,
+    "func": "newDraftId",
+    "snippet": "eturn result;   }   copyDraft(id2) {     const source = this.getDraftOrThrow(id2);     return this.db.transaction(() => {       const now = this.nowIso();       const newDraftId = randomUUID();       if (this.hasColumn(\"drafts\", \"contentMode\")) {         this.db.prepare(           `               INSERT INTO drafts (                 id, title, body, personalNote, tagsRaw, tagsJson, contentMode, st"
+  },
+  {
+    "kw": "random",
+    "offset": 528722,
+    "func": "newAssetId",
+    "snippet": "st copiedAssets = source.mediaAssets.filter((a) => isStandardMedia(a) || a.id === getWechatCover(source)?.id);       for (const asset of copiedAssets) {         const newAssetId = randomUUID();         mediaIdMap.set(asset.id, newAssetId);         insertMedia.run(           newAssetId,           newDraftId,           asset.type,           asset.absolutePath,           asset.originalAbsolutePath,  "
+  },
+  {
+    "kw": "random",
+    "offset": 530818,
+    "func": "newOverrideCoverId",
+    "snippet": " source.platformOverrides) {         const newOverrideCoverId = override.coverImageId ? mediaIdMap.get(override.coverImageId) ?? null : null;         insertOverride.run(           randomUUID(),           newDraftId,           override.platform,           override.enabled ? 1 : 0,           override.title,           override.body,           override.tagsRaw,           override.tagsJson,           n"
+  },
+  {
+    "kw": "interval",
+    "offset": 559231,
+    "func": "?",
+    "snippet": "p.title,       readyState: top.readyState,       documentEpoch: top.documentEpoch,       frames,       candidates     };   }   async waitForExpression(expression, timeoutMs = 1e4, intervalMs = 250) {     const startedAt = Date.now();     while (Date.now() - startedAt < timeoutMs) {       const matched = await this.evaluate(`Boolean(${expression})`);       if (matched && Date.now() - startedAt < ti"
+  },
+  {
+    "kw": "sleep",
+    "offset": 559498,
+    "func": "matched",
+    "snippet": " < timeoutMs) {       const matched = await this.evaluate(`Boolean(${expression})`);       if (matched && Date.now() - startedAt < timeoutMs) {         return;       }       await sleep$4(intervalMs);     }     throw new IpcDomainError(ERROR_CODES.PAGE_CHANGED, \"等待页面 DOM 状态超时。\", {       expression,       timeoutMs     });   }   async waitForExpressionInFrame(expression, frame, timeoutMs = 1e4, int"
+  },
+  {
+    "kw": "interval",
+    "offset": 559506,
+    "func": "matched",
+    "snippet": "utMs) {       const matched = await this.evaluate(`Boolean(${expression})`);       if (matched && Date.now() - startedAt < timeoutMs) {         return;       }       await sleep$4(intervalMs);     }     throw new IpcDomainError(ERROR_CODES.PAGE_CHANGED, \"等待页面 DOM 状态超时。\", {       expression,       timeoutMs     });   }   async waitForExpressionInFrame(expression, frame, timeoutMs = 1e4, intervalMs "
+  },
+  {
+    "kw": "interval",
+    "offset": 559715,
+    "func": "matched",
+    "snippet": "new IpcDomainError(ERROR_CODES.PAGE_CHANGED, \"等待页面 DOM 状态超时。\", {       expression,       timeoutMs     });   }   async waitForExpressionInFrame(expression, frame, timeoutMs = 1e4, intervalMs = 250) {     const startedAt = Date.now();     while (Date.now() - startedAt < timeoutMs) {       const matched = await this.evaluateInFrame(`Boolean(${expression})`, frame);       if (matched && Date.now() - "
+  },
+  {
+    "kw": "sleep",
+    "offset": 559996,
+    "func": "matched",
+    "snippet": "{       const matched = await this.evaluateInFrame(`Boolean(${expression})`, frame);       if (matched && Date.now() - startedAt < timeoutMs) {         return;       }       await sleep$4(intervalMs);     }     throw new IpcDomainError(ERROR_CODES.PAGE_CHANGED, \"等待 frame DOM 状态超时。\", {       expression,       frame,       timeoutMs     });   }   async waitForElementStateInFrame(selector, state, fra"
+  },
+  {
+    "kw": "interval",
+    "offset": 560004,
+    "func": "matched",
+    "snippet": "const matched = await this.evaluateInFrame(`Boolean(${expression})`, frame);       if (matched && Date.now() - startedAt < timeoutMs) {         return;       }       await sleep$4(intervalMs);     }     throw new IpcDomainError(ERROR_CODES.PAGE_CHANGED, \"等待 frame DOM 状态超时。\", {       expression,       frame,       timeoutMs     });   }   async waitForElementStateInFrame(selector, state, frame = { t"
+  },
+  {
+    "kw": "interval",
+    "offset": 560262,
+    "func": "matched",
+    "snippet": "frame DOM 状态超时。\", {       expression,       frame,       timeoutMs     });   }   async waitForElementStateInFrame(selector, state, frame = { type: \"anyAllowed\" }, timeoutMs = 1e4, intervalMs = 250) {     const target = await this.resolveSingleFrameTarget(frame);     const expression = buildElementStateExpression(selector, state);     const startedAt = Date.now();     while (Date.now() - startedAt "
+  },
+  {
+    "kw": "sleep",
+    "offset": 560810,
+    "func": "matched",
+    "snippet": "(expression, contextId);       if (matched) {         return {           frameId: target.frameId,           frameUrl: target.url,           selector         };       }       await sleep$4(intervalMs);     }     throw new IpcDomainError(ERROR_CODES.PAGE_CHANGED, \"等待 frame 元素状态超时。\", {       selector,       state,       frame,       timeoutMs     });   }   async setFileInputFiles(selector, files, opt"
+  },
+  {
+    "kw": "interval",
+    "offset": 560818,
+    "func": "matched",
+    "snippet": "ion, contextId);       if (matched) {         return {           frameId: target.frameId,           frameUrl: target.url,           selector         };       }       await sleep$4(intervalMs);     }     throw new IpcDomainError(ERROR_CODES.PAGE_CHANGED, \"等待 frame 元素状态超时。\", {       selector,       state,       frame,       timeoutMs     });   }   async setFileInputFiles(selector, files, options = {"
+  },
+  {
+    "kw": "sleep",
+    "offset": 570468,
+    "func": "pendingCount",
+    "snippet": "            pendingCount               }             );           }           if (completedCount >= expectedCount && pendingCount === 0) return { completedCount };           await sleep$4(200);         }         throw new IpcDomainError(ERROR_CODES.UPLOAD_FAILED, \"小红书图片上传网络结果未能确认。\", {           expectedCount,           completedCount: [...uploads.values()].filter((upload) => upload.finished && upl"
+  },
+  {
+    "kw": "sleep",
+    "offset": 572621,
+    "func": "startedAt",
+    "snippet": "tMs) {         if (pending.size === 0 && Date.now() - lastActivityAt >= quietWindowMs) {           return { quietMs: quietWindowMs, observedRequestCount };         }         await sleep$4(50);       }       throw new IpcDomainError(ERROR_CODES.PAGE_CHANGED, \"等待 CDP 网络静默超时。\", {         timeoutMs,         pendingRequestCount: pending.size,         observedRequestCount       });     } finally {      "
+  },
+  {
+    "kw": "delay",
+    "offset": 577861,
+    "func": "readback",
+    "snippet": "nError(ERROR_CODES.PAGE_CHANGED, \"字段输入后回读不一致，已保留页面供人工核对。\");     }     return { frameId: target.frame.frameId, frameUrl: target.frame.url, selector };   }   async insertText(value, delayMs = 0) {     const chunks = delayMs > 0 ? Array.from(value) : [value];     for (const chunk of chunks) {       if (!chunk) {         continue;       }       await this.send(\"Input.insertText\", { text: chunk });    "
+  },
+  {
+    "kw": "delay",
+    "offset": 577895,
+    "func": "chunks",
+    "snippet": "字段输入后回读不一致，已保留页面供人工核对。\");     }     return { frameId: target.frame.frameId, frameUrl: target.frame.url, selector };   }   async insertText(value, delayMs = 0) {     const chunks = delayMs > 0 ? Array.from(value) : [value];     for (const chunk of chunks) {       if (!chunk) {         continue;       }       await this.send(\"Input.insertText\", { text: chunk });       if (delayMs > 0) {         awai"
+  },
+  {
+    "kw": "delay",
+    "offset": 578088,
+    "func": "chunks",
+    "snippet": " Array.from(value) : [value];     for (const chunk of chunks) {       if (!chunk) {         continue;       }       await this.send(\"Input.insertText\", { text: chunk });       if (delayMs > 0) {         await sleep$4(delayMs);       }     }   }   async insertTextPreservingLineBreaks(value, delayMs = 0) {     const normalized = normalizeEditorLineBreaks(value);     const lines = normalized.split(\"\\"
+  },
+  {
+    "kw": "sleep",
+    "offset": 578117,
+    "func": "chunks",
+    "snippet": "     for (const chunk of chunks) {       if (!chunk) {         continue;       }       await this.send(\"Input.insertText\", { text: chunk });       if (delayMs > 0) {         await sleep$4(delayMs);       }     }   }   async insertTextPreservingLineBreaks(value, delayMs = 0) {     const normalized = normalizeEditorLineBreaks(value);     const lines = normalized.split(\"\\n\");     for (const [index, l"
+  },
+  {
+    "kw": "delay",
+    "offset": 578125,
+    "func": "chunks",
+    "snippet": " (const chunk of chunks) {       if (!chunk) {         continue;       }       await this.send(\"Input.insertText\", { text: chunk });       if (delayMs > 0) {         await sleep$4(delayMs);       }     }   }   async insertTextPreservingLineBreaks(value, delayMs = 0) {     const normalized = normalizeEditorLineBreaks(value);     const lines = normalized.split(\"\\n\");     for (const [index, line] of "
+  },
+  {
+    "kw": "delay",
+    "offset": 578199,
+    "func": "chunks",
+    "snippet": "     await this.send(\"Input.insertText\", { text: chunk });       if (delayMs > 0) {         await sleep$4(delayMs);       }     }   }   async insertTextPreservingLineBreaks(value, delayMs = 0) {     const normalized = normalizeEditorLineBreaks(value);     const lines = normalized.split(\"\\n\");     for (const [index, line] of lines.entries()) {       if (line) {         await this.insertText(line, d"
+  },
+  {
+    "kw": "delay",
+    "offset": 578418,
+    "func": "lines",
+    "snippet": "ormalizeEditorLineBreaks(value);     const lines = normalized.split(\"\\n\");     for (const [index, line] of lines.entries()) {       if (line) {         await this.insertText(line, delayMs);       }       if (index < lines.length - 1) {         await this.pressKey(\"Enter\");       }     }   }   async replaceFocusedTextPreservingLineBreaks(value, delayMs = 0) {     await this.pressKey(\"A\", { modifier"
+  },
+  {
+    "kw": "delay",
+    "offset": 578584,
+    "func": "lines",
+    "snippet": "ertText(line, delayMs);       }       if (index < lines.length - 1) {         await this.pressKey(\"Enter\");       }     }   }   async replaceFocusedTextPreservingLineBreaks(value, delayMs = 0) {     await this.pressKey(\"A\", { modifiers: getSelectAllModifier() });     await this.pressKey(\"Backspace\");     if (value.length > 0) {       await this.insertTextPreservingLineBreaks(value, delayMs);     }"
+  },
+  {
+    "kw": "delay",
+    "offset": 578789,
+    "func": "lines",
+    "snippet": "this.pressKey(\"A\", { modifiers: getSelectAllModifier() });     await this.pressKey(\"Backspace\");     if (value.length > 0) {       await this.insertTextPreservingLineBreaks(value, delayMs);     }   }   async pressKey(key, options = {}) {     const definition = getCdpInputKeyDefinition(key);     const modifiers = options.modifiers ?? 0;     const baseParams = {       key: definition.key,       code"
+  },
+  {
+    "kw": "sleep",
+    "offset": 580413,
+    "func": "moveDelayMs",
+    "snippet": "wait this.dispatchMouseMove(x, y);     const moveDelayMs = Number.isFinite(options.moveDelayMs) ? Math.max(0, options.moveDelayMs ?? 0) : 0;     if (moveDelayMs > 0) {       await sleep$4(moveDelayMs);     }     await this.send(\"Input.dispatchMouseEvent\", {       type: \"mousePressed\",       button: \"left\",       buttons: 1,       clickCount: 1,       ...clickPoint     });     await this.send(\"Inpu"
+  },
+  {
+    "kw": "sleep",
+    "offset": 583989,
+    "func": "point",
+    "snippet": "NodeId) {       throw new IpcDomainError(ERROR_CODES.PUBLISH_BUTTON_NOT_SAFE, \"目标 Shadow DOM 按钮不唯一、被遮挡或不可点击。\");     }     await this.dispatchMouseMove(point.x, point.y);     await sleep$4(120);     const afterHover = await this.resolvePiercedButtonPoint(hostNodeName, labels);     if (!afterHover || afterHover.backendNodeId !== point.backendNodeId) {       throw new IpcDomainError(ERROR_CODES.PUBLI"
+  },
+  {
+    "kw": "异常",
+    "offset": 596959,
+    "func": "endpoint",
+    "snippet": "atch {       payload = await this.fetchJson(endpoint);     }     if (!isCdpTabInfo(payload)) {       throw new IpcDomainError(ERROR_CODES.PLATFORM_CDP_UNAVAILABLE, \"CDP 创建 tab 返回结构异常。\");     }     return payload;   }   pickExistingAllowedTab(tabs, preferredUrl) {     const candidates = tabs.filter((tab) => tab.type === \"page\" && tab.webSocketDebuggerUrl && this.isAllowedUrl(tab.url));     if (cand"
+  },
+  {
+    "kw": "sleep",
+    "offset": 620793,
+    "func": "isRecord$7",
+    "snippet": "return JSON.parse(value);   } catch {     return null;   } } function isRecord$7(value) {   return Boolean(value) && typeof value === \"object\" && !Array.isArray(value); } function sleep$4(ms) {   return new Promise((resolve2) => setTimeout(resolve2, ms)); } const BILIBILI_DOM_HELPERS = String.raw`   const visible = e => !!e && e.getClientRects().length>0 && getComputedStyle(e).visibility!=='hidden"
+  },
+  {
+    "kw": "验证码",
+    "offset": 622266,
+    "func": "t",
+    "snippet": "role=\"dialog\"],.bcc-dialog,.geetest_panel,.verify-wrap')).filter(visible);     for(const d of dialogs){const t=text(d);if(/扫码登录|密码登录|短信登录/.test(t))return 'LOGIN_REQUIRED';if(/短信验证|验证码|安全验证|动态使用规范/.test(t))return 'VERIFY_REQUIRED';if(/操作频繁|账号异常|访问受限/.test(t))return 'RISK_DETECTED';     if(${ctx.mode === \"video\" && Boolean(ctx.uploadNotificationDialog)}&&d.matches('.videoup-notification-dialog .bcc-"
+  },
+  {
+    "kw": "异常",
+    "offset": 622327,
+    "func": "t",
+    "snippet": "ter(visible);     for(const d of dialogs){const t=text(d);if(/扫码登录|密码登录|短信登录/.test(t))return 'LOGIN_REQUIRED';if(/短信验证|验证码|安全验证|动态使用规范/.test(t))return 'VERIFY_REQUIRED';if(/操作频繁|账号异常|访问受限/.test(t))return 'RISK_DETECTED';     if(${ctx.mode === \"video\" && Boolean(ctx.uploadNotificationDialog)}&&d.matches('.videoup-notification-dialog .bcc-dialog')&&text(d.querySelector('.vp-nd-t')).trim()==='开启后视频上传"
+  },
+  {
+    "kw": "random",
+    "offset": 623847,
+    "func": "prepareBilibiliUpload",
+    "snippet": "ror instanceof IpcDomainError ? error.code : \"UNKNOWN\" });     throw error;   } } async function prepareBilibiliUpload(ctx) {   ctx = { ...ctx, uploadTraceId: ctx.uploadTraceId ?? randomUUID() };   await traceBilibiliUpload(ctx, \"prepare_guard\", () => assertBilibiliUi(ctx));   await traceBilibiliUpload(ctx, \"prepare_visible\", () => ctx.controller.ensureVisibleForInteraction());   const point = awa"
+  },
+  {
+    "kw": "异常",
+    "offset": 637968,
+    "func": "a",
+    "snippet": "led'))||a.length===${payload.imagePaths.length}&&a.every(x=>x.classList.contains('success'))||Array.from(document.querySelectorAll('[role=\"dialog\"]')).some(e=>visible(e)&&/验证|使用规范|异常/.test(text(e))) })()`, 12e4, 1e3);     } catch {       throw new IpcDomainError(ERROR_CODES.UPLOAD_FAILED, \"B站图片上传未在期限内全部成功，保留原页，不重复上传。\");     }     await assertBilibiliUi(ctx);     const state = await readBilibiliDyn"
+  },
+  {
+    "kw": "验证码",
+    "offset": 645058,
+    "func": "blocking",
+    "snippet": "ent.querySelectorAll('[role=\"dialog\"],.bcc-dialog,.verify-wrap,.geetest_panel')).filter(visible);return cards.some(e=>/上传完成|上传失败|格式不支持/.test(text(e)))||blocking.some(e=>/短信验证|安全验证|验证码|使用规范|使用协议|社区公约|操作频繁|账号异常|访问受限/.test(text(e)))${includeNotification ? \"||blocking.some(e=>e.matches('.videoup-notification-dialog .bcc-dialog'))\" : \"\"}})()`; } async function readBilibiliVideoState(controller, filenam"
+  },
+  {
+    "kw": "异常",
+    "offset": 645084,
+    "func": "blocking",
+    "snippet": "e=\"dialog\"],.bcc-dialog,.verify-wrap,.geetest_panel')).filter(visible);return cards.some(e=>/上传完成|上传失败|格式不支持/.test(text(e)))||blocking.some(e=>/短信验证|安全验证|验证码|使用规范|使用协议|社区公约|操作频繁|账号异常|访问受限/.test(text(e)))${includeNotification ? \"||blocking.some(e=>e.matches('.videoup-notification-dialog .bcc-dialog'))\" : \"\"}})()`; } async function readBilibiliVideoState(controller, filename) {   const s = BILIBILI_"
+  },
+  {
+    "kw": "random",
+    "offset": 655403,
+    "func": "i",
+    "snippet": "return (hash>>>0).toString(16);   })()`; } class BilibiliVideoActions {   covers = /* @__PURE__ */ new WeakMap();   async upload(ctx, payload) {     ctx = { ...ctx, uploadTraceId: randomUUID() };     assertVideo(payload);     videoOptions(payload);     if (!payload.videoPath) throw new IpcDomainError(ERROR_CODES.PUBLISH_PREFLIGHT_FAILED, \"缺少单视频。\");     await assertBilibiliUi(ctx);     const initia"
+  },
+  {
+    "kw": "异常",
+    "offset": 666684,
+    "func": "blocked",
+    "snippet": "ible=e=>e&&e.getClientRects().length>0;     const blocked=Array.from(document.querySelectorAll('[role=\"dialog\"],.geetest_panel,.verify-wrap')).some(e=>visible(e)&&/使用规范|确认并发送|验证|账号异常/.test(e.innerText));     const newNavigation=location.href!==${JSON.stringify(base.url)}&&location.protocol==='https:'&&location.hostname==='member.bilibili.com'&&!${base.hadVideoReceipt}&&document.body.innerText.incl"
+  },
+  {
+    "kw": "验证码",
+    "offset": 674080,
+    "func": "body",
+    "snippet": "s[0] : null,       accountProfileUrl:ids.length === 1 ? 'https://space.bilibili.com/'+ids[0] : null,       loginRequired: /扫码登录|密码登录|短信登录/.test(text), verifyRequired:/请完成短信验证|安全验证|验证码/.test(text),       termsRequired:/哔哩哔哩动态使用规范/.test(text), riskDetected:/操作频繁|账号异常|访问受限/.test(text),       dynamicEditor:Array.from(document.querySelectorAll('.bili-rich-textarea__inner')).some(visible),       videoFo"
+  },
+  {
+    "kw": "异常",
+    "offset": 674163,
+    "func": "body",
+    "snippet": "/'+ids[0] : null,       loginRequired: /扫码登录|密码登录|短信登录/.test(text), verifyRequired:/请完成短信验证|安全验证|验证码/.test(text),       termsRequired:/哔哩哔哩动态使用规范/.test(text), riskDetected:/操作频繁|账号异常|访问受限/.test(text),       dynamicEditor:Array.from(document.querySelectorAll('.bili-rich-textarea__inner')).some(visible),       videoForm:Array.from(document.querySelectorAll('input[placeholder=\"请输入稿件标题\"]')).some(visib"
+  },
+  {
+    "kw": "sleep",
+    "offset": 682852,
+    "func": "lastProbe",
+    "snippet": "?? 15e3)) {         lastProbe = await this.collectReadonlyFactsOnce(controller);         if (isSettledProbeResult(lastProbe)) {           return lastProbe;         }         await sleep$3(500);       }       if (lastProbe) {         return lastProbe;       }     }     return this.collectReadonlyFactsOnce(controller);   }   async collectReadonlyFactsOnce(controller) {     const topFacts = await con"
+  },
+  {
+    "kw": "sleep",
+    "offset": 686732,
+    "func": "?",
+    "snippet": "=== \"risk_detected\") {         throw new IpcDomainError(ERROR_CODES.PAGE_CHANGED, \"视频号发表视频入口打开后进入阻断状态。\", {           pageState: lastProbe.pageState         });       }       await sleep$3(500);     }     throw new IpcDomainError(ERROR_CODES.PAGE_CHANGED, \"视频号发表视频入口打开后未进入视频上传态。\", {       pageState: lastProbe?.pageState ?? \"page_unknown\",       timeoutMs     });   }   async uploadImages(controller, "
+  },
+  {
+    "kw": "interval",
+    "offset": 688580,
+    "func": "?",
+    "snippet": " { dispatchSyntheticChange: false });     await this.waitForVideoEditorReady(controller, videoUploadTimeLeft(controller));   }   async waitForUploadComplete(controller, timeoutMs, intervalMs = 500, expectedCount) {     const startedAt = Date.now();     let completedCount = 0;     while (Date.now() - startedAt < timeoutMs) {       const probe = await this.collectReadonlyFacts(controller, { waitForR"
+  },
+  {
+    "kw": "sleep",
+    "offset": 689548,
+    "func": "?",
+    "snippet": "tate === \"risk_detected\") {         throw new IpcDomainError(ERROR_CODES.UPLOAD_FAILED, \"视频号图片上传后页面进入阻断状态。\", {           pageState: probe.pageState         });       }       await sleep$3(intervalMs);     }     throw new IpcDomainError(ERROR_CODES.UPLOAD_FAILED, \"视频号图片上传后未进入编辑态。\", {       timeoutMs,       expectedCount,       completedCount     });   }   async waitForVideoEditorReady(controller, t"
+  },
+  {
+    "kw": "interval",
+    "offset": 689556,
+    "func": "?",
+    "snippet": " \"risk_detected\") {         throw new IpcDomainError(ERROR_CODES.UPLOAD_FAILED, \"视频号图片上传后页面进入阻断状态。\", {           pageState: probe.pageState         });       }       await sleep$3(intervalMs);     }     throw new IpcDomainError(ERROR_CODES.UPLOAD_FAILED, \"视频号图片上传后未进入编辑态。\", {       timeoutMs,       expectedCount,       completedCount     });   }   async waitForVideoEditorReady(controller, timeoutMs"
+  },
+  {
+    "kw": "interval",
+    "offset": 689813,
+    "func": "?",
+    "snippet": "频号图片上传后未进入编辑态。\", {       timeoutMs,       expectedCount,       completedCount     });   }   async waitForVideoEditorReady(controller, timeoutMs = VIDEO_UPLOAD_COMPLETE_TIMEOUT_MS, intervalMs = VIDEO_UPLOAD_COMPLETE_POLL_INTERVAL_MS) {     const startedAt = Date.now();     while (Date.now() - startedAt < timeoutMs) {       const probe = await this.collectReadonlyFacts(controller, { waitForReady: fa"
+  },
+  {
+    "kw": "interval",
+    "offset": 690898,
+    "func": "?",
+    "snippet": "omainError(ERROR_CODES.UPLOAD_FAILED, \"视频号视频上传后未进入编辑态。\", {       timeoutMs     });   }   async waitForVideoUploadComplete(controller, timeoutMs = VIDEO_UPLOAD_COMPLETE_TIMEOUT_MS, intervalMs = VIDEO_UPLOAD_COMPLETE_POLL_INTERVAL_MS) {     timeoutMs = videoUploadTimeLeft(controller, timeoutMs);     const startedAt = Date.now();     let lastProbe = null;     let coverPreviewReady = false;     while "
+  },
+  {
+    "kw": "sleep",
+    "offset": 692235,
+    "func": "previews",
+    "snippet": "gerprint(controller, kind)));         coverPreviewReady = previews.every(Boolean);         if (coverPreviewReady && Date.now() - startedAt < timeoutMs) return;       }       await sleep$3(intervalMs);     }     throw new IpcDomainError(ERROR_CODES.UPLOAD_FAILED, \"视频号视频上传或封面帧处理未在限定时间内完成。\", {       pageState: lastProbe?.pageState ?? \"page_unknown\",       uploadedVideoCount: lastProbe?.facts.uploaded"
+  },
+  {
+    "kw": "interval",
+    "offset": 692243,
+    "func": "previews",
+    "snippet": "(controller, kind)));         coverPreviewReady = previews.every(Boolean);         if (coverPreviewReady && Date.now() - startedAt < timeoutMs) return;       }       await sleep$3(intervalMs);     }     throw new IpcDomainError(ERROR_CODES.UPLOAD_FAILED, \"视频号视频上传或封面帧处理未在限定时间内完成。\", {       pageState: lastProbe?.pageState ?? \"page_unknown\",       uploadedVideoCount: lastProbe?.facts.uploadedVideoCou"
+  },
+  {
+    "kw": "sleep",
+    "offset": 694585,
+    "func": "current2",
+    "snippet": "te.now() - startedAt < 45e3) {         const current2 = await this.readVideoCoverFingerprint(controller, kind);         if (current2 && current2 !== previous) break;         await sleep$3(500);       }       const current = await this.readVideoCoverFingerprint(controller, kind);       if (!current || current === previous) {         throw new IpcDomainError(ERROR_CODES.UPLOAD_FAILED, \"视频号封面确认后预览未更新"
+  },
+  {
+    "kw": "sleep",
+    "offset": 696606,
+    "func": "?",
+    "snippet": "geState === \"video_post_upload_ready\")) {         return true;       }       if (timeoutMs <= 0 || Date.now() - startedAt >= timeoutMs) {         return false;       }       await sleep$3(500);     } while (Date.now() - startedAt < timeoutMs);     return false;   }   async clickPublish(controller, contentMode = \"image_text\") {     await this.assertCurrentFillWriteUrl(controller, contentMode);     "
+  },
+  {
+    "kw": "sleep",
+    "offset": 698871,
+    "func": "?",
+    "snippet": "ntroller, CHANNELS_DRAFT_BUTTON_TEXTS);     }     if (!clicked) {       throw new IpcDomainError(ERROR_CODES.PLATFORM_DRAFT_BUTTON_NOT_SAFE, \"视频号保存草稿按钮不唯一或不可点击。\");     }     await sleep$3(500);   }   async clickDirectPublishConfirmationIfPresent(controller) {     await controller.waitForExpression(buildHasUniqueEnabledButtonExpression(\"直接发表\"), 8e3).catch(() => void 0);     const probe = await this"
+  },
+  {
+    "kw": "sleep",
+    "offset": 699497,
+    "func": "clicked",
+    "snippet": "nabledButtonExpression(\"直接发表\"), toButtonFrameTarget(buttonFrame)) : await clickUniqueSnapshotButtonCandidate(controller, \"直接发表\");     if (!clicked) {       return;     }     await sleep$3(500);   }   async waitForPublishResult(controller, timeoutMs = 15e3) {     return (await this.waitForPublishVerification(controller, timeoutMs)).result;   }   /**    * A route change or a management-page label is"
+  },
+  {
+    "kw": "sleep",
+    "offset": 701104,
+    "func": "result",
+    "snippet": "           adapterVersion: this.version,           result,           confidence: \"manual_required\",           signal: \"risk_or_verification_visible\"         };       }       await sleep$3(500);     }     return {       schemaVersion: 1,       adapterVersion: this.version,       result: \"published_unconfirmed\",       confidence: \"unconfirmed\",       signal: \"publish_confirmation_timeout\"     };   }"
+  },
+  {
+    "kw": "sleep",
+    "offset": 702097,
+    "func": "text",
+    "snippet": ") {         return /草稿箱|草稿|作品管理|内容管理/u.test(text) ? \"success\" : \"draft_unconfirmed\";       }       if (isPostDraftSaveShell(probe)) {         return \"success\";       }       await sleep$3(500);     }     return \"draft_unconfirmed\";   }   async assertCurrentUploadWriteUrl(controller, contentMode = \"image_text\") {     const currentUrl = await controller.getCurrentUrl();     if (this.isAllowedUploadW"
+  },
+  {
+    "kw": "sleep",
+    "offset": 710111,
+    "func": "points",
+    "snippet": "        if (points.length === 1) {           await controller.dispatchMouseClick(points[0].x, points[0].y);           recommendationDismissed = true;         }       }       await sleep$3(500);     }     throw new IpcDomainError(ERROR_CODES.PAGE_CHANGED, \"视频号视频封面弹窗未出现。\", {       reasonCode: \"cover_dialog_not_ready\",       coverKind,       timeoutMs     });   }   async confirmVideoCoverDialogs(cont"
+  },
+  {
+    "kw": "sleep",
+    "offset": 711024,
+    "func": "states",
+    "snippet": "ults.filter((item) => item.frameId === owner.frameId) : results;       const states = owned.map((item) => item.value);       if (states.some((value) => !value.ok)) {         await sleep$3(250);         continue;       }       reasons = results.map((item) => item.value.reason);       const actionable = states.filter((value) => value.stage !== \"closed\");       if (states.length === 1 && states[0]?.s"
+  },
+  {
+    "kw": "sleep",
+    "offset": 711741,
+    "func": "actionKey",
+    "snippet": "ge === \"crop\" ? \"crop_confirm\" : \"cover_confirm\");           await controller.dispatchMouseClick(state.x, state.y);           clicked.add(actionKey);         }       }       await sleep$3(800);     }     throw new IpcDomainError(ERROR_CODES.PAGE_CHANGED, \"视频号视频封面上传后未能确认封面弹窗。\", {       reason: \"cover_confirm_timeout\",       stagesClicked: [...clicked],       observedReasons: reasons,       timeoutM"
+  },
+  {
+    "kw": "sleep",
+    "offset": 713019,
+    "func": "confirmedTags",
+    "snippet": "Tags.filter((tag) => !confirmedTags.includes(tag));       if (normalizedTags.length === 0 || readback?.ok && missingTags.length === 0 || Date.now() >= deadline) break;       await sleep$3(500);     } while (true);     if (!readback?.ok) {       throw new IpcDomainError(ERROR_CODES.PAGE_CHANGED, \"视频号正文没有完整填进去，请在页面核对。\", {         reason: \"description_readback_mismatch\",         reasonCode: \"content_"
+  },
+  {
+    "kw": "sleep",
+    "offset": 714178,
+    "func": "attempt",
+    "snippet": "(controller, frameTarget);       lastVerification = await this.waitForDescriptionTopicTags(controller, normalizedTags.length, 5e3);       if (lastVerification?.ok) {         await sleep$3(500);         return;       }     }     throw new IpcDomainError(ERROR_CODES.PAGE_CHANGED, \"视频号描述 editor 未在回车确认后生成足够的话题标签节点。\", {       expectedTopicTagCount: normalizedTags.length,       topicTagCount: lastVerifi"
+  },
+  {
+    "kw": "sleep",
+    "offset": 715119,
+    "func": "focusBeforeClear",
+    "snippet": "    throw new IpcDomainError(ERROR_CODES.PAGE_CHANGED, \"视频号描述 editor 写入前未能聚焦。\", focusBeforeClear);     }     await controller.replaceFocusedTextPreservingLineBreaks(\"\");     await sleep$3(200);     const editorFrame = frameTarget === CHANNELS_NOTE_FRAME_TARGET && focusBeforeClear.frameId ? { type: \"frameId\", frameId: focusBeforeClear.frameId } : frameTarget;     const focusBeforeInsert = await thi"
+  },
+  {
+    "kw": "sleep",
+    "offset": 715943,
+    "func": "?",
+    "snippet": "h: focusBeforeInsert.textLength,         topicTagCount: focusBeforeInsert.topicTagCount       });     }     await controller.insertTextPreservingLineBreaks(description);     await sleep$3(600);     return editorFrame;   }   async confirmDescriptionTopicInput(controller, frameTarget) {     try {       await controller.pressKeyInFrame(CHANNELS_SELECTORS.descriptionEditor[0], \"Enter\", frameTarget);  "
+  },
+  {
+    "kw": "sleep",
+    "offset": 718554,
+    "func": "?",
+    "snippet": "estEditor.topicTagCount,           topicTexts: bestEditor.topicTexts         };         if (lastVerification.ok) {           return lastVerification;         }       }       await sleep$3(500);     }     return lastVerification;   } } function hasMeaningfulCreateFrameFacts(facts) {   return facts.frame.fileInputs.length > 0 || facts.frame.titleInputs.length > 0 || facts.frame.descriptionEditors.le"
+  },
+  {
+    "kw": "验证码",
+    "offset": 720763,
+    "func": "text",
+    "snippet": "element.textContent)).filter(Boolean).join('\\\\n');     if (/发表成功|发布成功|提交成功/u.test(feedbackText)) return 'success';     const text = clean(document.body?.innerText || '');     if (/验证码|接收短信验证码|获取验证码|安全验证|实名验证|滑块|风险|违规|限制|账号异常/u.test(text)) return 'needs_manual';     return 'published_unconfirmed';   })()`; } function isChannelsCreateProbeUrl(url) {   return isChannelsNoteCreateFrameUrl(url) || isCh"
+  },
+  {
+    "kw": "验证码",
+    "offset": 720771,
+    "func": "text",
+    "snippet": "textContent)).filter(Boolean).join('\\\\n');     if (/发表成功|发布成功|提交成功/u.test(feedbackText)) return 'success';     const text = clean(document.body?.innerText || '');     if (/验证码|接收短信验证码|获取验证码|安全验证|实名验证|滑块|风险|违规|限制|账号异常/u.test(text)) return 'needs_manual';     return 'published_unconfirmed';   })()`; } function isChannelsCreateProbeUrl(url) {   return isChannelsNoteCreateFrameUrl(url) || isChannelsNo"
+  },
+  {
+    "kw": "验证码",
+    "offset": 720777,
+    "func": "text",
+    "snippet": "ntent)).filter(Boolean).join('\\\\n');     if (/发表成功|发布成功|提交成功/u.test(feedbackText)) return 'success';     const text = clean(document.body?.innerText || '');     if (/验证码|接收短信验证码|获取验证码|安全验证|实名验证|滑块|风险|违规|限制|账号异常/u.test(text)) return 'needs_manual';     return 'published_unconfirmed';   })()`; } function isChannelsCreateProbeUrl(url) {   return isChannelsNoteCreateFrameUrl(url) || isChannelsNoteCrea"
+  },
+  {
+    "kw": "滑块",
+    "offset": 720791,
+    "func": "text",
+    "snippet": "(Boolean).join('\\\\n');     if (/发表成功|发布成功|提交成功/u.test(feedbackText)) return 'success';     const text = clean(document.body?.innerText || '');     if (/验证码|接收短信验证码|获取验证码|安全验证|实名验证|滑块|风险|违规|限制|账号异常/u.test(text)) return 'needs_manual';     return 'published_unconfirmed';   })()`; } function isChannelsCreateProbeUrl(url) {   return isChannelsNoteCreateFrameUrl(url) || isChannelsNoteCreateUrl(url) || "
+  },
+  {
+    "kw": "异常",
+    "offset": 720805,
+    "func": "text",
+    "snippet": "('\\\\n');     if (/发表成功|发布成功|提交成功/u.test(feedbackText)) return 'success';     const text = clean(document.body?.innerText || '');     if (/验证码|接收短信验证码|获取验证码|安全验证|实名验证|滑块|风险|违规|限制|账号异常/u.test(text)) return 'needs_manual';     return 'published_unconfirmed';   })()`; } function isChannelsCreateProbeUrl(url) {   return isChannelsNoteCreateFrameUrl(url) || isChannelsNoteCreateUrl(url) || isChannelsVide"
+  },
+  {
+    "kw": "验证码",
+    "offset": 747083,
+    "func": "kind",
+    "snippet": "lement of modalCandidates) {         if (!isVisible(element)) continue;         const text = clean(element.innerText || element.textContent);         const kind = /安全验证|实名验证|管理员微信|验证码|滑块|请完成验证|扫码确认/u.test(text)           ? 'verification_modal'           : /风险|违规|限制|账号异常|处罚|封禁|能力不可用/u.test(text)             ? 'risk_modal'             : null;         if (!kind || seen.has(kind)) continue;         se"
+  },
+  {
+    "kw": "滑块",
+    "offset": 747087,
+    "func": "kind",
+    "snippet": "nt of modalCandidates) {         if (!isVisible(element)) continue;         const text = clean(element.innerText || element.textContent);         const kind = /安全验证|实名验证|管理员微信|验证码|滑块|请完成验证|扫码确认/u.test(text)           ? 'verification_modal'           : /风险|违规|限制|账号异常|处罚|封禁|能力不可用/u.test(text)             ? 'risk_modal'             : null;         if (!kind || seen.has(kind)) continue;         seen.a"
+  },
+  {
+    "kw": "异常",
+    "offset": 747171,
+    "func": "kind",
+    "snippet": "xt = clean(element.innerText || element.textContent);         const kind = /安全验证|实名验证|管理员微信|验证码|滑块|请完成验证|扫码确认/u.test(text)           ? 'verification_modal'           : /风险|违规|限制|账号异常|处罚|封禁|能力不可用/u.test(text)             ? 'risk_modal'             : null;         if (!kind || seen.has(kind)) continue;         seen.add(kind);         signals.push({ kind, source, visible: true });       }       retur"
+  },
+  {
+    "kw": "random",
+    "offset": 778244,
+    "func": "instance",
+    "snippet": "= element => {       if (!element.getAttribute('data-liuliangfeng-cover-instance')) element.setAttribute('data-liuliangfeng-cover-instance', String(Date.now()) + '-' + String(Math.random()));       return element.getAttribute('data-liuliangfeng-cover-instance');     };     if (covers.length === 0 && crops.length === 0) return { ok: true, stage: 'closed', reason: 'cover_dialog_closed', marker };   "
+  },
+  {
+    "kw": "sleep",
+    "offset": 783848,
+    "func": "normalized",
+    "snippet": "onEmpty(values) {   for (const value of values) {     const normalized = cleanText(value ?? \"\");     if (normalized) {       return normalized;     }   }   return null; } function sleep$3(ms) {   return new Promise((resolve2) => setTimeout(resolve2, ms)); } const portraitCoverProofSchema = z.object({   version: z.literal(1),   adapterVersion: z.string(),   documentEpoch: z.number().positive(),   p"
+  },
+  {
+    "kw": "interval",
+    "offset": 804881,
+    "func": "message",
+    "snippet": "     error: error instanceof Error ? error.message : String(error)       });     }   }   async waitForVideoUploadComplete(controller, timeoutMs = VIDEO_UPLOAD_COMPLETE_TIMEOUT_MS, intervalMs = VIDEO_UPLOAD_COMPLETE_POLL_INTERVAL_MS) {     try {       await controller.waitForExpression(buildVideoUploadCompleteExpression$1(), videoUploadTimeLeft(controller, timeoutMs), intervalMs);     } catch (erro"
+  },
+  {
+    "kw": "interval",
+    "offset": 805071,
+    "func": "message",
+    "snippet": " = VIDEO_UPLOAD_COMPLETE_POLL_INTERVAL_MS) {     try {       await controller.waitForExpression(buildVideoUploadCompleteExpression$1(), videoUploadTimeLeft(controller, timeoutMs), intervalMs);     } catch (error) {       throw new IpcDomainError(ERROR_CODES.UPLOAD_FAILED, videoUploadWasRejected(error) ? \"抖音未能处理这个视频，请在原上传页查看。\" : \"抖音视频上传或处理未完成。\", {         reasonCode: videoUploadWasRejected(error) ?"
+  },
+  {
+    "kw": "interval",
+    "offset": 805370,
+    "func": "?",
+    "snippet": "or) ? \"抖音未能处理这个视频，请在原上传页查看。\" : \"抖音视频上传或处理未完成。\", {         reasonCode: videoUploadWasRejected(error) ? \"media_upload_rejected\" : \"media_pending_timeout\",         timeoutMs,         intervalMs,         error: error instanceof Error ? error.message : String(error)       });     }   }   async setVideoCover(controller, payload, onStage) {     await this.assertCurrentFillWriteUrl(controller, \"video\");  "
+  },
+  {
+    "kw": "验证码",
+    "offset": 816936,
+    "func": "text",
+    "snippet": "        `(() => {           const clean = (value) => String(value || '').replace(/\\\\s+/g, ' ').trim();           const text = clean(document.body?.innerText || '');           if (/验证码|接收短信验证码|获取验证码|安全验证|实名验证|滑块|风险|违规|限制|账号异常/u.test(text)) return 'needs_manual';           if (/保存成功|暂存成功|草稿已保存|已保存到草稿|已存入草稿/u.test(text)) return 'success';           const onEditorPage =             location.pathname.i"
+  },
+  {
+    "kw": "验证码",
+    "offset": 816944,
+    "func": "text",
+    "snippet": "`(() => {           const clean = (value) => String(value || '').replace(/\\\\s+/g, ' ').trim();           const text = clean(document.body?.innerText || '');           if (/验证码|接收短信验证码|获取验证码|安全验证|实名验证|滑块|风险|违规|限制|账号异常/u.test(text)) return 'needs_manual';           if (/保存成功|暂存成功|草稿已保存|已保存到草稿|已存入草稿/u.test(text)) return 'success';           const onEditorPage =             location.pathname.includes("
+  },
+  {
+    "kw": "验证码",
+    "offset": 816950,
+    "func": "text",
+    "snippet": "> {           const clean = (value) => String(value || '').replace(/\\\\s+/g, ' ').trim();           const text = clean(document.body?.innerText || '');           if (/验证码|接收短信验证码|获取验证码|安全验证|实名验证|滑块|风险|违规|限制|账号异常/u.test(text)) return 'needs_manual';           if (/保存成功|暂存成功|草稿已保存|已保存到草稿|已存入草稿/u.test(text)) return 'success';           const onEditorPage =             location.pathname.includes('/crea"
+  },
+  {
+    "kw": "滑块",
+    "offset": 816964,
+    "func": "text",
+    "snippet": "const clean = (value) => String(value || '').replace(/\\\\s+/g, ' ').trim();           const text = clean(document.body?.innerText || '');           if (/验证码|接收短信验证码|获取验证码|安全验证|实名验证|滑块|风险|违规|限制|账号异常/u.test(text)) return 'needs_manual';           if (/保存成功|暂存成功|草稿已保存|已保存到草稿|已存入草稿/u.test(text)) return 'success';           const onEditorPage =             location.pathname.includes('/creator-micro/cont"
+  },
+  {
+    "kw": "异常",
+    "offset": 816978,
+    "func": "text",
+    "snippet": "(value) => String(value || '').replace(/\\\\s+/g, ' ').trim();           const text = clean(document.body?.innerText || '');           if (/验证码|接收短信验证码|获取验证码|安全验证|实名验证|滑块|风险|违规|限制|账号异常/u.test(text)) return 'needs_manual';           if (/保存成功|暂存成功|草稿已保存|已保存到草稿|已存入草稿/u.test(text)) return 'success';           const onEditorPage =             location.pathname.includes('/creator-micro/content/post/image"
+  },
+  {
+    "kw": "验证码",
+    "offset": 819458,
+    "func": "text",
+    "snippet": "element.textContent)).filter(Boolean).join('\\\\n');     if (/发布成功|发表成功|提交成功/u.test(feedbackText)) return 'success';     const text = clean(document.body?.innerText || '');     if (/验证码|接收短信验证码|获取验证码|安全验证|实名验证|滑块|风险|违规|限制|账号异常/u.test(text)) return 'needs_manual';     return 'published_unconfirmed';   })()`; } function normalizeTagFillResult(value) {   if (!value || typeof value !== \"object\" || Array"
+  },
+  {
+    "kw": "验证码",
+    "offset": 819466,
+    "func": "text",
+    "snippet": "textContent)).filter(Boolean).join('\\\\n');     if (/发布成功|发表成功|提交成功/u.test(feedbackText)) return 'success';     const text = clean(document.body?.innerText || '');     if (/验证码|接收短信验证码|获取验证码|安全验证|实名验证|滑块|风险|违规|限制|账号异常/u.test(text)) return 'needs_manual';     return 'published_unconfirmed';   })()`; } function normalizeTagFillResult(value) {   if (!value || typeof value !== \"object\" || Array.isArray"
+  },
+  {
+    "kw": "验证码",
+    "offset": 819472,
+    "func": "text",
+    "snippet": "ntent)).filter(Boolean).join('\\\\n');     if (/发布成功|发表成功|提交成功/u.test(feedbackText)) return 'success';     const text = clean(document.body?.innerText || '');     if (/验证码|接收短信验证码|获取验证码|安全验证|实名验证|滑块|风险|违规|限制|账号异常/u.test(text)) return 'needs_manual';     return 'published_unconfirmed';   })()`; } function normalizeTagFillResult(value) {   if (!value || typeof value !== \"object\" || Array.isArray(value"
+  },
+  {
+    "kw": "滑块",
+    "offset": 819486,
+    "func": "text",
+    "snippet": "(Boolean).join('\\\\n');     if (/发布成功|发表成功|提交成功/u.test(feedbackText)) return 'success';     const text = clean(document.body?.innerText || '');     if (/验证码|接收短信验证码|获取验证码|安全验证|实名验证|滑块|风险|违规|限制|账号异常/u.test(text)) return 'needs_manual';     return 'published_unconfirmed';   })()`; } function normalizeTagFillResult(value) {   if (!value || typeof value !== \"object\" || Array.isArray(value)) {     retur"
+  },
+  {
+    "kw": "异常",
+    "offset": 819500,
+    "func": "text",
+    "snippet": "('\\\\n');     if (/发布成功|发表成功|提交成功/u.test(feedbackText)) return 'success';     const text = clean(document.body?.innerText || '');     if (/验证码|接收短信验证码|获取验证码|安全验证|实名验证|滑块|风险|违规|限制|账号异常/u.test(text)) return 'needs_manual';     return 'published_unconfirmed';   })()`; } function normalizeTagFillResult(value) {   if (!value || typeof value !== \"object\" || Array.isArray(value)) {     return {       ok: "
+  },
+  {
+    "kw": "验证码",
+    "offset": 839825,
+    "func": "hasBlockingState",
+    "snippet": "ression$1() {   return `(() => {     const selectors = ${JSON.stringify(DOUYIN_SELECTORS)};     const bodyText = document.body?.innerText || '';     const hasBlockingState = /扫码登录|验证码登录|密码登录|请输入手机号|请输入验证码|安全验证|实名验证|风险|违规|限制|账号异常/u.test(bodyText);     const hasHomeEntry = /作品发布|内容管理|创作者中心/u.test(bodyText);     const hasStableAttribute = selectors.accountStable.some((selector) => Boolean(document.qu"
+  },
+  {
+    "kw": "验证码",
+    "offset": 839846,
+    "func": "hasBlockingState",
+    "snippet": "n `(() => {     const selectors = ${JSON.stringify(DOUYIN_SELECTORS)};     const bodyText = document.body?.innerText || '';     const hasBlockingState = /扫码登录|验证码登录|密码登录|请输入手机号|请输入验证码|安全验证|实名验证|风险|违规|限制|账号异常/u.test(bodyText);     const hasHomeEntry = /作品发布|内容管理|创作者中心/u.test(bodyText);     const hasStableAttribute = selectors.accountStable.some((selector) => Boolean(document.querySelector(selector)"
+  },
+  {
+    "kw": "异常",
+    "offset": 839871,
+    "func": "hasBlockingState",
+    "snippet": "ectors = ${JSON.stringify(DOUYIN_SELECTORS)};     const bodyText = document.body?.innerText || '';     const hasBlockingState = /扫码登录|验证码登录|密码登录|请输入手机号|请输入验证码|安全验证|实名验证|风险|违规|限制|账号异常/u.test(bodyText);     const hasHomeEntry = /作品发布|内容管理|创作者中心/u.test(bodyText);     const hasStableAttribute = selectors.accountStable.some((selector) => Boolean(document.querySelector(selector)));     const hasProfileL"
+  },
+  {
+    "kw": "验证码",
+    "offset": 842547,
+    "func": "blocked",
+    "snippet": "t style = getComputedStyle(element);       return style.visibility !== 'hidden' && style.display !== 'none' && Number(style.opacity || '1') !== 0;     };     const blocked = /扫码登录|验证码登录|密码登录|请输入手机号|安全验证|实名验证|风险|违规|限制|账号异常/u.test(document.body?.innerText || '');     const activeUploadInputs = Array.from(document.querySelectorAll('input[type=\"file\"]')).filter((input) => {       if (input.disabled ||"
+  },
+  {
+    "kw": "异常",
+    "offset": 842586,
+    "func": "blocked",
+    "snippet": "    return style.visibility !== 'hidden' && style.display !== 'none' && Number(style.opacity || '1') !== 0;     };     const blocked = /扫码登录|验证码登录|密码登录|请输入手机号|安全验证|实名验证|风险|违规|限制|账号异常/u.test(document.body?.innerText || '');     const activeUploadInputs = Array.from(document.querySelectorAll('input[type=\"file\"]')).filter((input) => {       if (input.disabled || !new RegExp(${JSON.stringify(mediaPatt"
+  },
+  {
+    "kw": "interval",
+    "offset": 878294,
+    "func": "?",
+    "snippet": "utMs) {     await waitForXhsEditorReady(controller, timeoutMs, \"小红书图片上传后未进入编辑态。\");   }   async waitForVideoUploadComplete(controller, timeoutMs = VIDEO_UPLOAD_COMPLETE_TIMEOUT_MS, intervalMs = VIDEO_UPLOAD_COMPLETE_POLL_INTERVAL_MS) {     try {       await controller.waitForExpression(buildVideoUploadCompleteExpression(videoUploadStarts.get(controller)), videoUploadTimeLeft(controller, timeoutMs),"
+  },
+  {
+    "kw": "interval",
+    "offset": 878515,
+    "func": "?",
+    "snippet": "NTERVAL_MS) {     try {       await controller.waitForExpression(buildVideoUploadCompleteExpression(videoUploadStarts.get(controller)), videoUploadTimeLeft(controller, timeoutMs), intervalMs);     } catch (error) {       throw new IpcDomainError(ERROR_CODES.UPLOAD_FAILED, videoUploadWasRejected(error) ? \"小红书未能处理这个视频，请在原上传页查看。\" : \"小红书视频上传或处理未完成。\", {         reasonCode: videoUploadWasRejected(error)"
+  },
+  {
+    "kw": "interval",
+    "offset": 878816,
+    "func": "?",
+    "snippet": ") ? \"小红书未能处理这个视频，请在原上传页查看。\" : \"小红书视频上传或处理未完成。\", {         reasonCode: videoUploadWasRejected(error) ? \"media_upload_rejected\" : \"media_pending_timeout\",         timeoutMs,         intervalMs,         error: error instanceof Error ? error.message : String(error)       });     }   }   async beginPublishFeedbackObservation(controller) {     const started = await controller.evaluateInFrame(`(() => {  "
+  },
+  {
+    "kw": "验证码",
+    "offset": 887398,
+    "func": "allFeedback",
+    "snippet": "&& !element.closest('[contenteditable=\"true\"]'));           const allFeedback = visible.map((element) => clean(element.innerText || element.textContent)).join(' ');           if (/验证码|安全验证|滑块|请完成验证|账号异常|账号存在风险|存在安全风险|访问受限|发布受限|功能受限|操作受限|因违规|违规处罚|暂时无法发布|无法发布|内容违规|操作频繁/u.test(allFeedback)) return 'needs_manual';           const observation = window.__xhsDraftFeedbackObservation;           const fres"
+  },
+  {
+    "kw": "滑块",
+    "offset": 887407,
+    "func": "allFeedback",
+    "snippet": "nt.closest('[contenteditable=\"true\"]'));           const allFeedback = visible.map((element) => clean(element.innerText || element.textContent)).join(' ');           if (/验证码|安全验证|滑块|请完成验证|账号异常|账号存在风险|存在安全风险|访问受限|发布受限|功能受限|操作受限|因违规|违规处罚|暂时无法发布|无法发布|内容违规|操作频繁/u.test(allFeedback)) return 'needs_manual';           const observation = window.__xhsDraftFeedbackObservation;           const fresh = ${req"
+  },
+  {
+    "kw": "异常",
+    "offset": 887418,
+    "func": "allFeedback",
+    "snippet": "'[contenteditable=\"true\"]'));           const allFeedback = visible.map((element) => clean(element.innerText || element.textContent)).join(' ');           if (/验证码|安全验证|滑块|请完成验证|账号异常|账号存在风险|存在安全风险|访问受限|发布受限|功能受限|操作受限|因违规|违规处罚|暂时无法发布|无法发布|内容违规|操作频繁/u.test(allFeedback)) return 'needs_manual';           const observation = window.__xhsDraftFeedbackObservation;           const fresh = ${requireFreshFe"
+  },
+  {
+    "kw": "验证码",
+    "offset": 890938,
+    "func": "blockingText",
+    "snippet": "ilter((element) => isVisible(element) && !element.closest('[contenteditable=\"true\"]'))       .map((element) => clean(element.innerText || element.textContent)).join(' ');     if (/验证码|安全验证|滑块|请完成验证|账号异常|账号存在风险|存在安全风险|访问受限|发布受限|功能受限|操作受限|因违规|违规处罚|暂时无法发布|无法发布|内容违规|操作频繁/u.test(blockingText)) return 'needs_manual';     const observation = window.__xhsPublishFeedbackObservation;     if (${requireFreshF"
+  },
+  {
+    "kw": "滑块",
+    "offset": 890947,
+    "func": "blockingText",
+    "snippet": "ement) => isVisible(element) && !element.closest('[contenteditable=\"true\"]'))       .map((element) => clean(element.innerText || element.textContent)).join(' ');     if (/验证码|安全验证|滑块|请完成验证|账号异常|账号存在风险|存在安全风险|访问受限|发布受限|功能受限|操作受限|因违规|违规处罚|暂时无法发布|无法发布|内容违规|操作频繁/u.test(blockingText)) return 'needs_manual';     const observation = window.__xhsPublishFeedbackObservation;     if (${requireFreshFeedback ?"
+  },
+  {
+    "kw": "异常",
+    "offset": 890958,
+    "func": "blockingText",
+    "snippet": "sVisible(element) && !element.closest('[contenteditable=\"true\"]'))       .map((element) => clean(element.innerText || element.textContent)).join(' ');     if (/验证码|安全验证|滑块|请完成验证|账号异常|账号存在风险|存在安全风险|访问受限|发布受限|功能受限|操作受限|因违规|违规处罚|暂时无法发布|无法发布|内容违规|操作频繁/u.test(blockingText)) return 'needs_manual';     const observation = window.__xhsPublishFeedbackObservation;     if (${requireFreshFeedback ? \"observati"
+  },
+  {
+    "kw": "验证码",
+    "offset": 943950,
+    "func": "hasBlockingState",
+    "snippet": "书账号', '小红书号', '小红书ID', '小红书id'];     const hasVisibleXhsAccount = /小红书\\\\s*(?:账号|号|ID|id)\\\\s*[:：]\\\\s*[a-zA-Z0-9._-]{4,80}/iu.test(bodyText);     const hasBlockingState = /登录|扫码|手机号|验证码|安全验证|风险|违规|限制|账号异常/u.test(bodyText);     void xhsStableIdLabels;     return hasCreatorTab || (hasTitleInput && hasContentEditor) || hasImageUploadReady || hasVideoUploadReady || hasStableAttribute || hasProfileLink |"
+  },
+  {
+    "kw": "异常",
+    "offset": 943970,
+    "func": "hasBlockingState",
+    "snippet": "', '小红书id'];     const hasVisibleXhsAccount = /小红书\\\\s*(?:账号|号|ID|id)\\\\s*[:：]\\\\s*[a-zA-Z0-9._-]{4,80}/iu.test(bodyText);     const hasBlockingState = /登录|扫码|手机号|验证码|安全验证|风险|违规|限制|账号异常/u.test(bodyText);     void xhsStableIdLabels;     return hasCreatorTab || (hasTitleInput && hasContentEditor) || hasImageUploadReady || hasVideoUploadReady || hasStableAttribute || hasProfileLink || hasVisibleXhsAccou"
+  },
+  {
+    "kw": "验证码",
+    "offset": 948428,
+    "func": "bodyText",
+    "snippet": "()} || ${buildVideoUploadReadyExpression()} || hasImageUploadTab || hasVideoUploadTab;     const bodyText = document.body?.innerText || '';     return pageStateKnown || /登录|扫码|手机号|验证码|安全验证|风险|违规|限制|账号异常/u.test(bodyText);   })()`; } function buildEditorReadyExpression() {   return `(() => {     const selectors = ${JSON.stringify(XHS_SELECTORS)};     const hasTitleInput = selectors.titleInput.some(("
+  },
+  {
+    "kw": "异常",
+    "offset": 948448,
+    "func": "bodyText",
+    "snippet": "ploadReadyExpression()} || hasImageUploadTab || hasVideoUploadTab;     const bodyText = document.body?.innerText || '';     return pageStateKnown || /登录|扫码|手机号|验证码|安全验证|风险|违规|限制|账号异常/u.test(bodyText);   })()`; } function buildEditorReadyExpression() {   return `(() => {     const selectors = ${JSON.stringify(XHS_SELECTORS)};     const hasTitleInput = selectors.titleInput.some((selector) => {      "
+  },
+  {
+    "kw": "异常",
+    "offset": 955081,
+    "func": "hasBackendAccount",
+    "snippet": ";   const hasBackendAccount = Boolean(input.displayName?.trim() || input.stableId?.trim());   if (/安全验证|管理员验证|扫码验证|验证身份/u.test(text)) {     return \"verify_required\";   }   if (/风险|异常登录|环境异常|频繁操作/u.test(text)) {     return \"risk_detected\";   }   if (hasBackendAccount || hasBackendHome) {     return \"backend_home\";   }   try {     const url = new URL(input.url);     const loginTarget = [url.pathname"
+  },
+  {
+    "kw": "异常",
+    "offset": 955088,
+    "func": "hasBackendAccount",
+    "snippet": "st hasBackendAccount = Boolean(input.displayName?.trim() || input.stableId?.trim());   if (/安全验证|管理员验证|扫码验证|验证身份/u.test(text)) {     return \"verify_required\";   }   if (/风险|异常登录|环境异常|频繁操作/u.test(text)) {     return \"risk_detected\";   }   if (hasBackendAccount || hasBackendHome) {     return \"backend_home\";   }   try {     const url = new URL(input.url);     const loginTarget = [url.pathname, url.s"
+  },
+  {
+    "kw": "异常",
+    "offset": 959489,
+    "func": "hasBlockingState",
+    "snippet": "a-z0-9_-]{4,80}\\\\b/u.test(text)   const hasBackendHome = /首页|新的创作|草稿箱|素材库|群发|公众号设置|原始ID/u.test(text)   const hasBlockingState = /扫码登录|微信扫码|请使用微信扫描二维码|登录公众号|安全验证|管理员验证|扫码验证|验证身份|风险|异常登录|环境异常|频繁操作/u.test(text)   const loadedBackendFallback = hasBackendHome && document.readyState === 'complete' && performance.now() > 3000   return Boolean(document.body) && (hasDisplayName || hasStableId || hasBlockin"
+  },
+  {
+    "kw": "异常",
+    "offset": 959496,
+    "func": "hasBlockingState",
+    "snippet": "-]{4,80}\\\\b/u.test(text)   const hasBackendHome = /首页|新的创作|草稿箱|素材库|群发|公众号设置|原始ID/u.test(text)   const hasBlockingState = /扫码登录|微信扫码|请使用微信扫描二维码|登录公众号|安全验证|管理员验证|扫码验证|验证身份|风险|异常登录|环境异常|频繁操作/u.test(text)   const loadedBackendFallback = hasBackendHome && document.readyState === 'complete' && performance.now() > 3000   return Boolean(document.body) && (hasDisplayName || hasStableId || hasBlockingState "
+  },
+  {
+    "kw": "random",
+    "offset": 991816,
+    "func": "baseSession",
+    "snippet": " DEFAULT_LOGIN_BINDING_EXPIRES_MS)).toISOString();     const existingAccount = this.findActiveAccount(input.identityId, input.platform);     const baseSession = {       sessionId: randomUUID(),       identityId: identity.id,       platform: input.platform,       bitProfileId: identity.bitProfileId,       profileDisplayName: identity.profile?.displayName ?? null,       loginUrl: target.loginUrl,   "
+  },
+  {
+    "kw": "random",
+    "offset": 994608,
+    "func": "baseSession",
+    "snippet": "String();     const expiresAt = new Date(Date.parse(startedAt) + (input.expiresInMs ?? DEFAULT_LOGIN_BINDING_EXPIRES_MS)).toISOString();     const baseSession = {       sessionId: randomUUID(),       identityId: identity.id,       platform: account.platform,       bitProfileId: identity.bitProfileId,       profileDisplayName: identity.profile?.displayName ?? null,       loginUrl: target.loginUrl, "
+  },
+  {
+    "kw": "retry",
+    "offset": 1003025,
+    "func": "detection",
+    "snippet": "n = await this.detectAccountForLoginSession(input, session);       this.logLoginDetectionAttempt(session, detection, {         attemptIndex: 1,         timeoutMode: false,         retrying: false,         durationMs: Date.now() - attemptStartedAtMs       });       return detection;     }     const deadline = Date.now() + timeoutMs;     let lastDetection = null;     let attemptIndex = 0;     do {  "
+  },
+  {
+    "kw": "retry",
+    "offset": 1004054,
+    "func": "waitMs",
+    "snippet": "terAttemptMs / 4)),         remainingAfterAttemptMs       ) : 0;       this.logLoginDetectionAttempt(session, detection, {         attemptIndex,         timeoutMode: true,         retrying: shouldRetry && waitMs > 0,         durationMs: Date.now() - attemptStartedAtMs       });       if (!shouldRetry) {         return detection;       }       if (waitMs <= 0) {         break;       }       await s"
+  },
+  {
+    "kw": "sleep",
+    "offset": 1004273,
+    "func": "waitMs",
+    "snippet": "      durationMs: Date.now() - attemptStartedAtMs       });       if (!shouldRetry) {         return detection;       }       if (waitMs <= 0) {         break;       }       await sleep$2(waitMs);     } while (Date.now() < deadline);     return lastDetection ?? this.detectAccountForLoginSession(input, session);   }   applyLoginBindingDetection(session, placeholder, detection, options = {}) {     c"
+  },
+  {
+    "kw": "retry",
+    "offset": 1012366,
+    "func": "detail",
+    "snippet": "ountRef: shortRef(detection.account.id),       bitProfileRef: shortRef(detection.bitProfileId),       attemptIndex: input.attemptIndex,       timeoutMode: input.timeoutMode,       retrying: input.retrying,       navigationMode: session.loginTabId ? \"reuse-session-tab\" : \"reuse-existing-tab\",       tabReuseResult: session.lastNavigationResult?.reuseResult ?? null,       sessionTabAvailable: Boolean"
+  },
+  {
+    "kw": "retry",
+    "offset": 1012382,
+    "func": "detail",
+    "snippet": "f(detection.account.id),       bitProfileRef: shortRef(detection.bitProfileId),       attemptIndex: input.attemptIndex,       timeoutMode: input.timeoutMode,       retrying: input.retrying,       navigationMode: session.loginTabId ? \"reuse-session-tab\" : \"reuse-existing-tab\",       tabReuseResult: session.lastNavigationResult?.reuseResult ?? null,       sessionTabAvailable: Boolean(session.loginTa"
+  },
+  {
+    "kw": "sleep",
+    "offset": 1020338,
+    "func": "getReloginUnsupportedMessage",
+    "snippet": "nUnsupportedMessage(account) {   if (account.platform === \"wechat\") {     return \"当前无法识别公众号后台网页登录状态；公众号草稿同步仍以授权绑定为准。\";   }   return \"当前平台检测器尚未接入，无法确认重新登录后的账号是否与原绑定一致。\"; } function sleep$2(ms) {   return new Promise((resolve2) => setTimeout(resolve2, ms)); } class PlatformAccountService {   constructor(accountRepository, identityRepository, bitBrowserService, installationIdentityService = null, pub"
+  },
+  {
+    "kw": "retry",
+    "offset": 1036090,
+    "func": "?",
+    "snippet": "put,     outputSchema: IPC_SCHEMAS[IPC_CHANNELS.publishRetryTarget].output,     handler: async (input) => {       await desktopLicenseService.assertCanUseProtectedFeature(\"publish.retryTarget\");       return publishService.retryTarget(input, (jobId) => publishDispatcher.enqueueJob({ jobId, source: \"human\" }));     }   });   registerIpcHandler({     channel: IPC_CHANNELS.publishContinueTarget,     "
+  },
+  {
+    "kw": "retry",
+    "offset": 1036133,
+    "func": "?",
+    "snippet": "NELS.publishRetryTarget].output,     handler: async (input) => {       await desktopLicenseService.assertCanUseProtectedFeature(\"publish.retryTarget\");       return publishService.retryTarget(input, (jobId) => publishDispatcher.enqueueJob({ jobId, source: \"human\" }));     }   });   registerIpcHandler({     channel: IPC_CHANNELS.publishContinueTarget,     inputSchema: IPC_SCHEMAS[IPC_CHANNELS.publi"
+  },
+  {
+    "kw": "异常",
+    "offset": 1044890,
+    "func": "body",
+    "snippet": "(!body.deviceCode || !body.userCode || !body.session || !body.expiresAt || !body.approveUrl) {       throw new IpcDomainError(ERROR_CODES.AI_WORKSTATION_API_FAILED, \"AI 工作站设备授权响应结构异常。\");     }     return {       approveUrl: body.approveUrl,       deviceCode: body.deviceCode,       expiresAt: body.expiresAt,       session: body.session,       userCode: body.userCode     };   }   async pollDeviceSes"
+  },
+  {
+    "kw": "异常",
+    "offset": 1045394,
+    "func": "body",
+    "snippet": "onent(deviceCode)}`, {       method: \"GET\",       token: null     });     if (!body.session) {       throw new IpcDomainError(ERROR_CODES.AI_WORKSTATION_API_FAILED, \"AI 工作站设备轮询响应结构异常。\");     }     return {       session: body.session,       token: typeof body.token === \"string\" && body.token.trim() ? body.token : null     };   }   async revoke(token) {     await this.requestJson(\"/api/desktop/devi"
+  },
+  {
+    "kw": "异常",
+    "offset": 1045991,
+    "func": "body",
+    "snippet": "   body: input,       method: \"POST\",       token     });     if (!body.url || !body.expiresAt) {       throw new IpcDomainError(ERROR_CODES.AI_WORKSTATION_API_FAILED, \"公众号授权链接响应结构异常。\");     }     return {       expiresAt: body.expiresAt,       url: body.url     };   }   async listWechatOfficialAccounts(token) {     return this.requestData(\"/api/desktop/wechat-official/accounts\", {       method: \""
+  },
+  {
+    "kw": "异常",
+    "offset": 1047337,
+    "func": "job",
+    "snippet": "       method: \"POST\",       token     });     const job = body.job ?? body.data;     if (!job) {       throw new IpcDomainError(ERROR_CODES.AI_WORKSTATION_API_FAILED, \"公众号草稿任务响应结构异常。\");     }     return {       job,       state: body.state ?? job.status.toLowerCase()     };   }   async getArticleDraftJob(token, jobId) {     return this.requestData(       `/api/desktop/wechat-official/article-draf"
+  },
+  {
+    "kw": "异常",
+    "offset": 1047998,
+    "func": "job",
+    "snippet": "     method: \"POST\",       token     });     const job = body.job ?? body.data;     if (!job) {       throw new IpcDomainError(ERROR_CODES.AI_WORKSTATION_API_FAILED, \"公众号贴图草稿任务响应结构异常。\");     }     return {       job,       state: body.state ?? job.status.toLowerCase()     };   }   async getNewspicDraftJob(token, jobId) {     return this.requestData(       `/api/desktop/wechat-official/newspic-draf"
+  },
+  {
+    "kw": "retry",
+    "offset": 1081030,
+    "func": "prepared",
+    "snippet": "rget(input);     return this.enqueueJobInBackground(       {         jobId: prepared.job.id,         executionMode: prepared.job.executionMode       },       actionId     );   }   retryTarget(input) {     return this.options.publishService.retryTarget(       input,       (jobId) => this.options.publishDispatcher.enqueueJob({ jobId, source: \"ai\" })     );   }   markTargetFailed(input) {     return "
+  },
+  {
+    "kw": "retry",
+    "offset": 1081090,
+    "func": "prepared",
+    "snippet": "         jobId: prepared.job.id,         executionMode: prepared.job.executionMode       },       actionId     );   }   retryTarget(input) {     return this.options.publishService.retryTarget(       input,       (jobId) => this.options.publishDispatcher.enqueueJob({ jobId, source: \"ai\" })     );   }   markTargetFailed(input) {     return this.options.publishService.failTarget(input);   }   async w"
+  },
+  {
+    "kw": "retry",
+    "offset": 1129854,
+    "func": "continueTargetInputSchema",
+    "snippet": "  actionId: actionIdSchema,   targetId: idSchema,   scope: z.enum([\"before_write\", \"remaining_cover\"]).optional(),   note: z.string().trim().max(500).optional() }).strict(); const retryTargetInputSchema = z.object({   targetId: idSchema,   actionId: actionIdSchema,   confirmedNotPublished: z.boolean().optional() }).strict(); const markTargetFailedInputSchema = z.object({   actionId: actionIdSchema"
+  },
+  {
+    "kw": "retry",
+    "offset": 1144652,
+    "func": "?",
+    "snippet": "herToolResultSchema,     availability: \"implemented\",     mutating: true,     handler: async (input, context) => handleContinueTarget(input, context)   },   {     name: \"publisher.retry_target\",     title: \"补发一个历史目标\",     description: \"按原配置补发单个历史目标。内容变化时返回 review_content；可能已提交时，仅在用户核对平台未提交并明确授权本次补发后填写 confirmedNotPublished。\",     category: \"publish_schedule\",     inputSchema: retryTargetInputSchem"
+  },
+  {
+    "kw": "retry",
+    "offset": 1144851,
+    "func": "?",
+    "snippet": "title: \"补发一个历史目标\",     description: \"按原配置补发单个历史目标。内容变化时返回 review_content；可能已提交时，仅在用户核对平台未提交并明确授权本次补发后填写 confirmedNotPublished。\",     category: \"publish_schedule\",     inputSchema: retryTargetInputSchema,     outputSchema: publisherToolResultSchema,     availability: \"implemented\",     mutating: true,     dangerous: true,     handler: (input, context) => handleRetryTarget(input, context)   },   {  "
+  },
+  {
+    "kw": "retry",
+    "offset": 1152498,
+    "func": "?",
+    "snippet": "b, { includeTargets: false })),       tools: [\"publisher.get_publish_job\", \"publisher.watch_publish_job\", \"publisher.cancel_publish_job\", \"publisher.list_publish_jobs\", \"publisher.retry_target\"],       watch: \"publisher.watch_publish_job 返回显式 nextCursor；后续调用原样带回 cursor 即可等待变化。\",       terminalStatuses: [\"success\", \"partial_success\", \"failed\", \"cancelled\"]     })   },   {     name: \"publisher_sched"
+  },
+  {
+    "kw": "retry",
+    "offset": 1193745,
+    "func": "handleRetryTarget",
+    "snippet": "nued.supervisor,         note: input.note ?? null       };     })   ); } async function handleRetryTarget(input, context) {   return runCachedMutation(     context,     \"publisher.retry_target\",     input.actionId,     input,     () => runPublisherToolData(\"publisher.retry_target\", context, async () => {       await context.runtime.desktopLicenseService.assertCanUseProtectedFeature(\"mcp.publisher."
+  },
+  {
+    "kw": "retry",
+    "offset": 1193833,
+    "func": "handleRetryTarget",
+    "snippet": "handleRetryTarget(input, context) {   return runCachedMutation(     context,     \"publisher.retry_target\",     input.actionId,     input,     () => runPublisherToolData(\"publisher.retry_target\", context, async () => {       await context.runtime.desktopLicenseService.assertCanUseProtectedFeature(\"mcp.publisher.retry_target\");       const result = context.publishSupervisor.retryTarget({         tar"
+  },
+  {
+    "kw": "retry",
+    "offset": 1193965,
+    "func": "handleRetryTarget",
+    "snippet": "nput,     () => runPublisherToolData(\"publisher.retry_target\", context, async () => {       await context.runtime.desktopLicenseService.assertCanUseProtectedFeature(\"mcp.publisher.retry_target\");       const result = context.publishSupervisor.retryTarget({         targetId: input.targetId,         confirmedNotPublished: input.confirmedNotPublished       });       if (result.outcome === \"review_con"
+  },
+  {
+    "kw": "retry",
+    "offset": 1194028,
+    "func": "result",
+    "snippet": "context, async () => {       await context.runtime.desktopLicenseService.assertCanUseProtectedFeature(\"mcp.publisher.retry_target\");       const result = context.publishSupervisor.retryTarget({         targetId: input.targetId,         confirmedNotPublished: input.confirmedNotPublished       });       if (result.outcome === \"review_content\") return result;       return { ...result, job: toPublishJ"
+  },
+  {
+    "kw": "retry",
+    "offset": 1199776,
+    "func": "?",
+    "snippet": "   }     },     publishModes: PUBLISH_MODES,     publishQueue: {       startTools: [\"publisher.start_publish_job\", \"publisher.submit_post\", \"publisher.continue_target\", \"publisher.retry_target\"],       source: \"ai\",       behavior: \"启动类工具写入公共发布队列并快速返回 backgroundRunId；后台 PublishDispatcher 只消费显式 enqueuedAt 的 job。\",       watchTool: \"publisher.watch_publish_job\",       stopTool: \"publisher.cancel_pub"
+  },
+  {
+    "kw": "风控",
+    "offset": 1202871,
+    "func": "?",
+    "snippet": "hing strategies.\",       writeGate: \"controlled_actions 写动作要求账号管理页检测可信或公众号授权可用，并通过 target/account/identity/profile scope、URL/pageState 和硬账号冲突保护；runtime strict detection 只作为诊断证据，登录/风控/URL/pageState 不安全仍阻断。\",       directCdpBoundary: \"direct CDP 只能作为开发诊断事实，不能作为正式 MCP 发布状态、成功回写或绕过 final_publish 的通道。\",       allowedPlatforms: [\"xhs\", \"douyin\", \"channels\", \"bilibili\"],       bilibili: { prefillEnabled:"
+  },
+  {
+    "kw": "retry",
+    "offset": 1250951,
+    "func": "?",
+    "snippet": "{ targetId, actionId, scope: \"remaining_cover\" }) 续接原抖音封面。',     \"14. 逐平台可用模式见 capabilities.platforms。B站支持图文/视频预填，自动投稿与平台草稿以当前能力为准。\",     \"15. 用 list_publish_jobs 查找任务。仅在用户要求补发时调用 retry_target；可能已提交时，必须先让用户核对平台。review_content 时回到原草稿检查。\",     \"\",     \"硬边界：\",     \"\",     \"- 不配置账号、公众号授权、账号密码或 BitBrowser Profile。\",     \"- 不绕过素材 / 平台预检；`PUBLISH_PREFLIGHT_FAILED` 时必须让用户先修复草稿箱素材。\",     \"- 不请求 raw CDP / d"
+  },
+  {
+    "kw": "登录失效",
+    "offset": 1265549,
+    "func": "messages",
+    "snippet": "PC_HANDLER_FAILED;   const messages = { BATCH_PLATFORM_UNSUPPORTED: \"视频不支持公众号，本篇全部目标未通过。\", MEDIA_MISSING: \"素材文件已丢失，请重新选择。\", IDENTITY_INVALID: \"运营身份已停用，请重新选择。\", ACCOUNT_UNKNOWN: \"账号登录失效或受限，请先处理账号。\", DRAFT_LOCKED: \"草稿已锁定。\", DRAFT_HAS_ACTIVE_JOB: \"草稿已有未完成发布任务。\", DRAFT_HAS_ACTIONABLE_SCHEDULE: \"请先处理关联的定时计划。\", DRAFT_SCHEDULE_REFERENCE_INVALID: \"草稿的计划关联异常，请检查。\", BATCH_ITEM_CHANGED: \"内容已变化，请重新检查。\", BATCH"
+  },
+  {
+    "kw": "异常",
+    "offset": 1265718,
+    "func": "messages",
+    "snippet": "NKNOWN: \"账号登录失效或受限，请先处理账号。\", DRAFT_LOCKED: \"草稿已锁定。\", DRAFT_HAS_ACTIVE_JOB: \"草稿已有未完成发布任务。\", DRAFT_HAS_ACTIONABLE_SCHEDULE: \"请先处理关联的定时计划。\", DRAFT_SCHEDULE_REFERENCE_INVALID: \"草稿的计划关联异常，请检查。\", BATCH_ITEM_CHANGED: \"内容已变化，请重新检查。\", BATCH_INTERRUPTED: \"操作已中断，请重新检查。\", BATCH_JOB_LINK_INVALID: \"原任务关联异常，请检查发布进度。\", DRAFT_NOT_READY: \"草稿不存在或内容未完善。\", PUBLISH_PREFLIGHT_FAILED: \"素材或平台条件不满足，请回草稿编辑页检查。\", PLATFORM_AC"
+  },
+  {
+    "kw": "异常",
+    "offset": 1265829,
+    "func": "messages",
+    "snippet": "_SCHEDULE: \"请先处理关联的定时计划。\", DRAFT_SCHEDULE_REFERENCE_INVALID: \"草稿的计划关联异常，请检查。\", BATCH_ITEM_CHANGED: \"内容已变化，请重新检查。\", BATCH_INTERRUPTED: \"操作已中断，请重新检查。\", BATCH_JOB_LINK_INVALID: \"原任务关联异常，请检查发布进度。\", DRAFT_NOT_READY: \"草稿不存在或内容未完善。\", PUBLISH_PREFLIGHT_FAILED: \"素材或平台条件不满足，请回草稿编辑页检查。\", PLATFORM_ACCOUNT_INVALID: \"发布账号不可用，请重新选择。\" };   if (error instanceof IpcDomainError && code === ERROR_CODES.PUBLISH_PREFLI"
+  },
+  {
+    "kw": "random",
+    "offset": 1269168,
+    "func": "previewId",
+    "snippet": "ntentMode: \"image_text\", ...executor.describe?.(draftId), allowed: false, issues: [batchIssue(error)] });         }         await setImmediate$1();       }       const previewId = randomUUID(), expires = this.now() + 6e5;       const result = { previewId, expiresAt: new Date(expires).toISOString(), action: input.action, items };       this.previews.set(previewId, { input, result, prepared, expires"
+  },
+  {
+    "kw": "异常",
+    "offset": 1271855,
+    "func": "initial",
+    "snippet": "gth }, { origin: \"human\" });     return initial;   }   assertIdle() {     if (this.active || this.storageBlocked) throw batchError(ERROR_CODES.BATCH_BUSY, this.storageBlocked ? \"存储异常，请重启后核对结果。\" : \"上一批正在处理，请稍后重试。\");   }   start(batch, work) {     this.activeBatchId = batch.id;     this.active = (async () => {       await setImmediate$1();       try {         await work();       } catch {         th"
+  },
+  {
+    "kw": "异常",
+    "offset": 1276636,
+    "func": "linked",
+    "snippet": "K_INVALID, \"原任务关联缺失。\");     const linked = receipts.job(item.jobId);     if (!linked || linked.draftId !== item.draftId) throw batchError(ERROR_CODES.BATCH_JOB_LINK_INVALID, \"原任务关联异常。\");     if (linked.enqueuedAt) {       receipts.setItem(batch.id, item.draftId, { status: \"enqueued\" });       return;     }     if ([\"success\", \"partial_success\", \"failed\", \"cancelled\"].includes(linked.status)) {    "
+  },
+  {
+    "kw": "random",
+    "offset": 1281522,
+    "func": "id2",
+    "snippet": "this.db.prepare(\"SELECT * FROM draft_action_batch_items WHERE batchId=? ORDER BY orderIndex\").all(id2);   }   create(input) {     return this.transaction(() => {       const id2 = randomUUID(), now = this.nowIso();       this.db.prepare(\"INSERT INTO draft_action_batches VALUES (?,?,?,?,?,?,?,?,?)\").run(id2, input.requestId, input.requestFingerprint, input.previewId, input.action, input.config ? JS"
+  },
+  {
+    "kw": "异常",
+    "offset": 1286362,
+    "func": "job",
+    "snippet": "obId);         if (!job || job.draftId !== item.draftId) this.setItem(item.batchId, item.draftId, { status: \"job_created\", errorCode: \"BATCH_JOB_LINK_INVALID\", errorMessage: \"原任务关联异常，请检查发布进度。\" });         else if (job.enqueuedAt) this.setItem(item.batchId, item.draftId, { status: \"enqueued\" });         else if (terminal.has(job.status)) this.setItem(item.batchId, item.draftId, { status: \"job_creat"
+  },
+  {
+    "kw": "backoff",
+    "offset": 1307305,
+    "func": "?",
+    "snippet": "veJobId === jobId) {         this.activeJobId = null;       }     }   }   isJobEligible(jobId, nowMs) {     if (this.activeJobIds.has(jobId)) {       return false;     }     const backoff = this.jobBackoffs.get(jobId);     return !backoff || backoff.untilMs <= nowMs;   }   deferJob(jobId, reason) {     const delayMs = reason === \"waiting_lock\" ? this.getLockBackoffMs() : this.getErrorBackoffMs(); "
+  },
+  {
+    "kw": "backoff",
+    "offset": 1307356,
+    "func": "backoff",
+    "snippet": "l;       }     }   }   isJobEligible(jobId, nowMs) {     if (this.activeJobIds.has(jobId)) {       return false;     }     const backoff = this.jobBackoffs.get(jobId);     return !backoff || backoff.untilMs <= nowMs;   }   deferJob(jobId, reason) {     const delayMs = reason === \"waiting_lock\" ? this.getLockBackoffMs() : this.getErrorBackoffMs();     this.jobBackoffs.set(jobId, {       reason,    "
+  },
+  {
+    "kw": "backoff",
+    "offset": 1307367,
+    "func": "backoff",
+    "snippet": "    }   }   isJobEligible(jobId, nowMs) {     if (this.activeJobIds.has(jobId)) {       return false;     }     const backoff = this.jobBackoffs.get(jobId);     return !backoff || backoff.untilMs <= nowMs;   }   deferJob(jobId, reason) {     const delayMs = reason === \"waiting_lock\" ? this.getLockBackoffMs() : this.getErrorBackoffMs();     this.jobBackoffs.set(jobId, {       reason,       untilMs:"
+  },
+  {
+    "kw": "delay",
+    "offset": 1307435,
+    "func": "backoff",
+    "snippet": "has(jobId)) {       return false;     }     const backoff = this.jobBackoffs.get(jobId);     return !backoff || backoff.untilMs <= nowMs;   }   deferJob(jobId, reason) {     const delayMs = reason === \"waiting_lock\" ? this.getLockBackoffMs() : this.getErrorBackoffMs();     this.jobBackoffs.set(jobId, {       reason,       untilMs: this.getNowMs() + delayMs     });   }   clearJobBackoff(jobId) {   "
+  },
+  {
+    "kw": "delay",
+    "offset": 1307606,
+    "func": "delayMs",
+    "snippet": "   const delayMs = reason === \"waiting_lock\" ? this.getLockBackoffMs() : this.getErrorBackoffMs();     this.jobBackoffs.set(jobId, {       reason,       untilMs: this.getNowMs() + delayMs     });   }   clearJobBackoff(jobId) {     this.jobBackoffs.delete(jobId);   }   scheduleNextBackoffRun(jobs, nowMs) {     const nextRetryMs = jobs.map((job) => this.jobBackoffs.get(job.job.id)).filter((entry) =>"
+  },
+  {
+    "kw": "backoff",
+    "offset": 1308081,
+    "func": "nextRetryMs",
+    "snippet": "|| entry.untilMs < earliest) {         return entry.untilMs;       }       return earliest;     }, null);     if (nextRetryMs === null) {       return;     }     this.scheduleRun(\"backoff_elapsed\", Math.max(0, nextRetryMs - nowMs));   }   scheduleRun(reason, delayMs) {     if (!this.started) {       return;     }     const dueAtMs = this.getNowMs() + delayMs;     if (this.scheduledRun && this.sche"
+  },
+  {
+    "kw": "delay",
+    "offset": 1308160,
+    "func": "nextRetryMs",
+    "snippet": "rn earliest;     }, null);     if (nextRetryMs === null) {       return;     }     this.scheduleRun(\"backoff_elapsed\", Math.max(0, nextRetryMs - nowMs));   }   scheduleRun(reason, delayMs) {     if (!this.started) {       return;     }     const dueAtMs = this.getNowMs() + delayMs;     if (this.scheduledRun && this.scheduledRun.dueAtMs <= dueAtMs) {       return;     }     this.clearScheduledRun()"
+  },
+  {
+    "kw": "delay",
+    "offset": 1308254,
+    "func": "dueAtMs",
+    "snippet": "leRun(\"backoff_elapsed\", Math.max(0, nextRetryMs - nowMs));   }   scheduleRun(reason, delayMs) {     if (!this.started) {       return;     }     const dueAtMs = this.getNowMs() + delayMs;     if (this.scheduledRun && this.scheduledRun.dueAtMs <= dueAtMs) {       return;     }     this.clearScheduledRun();     const timer = setTimeout(() => {       this.scheduledRun = null;       void this.runOnce"
+  },
+  {
+    "kw": "delay",
+    "offset": 1308703,
+    "func": "timer",
+    "snippet": "rMessage = error instanceof Error ? error.message : \"发布队列调度失败。\";         logError(\"publish_dispatcher_run_failed\", {           reason,           error         });       });     }, delayMs);     timer.unref?.();     this.scheduledRun = {       timer,       dueAtMs     };   }   clearScheduledRun() {     if (!this.scheduledRun) {       return;     }     clearTimeout(this.scheduledRun.timer);     this"
+  },
+  {
+    "kw": "异常",
+    "offset": 1311961,
+    "func": "effective",
+    "snippet": "eBilibiliOptions(encodeBilibiliOptions(target.platform, draft.draft.contentMode, effective));   } catch {     throw new IpcDomainError(ERROR_CODES.PUBLISH_PREFLIGHT_FAILED, \"B站发布设置异常，请重新保存草稿后再检查。\", { issueCodes: [\"BILIBILI_OPTIONS_INVALID\"] });   } } const MiB = 1024 * 1024; function fields(input) {   const override = input.draft.platformOverrides.find((o) => o.platform === \"bilibili\" && o.enabled"
+  },
+  {
+    "kw": "异常",
+    "offset": 1365077,
+    "func": "?",
+    "snippet": "     return {         displayMessage: \"平台话题候选未能确认\",         nextAction: \"已记录候选确认状态；可查看证据后决定是否人工补充话题。\"       };     case \"unknown\":       return {         displayMessage: \"发布流程出现未分类异常\",         nextAction: \"查看页面证据并人工核对当前平台状态。\"       };   } } function projectFailureDetails(error) {   if (!(error instanceof IpcDomainError) || !isRecord$4(error.detail)) {     return null;   }   const detail = {};   co"
+  },
+  {
+    "kw": "interval",
+    "offset": 1391475,
+    "func": "timeoutMs",
+    "snippet": "GIN_RECOVERY_INTERVAL_MS = 3e3; async function waitForPlatformLoginRecovery(input) {   const timeoutMs = Math.max(0, input.timeoutMs ?? DEFAULT_LOGIN_RECOVERY_TIMEOUT_MS);   const intervalMs = Math.max(1, input.intervalMs ?? DEFAULT_LOGIN_RECOVERY_INTERVAL_MS);   const sleep2 = input.sleep ?? defaultSleep;   const now = input.now ?? Date.now;   const startedAt = now();   let attempts = 0;   let la"
+  },
+  {
+    "kw": "interval",
+    "offset": 1391506,
+    "func": "intervalMs",
+    "snippet": " async function waitForPlatformLoginRecovery(input) {   const timeoutMs = Math.max(0, input.timeoutMs ?? DEFAULT_LOGIN_RECOVERY_TIMEOUT_MS);   const intervalMs = Math.max(1, input.intervalMs ?? DEFAULT_LOGIN_RECOVERY_INTERVAL_MS);   const sleep2 = input.sleep ?? defaultSleep;   const now = input.now ?? Date.now;   const startedAt = now();   let attempts = 0;   let latestValue;   while (true) {    "
+  },
+  {
+    "kw": "sleep",
+    "offset": 1391565,
+    "func": "intervalMs",
+    "snippet": "st timeoutMs = Math.max(0, input.timeoutMs ?? DEFAULT_LOGIN_RECOVERY_TIMEOUT_MS);   const intervalMs = Math.max(1, input.intervalMs ?? DEFAULT_LOGIN_RECOVERY_INTERVAL_MS);   const sleep2 = input.sleep ?? defaultSleep;   const now = input.now ?? Date.now;   const startedAt = now();   let attempts = 0;   let latestValue;   while (true) {     const elapsedMs = Math.max(0, now() - startedAt);     cons"
+  },
+  {
+    "kw": "sleep",
+    "offset": 1391580,
+    "func": "sleep2",
+    "snippet": "Math.max(0, input.timeoutMs ?? DEFAULT_LOGIN_RECOVERY_TIMEOUT_MS);   const intervalMs = Math.max(1, input.intervalMs ?? DEFAULT_LOGIN_RECOVERY_INTERVAL_MS);   const sleep2 = input.sleep ?? defaultSleep;   const now = input.now ?? Date.now;   const startedAt = now();   let attempts = 0;   let latestValue;   while (true) {     const elapsedMs = Math.max(0, now() - startedAt);     const remainingMs ="
+  },
+  {
+    "kw": "sleep",
+    "offset": 1392006,
+    "func": "remainingMs",
+    "snippet": "  if (remainingMs <= 0) {       return {         recovered: false,         timedOut: true,         attempts,         elapsedMs,         value: latestValue       };     }     await sleep2(Math.min(intervalMs, remainingMs));     attempts += 1;     const probe = await input.probe();     if (probe.value !== void 0) {       latestValue = probe.value;     }     const elapsedAfterProbeMs = Math.max(0, no"
+  },
+  {
+    "kw": "interval",
+    "offset": 1392022,
+    "func": "remainingMs",
+    "snippet": "s <= 0) {       return {         recovered: false,         timedOut: true,         attempts,         elapsedMs,         value: latestValue       };     }     await sleep2(Math.min(intervalMs, remainingMs));     attempts += 1;     const probe = await input.probe();     if (probe.value !== void 0) {       latestValue = probe.value;     }     const elapsedAfterProbeMs = Math.max(0, now() - startedAt)"
+  },
+  {
+    "kw": "delay",
+    "offset": 1418682,
+    "func": "?",
+    "snippet": "   return;     }     await controller.navigate(this.adapter.noteCreateUrl);     await this.adapter.waitForProbeReady(controller);   }   async waitBetweenVisibleSteps() {     const delayMs = this.dependencies.visibleStepDelayMs ?? DEFAULT_VISIBLE_STEP_DELAY_MS$2;     if (delayMs <= 0) {       return;     }     await new Promise((resolve2) => setTimeout(resolve2, delayMs));   }   async waitForRecove"
+  },
+  {
+    "kw": "delay",
+    "offset": 1418773,
+    "func": "delayMs",
+    "snippet": "adapter.waitForProbeReady(controller);   }   async waitBetweenVisibleSteps() {     const delayMs = this.dependencies.visibleStepDelayMs ?? DEFAULT_VISIBLE_STEP_DELAY_MS$2;     if (delayMs <= 0) {       return;     }     await new Promise((resolve2) => setTimeout(resolve2, delayMs));   }   async waitForRecoverableLogin(input) {     const initialStatusDetail = getAccountHomeBlockedStatusDetail$2(inp"
+  },
+  {
+    "kw": "delay",
+    "offset": 1418866,
+    "func": "delayMs",
+    "snippet": "yMs = this.dependencies.visibleStepDelayMs ?? DEFAULT_VISIBLE_STEP_DELAY_MS$2;     if (delayMs <= 0) {       return;     }     await new Promise((resolve2) => setTimeout(resolve2, delayMs));   }   async waitForRecoverableLogin(input) {     const initialStatusDetail = getAccountHomeBlockedStatusDetail$2(input.accountProbe.pageState, input.detection.result);     if (initialStatusDetail !== \"LOGIN_RE"
+  },
+  {
+    "kw": "interval",
+    "offset": 1419547,
+    "func": "recovery",
+    "snippet": "      currentStep: \"account_login_recovery_wait\"     });     const recovery = await waitForPlatformLoginRecovery({       timeoutMs: this.dependencies.loginRecoveryTimeoutMs,       intervalMs: this.dependencies.loginRecoveryIntervalMs,       sleep: this.dependencies.loginRecoverySleep,       now: this.dependencies.loginRecoveryNow,       probe: async () => {         const accountProbe = await this."
+  },
+  {
+    "kw": "sleep",
+    "offset": 1419608,
+    "func": "recovery",
+    "snippet": "const recovery = await waitForPlatformLoginRecovery({       timeoutMs: this.dependencies.loginRecoveryTimeoutMs,       intervalMs: this.dependencies.loginRecoveryIntervalMs,       sleep: this.dependencies.loginRecoverySleep,       now: this.dependencies.loginRecoveryNow,       probe: async () => {         const accountProbe = await this.adapter.collectReadonlyFacts(input.controller, { timeoutMs: 3"
+  },
+  {
+    "kw": "风控",
+    "offset": 1423473,
+    "func": "getAccountHomeBlockedMessage$2",
+    "snippet": " case \"LOGIN_REQUIRED\":       return \"账号登录已失效，请在打开窗口完成登录后点击继续。\";     case \"VERIFY_REQUIRED\":       return \"视频号账号首页出现验证，未进入图文创建页。\";     case \"RISK_DETECTED\":       return \"视频号账号首页出现风控或账号异常提示，未进入图文创建页。\";     default:       return detectionMessage;   } } function collectChannelsTopicEvidence(frames) {   const editors = frames.flatMap((frame) => frame.descriptionEditors);   const count = Math.max(0, ."
+  },
+  {
+    "kw": "异常",
+    "offset": 1423478,
+    "func": "getAccountHomeBlockedMessage$2",
+    "snippet": " \"LOGIN_REQUIRED\":       return \"账号登录已失效，请在打开窗口完成登录后点击继续。\";     case \"VERIFY_REQUIRED\":       return \"视频号账号首页出现验证，未进入图文创建页。\";     case \"RISK_DETECTED\":       return \"视频号账号首页出现风控或账号异常提示，未进入图文创建页。\";     default:       return detectionMessage;   } } function collectChannelsTopicEvidence(frames) {   const editors = frames.flatMap((frame) => frame.descriptionEditors);   const count = Math.max(0, ...edi"
+  },
+  {
+    "kw": "retry",
+    "offset": 1425850,
+    "func": "previousAttempts",
+    "snippet": "身份或账号绑定。\", {         targetId: target.id       });     }     const previousAttempts = publishRepository.listAttempts(target.id).filter((item) => item.id !== attempt.id);     const retryUpload = getDouyinImageUploadRetryAttempt(target, previousAttempts);     const authorizedRetry = retryUpload && publishRepository.getTargetMetadata(target.id).douyinUploadRetryOfAttemptId === retryUpload.id;     if "
+  },
+  {
+    "kw": "retry",
+    "offset": 1425952,
+    "func": "authorizedRetry",
+    "snippet": "y.listAttempts(target.id).filter((item) => item.id !== attempt.id);     const retryUpload = getDouyinImageUploadRetryAttempt(target, previousAttempts);     const authorizedRetry = retryUpload && publishRepository.getTargetMetadata(target.id).douyinUploadRetryOfAttemptId === retryUpload.id;     if (hasStartedPlatformWrite(previousAttempts) && !authorizedRetry) {       throw new IpcDomainError(ERROR"
+  },
+  {
+    "kw": "retry",
+    "offset": 1426047,
+    "func": "authorizedRetry",
+    "snippet": "DouyinImageUploadRetryAttempt(target, previousAttempts);     const authorizedRetry = retryUpload && publishRepository.getTargetMetadata(target.id).douyinUploadRetryOfAttemptId === retryUpload.id;     if (hasStartedPlatformWrite(previousAttempts) && !authorizedRetry) {       throw new IpcDomainError(ERROR_CODES.NEEDS_MANUAL, \"原页面已开始上传或写入，请在平台核对并完成处理，避免重复上传。\");     }     const localProfile = bitBrow"
+  },
+  {
+    "kw": "delay",
+    "offset": 1457604,
+    "func": "?",
+    "snippet": "url)     });   }   async waitForPublishVerification(controller) {     return this.adapter.waitForPublishVerification(controller);   }   async waitBetweenVisibleSteps() {     const delayMs = this.dependencies.visibleStepDelayMs ?? DEFAULT_VISIBLE_STEP_DELAY_MS$1;     if (delayMs <= 0) {       return;     }     await new Promise((resolve2) => setTimeout(resolve2, delayMs));   }   async waitForRecove"
+  },
+  {
+    "kw": "delay",
+    "offset": 1457695,
+    "func": "delayMs",
+    "snippet": "aitForPublishVerification(controller);   }   async waitBetweenVisibleSteps() {     const delayMs = this.dependencies.visibleStepDelayMs ?? DEFAULT_VISIBLE_STEP_DELAY_MS$1;     if (delayMs <= 0) {       return;     }     await new Promise((resolve2) => setTimeout(resolve2, delayMs));   }   async waitForRecoverableLogin(input) {     const initialStatusDetail = getAccountHomeBlockedStatusDetail$1(inp"
+  },
+  {
+    "kw": "delay",
+    "offset": 1457788,
+    "func": "delayMs",
+    "snippet": "yMs = this.dependencies.visibleStepDelayMs ?? DEFAULT_VISIBLE_STEP_DELAY_MS$1;     if (delayMs <= 0) {       return;     }     await new Promise((resolve2) => setTimeout(resolve2, delayMs));   }   async waitForRecoverableLogin(input) {     const initialStatusDetail = getAccountHomeBlockedStatusDetail$1(input.accountProbe.pageState, input.detection.result);     if (initialStatusDetail !== \"LOGIN_RE"
+  },
+  {
+    "kw": "风控",
+    "offset": 1462159,
+    "func": "getAccountHomeBlockedMessage$1",
+    "snippet": "     case \"LOGIN_REQUIRED\":       return \"账号登录已失效，请在打开窗口完成登录后点击继续。\";     case \"VERIFY_REQUIRED\":       return \"抖音账号首页出现验证，未进入上传页。\";     case \"RISK_DETECTED\":       return \"抖音账号首页出现风控或账号异常提示，未进入上传页。\";     default:       return detectionMessage;   } } const DEFAULT_VISIBLE_STEP_DELAY_MS = 2e3; class XhsPlatformPublishStrategy {   constructor(dependencies) {     this.dependencies = dependencies;     "
+  },
+  {
+    "kw": "异常",
+    "offset": 1462164,
+    "func": "getAccountHomeBlockedMessage$1",
+    "snippet": "case \"LOGIN_REQUIRED\":       return \"账号登录已失效，请在打开窗口完成登录后点击继续。\";     case \"VERIFY_REQUIRED\":       return \"抖音账号首页出现验证，未进入上传页。\";     case \"RISK_DETECTED\":       return \"抖音账号首页出现风控或账号异常提示，未进入上传页。\";     default:       return detectionMessage;   } } const DEFAULT_VISIBLE_STEP_DELAY_MS = 2e3; class XhsPlatformPublishStrategy {   constructor(dependencies) {     this.dependencies = dependencies;     this."
+  },
+  {
+    "kw": "delay",
+    "offset": 1486347,
+    "func": "?",
+    "snippet": " }   async waitForPublishVerification(controller) {     return this.adapter.waitForPublishVerification(controller, void 0, true);   }   async waitBetweenVisibleSteps() {     const delayMs = this.dependencies.visibleStepDelayMs ?? DEFAULT_VISIBLE_STEP_DELAY_MS;     if (delayMs <= 0) {       return;     }     await new Promise((resolve2) => setTimeout(resolve2, delayMs));   }   async waitForRecovera"
+  },
+  {
+    "kw": "delay",
+    "offset": 1486436,
+    "func": "delayMs",
+    "snippet": "hVerification(controller, void 0, true);   }   async waitBetweenVisibleSteps() {     const delayMs = this.dependencies.visibleStepDelayMs ?? DEFAULT_VISIBLE_STEP_DELAY_MS;     if (delayMs <= 0) {       return;     }     await new Promise((resolve2) => setTimeout(resolve2, delayMs));   }   async waitForRecoverableLogin(input) {     const initialStatusDetail = getAccountHomeBlockedStatusDetail(input"
+  },
+  {
+    "kw": "delay",
+    "offset": 1486529,
+    "func": "delayMs",
+    "snippet": "layMs = this.dependencies.visibleStepDelayMs ?? DEFAULT_VISIBLE_STEP_DELAY_MS;     if (delayMs <= 0) {       return;     }     await new Promise((resolve2) => setTimeout(resolve2, delayMs));   }   async waitForRecoverableLogin(input) {     const initialStatusDetail = getAccountHomeBlockedStatusDetail(input.accountProbe.pageState, input.detection.result);     if (initialStatusDetail !== \"LOGIN_REQU"
+  },
+  {
+    "kw": "风控",
+    "offset": 1490703,
+    "func": "getAccountHomeBlockedMessage",
+    "snippet": "   case \"LOGIN_REQUIRED\":       return \"账号登录已失效，请在打开窗口完成登录后点击继续。\";     case \"VERIFY_REQUIRED\":       return \"小红书账号首页出现验证，未进入发布页。\";     case \"RISK_DETECTED\":       return \"小红书账号首页出现风控或账号异常提示，未进入发布页。\";     default:       return detectionMessage;   } } const MAX_TITLE_LENGTH = 64; const MAX_DIGEST_LENGTH = 120; const MAX_CONTENT_HTML_LENGTH = 2e4; const ARTICLE_HTML_LAYOUT_VERSION = \"wechat-official-"
+  },
+  {
+    "kw": "异常",
+    "offset": 1490708,
+    "func": "getAccountHomeBlockedMessage",
+    "snippet": "se \"LOGIN_REQUIRED\":       return \"账号登录已失效，请在打开窗口完成登录后点击继续。\";     case \"VERIFY_REQUIRED\":       return \"小红书账号首页出现验证，未进入发布页。\";     case \"RISK_DETECTED\":       return \"小红书账号首页出现风控或账号异常提示，未进入发布页。\";     default:       return detectionMessage;   } } const MAX_TITLE_LENGTH = 64; const MAX_DIGEST_LENGTH = 120; const MAX_CONTENT_HTML_LENGTH = 2e4; const ARTICLE_HTML_LAYOUT_VERSION = \"wechat-official-artic"
+  },
+  {
+    "kw": "sleep",
+    "offset": 1525466,
+    "func": "index",
+    "snippet": "       if (job.status === \"SUCCEEDED\" || job.status === \"FAILED\" || job.status === \"CANCELLED\") {         return job;       }       if (index === this.maxPolls) break;       await sleep$1(this.pollIntervalMs);       job = await input.getJob(job.id);     }     throw new IpcDomainError(ERROR_CODES.WECHAT_DRAFT_JOB_TIMEOUT, \"公众号草稿任务仍未完成，请稍后刷新或检查公众号后台。\");   }   reflectRemoteJobStage(job, draftKind, at"
+  },
+  {
+    "kw": "sleep",
+    "offset": 1534291,
+    "func": "toWechatStatusDetail",
+    "snippet": "PIC_NOT_SUPPORTED\") {     return \"WECHAT_NEWSPIC_NOT_SUPPORTED\";   }   if (errorCode === \"WECHAT_SYNC_DISABLED\") {     return \"WECHAT_SYNC_DISABLED\";   }   return null; } function sleep$1(durationMs) {   return new Promise((resolve2) => setTimeout(resolve2, durationMs)); } class PublishRunner {   constructor(dependencies) {     this.dependencies = dependencies;     this.fixtureController = depende"
+  },
+  {
+    "kw": "random",
+    "offset": 1538862,
+    "func": "?",
+    "snippet": "pendencies.publishRepository     }) : null);   }   dependencies;   activeTargets = /* @__PURE__ */ new Set();   stoppingTargets = /* @__PURE__ */ new Map();   runnerId = `phase2-${randomUUID()}`;   fixtureController;   accountDetector;   safetyGate;   webPlatformStrategies;   wechatOfficialApiStrategy;   pageLeaseService;   async startJob(jobId, settings) {     const { publishRepository } = this.d"
+  },
+  {
+    "kw": "retry",
+    "offset": 1565021,
+    "func": "signature",
+    "snippet": "   locked: true       });       return job;     });   }   recordRetryMaterialProof(job, draft) {     for (const target of job.targets) {       try {         const signature = this.retryMaterialSignature(draft, target);         this.publishRepository.patchTargetMetadata(target.id, {           inputMaterialSignature: signature,           inputMaterialSignatureVersion: 2         }, false);       } ca"
+  },
+  {
+    "kw": "retry",
+    "offset": 1565267,
+    "func": "signature",
+    "snippet": "ory.patchTargetMetadata(target.id, {           inputMaterialSignature: signature,           inputMaterialSignatureVersion: 2         }, false);       } catch {       }     }   }   retryMaterialSignature(draft, target) {     const usesArticleCover = normalizeWechatDraftKind(target.platform, target.wechatDraftKind) === \"article\";     return fingerprintDraftPublish(draft, [target.platform], this.medi"
+  },
+  {
+    "kw": "retry",
+    "offset": 1565545,
+    "func": "usesArticleCover",
+    "snippet": "et.platform, target.wechatDraftKind) === \"article\";     return fingerprintDraftPublish(draft, [target.platform], this.mediaRoot, usesArticleCover).expectedMaterialSignature;   }   retryTarget(input, enqueue) {     const repo = this.publishRepository;     return repo.runInTransaction(() => {       const target = repo.getTargetOrThrow(input.targetId);       const metadata = repo.getTargetMetadata(ta"
+  },
+  {
+    "kw": "retry",
+    "offset": 1565806,
+    "func": "receipt",
+    "snippet": " repo.runInTransaction(() => {       const target = repo.getTargetOrThrow(input.targetId);       const metadata = repo.getTargetMetadata(target.id);       const receipt = metadata.retryReceipt;       if (receipt && typeof receipt.jobId === \"string\") {         const previous = repo.getJobViewOrThrow(receipt.jobId);         if (previous.job.status === \"queued\" && !previous.job.enqueuedAt) enqueue(pr"
+  },
+  {
+    "kw": "retry",
+    "offset": 1568038,
+    "func": "signature",
+    "snippet": ".job.contentHash || typeof metadata.inputMaterialSignature !== \"string\") return review();       try {         const signature = metadata.inputMaterialSignatureVersion === 2 ? this.retryMaterialSignature(draft, target) : fingerprintDraftPublish(draft, [target.platform]).expectedMaterialSignature;         if (signature !== metadata.inputMaterialSignature) return review();       } catch {         ret"
+  },
+  {
+    "kw": "retry",
+    "offset": 1568906,
+    "func": "?",
+    "snippet": "      bilibiliOptions: target.platform === \"bilibili\" ? decodeBilibiliOptions(target.bilibiliOptionsJson) : void 0         }]       });       repo.patchTargetMetadata(target.id, { retryReceipt: { jobId: job.job.id } }, false);       enqueue(job.job.id);       return { outcome: \"enqueued\", job: repo.getJobViewOrThrow(job.job.id), reused: false };     });   }   /** Pure creation checks: no draft/med"
+  },
+  {
+    "kw": "retry",
+    "offset": 1580867,
+    "func": "attempts",
+    "snippet": "      ERROR_CODES.PUBLISH_TARGET_NOT_WAITING_MANUAL,         \"该目标可能已点击发布，请先在平台核对结果，不能自动重新执行。\",         { targetId: input.targetId, status: target.status }       );     }     const retryUpload = target.currentStep === \"douyin_upload_images\" && target.lastErrorCode === \"UPLOAD_FAILED\" ? getDouyinImageUploadRetryAttempt(target, attempts) : void 0;     if (target.executionMode === \"platform\" && target"
+  },
+  {
+    "kw": "retry",
+    "offset": 1581151,
+    "func": "retryUpload",
+    "snippet": "? getDouyinImageUploadRetryAttempt(target, attempts) : void 0;     if (target.executionMode === \"platform\" && target.platform !== \"wechat\" && hasStartedPlatformWrite(attempts) && !retryUpload) {       throw new IpcDomainError(ERROR_CODES.PUBLISH_TARGET_NOT_WAITING_MANUAL, \"页面已开始上传或写入，请在原页面人工核对处理，不能自动重复上传。\");     }     this.prepareStartJob({ jobId: target.jobId });     this.publishRepository.runInT"
+  },
+  {
+    "kw": "retry",
+    "offset": 1581576,
+    "func": "?",
+    "snippet": "this.publishRepository.releaseManualReservationForTarget(input.targetId, \"continued\");       this.recordManualResolutionEvidence(target, \"user_confirmed_not_published\");       if (retryUpload) this.publishRepository.patchTargetMetadata(target.id, { douyinUploadRetryOfAttemptId: retryUpload.id }, false);       this.publishRepository.updateTargetState({         targetId: input.targetId,         stat"
+  },
+  {
+    "kw": "retry",
+    "offset": 1581675,
+    "func": "?",
+    "snippet": "ecordManualResolutionEvidence(target, \"user_confirmed_not_published\");       if (retryUpload) this.publishRepository.patchTargetMetadata(target.id, { douyinUploadRetryOfAttemptId: retryUpload.id }, false);       this.publishRepository.updateTargetState({         targetId: input.targetId,         status: \"pending\",         statusDetail: null,         currentStep: \"pending\",         manualReservatio"
+  },
+  {
+    "kw": "retry",
+    "offset": 1581917,
+    "func": "?",
+    "snippet": "argetState({         targetId: input.targetId,         status: \"pending\",         statusDetail: null,         currentStep: \"pending\",         manualReservationId: null,         ...retryUpload ? { lastErrorCode: null, lastErrorMessage: null } : {},         finishedAt: null       });       this.publishRepository.recalculateJobStatus(target.jobId);     });     logInfo(\"publish_manual_target_continued"
+  },
+  {
+    "kw": "retry",
+    "offset": 1606592,
+    "func": "result",
+    "snippet": "obId);   }   recoverStartupState(nowIso = (/* @__PURE__ */ new Date()).toISOString()) {     const due = this.listDueCandidates(nowIso);     const result = {       synced: 0,       retryScheduled: 0,       failedOrphans: 0,       missed: due.missed.length     };     const threshold = this.settingsService.getSettings().staleTaskThresholdMinutes;     for (const plan of this.scheduleRepository.listRec"
+  },
+  {
+    "kw": "retry",
+    "offset": 1607438,
+    "func": "reset",
+    "snippet": "(plan.id, nowIso, {           errorCode: SCHEDULE_ORPHAN_RETRY_CODE,           errorMessage: \"应用重启后发现定时计划已入队但尚未创建发布任务，已重新等待自动补发。\"         });         if (reset) {           result.retryScheduled += 1;           continue;         }       }       const failed = this.scheduleRepository.markDispatchFailed(plan.id, nowIso, {         errorCode: SCHEDULE_ORPHANED_ERROR_CODE,         errorMessage: plan.jo"
+  },
+  {
+    "kw": "random",
+    "offset": 1634884,
+    "func": "sessionId",
+    "snippet": "ut.jobId,         targetId: input.targetId,         blockingTargetId: existingLock.ownerTargetId,         acquiredAt: existingLock.acquiredAt       });     }     const sessionId = randomUUID();     const adapter = this.adapters[target.platform];     const preferredUrl = getPreferredAiBrowserEntryUrl(target.platform, adapter, target.contentMode);     let controller = null;     this.dependencies.pub"
+  },
+  {
+    "kw": "delay",
+    "offset": 1698495,
+    "func": "nextDeadline",
+    "snippet": "nst now = this.now();     const idleDeadline = session.lastAccessAtMs + this.idleTimeoutMs;     const nextDeadline = Math.min(idleDeadline, session.absoluteExpiresAtMs);     const delay = Math.max(0, nextDeadline - now);     session.expiryTimer = setTimeout(() => this.sweepExpiredSessions(), delay);     session.expiryTimer.unref?.();   }   closeSession(session, reason) {     if (session.stopping) "
+  },
+  {
+    "kw": "delay",
+    "offset": 1698608,
+    "func": "delay",
+    "snippet": "e = Math.min(idleDeadline, session.absoluteExpiresAtMs);     const delay = Math.max(0, nextDeadline - now);     session.expiryTimer = setTimeout(() => this.sweepExpiredSessions(), delay);     session.expiryTimer.unref?.();   }   closeSession(session, reason) {     if (session.stopping) return;     if (session.expiryTimer) {       clearTimeout(session.expiryTimer);       session.expiryTimer = null;"
+  },
+  {
+    "kw": "sleep",
+    "offset": 1706819,
+    "func": "startedAt",
+    "snippet": "ync function waitUntil(predicate, timeoutMs, now) {   const startedAt = now();   while (now() - startedAt < timeoutMs) {     if (await predicate()) {       return;     }     await sleep(250);   }   throw new IpcDomainError(ERROR_CODES.PAGE_CHANGED, \"等待页面条件超时。\", {     timeoutMs   }); } function targetStateSignature(target) {   return [target.status, target.currentStep ?? \"\", target.attemptCount, ta"
+  },
+  {
+    "kw": "sleep",
+    "offset": 1707088,
+    "func": "targetStateSignature",
+    "snippet": "imeoutMs   }); } function targetStateSignature(target) {   return [target.status, target.currentStep ?? \"\", target.attemptCount, target.lastEvidenceId ?? \"\"].join(\":\"); } function sleep(ms) {   return new Promise((resolve2) => setTimeout(resolve2, ms)); } function getLatestAttempt(attempts) {   return attempts.at(-1) ?? null; } function isTakeoverStatusAllowed(status, currentStep) {   return ALLOW"
+  },
+  {
+    "kw": "random",
+    "offset": 1722556,
+    "func": "isRecord",
+    "snippet": "e) && typeof value === \"object\" && !Array.isArray(value); } class AiPublishWatchBus {   listeners = /* @__PURE__ */ new Set();   changedJobs = /* @__PURE__ */ new Set();   epoch = randomUUID();   sequence = 0;   scheduled = false;   jobSequences = /* @__PURE__ */ new Map();   waiters = /* @__PURE__ */ new Set();   recordRepositoryChange = (event) => {     this.changedJobs.add(event.jobId);     if "
+  },
+  {
+    "kw": "异常",
+    "offset": 1730835,
+    "func": "payload",
+    "snippet": "status           }         );       }       if (!payload || typeof payload.success !== \"boolean\") {         throw new IpcDomainError(ERROR_CODES.DESKTOP_LICENSE_INVALID, \"授权服务器响应结构异常。\", {           httpStatus: response.status         });       }       return {         success: payload.success,         code: typeof payload.code === \"string\" ? payload.code : null,         message: typeof payload.mes"
+  },
+  {
+    "kw": "interval",
+    "offset": 1750815,
+    "func": "DEFAULT_INTERVAL_MS",
+    "snippet": "tions;   timer = null;   running = false;   start() {     if (this.timer) {       return;     }     this.timer = setInterval(() => {       void this.runOnce();     }, this.options.intervalMs ?? DEFAULT_INTERVAL_MS);     void this.runOnce();     logInfo(\"schedule_dispatcher_started\", {       intervalMs: this.options.intervalMs ?? DEFAULT_INTERVAL_MS     });   }   stop() {     if (!this.timer) {    "
+  },
+  {
+    "kw": "interval",
+    "offset": 1750927,
+    "func": "DEFAULT_INTERVAL_MS",
+    "snippet": " setInterval(() => {       void this.runOnce();     }, this.options.intervalMs ?? DEFAULT_INTERVAL_MS);     void this.runOnce();     logInfo(\"schedule_dispatcher_started\", {       intervalMs: this.options.intervalMs ?? DEFAULT_INTERVAL_MS     });   }   stop() {     if (!this.timer) {       return;     }     clearInterval(this.timer);     this.timer = null;     logInfo(\"schedule_dispatcher_stopped\""
+  },
+  {
+    "kw": "interval",
+    "offset": 1750952,
+    "func": "DEFAULT_INTERVAL_MS",
+    "snippet": "  void this.runOnce();     }, this.options.intervalMs ?? DEFAULT_INTERVAL_MS);     void this.runOnce();     logInfo(\"schedule_dispatcher_started\", {       intervalMs: this.options.intervalMs ?? DEFAULT_INTERVAL_MS     });   }   stop() {     if (!this.timer) {       return;     }     clearInterval(this.timer);     this.timer = null;     logInfo(\"schedule_dispatcher_stopped\");   }   scanNow() {     "
+  },
+  {
+    "kw": "retry",
+    "offset": 1753744,
+    "func": "recovery",
+    "snippet": "* @__PURE__ */ new Date()).toISOString();     try {       const recovery = this.dependencies.scheduleService.recoverStartupState(nowIso);       if (recovery.synced > 0 || recovery.retryScheduled > 0 || recovery.failedOrphans > 0 || recovery.missed > 0) {         logInfo(\"schedule_dispatcher_recovery_completed\", recovery);       }       const due = this.dependencies.scheduleService.listDueCandidate"
+  }
+]
