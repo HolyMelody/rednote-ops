@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>选品数据本地参考站（离线 Demo）</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>选品数据本地参考站</h1>
+    <div class="sub">纯离线静态页面 · 数据仅作历史参考 · 非实时、非官方</div>
+    <div class="alert" id="freshness"></div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button data-panel="overview" class="active">概览</button>
+    <button data-panel="goods">商品表</button>
+    <button data-panel="shops">店铺表</button>
+    <button data-panel="stages">赛道视图</button>
+    <button data-panel="price">价格 × GMV</button>
+    <button data-panel="scatter">单件产出</button>
+    <button data-panel="daily">日增榜</button>
+    <button data-panel="same">同款竞争</button>
+    <button data-panel="quality">数据质量</button>
+  </nav>
+
+  <section class="panel active" id="overview"></section>
+  <section class="panel" id="goods"></section>
+  <section class="panel" id="shops"></section>
+  <section class="panel" id="stages"></section>
+  <section class="panel" id="price"></section>
+  <section class="panel" id="scatter"></section>
+  <section class="panel" id="daily"></section>
+  <section class="panel" id="same"></section>
+  <section class="panel" id="quality"></section>
+
+  <div class="disclaimer" id="disclaimer"></div>
+</div>
+
+<div class="overlay-mask" id="mask">
+  <div class="overlay" id="overlay"></div>
+</div>
+
+<script src="data/meta.js"></script>
+<script src="data/agg.js"></script>
+<script src="data/shops.js"></script>
+<script src="data/goods.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
