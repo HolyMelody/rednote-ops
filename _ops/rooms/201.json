@@ -1,0 +1,122 @@
+{
+  "schema": "ops-room/room@1",
+  "room": "201",
+  "goal": "竞品档案合并页",
+  "goal_key": "竞品档案合并页",
+  "stage": 2,
+  "floor": "生产",
+  "agent": "claude@LAPTOP-UC93AMMR",
+  "status": "done",
+  "created_at": "2026-12-23T22:17:41+08:00",
+  "updated_at": "2026-12-23T22:17:44+08:00",
+  "heartbeat_at": "2026-12-23T22:17:44+08:00",
+  "progress": 100,
+  "phase": "已成型：四分区单文件，480 宽越界已修",
+  "artifact": [
+    {
+      "path": "D:\\RedNoteOps\\40_成品\\竞品档案\\竞品档案.html",
+      "kind": "file",
+      "bytes": 2181220,
+      "sha256": "361983b6d0b0843bfb8aae18ef7bce2f1cd0666e3ddde0f9b61424d1492e5c41"
+    },
+    {
+      "path": "D:\\RedNoteOps\\40_成品\\竞品档案\\_build\\merge_build.py",
+      "kind": "file",
+      "bytes": 62623,
+      "sha256": "6fe059e8d2d7ee77c639bce3f6a5b2796c478bab86cf3d953e8baad42ecb27fc"
+    },
+    {
+      "path": "D:\\RedNoteOps\\40_成品\\竞品档案\\_build\\check_480.py",
+      "kind": "file",
+      "bytes": 6263,
+      "sha256": "25c1629505f8202de3a39254d55326eb7da966f5ee645ccd45fb73a9f9f15640"
+    }
+  ],
+  "evidence": [
+    {
+      "source": "D:\\RedNoteOps\\40_成品\\竞品档案\\_build\\README.md",
+      "quote": "单文件 + hash 路由四分区：总览 / 裴明亮 / QQ空间 / 尹星河。",
+      "fetched_at": "2026-12-23T22:17:44+08:00"
+    },
+    {
+      "source": "D:\\RedNoteOps\\10_规范\\03_竞品情报作业.md §10.4",
+      "quote": "480 宽实测：裴明亮那张表越界 **296px**、尹星河逐篇账越界 **88px**",
+      "fetched_at": "2026-12-23T22:17:44+08:00"
+    }
+  ],
+  "quality": {
+    "dimensions": [
+      {
+        "name": "可复跑",
+        "score": 90,
+        "judge": "merge_build.py 一条命令重出同一份"
+      },
+      {
+        "name": "窄屏",
+        "score": 85,
+        "judge": "check_480.py 复核越界，iframe 注入窄屏样式"
+      },
+      {
+        "name": "体量",
+        "score": 70,
+        "judge": "单文件 2.18MB，2011 张图只能走 --dir 发布，--file-path 会超 200 文件上限"
+      }
+    ],
+    "self_score": 82,
+    "review_score": null
+  },
+  "blocker": null,
+  "events": [
+    {
+      "ts": "2026-12-23T22:17:41+08:00",
+      "type": "claim",
+      "phase": "占房",
+      "progress": 0,
+      "note": "agent=claude@LAPTOP-UC93AMMR 占房（rednoteops）"
+    },
+    {
+      "ts": "2026-12-23T22:17:44+08:00",
+      "type": "report",
+      "phase": "已成型：四分区单文件，480 宽越界已修",
+      "progress": 100,
+      "note": "已成型：四分区单文件，480 宽越界已修 → 100% · 产物+3 · 证据+2 · 质量维度+3",
+      "artifact": [
+        {
+          "path": "D:\\RedNoteOps\\40_成品\\竞品档案\\竞品档案.html",
+          "kind": "file",
+          "bytes": 2181220,
+          "sha256": "361983b6d0b0843bfb8aae18ef7bce2f1cd0666e3ddde0f9b61424d1492e5c41"
+        },
+        {
+          "path": "D:\\RedNoteOps\\40_成品\\竞品档案\\_build\\merge_build.py",
+          "kind": "file",
+          "bytes": 62623,
+          "sha256": "6fe059e8d2d7ee77c639bce3f6a5b2796c478bab86cf3d953e8baad42ecb27fc"
+        },
+        {
+          "path": "D:\\RedNoteOps\\40_成品\\竞品档案\\_build\\check_480.py",
+          "kind": "file",
+          "bytes": 6263,
+          "sha256": "25c1629505f8202de3a39254d55326eb7da966f5ee645ccd45fb73a9f9f15640"
+        }
+      ],
+      "evidence": [
+        {
+          "source": "D:\\RedNoteOps\\40_成品\\竞品档案\\_build\\README.md",
+          "quote": "单文件 + hash 路由四分区：总览 / 裴明亮 / QQ空间 / 尹星河。",
+          "fetched_at": "2026-12-23T22:17:44+08:00"
+        },
+        {
+          "source": "D:\\RedNoteOps\\10_规范\\03_竞品情报作业.md §10.4",
+          "quote": "480 宽实测：裴明亮那张表越界 **296px**、尹星河逐篇账越界 **88px**",
+          "fetched_at": "2026-12-23T22:17:44+08:00"
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-23T22:17:44+08:00",
+      "type": "release",
+      "note": "done：产物与证据均可回读；review_score 未填，对外须标未复核"
+    }
+  ]
+}

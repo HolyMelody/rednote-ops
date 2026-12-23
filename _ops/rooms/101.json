@@ -1,0 +1,148 @@
+{
+  "schema": "ops-room/room@1",
+  "room": "101",
+  "goal": "尹星河 / 裴明亮公开档案采集",
+  "goal_key": "尹星河 / 裴明亮公开档案采集",
+  "stage": 1,
+  "floor": "采集",
+  "agent": "claude@LAPTOP-UC93AMMR",
+  "status": "active",
+  "created_at": "2026-12-23T22:17:40+08:00",
+  "updated_at": "2026-12-23T22:17:43+08:00",
+  "heartbeat_at": "2026-12-23T22:17:43+08:00",
+  "progress": 70,
+  "phase": "交接：裴 30/79 建档、尹星河 10 篇全取，缺口与口径已登记",
+  "artifact": [
+    {
+      "path": "D:\\RedNoteOps\\90_归档\\竞品调查\\04_小红书\\accounts.json",
+      "kind": "file",
+      "bytes": 11205,
+      "sha256": "c8f4928160abc10b7b0a4726b82b1c7a64b4c5c7e76472d0142e03cddaa408f5"
+    },
+    {
+      "path": "D:\\RedNoteOps\\90_归档\\竞品调查\\04_小红书\\notes.json",
+      "kind": "file",
+      "bytes": 47406,
+      "sha256": "6bdf4d58abbb71192cdda3be4c566d872e6a35df9ea3e823e9bb33816781398d"
+    },
+    {
+      "path": "D:\\RedNoteOps\\90_归档\\竞品调查\\04_小红书\\笔记与评论实测.md",
+      "kind": "file",
+      "bytes": 14048,
+      "sha256": "f216c3f70a35b5feeac935b3db3f3c7459151c7b571ec2a4bd6dc15b71d7699b"
+    },
+    {
+      "path": "D:\\RedNoteOps\\30_数据\\人物素材\\账号人物\\尹星河\\index.csv",
+      "kind": "file",
+      "bytes": 1990,
+      "sha256": "11f051bb683661eb2c5ed39f56f048d9f00ab044119186d93d416a08a6f600ff"
+    }
+  ],
+  "evidence": [
+    {
+      "source": "D:\\RedNoteOps\\90_归档\\竞品调查\\04_小红书\\笔记与评论实测.md",
+      "quote": "| 裴同学聊AI | 79 | 30 | 49 | 1746 | 2469 | 88 | 1.41 | 2026-04-01 → 12-08 |",
+      "fetched_at": "2026-12-23T22:17:43+08:00"
+    },
+    {
+      "source": "D:\\RedNoteOps\\10_规范\\03_竞品情报作业.md §10.5",
+      "quote": "尹星河公开笔记只有 9 篇，原判断作废。",
+      "fetched_at": "2026-12-23T22:17:43+08:00"
+    },
+    {
+      "source": "D:\\RedNoteOps\\90_归档\\竞品调查\\04_小红书\\accounts.json meta.collectionDiscipline",
+      "quote": "只读：不点赞/收藏/关注/评论/私信/下单；单次请求间隔 5 秒",
+      "fetched_at": "2026-12-23T22:17:43+08:00"
+    }
+  ],
+  "quality": {
+    "dimensions": [
+      {
+        "name": "只读纪律",
+        "score": 95,
+        "judge": "accounts.json 的 collectionDiscipline 字段原文，全程无点赞收藏关注动作"
+      },
+      {
+        "name": "可回读",
+        "score": 90,
+        "judge": "取数脚本在 04_小红书/_工具，产物可由脚本重取"
+      },
+      {
+        "name": "覆盖面",
+        "score": 60,
+        "judge": "裴 79 篇只建档 30；SSR 翻页六变体全死，剩 49 篇取不到"
+      }
+    ],
+    "self_score": 78,
+    "review_score": null
+  },
+  "blocker": {
+    "kind": "data",
+    "note": "§10.5 修正写尹星河 9 篇、实测表格写已发布 10，两处口径不一致待核；裴剩 49 篇要带登录态的客户端签名接口",
+    "since": "2026-12-23T22:17:43+08:00"
+  },
+  "events": [
+    {
+      "ts": "2026-12-23T22:17:40+08:00",
+      "type": "claim",
+      "phase": "占房",
+      "progress": 0,
+      "note": "agent=claude@LAPTOP-UC93AMMR 占房（rednoteops）"
+    },
+    {
+      "ts": "2026-12-23T22:17:43+08:00",
+      "type": "report",
+      "phase": "交接：裴 30/79 建档、尹星河 10 篇全取，缺口与口径已登记",
+      "progress": 70,
+      "note": "交接：裴 30/79 建档、尹星河 10 篇全取，缺口与口径已登记 → 70% · 产物+4 · 证据+3 · 质量维度+3 · 卡点=data",
+      "artifact": [
+        {
+          "path": "D:\\RedNoteOps\\90_归档\\竞品调查\\04_小红书\\accounts.json",
+          "kind": "file",
+          "bytes": 11205,
+          "sha256": "c8f4928160abc10b7b0a4726b82b1c7a64b4c5c7e76472d0142e03cddaa408f5"
+        },
+        {
+          "path": "D:\\RedNoteOps\\90_归档\\竞品调查\\04_小红书\\notes.json",
+          "kind": "file",
+          "bytes": 47406,
+          "sha256": "6bdf4d58abbb71192cdda3be4c566d872e6a35df9ea3e823e9bb33816781398d"
+        },
+        {
+          "path": "D:\\RedNoteOps\\90_归档\\竞品调查\\04_小红书\\笔记与评论实测.md",
+          "kind": "file",
+          "bytes": 14048,
+          "sha256": "f216c3f70a35b5feeac935b3db3f3c7459151c7b571ec2a4bd6dc15b71d7699b"
+        },
+        {
+          "path": "D:\\RedNoteOps\\30_数据\\人物素材\\账号人物\\尹星河\\index.csv",
+          "kind": "file",
+          "bytes": 1990,
+          "sha256": "11f051bb683661eb2c5ed39f56f048d9f00ab044119186d93d416a08a6f600ff"
+        }
+      ],
+      "evidence": [
+        {
+          "source": "D:\\RedNoteOps\\90_归档\\竞品调查\\04_小红书\\笔记与评论实测.md",
+          "quote": "| 裴同学聊AI | 79 | 30 | 49 | 1746 | 2469 | 88 | 1.41 | 2026-04-01 → 12-08 |",
+          "fetched_at": "2026-12-23T22:17:43+08:00"
+        },
+        {
+          "source": "D:\\RedNoteOps\\10_规范\\03_竞品情报作业.md §10.5",
+          "quote": "尹星河公开笔记只有 9 篇，原判断作废。",
+          "fetched_at": "2026-12-23T22:17:43+08:00"
+        },
+        {
+          "source": "D:\\RedNoteOps\\90_归档\\竞品调查\\04_小红书\\accounts.json meta.collectionDiscipline",
+          "quote": "只读：不点赞/收藏/关注/评论/私信/下单；单次请求间隔 5 秒",
+          "fetched_at": "2026-12-23T22:17:43+08:00"
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-23T22:17:43+08:00",
+      "type": "blocker",
+      "note": "data：§10.5 修正写尹星河 9 篇、实测表格写已发布 10，两处口径不一致待核；裴剩 49 篇要带登录态的客户端签名接口"
+    }
+  ]
+}

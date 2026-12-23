@@ -1,0 +1,132 @@
+{
+  "schema": "ops-room/room@1",
+  "room": "402",
+  "goal": "飞书发布",
+  "goal_key": "飞书发布",
+  "stage": 4,
+  "floor": "发布/交付",
+  "agent": "claude@LAPTOP-UC93AMMR",
+  "status": "done",
+  "created_at": "2026-12-23T22:17:43+08:00",
+  "updated_at": "2026-12-23T22:17:47+08:00",
+  "heartbeat_at": "2026-12-23T22:17:47+08:00",
+  "progress": 90,
+  "phase": "已发：群通知两次 code=0，云空间与 base 已建；回显无 message_id",
+  "artifact": [
+    {
+      "path": "D:\\RedNoteOps\\20_系统\\竞品情报\\verify.txt",
+      "kind": "file",
+      "bytes": 5691,
+      "sha256": "0330d2736abcdfa9532ee01534e97f1cd294babdd61197f6bca65760edb56f43"
+    },
+    {
+      "path": "D:\\RedNoteOps\\20_系统\\竞品情报\\logs\\send-2026-12-23.log",
+      "kind": "file",
+      "bytes": 287,
+      "sha256": "857ec458d666ebe9945b2bd4db5e990948566cb7cd9bbac8b4337c2a1c1b27b2"
+    },
+    {
+      "path": "D:\\RedNoteOps\\HANDOVER.md",
+      "kind": "file",
+      "bytes": 9248,
+      "sha256": "e20601df845305fae74127fe598503263feb6c60b2297b9a364d8828ceee1d55"
+    }
+  ],
+  "evidence": [
+    {
+      "source": "D:\\RedNoteOps\\20_系统\\竞品情报\\verify.txt §2.2",
+      "quote": "code: 0 msg: success",
+      "fetched_at": "2026-12-23T22:17:46+08:00"
+    },
+    {
+      "source": "D:\\RedNoteOps\\HANDOVER.md §4",
+      "quote": "云空间归档 | 根目录「小红书自动化」+ 五个子目录，14 件成品 / 7 个脚本已上传",
+      "fetched_at": "2026-12-23T22:17:46+08:00"
+    },
+    {
+      "source": "D:\\RedNoteOps\\10_规范\\03_竞品情报作业.md §10.6 飞书资产",
+      "quote": "飞书 webhook 返回体是 `{\"StatusCode\":0,\"StatusMessage\":\"success\",\"code\":0,\"data\":{},\"msg\":\"success\"}`，**不含 `message_id`**",
+      "fetched_at": "2026-12-23T22:17:46+08:00"
+    }
+  ],
+  "quality": {
+    "dimensions": [
+      {
+        "name": "实发",
+        "score": 95,
+        "judge": "两次实发 code=0，send 日志原文在 logs/send-2026-12-23.log"
+      },
+      {
+        "name": "可核",
+        "score": 70,
+        "judge": "通道回显无 message_id，只能靠 code 与群内肉眼"
+      },
+      {
+        "name": "台账",
+        "score": 60,
+        "judge": "云空间与 base 本轮未逐条复核，只有交接书自述"
+      }
+    ],
+    "self_score": 75,
+    "review_score": null
+  },
+  "blocker": null,
+  "events": [
+    {
+      "ts": "2026-12-23T22:17:43+08:00",
+      "type": "claim",
+      "phase": "占房",
+      "progress": 0,
+      "note": "agent=claude@LAPTOP-UC93AMMR 占房（rednoteops）"
+    },
+    {
+      "ts": "2026-12-23T22:17:46+08:00",
+      "type": "report",
+      "phase": "已发：群通知两次 code=0，云空间与 base 已建；回显无 message_id",
+      "progress": 90,
+      "note": "已发：群通知两次 code=0，云空间与 base 已建；回显无 message_id → 90% · 产物+3 · 证据+3 · 质量维度+3",
+      "artifact": [
+        {
+          "path": "D:\\RedNoteOps\\20_系统\\竞品情报\\verify.txt",
+          "kind": "file",
+          "bytes": 5691,
+          "sha256": "0330d2736abcdfa9532ee01534e97f1cd294babdd61197f6bca65760edb56f43"
+        },
+        {
+          "path": "D:\\RedNoteOps\\20_系统\\竞品情报\\logs\\send-2026-12-23.log",
+          "kind": "file",
+          "bytes": 287,
+          "sha256": "857ec458d666ebe9945b2bd4db5e990948566cb7cd9bbac8b4337c2a1c1b27b2"
+        },
+        {
+          "path": "D:\\RedNoteOps\\HANDOVER.md",
+          "kind": "file",
+          "bytes": 9248,
+          "sha256": "e20601df845305fae74127fe598503263feb6c60b2297b9a364d8828ceee1d55"
+        }
+      ],
+      "evidence": [
+        {
+          "source": "D:\\RedNoteOps\\20_系统\\竞品情报\\verify.txt §2.2",
+          "quote": "code: 0 msg: success",
+          "fetched_at": "2026-12-23T22:17:46+08:00"
+        },
+        {
+          "source": "D:\\RedNoteOps\\HANDOVER.md §4",
+          "quote": "云空间归档 | 根目录「小红书自动化」+ 五个子目录，14 件成品 / 7 个脚本已上传",
+          "fetched_at": "2026-12-23T22:17:46+08:00"
+        },
+        {
+          "source": "D:\\RedNoteOps\\10_规范\\03_竞品情报作业.md §10.6 飞书资产",
+          "quote": "飞书 webhook 返回体是 `{\"StatusCode\":0,\"StatusMessage\":\"success\",\"code\":0,\"data\":{},\"msg\":\"success\"}`，**不含 `message_id`**",
+          "fetched_at": "2026-12-23T22:17:46+08:00"
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-23T22:17:47+08:00",
+      "type": "release",
+      "note": "done：通道与上传有日志/交接书为证；base 逐条复核未做"
+    }
+  ]
+}

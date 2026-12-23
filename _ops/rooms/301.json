@@ -1,0 +1,121 @@
+{
+  "schema": "ops-room/room@1",
+  "room": "301",
+  "goal": "口令与文档同步",
+  "goal_key": "口令与文档同步",
+  "stage": 3,
+  "floor": "核对",
+  "agent": "claude@LAPTOP-UC93AMMR",
+  "status": "active",
+  "created_at": "2026-12-23T22:17:41+08:00",
+  "updated_at": "2026-12-23T22:17:45+08:00",
+  "heartbeat_at": "2026-12-23T22:17:45+08:00",
+  "progress": 55,
+  "phase": "口令边界已定稿；文档差 1 份（判定手册仍在飞书）",
+  "artifact": [
+    {
+      "path": "D:\\RedNoteOps\\10_规范\\01_正本规则.md",
+      "kind": "file",
+      "bytes": 2502,
+      "sha256": "829209675a5887d547695610f13abeac130f1c18046a81994b3108e2c74ec9d1"
+    },
+    {
+      "path": "D:\\RedNoteOps\\10_规范\\03_竞品情报作业.md",
+      "kind": "file",
+      "bytes": 46581,
+      "sha256": "4b9d2394b19b88bc0c6bb7a90dc483dfac390d4c5c66b7d8aff5d5be91b8058d"
+    },
+    {
+      "path": "D:\\RedNoteOps\\40_成品\\总站\\_src\\manuals\\DOC-003.md",
+      "kind": "file",
+      "bytes": 144292,
+      "sha256": "c1cfdd211a62a1a28ce8ff1087cc9a1ee713508774eb0f412923ebcdb4aeaf30"
+    }
+  ],
+  "evidence": [
+    {
+      "source": "D:\\RedNoteOps\\10_规范\\01_正本规则.md",
+      "quote": "**站点密码（加密总站）**：只存 `D:\\RedNoteOps\\10_规范\\站点密码.txt` 与部署参数；**不进 git、不进飞书文档、不进群消息**。",
+      "fetched_at": "2026-12-23T22:17:45+08:00"
+    },
+    {
+      "source": "D:\\RedNoteOps\\MANIFEST.md 二、待同步",
+      "quote": "| 判定手册 v2（14 章） | 飞书 doc `BJbadnnjCok1JYxyeyHc2Zvcnzf` | `10_规范/`（导出 md） | ⬜ |",
+      "fetched_at": "2026-12-23T22:17:45+08:00"
+    }
+  ],
+  "quality": {
+    "dimensions": [
+      {
+        "name": "口令边界",
+        "score": 95,
+        "judge": "密码三处禁入写进 01 正本规则与 03 §10.6.3 两处"
+      },
+      {
+        "name": "文档齐",
+        "score": 50,
+        "judge": "总站 _src/manuals 只有 DOC-001 至 DOC-003，判定手册未落 md"
+      }
+    ],
+    "self_score": 72,
+    "review_score": null
+  },
+  "blocker": {
+    "kind": "human",
+    "note": "判定手册 v2 仍在飞书 doc（BJbadnnjCok1JYxyeyHc2Zvcnzf），需人工导出 md 后放 10_规范/",
+    "since": "2026-12-23T22:17:45+08:00"
+  },
+  "events": [
+    {
+      "ts": "2026-12-23T22:17:41+08:00",
+      "type": "claim",
+      "phase": "占房",
+      "progress": 0,
+      "note": "agent=claude@LAPTOP-UC93AMMR 占房（rednoteops）"
+    },
+    {
+      "ts": "2026-12-23T22:17:45+08:00",
+      "type": "report",
+      "phase": "口令边界已定稿；文档差 1 份（判定手册仍在飞书）",
+      "progress": 55,
+      "note": "口令边界已定稿；文档差 1 份（判定手册仍在飞书） → 55% · 产物+3 · 证据+2 · 质量维度+2 · 卡点=human",
+      "artifact": [
+        {
+          "path": "D:\\RedNoteOps\\10_规范\\01_正本规则.md",
+          "kind": "file",
+          "bytes": 2502,
+          "sha256": "829209675a5887d547695610f13abeac130f1c18046a81994b3108e2c74ec9d1"
+        },
+        {
+          "path": "D:\\RedNoteOps\\10_规范\\03_竞品情报作业.md",
+          "kind": "file",
+          "bytes": 46581,
+          "sha256": "4b9d2394b19b88bc0c6bb7a90dc483dfac390d4c5c66b7d8aff5d5be91b8058d"
+        },
+        {
+          "path": "D:\\RedNoteOps\\40_成品\\总站\\_src\\manuals\\DOC-003.md",
+          "kind": "file",
+          "bytes": 144292,
+          "sha256": "c1cfdd211a62a1a28ce8ff1087cc9a1ee713508774eb0f412923ebcdb4aeaf30"
+        }
+      ],
+      "evidence": [
+        {
+          "source": "D:\\RedNoteOps\\10_规范\\01_正本规则.md",
+          "quote": "**站点密码（加密总站）**：只存 `D:\\RedNoteOps\\10_规范\\站点密码.txt` 与部署参数；**不进 git、不进飞书文档、不进群消息**。",
+          "fetched_at": "2026-12-23T22:17:45+08:00"
+        },
+        {
+          "source": "D:\\RedNoteOps\\MANIFEST.md 二、待同步",
+          "quote": "| 判定手册 v2（14 章） | 飞书 doc `BJbadnnjCok1JYxyeyHc2Zvcnzf` | `10_规范/`（导出 md） | ⬜ |",
+          "fetched_at": "2026-12-23T22:17:45+08:00"
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-23T22:17:45+08:00",
+      "type": "blocker",
+      "note": "human：判定手册 v2 仍在飞书 doc（BJbadnnjCok1JYxyeyHc2Zvcnzf），需人工导出 md 后放 10_规范/"
+    }
+  ]
+}

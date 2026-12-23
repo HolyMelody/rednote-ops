@@ -1,0 +1,114 @@
+{
+  "schema": "ops-room/room@1",
+  "room": "401",
+  "goal": "加密总站",
+  "goal_key": "加密总站",
+  "stage": 4,
+  "floor": "发布/交付",
+  "agent": "claude@LAPTOP-UC93AMMR",
+  "status": "active",
+  "created_at": "2026-12-23T22:17:42+08:00",
+  "updated_at": "2026-12-23T22:17:46+08:00",
+  "heartbeat_at": "2026-12-23T22:17:46+08:00",
+  "progress": 80,
+  "phase": "构建完成但未部署：目录下无 online_url.txt 与 release_id.txt",
+  "artifact": [
+    {
+      "path": "D:\\RedNoteOps\\40_成品\\总站\\index.html",
+      "kind": "file",
+      "bytes": 2953865,
+      "sha256": "218e8837343eb7ea365e74fff280d59e7e350d5821d777003281db2f971a1850"
+    },
+    {
+      "path": "D:\\RedNoteOps\\40_成品\\总站\\_build\\site_build.py",
+      "kind": "file",
+      "bytes": 74284,
+      "sha256": "400f10240234498b2664d73f951519c260598cb11adf333a69db1f0472ce8308"
+    }
+  ],
+  "evidence": [
+    {
+      "source": "D:\\RedNoteOps\\10_规范\\03_竞品情报作业.md §10.6.3",
+      "quote": "构建期把正文加密成密文包，页面里只剩密文 + 解密脚本：**没有密码，拿到 HTML 也读不出正文**。",
+      "fetched_at": "2026-12-23T22:17:46+08:00"
+    },
+    {
+      "source": "D:\\RedNoteOps\\10_规范\\03_竞品情报作业.md §10.6.6",
+      "quote": "`40_成品/总站/online_url.txt` —— **站点线部署后由脚本写入**；文件不在就是还没部署，别凭记忆贴链接",
+      "fetched_at": "2026-12-23T22:17:46+08:00"
+    }
+  ],
+  "quality": {
+    "dimensions": [
+      {
+        "name": "加密口径",
+        "score": 90,
+        "judge": "WebCrypto PBKDF2-SHA256 迭代≥150000 + AES-256-GCM，原件写进规范"
+      },
+      {
+        "name": "无外链",
+        "score": 85,
+        "judge": "图表构建期内联 SVG，运行时零第三方请求"
+      },
+      {
+        "name": "可读入口",
+        "score": 30,
+        "judge": "未部署，无 online_url.txt，只有本机双击能读"
+      }
+    ],
+    "self_score": 65,
+    "review_score": null
+  },
+  "blocker": {
+    "kind": "human",
+    "note": "总站未部署（40_成品/总站 下没有 online_url.txt 与 release_id.txt），地址与密码只能等部署后交付",
+    "since": "2026-12-23T22:17:46+08:00"
+  },
+  "events": [
+    {
+      "ts": "2026-12-23T22:17:42+08:00",
+      "type": "claim",
+      "phase": "占房",
+      "progress": 0,
+      "note": "agent=claude@LAPTOP-UC93AMMR 占房（rednoteops）"
+    },
+    {
+      "ts": "2026-12-23T22:17:46+08:00",
+      "type": "report",
+      "phase": "构建完成但未部署：目录下无 online_url.txt 与 release_id.txt",
+      "progress": 80,
+      "note": "构建完成但未部署：目录下无 online_url.txt 与 release_id.txt → 80% · 产物+2 · 证据+2 · 质量维度+3 · 卡点=human",
+      "artifact": [
+        {
+          "path": "D:\\RedNoteOps\\40_成品\\总站\\index.html",
+          "kind": "file",
+          "bytes": 2953865,
+          "sha256": "218e8837343eb7ea365e74fff280d59e7e350d5821d777003281db2f971a1850"
+        },
+        {
+          "path": "D:\\RedNoteOps\\40_成品\\总站\\_build\\site_build.py",
+          "kind": "file",
+          "bytes": 74284,
+          "sha256": "400f10240234498b2664d73f951519c260598cb11adf333a69db1f0472ce8308"
+        }
+      ],
+      "evidence": [
+        {
+          "source": "D:\\RedNoteOps\\10_规范\\03_竞品情报作业.md §10.6.3",
+          "quote": "构建期把正文加密成密文包，页面里只剩密文 + 解密脚本：**没有密码，拿到 HTML 也读不出正文**。",
+          "fetched_at": "2026-12-23T22:17:46+08:00"
+        },
+        {
+          "source": "D:\\RedNoteOps\\10_规范\\03_竞品情报作业.md §10.6.6",
+          "quote": "`40_成品/总站/online_url.txt` —— **站点线部署后由脚本写入**；文件不在就是还没部署，别凭记忆贴链接",
+          "fetched_at": "2026-12-23T22:17:46+08:00"
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-23T22:17:46+08:00",
+      "type": "blocker",
+      "note": "human：总站未部署（40_成品/总站 下没有 online_url.txt 与 release_id.txt），地址与密码只能等部署后交付"
+    }
+  ]
+}
