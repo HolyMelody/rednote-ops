@@ -1,0 +1,231 @@
+{
+  "partition": "E",
+  "owner_note": "本分区补三名自然人股东（杨豪 51%、尹胜 30%、裴明亮 19%）与公司/品牌的公开账号足迹：只采公开网页与公开 API，不登录、不付费、不绕验证码；不采集手机号/身份证/住址/家庭成员/私人聊天；同名不绑定；归属判定四档 confirmed/probable/unverified/different。",
+  "survey_meta": {
+    "survey_time": "2026-12-23 11:41-12:08 CST",
+    "targets": [
+      "https://www.aiqicha.com/person?personId=e7fc08c02bc5e6b66f4bbea4d20328e5",
+      "https://www.aiqicha.com/person?personId=adb9709da1bd38a622f576705791f4bc",
+      "https://github.com/yinsheng508-byte",
+      "https://chrome-stats.com/d/anglfaefjceecjicpddeidjdfdmpgeac",
+      "https://space.bilibili.com/125931368/",
+      "https://github.com/PeiJingbobo",
+      "https://liuliangfeng.com/"
+    ],
+    "boundary": "公开信息；隐私条目只记「留有联系方式（不转录）」；同名主体一律不绑定。"
+  },
+  "facts": [
+    {
+      "key": "person.yanghao.role",
+      "value": "杨豪：法定代表人、董事、直接持股 51%、实际控制人/最终受益人；商业合作伙伴仅披露尹胜、裴明亮",
+      "source": "https://www.aiqicha.com/person?personId=e7fc08c02bc5e6b66f4bbea4d20328e5",
+      "fetched_at": "2026-12-23 11:42",
+      "confidence": "confirmed",
+      "quote": "杨豪目前担任成都流量蜂文化传媒有限公司……5家企业法定代表人，同时担任……董事"
+    },
+    {
+      "key": "person.yanghao.other_entities",
+      "value": "杨豪另任 4 家个体/小微主体法定代表人（瑾佰雅书店 2022-03-23 成都金牛开业、乐束百货店 2022-11-23 海口美兰开业、膀莱雄信息咨询服务部 2025-02-28 阳江阳东开业、建盛百货店 2021-07-07 龙岩连城注销），公开页均未显示持股",
+      "source": "https://www.aiqicha.com/person?personId=e7fc08c02bc5e6b66f4bbea4d20328e5&subtab=personal-allenterprises",
+      "fetched_at": "2026-12-23 11:42",
+      "confidence": "confirmed",
+      "quote": "担任法定代表人 5"
+    },
+    {
+      "key": "person.yanghao.no_public_persona",
+      "value": "官网、data 站、ai 站、采集助手隐私政策、key 后台公开页均未出现杨豪姓名、头像或个人账号；留资为品牌微信 gengxu04/teaxh613/xhtea613",
+      "source": "https://liuliangfeng.com/",
+      "fetched_at": "2026-12-23 11:42",
+      "confidence": "confirmed",
+      "quote": "团队核心成员均为批量运营过 100+ 账号的操盘手（未具名）"
+    },
+    {
+      "key": "person.yanghao.boss_identity",
+      "value": "BOSS 直聘岗位由「杨先生·成都流量蜂文化传媒·创始人」发布，岗位页未写全名，工商栏标法定代表人杨豪；发布人=杨豪记 probable",
+      "source": "https://m.zhipin.com/job_detail/387ff546b5ee35af03F62du_FFtT.html",
+      "fetched_at": "2026-12-23 11:43",
+      "confidence": "probable",
+      "quote": "杨先生 成都流量蜂文化传媒 · 创始人"
+    },
+    {
+      "key": "person.yanghao.accounts",
+      "value": "17 个平台逐项检索，无一条账号有显式交叉证据；GitHub 用户检索「杨豪」0 条；Gitee 约 38 条同名均为课程练习",
+      "source": "https://api.github.com/search/users?q=%E6%9D%A8%E8%B1%AA",
+      "fetched_at": "2026-12-23 11:43",
+      "confidence": "confirmed",
+      "quote": "total_count 0"
+    },
+    {
+      "key": "person.yinsheng.role",
+      "value": "尹胜：股东，持股 30%、认缴 30 万，受益所有人；实缴未公示",
+      "source": "https://m.qixin.com/shareholders/a9fab263-1f65-4904-9af3-2cad554b1e77",
+      "fetched_at": "2026-12-23 11:42",
+      "confidence": "confirmed",
+      "quote": "尹胜 直接持股比例 30%，认缴出资额 30 万人民币"
+    },
+    {
+      "key": "person.yinsheng.related_entities_unreadable",
+      "value": "企查查口径关联 4 家、水滴口径 1 家；除本公司外明细在登录墙后，未补全",
+      "source": "https://m.qcc.com/firm/5d0380461e39488dbcc3387bf7045c7e.html",
+      "fetched_at": "2026-12-23 11:42",
+      "confidence": "confirmed",
+      "quote": "尹胜 他关联 4 家企业"
+    },
+    {
+      "key": "account.chrome.developer",
+      "value": "Chrome 扩展「流量蜂小红书采集助手」开发者署名 yinsheng508；开发者邮箱第三方页打码为 yi*****@gmail.com（不转录）；版本 2.1.0，创建并最后更新 2026-02-15；用户 198（2026-11-21）/222（2026-12-22）",
+      "source": "https://chrome-stats.com/d/anglfaefjceecjicpddeidjdfdmpgeac",
+      "fetched_at": "2026-12-23 11:55",
+      "confidence": "confirmed",
+      "quote": "Developed by: yinsheng508"
+    },
+    {
+      "key": "account.chrome.host_permissions",
+      "value": "扩展主机权限含 *.xiaohongshu.com、*.xhscdn.com、base-api.feishu.cn、key.liuliangfeng.com、prenote.limyai.com",
+      "source": "https://chrome-stats.com/d/anglfaefjceecjicpddeidjdfdmpgeac",
+      "fetched_at": "2026-12-23 11:55",
+      "confidence": "confirmed",
+      "quote": "*://key.liuliangfeng.com/*"
+    },
+    {
+      "key": "account.github.yinsheng508_byte",
+      "value": "GitHub 账号 yinsheng508-byte（id 226522152），15 个公开仓库，均非 fork；个人主页无姓名、无简介、无公开邮箱",
+      "source": "https://api.github.com/search/repositories?q=user%3Ayinsheng508-byte",
+      "fetched_at": "2026-12-23 12:05",
+      "confidence": "confirmed",
+      "quote": "\"total_count\": 15"
+    },
+    {
+      "key": "account.github.releases_repo",
+      "value": "仓库 liuliangfeng-app-releases：「流量蜂矩阵发布工作台与虚拟笔记工具的 Mac 安装包、安装说明」；README 标题「流量蜂工具下载」，列 1.7.0 / 2.1.0 两个 dmg；Release 标签 macos-tools-2026.09.11",
+      "source": "https://github.com/yinsheng508-byte/liuliangfeng-app-releases",
+      "fetched_at": "2026-12-23 11:57",
+      "confidence": "confirmed",
+      "quote": "流量蜂矩阵发布工作台与虚拟笔记工具的 Mac 安装包、安装说明。"
+    },
+    {
+      "key": "account.github.selection_platform_repo",
+      "value": "仓库 xhs-selection-platform：「小红书采集、商品与店铺持续监控、销量计算及选品工作台源码」；Python；2026-10-20 创建；6 star、1 fork",
+      "source": "https://api.github.com/search/repositories?q=user%3Ayinsheng508-byte",
+      "fetched_at": "2026-12-23 12:05",
+      "confidence": "confirmed",
+      "quote": "小红书采集、商品与店铺持续监控、销量计算及选品工作台源码"
+    },
+    {
+      "key": "cross.service_name_match",
+      "value": "线上 data 站健康检查返回 service=xhs-selection-platform、version=0.1.0，与 GitHub 同名仓库对上，指向选品平台源码可能已公开",
+      "source": "https://data.liuliangfeng.com/api/v1/health",
+      "fetched_at": "2026-12-23 11:00",
+      "confidence": "probable",
+      "quote": "service=xhs-selection-platform，version=0.1.0，database=xhs_workbench"
+    },
+    {
+      "key": "person.yinsheng.link_judgement",
+      "value": "yinsheng508 / yinsheng508-byte 与股东尹胜：probable（发布物绝对归属品牌、host 权限与客服微信一致；缺实名声明与工商字段交叉，yinsheng 拼音不唯一）",
+      "source": "https://github.com/yinsheng508-byte/liuliangfeng-app-releases",
+      "fetched_at": "2026-12-23 11:57",
+      "confidence": "probable",
+      "quote": "流量蜂工具下载"
+    },
+    {
+      "key": "person.peimingliang.role",
+      "value": "裴明亮：股东 19%、认缴 19 万；公开页仅持股本公司 1 家",
+      "source": "https://www.aiqicha.com/person?personId=adb9709da1bd38a622f576705791f4bc",
+      "fetched_at": "2026-12-23 11:42",
+      "confidence": "confirmed",
+      "quote": "裴明亮 持股 19%，担任股东 1 家"
+    },
+    {
+      "key": "account.bilibili.peijingbobo",
+      "value": "B 站「热心的裴同学」UID 125931368，签名 PeiJingbobo，等级 6，无官方认证；视频 41、专栏 20、收藏夹 4、动态 106、相册 86",
+      "source": "https://space.bilibili.com/125931368/",
+      "fetched_at": "2026-12-23 11:45",
+      "confidence": "confirmed",
+      "quote": "热心的裴同学 / 签名 PeiJingbobo"
+    },
+    {
+      "key": "account.github.peijingbobo",
+      "value": "GitHub PeiJingbobo：location China Shandong Liaocheng，blog polarbear666.top，16 个公开仓库，created 2018-09-23，无实名/公司/邮箱",
+      "source": "https://api.github.com/users/PeiJingbobo",
+      "fetched_at": "2026-12-23 11:41",
+      "confidence": "confirmed",
+      "quote": "location China Shandong Liaocheng; public_repos 16; created_at 2018-09-23"
+    },
+    {
+      "key": "person.peimingliang.tech_cluster_no_cross",
+      "value": "技术账号簇（B 站/GitHub/TangoForge/aispeak.wiki）内检索「裴明亮/裴同学/流量蜂/liuliangfeng/小红书/虚拟资料/教辅/成都/公众号」0 命中；GitHub 代码检索 total_count 0",
+      "source": "https://api.github.com/search/code?q=liuliangfeng+user%3APeiJingbobo",
+      "fetched_at": "2026-12-23 11:48",
+      "confidence": "confirmed",
+      "quote": "\"total_count\": 0"
+    },
+    {
+      "key": "person.peimingliang.tech_cluster_judgement",
+      "value": "技术簇与股东裴明亮：unverified，不绑定；簇内同一人成立（B 站签名=GitHub 登录名、产品站链回仓库）",
+      "source": "https://tangoforge.pei.cool/",
+      "fetched_at": "2026-12-23 11:52",
+      "confidence": "unverified",
+      "quote": "© 2026 TangoForge. 面向 Vibe Coding 的本地任务协作中间件（页脚链出 GitHub 仓库）"
+    },
+    {
+      "key": "person.peimingliang.gzh",
+      "value": "公众号「裴同学玩AI」与股东裴明亮：probable（仅姓氏 + 称呼一致），主体与正文公开渠道 0 篇可回读",
+      "source": "https://www.aiqicha.com/person?personId=adb9709da1bd38a622f576705791f4bc",
+      "fetched_at": "2026-12-23 11:42",
+      "confidence": "probable",
+      "quote": "股东唯一姓裴；对外称呼「裴同学」"
+    },
+    {
+      "key": "education.uestc_video",
+      "value": "2020-04-23 电子科技大学官方 B 站视频 BV1j64y1M7JB 简介署名「V豆短视频：裴明亮」；为唯一出现真实姓名的公开页面，学历/专业/毕业年份未核实",
+      "source": "https://www.bilibili.com/video/BV1j64y1M7JB/",
+      "fetched_at": "2026-12-23 11:50",
+      "confidence": "probable",
+      "quote": "（V豆短视频：裴明亮）（B站编辑：王鹏霖）"
+    },
+    {
+      "key": "brand.accounts_absent",
+      "value": "未检索到以「流量蜂/liuliangfeng」命名的 B 站、抖音、知乎、CSDN、掘金、微博、贴吧、豆瓣、知识星球官方账号；Gitee 无镜像；官网首页外链仅备案系统与本站",
+      "source": "https://liuliangfeng.com/",
+      "fetched_at": "2026-12-23 11:42",
+      "confidence": "unverified",
+      "quote": "联系我们 微信：gengxu04（页面无社交账号链接）"
+    },
+    {
+      "key": "brand.desktop_mac_only",
+      "value": "桌面端只发 Mac（Apple Silicon）版本：矩阵发布工作台 1.7.0、虚拟笔记工具 2.1.0，dmg 文件名含 arm64",
+      "source": "https://github.com/yinsheng508-byte/liuliangfeng-app-releases/releases/tag/macos-tools-2026.09.11",
+      "fetched_at": "2026-12-23 11:56",
+      "confidence": "confirmed",
+      "quote": "Release 流量蜂工具下载"
+    }
+  ],
+  "accounts": [
+    {"platform": "website", "handle": "流量蜂传媒官网", "url": "https://liuliangfeng.com/", "linked": "confirmed", "basis": "备案主体即本公司；页脚蜀ICP备2025174114号"},
+    {"platform": "website", "handle": "流量蜂虚拟选品中心", "url": "https://data.liuliangfeng.com/", "linked": "confirmed", "basis": "备案域名子域；health 返回 service=xhs-selection-platform"},
+    {"platform": "website", "handle": "流量蜂AI工作站", "url": "https://ai.liuliangfeng.com/", "linked": "confirmed", "basis": "备案域名子域"},
+    {"platform": "chrome", "handle": "yinsheng508", "url": "https://chromewebstore.google.com/detail/流量蜂小红书采集助手/anglfaefjceecjicpddeidjdfdmpgeac", "linked": "probable", "basis": "发布物归属品牌；handle 拼音指尹胜；缺实名声明", "confidence": "probable"},
+    {"platform": "github", "handle": "yinsheng508-byte", "url": "https://github.com/yinsheng508-byte", "linked": "probable", "basis": "15 仓，含品牌发布仓与选品平台源码", "confidence": "probable"},
+    {"platform": "github", "handle": "yinsheng508-byte/liuliangfeng-app-releases", "url": "https://github.com/yinsheng508-byte/liuliangfeng-app-releases", "linked": "confirmed", "basis": "仓库自述即「流量蜂工具下载」，品牌绝对归属", "confidence": "confirmed"},
+    {"platform": "github", "handle": "yinsheng508-byte/xhs-selection-platform", "url": "https://github.com/yinsheng508-byte/xhs-selection-platform", "linked": "probable", "basis": "仓名与线上 health service 同名同版本", "confidence": "probable"},
+    {"platform": "bilibili", "handle": "热心的裴同学（UID 125931368）", "url": "https://space.bilibili.com/125931368/", "linked": "unverified", "basis": "簇内与 GitHub 互证；与股东无交叉", "confidence": "unverified"},
+    {"platform": "github", "handle": "PeiJingbobo", "url": "https://github.com/PeiJingbobo", "linked": "unverified", "basis": "location 山东聊城；16 仓；无品牌交叉", "confidence": "unverified"},
+    {"platform": "web", "handle": "TangoForge 产品站", "url": "https://tangoforge.pei.cool/", "linked": "unverified", "basis": "页脚链回 PeiJingbobo/TangoForge", "confidence": "unverified"},
+    {"platform": "web", "handle": "AISPEAK.WIKI", "url": "https://aispeak.wiki/", "linked": "unverified", "basis": "数据仓挂 PeiJingbobo 名下", "confidence": "unverified"},
+    {"platform": "blog", "handle": "polarbear666.top", "url": "https://polarbear666.top/", "linked": "unverified", "basis": "域名已失效（NXDOMAIN/502）", "confidence": "unverified"},
+    {"platform": "wechat_mp", "handle": "裴同学玩AI", "url": "", "linked": "probable", "basis": "仅姓氏与称呼一致，正文不可回读", "confidence": "probable"},
+    {"platform": "zsxq", "handle": "裴同学（生财有术 1824528822）", "url": "https://wx.zsxq.com/group/1824528822", "linked": "unverified", "basis": "付费墙后，仅二手案例站转述", "confidence": "unverified"},
+    {"platform": "bilibili", "handle": "电子科技大学官方号（非本人）", "url": "https://www.bilibili.com/video/BV1j64y1M7JB/", "linked": "probable", "basis": "简介署名「V豆短视频：裴明亮」", "confidence": "probable"},
+    {"platform": "zhipin", "handle": "杨先生·创始人", "url": "https://m.zhipin.com/job_detail/387ff546b5ee35af03F62du_FFtT.html", "linked": "probable", "basis": "岗位发布人，未写全名", "confidence": "probable"}
+  ],
+  "dead_ends": [
+    {"target": "尹胜关联 4 家企业明细", "blocked_by": "企查查自然人页登录墙（手机号+短信）", "tried": ["启信宝股东页", "水滴公司页", "爱企查合作伙伴页"]},
+    {"target": "杨豪 4 家个体主体详情", "blocked_by": "爱企查详情页百度安全验证", "tried": ["自然人页清单", "聚合站交叉读取"]},
+    {"target": "GitHub 提交作者真实姓名/邮箱", "blocked_by": "API 403、commits 页仅显示登录名", "tried": ["commits HTML", "atom 流", "单提交页"]},
+    {"target": "开发者名下其他扩展", "blocked_by": "商店列表 JS 渲染、chrome-stats 作者页 403", "tried": ["商店内嵌 JSON", "crxsoso"]},
+    {"target": "公众号裴同学玩AI 正文/主体", "blocked_by": "搜狗微信验证码", "tried": ["通用检索"]},
+    {"target": "B 站 41 条投稿全量、动态、收藏夹", "blocked_by": "接口风控 412/-799、动态 -352", "tried": ["空间 SSR", "navnum", "article 接口"]},
+    {"target": "小红书/抖音/视频号店铺与账号主体", "blocked_by": "站内数据不在公开网页索引", "tried": ["公开检索", "平台搜索外壳"]},
+    {"target": "polarbear666.top 正文", "blocked_by": "域名已失效", "tried": ["DNS", "RDAP", "crt.sh"]}
+  ]
+}

@@ -64,7 +64,7 @@
   <div class="meta">
     <span>调查时间 2026-12-23 CST</span>
     <span>取证范围 公开网页 / 前端产物 / 工商公开页</span>
-    <span>证据文件 D:\RedNoteOps\90_归档\竞品调查\01_原始证据\</span>
+    <span>证据文件 D:\RedNoteOps\90_归档\竞品调查\01_原始证据\（A–E 五份 md + 五份 json）</span>
     <span>可信度：<span class="tag t-ok">confirmed</span><span class="tag t-warn">probable</span><span class="tag t-bad">unverified</span></span>
   </div>
 </header>
@@ -271,7 +271,7 @@
   <tr><th>未核实项</th><th>卡在哪</th><th>下一步怎么拿</th></tr>
   <tr><td>公众号历史文章全量、阅读量</td><td>搜狗微信验证码；历史消息需微信内关注；阅读量需登录</td><td>微信客户端内查看该号历史消息并截屏；或用已关注账号导出</td></tr>
   <tr><td>创始人学历、专业、毕业年份、是否已毕业</td><td>无校友名单、论文、竞赛获奖、软著发明人单位等旁证</td><td>需本人公开自述或成电官方材料；否则永久标未核实</td></tr>
-  <tr><td>裴明亮 ↔ 公众号人设、PeiJingbobo ↔ 股东</td><td>无显式声明，仅有姓氏与行为相似</td><td>本人公开声明、实名露面、商标/软著著作权人</td></tr>
+  <tr><td>裴明亮 ↔ 公众号人设、PeiJingbobo ↔ 股东</td><td>无显式声明（已于第九章复核：技术账号簇内部互链成立，与公司交叉词检索 0 命中）</td><td>本人公开声明、实名露面、商标/软著著作权人</td></tr>
   <tr><td>数据站会员价、积分单价、私域课程价</td><td>公开页不列价，成交在微信内</td><td>只能以客户身份进入私域询价（本次不做）</td></tr>
   <tr><td>真实用户数、商家数、营收、团队人数</td><td>参保 0、年报不公示、BOSS 自填 0–20 人</td><td>无公开口径可得；只能引其自述并标注来源性质</td></tr>
   <tr><td>cohort_sha256 字段与批次明细</td><td>登录墙后；bundle 内不含该字段名</td><td>需登录 dataset 响应；当前记 unverified</td></tr>
@@ -279,7 +279,174 @@
   <tr><td>小红书/抖音店铺与账号主体绑定</td><td>站内登录墙，不在公开网页索引</td><td>无公开路径；不做推断</td></tr>
 </table>
 
-<h2>九、证据来源</h2>
+<h2>九、三个股东，三套账号：一张能点开的图</h2>
+
+<p class="lead">前八章看的是公司和产品。这一章换成「人」的视角，把三名自然人股东和他们能查到的账号摊开：一个是只有工商影子的名义位，一个是工具链真正的发布者，一个是有一整套技术账号、却和这家公司断开的独立开发者。三种形态，三种可核查程度。</p>
+
+<div class="cards">
+  <div class="card">
+    <div class="k">杨豪 · 51% · 法定代表人</div>
+    <div class="v">只有工商影子</div>
+    <div class="n">17 个平台逐项检索，0 个可绑定账号。官网、三站、扩展、后台公开页全无其姓名与头像。</div>
+  </div>
+  <div class="card">
+    <div class="k">尹胜 · 30%</div>
+    <div class="v">工具链发布者</div>
+    <div class="n">Chrome 开发者 <code>yinsheng508</code>＋GitHub <code>yinsheng508-byte</code>，15 个公开仓库，连选品平台源码都挂在上面。<span class="tag t-warn">probable</span></div>
+  </div>
+  <div class="card">
+    <div class="k">裴明亮 · 19%</div>
+    <div class="v">技术账号簇</div>
+    <div class="n">B 站 + GitHub + 自建产品站互链成立，但与流量蜂交叉词检索 0 命中。<span class="tag t-bad">unverified</span></div>
+  </div>
+</div>
+
+<h3>9.1 三个人，三种足迹</h3>
+
+<table>
+  <tr><th>人</th><th>工商身份</th><th>能点开的公开账号</th><th>与公司的绑定</th></tr>
+  <tr>
+    <td class="n"><b>杨豪</b></td>
+    <td>法定代表人、董事、51%、实控人；另任 4 家跨省个体/小微主体法定代表人（成都金牛瑾佰雅书店、海口美兰乐束百货店、阳江阳东膀莱雄信息咨询服务部、龙岩连城建盛百货店〔已注销〕），均未显示持股</td>
+    <td>BOSS 直聘上的「杨先生·创始人」是唯一带名字的对外身份；微博「KEYI_杨豪」、B 站多个同名者均为不同人</td>
+    <td>工商 <span class="tag t-ok">confirmed</span><br>账号 <span class="tag t-bad">无</span></td>
+  </tr>
+  <tr>
+    <td class="n"><b>尹胜</b></td>
+    <td>股东 30%、认缴 30 万、受益所有人；企查查口径关联 4 家，明细在登录墙后</td>
+    <td><a href="https://github.com/yinsheng508-byte">GitHub yinsheng508-byte</a> ｜ <a href="https://chromewebstore.google.com/detail/%E6%B5%81%E9%87%8F%E8%9C%82%E5%B0%8F%E7%BA%A2%E4%B9%A6%E9%87%87%E9%9B%86%E5%8A%A9%E6%89%8B/anglfaefjceecjicpddeidjdfdmpgeac">Chrome 扩展开发者页</a> ｜ <a href="https://github.com/yinsheng508-byte/liuliangfeng-app-releases">品牌发布仓</a></td>
+    <td>发布物绝对归属公司，但无实名声明 <span class="tag t-warn">probable</span></td>
+  </tr>
+  <tr>
+    <td class="n"><b>裴明亮</b></td>
+    <td>股东 19%、认缴 19 万；公开页仅持股本公司</td>
+    <td><a href="https://space.bilibili.com/125931368/">B 站 热心的裴同学</a> ｜ <a href="https://github.com/PeiJingbobo">GitHub PeiJingbobo</a> ｜ <a href="https://tangoforge.pei.cool/">TangoForge</a> ｜ <a href="https://aispeak.wiki/">AISPEAK.WIKI</a></td>
+    <td>簇内互链成立，跨到公司断链 <span class="tag t-bad">unverified</span></td>
+  </tr>
+</table>
+
+<blockquote>
+杨豪的 4 家个体户横跨成都、海口、阳江、龙岩，全部只挂法定代表人、不显示持股，且与流量蜂无地址、域名、商标交叉。这是电商集群里常见的名义法人位形态，但公开材料不足以断言——记为观察项，不作结论。
+<span class="src">来源：aiqicha.com/person?personId=e7fc08c02bc5e6b66f4bbea4d20328e5 ｜ 2026-12-23 11:42</span>
+</blockquote>
+
+<h3>9.2 尹胜：<code>yinsheng508</code> 账号族</h3>
+
+<p>全公司唯一能在技术平台留下指纹的人。两个 handle 同名，一个在 Chrome 应用店，一个在 GitHub：</p>
+
+<table>
+  <tr><th>平台</th><th>账号</th><th>页面上写着的</th></tr>
+  <tr>
+    <td class="n">Chrome 应用店</td>
+    <td><a href="https://chromewebstore.google.com/detail/%E6%B5%81%E9%87%8F%E8%9C%82%E5%B0%8F%E7%BA%A2%E4%B9%A6%E9%87%87%E9%9B%86%E5%8A%A9%E6%89%8B/anglfaefjceecjicpddeidjdfdmpgeac">流量蜂小红书采集助手</a></td>
+    <td>开发者 <code>yinsheng508</code>；版本 2.1.0，创建并最后更新 2026-02-15；用户 198（11-21 快照）／222（12-22 快照）；主机权限含 <code>key.liuliangfeng.com</code>、<code>*.xiaohongshu.com</code>、飞书 base-api；开发者邮箱打码为 <code>yi*****@gmail.com</code></td>
+  </tr>
+  <tr>
+    <td class="n">GitHub</td>
+    <td><a href="https://github.com/yinsheng508-byte">yinsheng508-byte</a></td>
+    <td>15 个公开仓库，全部非 fork；个人主页无姓名、无简介、无公开邮箱</td>
+  </tr>
+</table>
+
+<p><b>这 15 个仓库几乎就是它整条业务链的图纸。</b>按最近推送排序，前六个正好串起「选品 → 生产 → 发布」：</p>
+
+<table>
+  <tr><th>仓库</th><th>它是什么</th><th>最近推送</th></tr>
+  <tr><td class="n"><a href="https://github.com/yinsheng508-byte/xhs-selection-platform">xhs-selection-platform</a></td><td>小红书采集、商品与店铺持续监控、销量计算及选品工作台源码（Python，6 star、1 fork）</td><td>2026-12-08</td></tr>
+  <tr><td class="n"><a href="https://github.com/yinsheng508-byte/xhs-notes-skill">xhs-notes-skill</a></td><td>把 PPT 或教辅资料包做成可直接发布的小红书商品笔记，并上传飞书/流量蜂工作台</td><td>2026-11-30</td></tr>
+  <tr><td class="n"><a href="https://github.com/yinsheng508-byte/jiaofu-ziliaobao-skill">jiaofu-ziliaobao-skill</a></td><td>把参考资料和电子课本整合升级成 Word 精排＋PDF 或手写风笔记</td><td>2026-11-25</td></tr>
+  <tr><td class="n"><a href="https://github.com/yinsheng508-byte/liuliangfeng-app-releases">liuliangfeng-app-releases</a></td><td>品牌发布仓：README 标题即「流量蜂工具下载」，放矩阵发布工作台 1.7.0 与虚拟笔记工具 2.1.0 的 Mac 安装包</td><td>2026-11-07</td></tr>
+  <tr><td class="n"><a href="https://github.com/yinsheng508-byte/ppt-skill-v4-editable">ppt-skill-v4-editable</a></td><td>AI 直出可编辑 PPT（K12 课件/答辩/述职/医护），带点击动画、逐字稿与教案</td><td>2026-12-03</td></tr>
+  <tr><td class="n"><a href="https://github.com/yinsheng508-byte/juguang-keyword-topic-planner">juguang-keyword-topic-planner</a></td><td>小红书聚光关键词获客选题库规划</td><td>2026-06-30</td></tr>
+  <tr><td class="n"><a href="https://github.com/yinsheng508-byte/feishu-xhs-field-shortcu">feishu-xhs-field-shortcu</a></td><td>飞书多维表格字段捷径 - 小红书扫码发布</td><td>2026-04-21</td></tr>
+  <tr><td class="n"><a href="https://github.com/yinsheng508-byte/ai-content-image">ai-content-image</a> ｜ <a href="https://github.com/yinsheng508-byte/short-video-skill">short-video-skill</a> ｜ <a href="https://github.com/yinsheng508-byte/content-creator">content-creator</a></td><td>公众号/小红书配图、短视频口播与爆款标题、多渠道内容创作</td><td>2026-06 ～ 07</td></tr>
+  <tr><td class="n"><a href="https://github.com/yinsheng508-byte/secondary-knowledge-base">secondary-knowledge-base</a> ｜ <a href="https://github.com/yinsheng508-byte/xiaohongshu-xuanpin-skill">xiaohongshu-xuanpin-skill</a> ｜ <a href="https://github.com/yinsheng508-byte/ai-project-template">ai-project-template</a> ｜ <a href="https://github.com/yinsheng508-byte/my-site">my-site</a></td><td>知识库生产、选品 skill（描述为空）、项目模板、静态站点模板</td><td>2025-09 ～ 2026-09</td></tr>
+</table>
+
+<blockquote>
+「流量蜂矩阵发布工作台与虚拟笔记工具的 Mac 安装包、安装说明。」——README 原文，清单是 <code>Liuliangfeng-1.7.0-Mac-Apple-Silicon.dmg</code> 与 <code>liuliangfeng-virtual-note-tool-2.1.0.202609201250-arm64.dmg</code>，Release 标签 <code>macos-tools-2026.09.11</code>。桌面端只发 Mac Apple 芯片版，没有 Windows 安装包。
+<span class="src">来源：github.com/yinsheng508-byte/liuliangfeng-app-releases ｜ 2026-12-23 11:57</span>
+</blockquote>
+
+<div class="box">
+<h4>为什么不直接写「就是尹胜」</h4>
+<ul style="margin:0">
+  <li><b>支持：</b>两个 handle 同名 <code>yinsheng508</code>；发布物是绝对归属（矩阵工作台、虚拟笔记工具、采集助手）；扩展主机权限里写着 <code>key.liuliangfeng.com</code>，客服微信 xhtea613 与官网留资一致；「yinsheng」拼音对得上股东名。</li>
+  <li><b>不足：</b>没有任何一页把 handle 与「尹胜」实名写在一起；GitHub 主页无姓名无邮箱；提交作者只显示登录名。「yinsheng」也可能对应尹生、应升、殷胜，handle 不唯一。</li>
+  <li><b>判：</b><span class="tag t-warn">probable</span>。要升 confirmed，只差一步——本人声明、软著/商标的权利人信息，或工商登记里的邮箱/域名反查。</li>
+</ul>
+</div>
+
+<h3>9.3 裴明亮：一整套技术账号，但和这家公司断开</h3>
+
+<table>
+  <tr><th>账号/资产</th><th>页面上能读到的</th><th>归属</th></tr>
+  <tr><td class="n"><a href="https://space.bilibili.com/125931368/">B 站 热心的裴同学</a></td><td>UID 125931368；签名 <code>PeiJingbobo</code>；等级 6；无官方认证；视频 41、专栏 20、收藏夹 4、动态 106、相册 86</td><td><span class="tag t-bad">unverified</span></td></tr>
+  <tr><td class="n"><a href="https://github.com/PeiJingbobo">GitHub PeiJingbobo</a></td><td>location「China Shandong Liaocheng」；blog 指向 polarbear666.top；16 个公开仓库；created 2018-09-23；无实名/公司/邮箱</td><td><span class="tag t-bad">unverified</span></td></tr>
+  <tr><td class="n"><a href="https://github.com/PeiJingbobo/TangoForge">TangoForge</a></td><td>「人机协作的任务管理中间件——本地守护进程＋桌面客户端」；Go；GPL-3.0；唯一贡献者 199 commits；v0.7.x</td><td>项目事实 confirmed<br>人 unverified</td></tr>
+  <tr><td class="n"><a href="https://tangoforge.pei.cool/">tangoforge.pei.cool</a></td><td>「TangoForge｜AI 协作任务看板」；页脚「© 2026 TangoForge. 面向 Vibe Coding 的本地任务协作中间件」；外链只有 GitHub 仓库与 Release</td><td><span class="tag t-bad">unverified</span></td></tr>
+  <tr><td class="n"><a href="https://aispeak.wiki/">AISPEAK.WIKI</a></td><td>「工程黑话词典」；数据仓挂 <code>PeiJingbobo/aispeak-content</code>；页面无作者署名</td><td><span class="tag t-bad">unverified</span></td></tr>
+  <tr><td class="n">polarbear666.top</td><td>域名已失效：NXDOMAIN、RDAP 404、HTTP 502，历史内容不可回读</td><td>链路已断</td></tr>
+  <tr><td class="n"><a href="https://www.bilibili.com/video/BV1j64y1M7JB/">成电官方视频 BV1j64y1M7JB</a></td><td>2020-04-23 简介直引「（V豆短视频：裴明亮）（B站编辑：王鹏霖）」——本轮唯一出现真实姓名的公开页面</td><td><span class="tag t-warn">probable</span>，学历未核实</td></tr>
+</table>
+
+<p><b>簇内是真的，跨簇是空的。</b>B 站签名就是 GitHub 登录名，GitHub 资料页链出博客，产品站页脚链回仓库——这条链自己闭得上。但反过来查：GitHub 仓库、README、Issue、PR、提交信息，B 站主页与 20 条专栏，TangoForge 站点，aispeak.wiki，检索「裴明亮／裴同学／流量蜂／liuliangfeng／小红书／虚拟资料／教辅／成都／公众号」，<b>全部 0 命中</b>；资料页还写着山东聊城，而公司和他本人的工商足迹都在成都。</p>
+
+<p>再看内容：能核验的 7 条视频是「2017 第一个 Flash 动画 → 2020 打卡网站自制 → 2021 星轨延时 → 2026 AI 中文配音译制／声音克隆／TangoForge」，20 条专栏是 Python、Flask、Scrapy、Vue、Android 的开发笔记——没有一条碰小红书选品、教辅、虚拟资料或获客咨询。</p>
+
+<blockquote>
+这不是「找到了他的号」，而是「确认这套技术账号与流量蜂是两套人格」。公众号「裴同学玩AI」仍只能记 probable（依据仅股东唯一姓裴＋对外称呼「裴同学」），一条实名声明就能翻转，但目前一家公开渠道都读不到正文。
+<span class="src">来源：space.bilibili.com/125931368 ｜ api.github.com/users/PeiJingbobo ｜ 2026-12-23 11:41–11:53</span>
+</blockquote>
+
+<h3>9.4 公司在各平台：账号几乎都收敛到微信</h3>
+
+<table>
+  <tr><th>类型</th><th>链接</th><th>可见事实</th></tr>
+  <tr><td class="n">官网</td><td><a href="https://liuliangfeng.com/">liuliangfeng.com</a></td><td>3880/年、19800/3 个月；页脚仅备案号；无任何社交账号链接，唯一入口是微信 gengxu04（备注「AI 工作流」）</td></tr>
+  <tr><td class="n">选品中心</td><td><a href="https://data.liuliangfeng.com/">data.liuliangfeng.com</a></td><td>未登录 <code>/api/v1/*</code> 返回 LOGIN_REQUIRED；留资微信 teaxh613</td></tr>
+  <tr><td class="n">AI 工作站</td><td><a href="https://ai.liuliangfeng.com/">ai.liuliangfeng.com</a></td><td>AI 改写、视频文案提取、商品采集、/ai-img、/guides</td></tr>
+  <tr><td class="n">采集助手</td><td>Chrome 应用店（见 9.2）</td><td>开发者 yinsheng508；客服微信 xhtea613</td></tr>
+  <tr><td class="n">桌面端</td><td><a href="https://github.com/yinsheng508-byte/liuliangfeng-app-releases">GitHub Release</a></td><td>只发 Mac Apple Silicon 版</td></tr>
+  <tr><td class="n">招聘</td><td><a href="https://m.zhipin.com/companys/c36810554711cddd0nR529q1GVU~.html">BOSS 直聘公司页</a></td><td>「0–20 人、未融资」；岗位「小红书电商运营」由「杨先生·创始人」发布，岗位已关闭</td></tr>
+  <tr><td class="n">B 站 / 抖音 / 知乎 / CSDN / 掘金 / 微博 / 贴吧 / 豆瓣 / 知识星球 / Gitee</td><td>—</td><td>逐平台检索，未发现以「流量蜂/liuliangfeng」命名的可回读官方账号；Gitee 侧命中的是另一位同名自然人「刘良峰」的课程作业</td></tr>
+</table>
+
+<blockquote>
+它在所有平台上都没有「公司号」，只有三个人（或一个人）的工具号加三个微信号。换句话说：<b>它的品牌资产不在平台，在私域列表里</b>——这也解释了为什么 3880 的年课和 19800 的陪跑能卖，而不需要养一个十万粉的号。
+<span class="src">来源：liuliangfeng.com ｜ data.liuliangfeng.com ｜ 2026-12-23 11:42–11:43</span>
+</blockquote>
+
+<h3>9.5 一个顺带查出来的交叉点：源码和线上服务同名</h3>
+
+<p>data 站的健康检查返回 <code>service=xhs-selection-platform</code>、<code>version=0.1.0</code>、<code>database=xhs_workbench</code>；GitHub 上那个仓库叫 <code>xhs-selection-platform</code>，自述就是「商品与店铺持续监控、销量计算及选品工作台源码」。两处独立来源同名同版本号。</p>
+
+<blockquote>
+含义：<b>它线上那套选品平台，源码大概率已经在 GitHub 上公开挂着</b>。判 probable——仓库没写 license、也没有部署说明，不能确认就是同一份构建；但至少「代码级可读」这件事，已经不是推测了。
+<span class="src">来源：data.liuliangfeng.com/api/v1/health（2026-12-23 11:00）＋ github.com/yinsheng508-byte/xhs-selection-platform（2026-12-23 12:05）</span>
+</blockquote>
+
+<h3>9.6 这一章对我们意味着什么</h3>
+
+<ul>
+  <li><b>它的护城河比上一章估计的还薄。</b>第六章说「工具开源可复刻、值钱的是私域」，现在有了实证：选品平台源码、笔记 skill、教辅资料包 skill、聚光选题 skill 都在公开仓库里，连 Mac 桌面端安装包都能直接下。</li>
+  <li><b>能抄的是结构，不是代码。</b>它的仓库没有 license 文件，无授权不等于可商用；我们只做本地只读对标（对齐字段、口径、榜单逻辑），不把它的代码搬进我们的工具，也不对外分发。</li>
+  <li><b>它的窗口期正在被自己缩短。</b>2026-06 到 2026-12 半年内它的仓库数量翻了一倍，说明还在快速试品：教辅资料包、K12 课件 PPT、虚拟笔记工具，都是 2026 下半年才上线的方向。这几个方向值得盯。</li>
+</ul>
+
+<h3>9.7 这一轮仍然查不到的</h3>
+
+<table>
+  <tr><th>目标</th><th>卡在哪</th></tr>
+  <tr><td>尹胜「关联 4 家」明细</td><td>企查查自然人页登录墙（手机号＋短信）；公开页只给数字不给名单</td></tr>
+  <tr><td>杨豪 4 家个体主体详情</td><td>爱企查详情页百度安全验证</td></tr>
+  <tr><td>GitHub 提交作者真实姓名</td><td>API 403、commits 页只显示登录名</td></tr>
+  <tr><td>公众号「裴同学玩AI」正文与主体</td><td>搜狗微信验证码；需微信内查看</td></tr>
+  <tr><td>B 站 41 条投稿全量、动态 106、收藏夹 4</td><td>接口风控（412 / -799 / -352），仅逐页核验 7 条视频与 20 条专栏标题</td></tr>
+  <tr><td>小红书/抖音/视频号店铺与账号主体</td><td>站内数据不在公开网页索引，不做站内抓取</td></tr>
+</table>
+
+<h2>十、证据来源</h2>
 <p class="srclist">
 工商：shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html ｜ m.qcc.com/firm/5d0380461e39488dbcc3387bf7045c7e.html ｜ m.qixin.com/shareholders/a9fab263-1f65-4904-9af3-2cad554b1e77 ｜ aiqicha.com/person?personId=e7fc08c02bc5e6b66f4bbea4d20328e5 ｜ aiqicha.com/person?personId=adb9709da1bd38a622f576705791f4bc<br>
 招聘：m.zhipin.com/job_detail/387ff546b5ee35af03F62du_FFtT.html ｜ m.zhipin.com/companys/c36810554711cddd0nR529q1GVU~.html<br>
@@ -290,7 +457,8 @@
 案例与社群：wx.zsxq.com/group/1824528822 ｜ jingxuan-fuye.pages.dev/cases/scys-82258151152822852/ ｜ airadar.com.cn/sidehustle/82258151152822852.html<br>
 教育线索：bilibili.com/video/BV1j64y1M7JB/ ｜ news.uestc.edu.cn（V豆团队人物报道 Id=87991）<br>
 竞品价格：qian-gua.com/Home/AllPrice ｜ xhs.huitun.com ｜ edit.newrank.cn（新红） ｜ apps.apple.com/cn/app/id1508944184（蝉妈妈） ｜ apps.apple.com/cn/app/id1592901394（考古加）<br>
-行业背景：beijing.gov.cn 2026-11 陪跑乱象报道
+行业背景：beijing.gov.cn 2026-11 陪跑乱象报道<br>
+股东与账号足迹（第九章）：github.com/yinsheng508-byte ｜ github.com/yinsheng508-byte/liuliangfeng-app-releases ｜ github.com/yinsheng508-byte/xhs-selection-platform ｜ api.github.com/search/repositories?q=user:yinsheng508-byte ｜ api.github.com/search/repositories?q=liuliangfeng ｜ chrome-stats.com/d/anglfaefjceecjicpddeidjdfdmpgeac ｜ crxsoso.com/webstore/detail/anglfaefjceecjicpddeidjdfdmpgeac ｜ space.bilibili.com/125931368 ｜ api.github.com/users/PeiJingbobo ｜ github.com/PeiJingbobo/TangoForge ｜ tangoforge.pei.cool ｜ aispeak.wiki ｜ aiqicha.com/person（杨豪、裴明亮两个 personId） ｜ search.gitee.com ｜ gitee.com/search
 </p>
 
 <footer>
