@@ -12,7 +12,7 @@
 | `README-口径与来源.md` | 本文件 |
 
 第四份是回流副本：飞书竞品 Base 新表 **考试选品日历**（225 行 × 20 字段，与 CSV 逐字段比对缺失 0 / 多余 0 / 不一致 0）。
-表链接：https://my.feishu.cn/base/OpeYbYRhIaFGKps7iwmc0ec8nyd?table=tblz5asM6KgMqmPN 
+表链接：https://my.feishu.cn/base/OpeYbYRhIaFGKps7iwmc0ec8nyd?table=tblz5asM6KgMqmPN
 
 ## 1 日期纪律（最重要）
 
