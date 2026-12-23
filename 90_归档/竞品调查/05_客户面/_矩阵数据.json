@@ -1,0 +1,84 @@
+{
+  "as_of": "2026-12-23",
+  "biz_table": [
+    {
+      "biz": "Mzg3MDU3MDU3Mg==",
+      "name": "裴同学玩AI",
+      "first_seen": "002 / 003 / 004 三篇原文；001 篇正文未出现 __biz（该篇是短链 sSxh83irXAIffTexN4QIgQ）",
+      "evidence": "四篇正文 URL 均带 __biz=Mzg3MDU3MDU3Mg%3D%3D；本机微信缓存 pageKey `Mzg3MDU3MDU3Mg==_2247484145_1`、`_2247484268_1`",
+      "subject": "成都流量蜂文化传媒有限公司（probable，非直证）",
+      "verdict": "confirmed",
+      "note": "本号是账号矩阵中唯一可由原文直接确认的公众号"
+    },
+    {
+      "biz": "（22 个未归因）",
+      "name": null,
+      "first_seen": "本机微信 Share Data 缓存（multitab_690315e841218c914148262baf637ad9\\Share Data）",
+      "evidence": "同一缓存文件内共出现 23 个 __biz，其中 1 个为本号；文件是浏览会话混合池，无 nick_name/alias 字段（仅命中 1 个无关 alias `chinanewsweekly`）",
+      "subject": null,
+      "verdict": "unverified",
+      "note": "无法证明与成都流量蜂存在任何关系，不能当矩阵号使用；完整 22 个 biz 见附录"
+    }
+  ],
+  "cache_biz_unattributed": [
+    "MjM5MDIxNjczNA==", "MjM5MDU1Mzg3Mw==", "MjM5MTE2MDk0OA==", "MjM5MzUzODIzNQ==",
+    "MjM5NzIyOTQ4OQ==", "MjM5OTkxODk5NA==", "MzA3MDAxNzIxNQ==", "MzA3MDg1NTgxMQ==",
+    "MzA3ODQ3NTIzMA==", "MzA4MjU4MTg2Ng==", "MzA4Njk2ODYxMA==", "MzA5NDQwMTQ2MA==",
+    "MzAwMDAxODQyOQ==", "Mzg2MzQ2Nzg2NA==", "Mzg3NDc0NjAxNA==", "MzI0NDAwNjU2Mg==",
+    "MzIzNDY2NjIzMw==", "MzkwMzMxMTMxNg==", "MzkzMTcwMDkwNg==", "MzUxODAzNDg4NQ==",
+    "MzU1NTE0Mzg4MQ==", "MzU2OTM5OTgwNA=="
+  ],
+  "subject_company": {
+    "name": "成都流量蜂文化传媒有限公司",
+    "credit_code": "91510100MAED2K3K2D",
+    "founded": "2025-03-11",
+    "capital": "100 万元",
+    "legal_rep": "杨豪（持股 51%）",
+    "shareholders": ["杨豪 51%", "尹胜 30%", "裴明亮 19%"],
+    "address": "中国（四川）自由贸易试验区成都高新区吉庆四路188号1栋1单元6层603号",
+    "scale": "0-20 人",
+    "industry": "文化艺术业",
+    "self_intro": "公司主营业务为流量解决方案，帮助个人及企业解决小红书获客问题。在技术研发方面，公司采用AI、SEO与矩阵打法相结合的方式，团队核心成员均为批量运营过100+账号的操盘手",
+    "sources": [
+      "https://m.qcc.com/firm/5d0380461e39488dbcc3387bf7045c7e.html（企查查，更新 2026-11-23）",
+      "https://m.zhipin.com/companys/c36810554711cddd0nR529q1GVU~.html（BOSS直聘，2026-12-22）",
+      "https://www.aiqicha.com/person?personId=e7fc08c02bc5e6b66f4bbea4d20328e5（爱企查，2026-12-23）"
+    ],
+    "verdict": "confirmed"
+  },
+  "brand_assets": [
+    {
+      "asset": "流量蜂虚拟笔记工具（赠 1 年）",
+      "source": "004 交付清单",
+      "verdict": "confirmed"
+    },
+    {
+      "asset": "流量蜂AI改写工作台（仅 7 折优惠码，非赠送）",
+      "source": "004 交付清单",
+      "verdict": "confirmed"
+    },
+    {
+      "asset": "矩阵发布工作台（赠送 1 年）：一次编辑，小红书、抖音、视频号、公众号多平台多账号一起发",
+      "source": "004 交付清单",
+      "verdict": "confirmed"
+    },
+    {
+      "asset": "选品系统 + 选品 Skill（永久免费）",
+      "source": "004 交付清单",
+      "verdict": "confirmed"
+    }
+  ],
+  "person_link": {
+    "claim": "公众号署名「裴同学」= 股东「裴明亮」",
+    "basis": "号名「裴同学玩AI」+ 股东名单含「裴明亮」19% + 同为公司所在地成都",
+    "verdict": "probable",
+    "note": "无任何一篇原文把「裴同学」与「裴明亮」写在一起，属同名+行业匹配推断"
+  },
+  "recruit_signal": {
+    "claim": "自行招聘「小红书电商运营」，工作地址成都新都区新城市购物广场",
+    "source": "https://m.zhipin.com/job_detail/387ff546b5ee35af03F62du_FFtT.html（2026-11-22 更新）",
+    "verdict": "confirmed",
+    "note": "岗位职责写明「小红书店铺的选品、上品、测品」「主要制作图片笔记」，与其店群打法一致"
+  },
+  "matrix_conclusion": "已确认的公众号只有 1 个（裴同学玩AI）；他们把矩阵做在「工具 + 店群」上（矩阵发布工作台、流量蜂两件工具、100+ 账号操盘手），不是多公众号矩阵。找不到第二个同主体公众号的直接证据。"
+}
