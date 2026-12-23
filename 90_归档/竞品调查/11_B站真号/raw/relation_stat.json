@@ -1,0 +1,14 @@
+{
+ "code": 0,
+ "message": "OK",
+ "ttl": 1,
+ "data": {
+  "mid": 400287229,
+  "following": 62,
+  "whisper": 0,
+  "black": 0,
+  "follower": 968,
+  "fans_medal_toast": null,
+  "fans_effect": null
+ }
+}
