@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全年考试与选品日历（2027 年度）· 小红书虚拟资料</title>
+<style>
+:root{
+  --paper:#fbfaf7; --ink:#23211e; --muted:#8c8578; --line:#e6e2d9;
+  --accent:#2f6f4f; --accent2:#8a6a3f; --warn:#b4552d; --blue:#3a6ea5;
+  --red:#c0392b; --heat0:#f4f1ea;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+ -webkit-font-smoothing:antialiased}
+.wrap{max-width:1340px;margin:0 auto;padding:28px 22px 80px}
+header h1{margin:0 0 6px;font-size:26px;font-weight:600;letter-spacing:.5px}
+header .sub{color:var(--muted);font-size:13px}
+.notice{margin:14px 0 18px;padding:10px 14px;border-left:3px solid var(--accent2);background:#f6f2e9;
+ font-size:12.5px;color:#5a5340;border-radius:2px}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 18px}
+nav.tabs button{border:1px solid var(--line);background:#fff;color:#5b564c;padding:7px 15px;border-radius:20px;
+ font-size:13.5px;cursor:pointer;transition:.15s}
+nav.tabs button:hover{border-color:#c9c2b2}
+nav.tabs button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+section.panel{display:none}
+section.panel.active{display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi .k{font-size:12px;color:var(--muted);letter-spacing:.3px}
+.kpi .v{font-size:23px;font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .n{font-size:11.5px;color:var(--muted);margin-top:2px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.card h3{margin:0 0 4px;font-size:15px;font-weight:600}
+.card .desc{color:var(--muted);font-size:12px;margin-bottom:10px}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.month{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.month h4{margin:0 0 8px;font-size:14px;font-weight:600;display:flex;justify-content:space-between;align-items:baseline}
+.month h4 span{font-size:11.5px;color:var(--muted);font-weight:400}
+.ev{padding:7px 0;border-top:1px dashed var(--line);cursor:pointer}
+.ev:first-of-type{border-top:none}
+.ev:hover{background:#faf8f3}
+.ev .t{font-size:13px;font-weight:500;display:flex;gap:6px;align-items:baseline}
+.ev .d{font-size:11.5px;color:var(--muted);margin-top:2px}
+.tag{display:inline-block;font-size:10.5px;padding:1px 6px;border-radius:10px;border:1px solid transparent;white-space:nowrap}
+.t-已公布{background:#e8f2ec;color:#2f6f4f;border-color:#cfe3d7}
+.t-推算{background:#fbf1e2;color:#9a6b2a;border-color:#f0dfc4}
+.t-待公布{background:#f2f0ec;color:#7d776c;border-color:#e2ded4}
+.s-大众{background:#eaf0f8;color:#3a6ea5}
+.s-细分{background:#f3efe6;color:#8a6a3f}
+.s-小众{background:#f7ecf0;color:#a14b6a}
+.c-红海{background:#fbe9e7;color:#b03a2e}
+.c-偏热{background:#fdf0e4;color:#a9662a}
+.c-均衡{background:#eef2ee;color:#4a6b52}
+.c-蓝海{background:#e6f2ef;color:#1f7a63}
+.c-空白{background:#f2f2f0;color:#8c8578}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.toolbar select,.toolbar input{border:1px solid var(--line);background:#fff;padding:7px 10px;border-radius:8px;
+ font-size:13px;color:var(--ink)}
+.toolbar input[type=search]{min-width:220px}
+.btn{border:1px solid var(--line);background:#fff;padding:7px 13px;border-radius:8px;font-size:13px;cursor:pointer}
+.btn:hover{border-color:#c9c2b2}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:#faf8f3;font-weight:600;font-size:12px;color:#5b564c;white-space:nowrap;cursor:pointer}
+th:hover{color:var(--ink)}
+tbody tr:hover{background:#faf8f3;cursor:pointer}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.tblwrap{max-height:72vh;overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.count{color:var(--muted);font-size:12.5px;margin:2px 0 10px}
+canvas{display:block;width:100%}
+.chartbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px 8px;margin-bottom:16px}
+.chartbox h3{margin:0 0 2px;font-size:14.5px}
+.chartbox .desc{color:var(--muted);font-size:12px;margin-bottom:8px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#5b564c;margin:6px 0 2px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.overlay-mask{position:fixed;inset:0;background:rgba(28,26,22,.42);display:none;align-items:center;justify-content:center;padding:24px;z-index:99}
+.overlay-mask.on{display:flex}
+.overlay{background:var(--paper);border-radius:14px;max-width:760px;width:100%;max-height:86vh;overflow:auto;padding:22px 24px;
+ box-shadow:0 18px 50px rgba(0,0,0,.18)}
+.overlay h3{margin:0 0 4px;font-size:18px}
+.overlay .meta{color:var(--muted);font-size:12.5px;margin-bottom:14px}
+.kv{display:grid;grid-template-columns:96px 1fr;gap:6px 10px;font-size:13px;margin-bottom:6px}
+.kv .k{color:var(--muted)}
+.overlay a{color:var(--blue);word-break:break-all}
+.foot{color:var(--muted);font-size:12px;margin-top:26px;border-top:1px solid var(--line);padding-top:12px}
+.method p,.method li{font-size:13.5px;color:#403c34}
+.method code{background:#f1eee6;padding:1px 5px;border-radius:4px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>全年考试与选品日历 · 2027 年度</h1>
+  <div class="sub">一行一场考试 · 回填小红书在售与已售真实数据 · 纯本地单文件、不联网</div>
+</header>
+<div class="notice" id="notice"></div>
+
+<nav class="tabs" id="tabs">
+  <button data-panel="overview" class="active">总览</button>
+  <button data-panel="calendar">月历</button>
+  <button data-panel="table">全表 + 筛选</button>
+  <button data-panel="charts">六张图</button>
+  <button data-panel="method">口径与来源</button>
+</nav>
+
+<section class="panel active" id="overview">
+  <div class="kpis" id="kpis"></div>
+  <div class="card">
+    <h3>怎么用这张表</h3>
+    <div class="desc">三步：先看月份找窗口，再按「竞争强度」挑格子，最后照「可卖资料品类」直接排产。</div>
+    <div id="howto" style="font-size:13.5px;color:#403c34"></div>
+  </div>
+  <div class="chartslot" data-chart="density"></div>
+  <div class="chartslot" data-chart="quadrant"></div>
+</section>
+
+<section class="panel" id="calendar">
+  <div class="toolbar">
+    <span class="count" id="calcount"></span>
+  </div>
+  <div class="months" id="months"></div>
+</section>
+
+<section class="panel" id="table">
+  <div class="toolbar">
+    <select id="f-month"><option value="">全部月份</option></select>
+    <select id="f-domain"><option value="">全部领域</option></select>
+    <select id="f-tier"><option value="">全部赛道属性</option></select>
+    <select id="f-comp"><option value="">全部竞争强度</option></select>
+    <select id="f-flag"><option value="">全部日期等级</option></select>
+    <input type="search" id="f-kw" placeholder="搜考试名 / 品类 / 人群">
+    <button class="btn" id="f-reset">重置</button>
+    <button class="btn" id="f-csv">导出当前结果 CSV</button>
+  </div>
+  <div class="count" id="tblcount"></div>
+  <div class="tblwrap"><table id="tbl">
+    <thead><tr id="thead"></tr></thead>
+    <tbody id="tbody"></tbody>
+  </table></div>
+</section>
+
+<section class="panel" id="charts">
+  <div class="legend">
+    <span><i style="background:#2f6f4f"></i>已公布</span>
+    <span><i style="background:#b4552d"></i>推算</span>
+    <span><i style="background:#8c8578"></i>待公布</span>
+    <span><i style="background:#c0392b"></i>红海</span>
+    <span><i style="background:#1f7a63"></i>蓝海/低估</span>
+    <span><i style="background:#f2f2f0;border:1px solid #ddd"></i>无样本</span>
+  </div>
+  <div class="chartslot" data-chart="density"></div>
+  <div class="chartslot" data-chart="quadrant"></div>
+  <div class="chartslot" data-chart="domain"></div>
+  <div class="chartslot" data-chart="domainSales"></div>
+  <div class="chartslot" data-chart="heat"></div>
+  <div class="chartslot" data-chart="gantt"></div>
+  <div class="chartslot" data-chart="price"></div>
+</section>
+
+<section class="panel method" id="method">
+  <div class="card">
+    <h3>口径</h3>
+    <div id="method-body"></div>
+  </div>
+</section>
+
+<div class="foot" id="foot"></div>
+</div>
+
+<div class="overlay-mask" id="mask"><div class="overlay" id="overlay"></div></div>
+
+<script id="payload" type="application/json">__DATA_JSON__</script>
+<script>
+"use strict";
+const DATA = JSON.parse(document.getElementById("payload").textContent);
+const ROWS = DATA.rows, META = DATA.meta;
+const $ = (s) => document.querySelector(s);
+const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
+const fmt = (n) => (n == null || n === "" || isNaN(n)) ? "—" : Number(n).toLocaleString("zh-CN");
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MONTHS = ["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"];
+const DOMAINS = DATA.domains;
+const COMP_ORDER = ["红海","偏热","均衡","蓝海","空白","无样本"];
+
+/* ---------- 顶部 ---------- */
+$("#notice").innerHTML = META.notice;
+$("#foot").innerHTML = META.foot;
+
+function kpi(k, v, n) { return `<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="n">${n||""}</div></div>`; }
+(function kpis() {
+  const n = ROWS.length;
+  const months = new Set(ROWS.map(r => r.m));
+  const covered = ROWS.filter(r => r.在售数 > 0).length;
+  const blue = ROWS.filter(r => r.竞争强度 === "蓝海").length;
+  const red = ROWS.filter(r => r.竞争强度 === "红海").length;
+  const pub = ROWS.filter(r => r.等级 === "已公布").length;
+  $("#kpis").innerHTML =
+    kpi("覆盖考试场次", n, `覆盖 ${months.size} 个月 · ${DOMAINS.length} 个领域`) +
+    kpi("有平台样本的场次", covered, `在售数 > 0；其余为本数据集未检出`) +
+    kpi("蓝海 / 低估格子", blue, `红海 ${red} 个（在售多而已售低）`) +
+    kpi("已公布日期", pub, `推算 ${ROWS.filter(r=>r.等级==="推算").length} · 待公布 ${ROWS.filter(r=>r.等级==="待公布").length}`) +
+    kpi("全站已售中位", fmt(META.baseline.已售中位), `30,887 件商品的中位已售`) +
+    kpi("数据版本", META.dataVersion, META.dataSource);
+})();
+$("#howto").innerHTML = `
+<ol style="margin:6px 0 0 18px;padding:0">
+<li><b>看月份</b>：月历页每月按考试日排序列出，点任一条看详情（含侵权红线与官方来源）。</li>
+<li><b>挑格子</b>：四象限图里 X 轴是靠右＝在售多，Y 轴是靠上＝已售中位高。<b>左上角（在售少、已售高）就是被低估的格子</b>。</li>
+<li><b>排产</b>：甘特图给出每场考试「最晚开始做内容」到「考试日」的窗口，同色段叠得最厚的地方就是排产最紧的月份。</li>
+</ol>`;
+
+/* ---------- 月历 ---------- */
+function tag(cls, txt) { return `<span class="tag ${cls}">${esc(txt)}</span>`; }
+(function calendar() {
+  $("#calcount").textContent = `共 ${ROWS.length} 场 · 按考试日所在月份归档`;
+  const box = $("#months");
+  for (let m = 1; m <= 12; m++) {
+    const rs = ROWS.filter(r => r.m === m).sort((a, b) => (a.d || 15) - (b.d || 15));
+    const d = el("div", "month");
+    d.appendChild(el("h4", null, `${m} 月 <span>${rs.length} 场</span>`));
+    if (!rs.length) d.appendChild(el("div", "d", "—"));
+    rs.forEach(r => {
+      const e = el("div", "ev");
+      e.innerHTML = `<div class="t">${esc(r.名称)} ${tag("t-" + r.等级, r.等级)} ${tag("c-" + r.竞争强度, r.竞争强度)}</div>
+        <div class="d">${esc(r.日期)} · ${esc(r.领域)} · 在售 ${fmt(r.在售数)} / 已售中位 ${fmt(r.已售中位)}</div>`;
+      e.onclick = () => openDetail(r);
+      d.appendChild(e);
+    });
+    box.appendChild(d);
+  }
+})();
+
+/* ---------- 详情 ---------- */
+function openDetail(r) {
+  const src = (r.来源 || []).map(u => `<a href="${esc(u)}" target="_blank" rel="noreferrer">${esc(u)}</a>`).join("<br>");
+  $("#overlay").innerHTML = `
+    <h3>${esc(r.名称)}</h3>
+    <div class="meta">${esc(r.领域)} · ${esc(r.月份)} 月 · ${tag("t-" + r.等级, r.等级)} ${tag("s-" + r.赛道属性, r.赛道属性)} ${tag("c-" + r.竞争强度, r.竞争强度)}</div>
+    <div class="kv"><div class="k">报名窗口</div><div>${esc(r.报名)}</div></div>
+    <div class="kv"><div class="k">考试日期</div><div>${esc(r.日期)}</div></div>
+    <div class="kv"><div class="k">出分/拿证</div><div>${esc(r.出分)}</div></div>
+    <div class="kv"><div class="k">提前多少天</div><div>${esc(r.提前天数)} 天（最晚起跑）</div></div>
+    <div class="kv"><div class="k">可卖资料品类</div><div>${esc(r.品类)}</div></div>
+    <div class="kv"><div class="k">建议客单价</div><div>${esc(r.客单)} 元</div></div>
+    <div class="kv"><div class="k">目标人群</div><div>${esc(r.人群)}</div></div>
+    <div class="kv"><div class="k">平台在售数</div><div>${fmt(r.在售数)} ${r.在售数 ? "" : "（本数据集未检出）"}</div></div>
+    <div class="kv"><div class="k">已售中位</div><div>${fmt(r.已售中位)} ${r.已售中位 ? `（全站中位 ${fmt(META.baseline.已售中位)}，倍数 ${(r.已售中位 / META.baseline.已售中位).toFixed(2)}×）` : ""}</div></div>
+    <div class="kv"><div class="k">价格中位</div><div>${fmt(r.价格中位)} 元</div></div>
+    <div class="kv"><div class="k">领域参考</div><div>${esc(r.领域参考 || "—")}</div></div>
+    <div class="kv"><div class="k">赛道判据</div><div>${esc(r.判据)}</div></div>
+    <div class="kv"><div class="k">侵权红线</div><div>${esc(r.侵权)}</div></div>
+    <div class="kv"><div class="k">日期依据</div><div>${esc(r.依据)}</div></div>
+    <div class="kv"><div class="k">官方来源</div><div>${src || "—"}</div></div>`;
+  $("#mask").classList.add("on");
+}
+$("#mask").addEventListener("click", e => { if (e.target === $("#mask")) $("#mask").classList.remove("on"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("#mask").classList.remove("on"); });
+
+/* ---------- 表格 ---------- */
+const COLS = [
+  ["m", "月"], ["领域", "领域"], ["名称", "考试名称"], ["报名", "报名窗口"], ["日期", "考试日期"],
+  ["出分", "出分/拿证"], ["提前天数", "提前天数"], ["品类", "可卖资料品类"], ["客单", "建议客单价"],
+  ["人群", "目标人群"], ["在售数", "平台在售数"], ["已售中位", "已售中位"], ["竞争强度", "竞争强度"],
+  ["赛道属性", "赛道属性"], ["侵权", "侵权红线"], ["等级", "日期等级"]
+];
+const state = { sort: null, dir: -1 };
+function rowMatches(r) {
+  const m = $("#f-month").value, d = $("#f-domain").value, t = $("#f-tier").value,
+        c = $("#f-comp").value, g = $("#f-flag").value, kw = $("#f-kw").value.trim().toLowerCase();
+  if (m && String(r.m) !== m) return false;
+  if (d && r.领域 !== d) return false;
+  if (t && r.赛道属性 !== t) return false;
+  if (c && r.竞争强度 !== c) return false;
+  if (g && r.等级 !== g) return false;
+  if (kw && !(`${r.名称} ${r.品类} ${r.人群} ${r.侵权} ${r.领域}`.toLowerCase().includes(kw))) return false;
+  return true;
+}
+function renderTable() {
+  const head = $("#thead"); head.innerHTML = "";
+  COLS.forEach(([k, label]) => {
+    const th = el("th", null, label);
+    if (state.sort === k) th.innerHTML += state.dir < 0 ? " ↓" : " ↑";
+    th.onclick = () => { if (state.sort === k) state.dir *= -1; else { state.sort = k; state.dir = -1; } renderTable(); };
+    head.appendChild(th);
+  });
+  let rs = ROWS.filter(rowMatches);
+  if (state.sort) {
+    const k = state.sort;
+    rs = rs.slice().sort((a, b) => {
+      const x = a[k], y = b[k];
+      const nx = typeof x === "number", ny = typeof y === "number";
+      if (nx && ny) return (x - y) * -state.dir * -1;
+      return String(x).localeCompare(String(y), "zh") * state.dir;
+    });
+  }
+  const tb = $("#tbody"); tb.innerHTML = "";
+  const frag = document.createDocumentFragment();
+  rs.forEach(r => {
+    const tr = document.createElement("tr");
+    COLS.forEach(([k]) => {
+      const td = document.createElement("td");
+      if (["m", "在售数", "已售中位", "提前天数"].includes(k)) { td.className = "num"; td.textContent = k === "m" ? r.m : fmt(r[k]); }
+      else if (k === "竞争强度") td.innerHTML = tag("c-" + r.竞争强度, r.竞争强度);
+      else if (k === "赛道属性") td.innerHTML = tag("s-" + r.赛道属性, r.赛道属性);
+      else if (k === "等级") td.innerHTML = tag("t-" + r.等级, r.等级);
+      else { td.textContent = r[k] == null ? "—" : r[k]; }
+      tr.appendChild(td);
+    });
+    tr.onclick = () => openDetail(r);
+    frag.appendChild(tr);
+  });
+  tb.appendChild(frag);
+  $("#tblcount").textContent = `筛出 ${rs.length} / ${ROWS.length} 场`;
+  return rs;
+}
+(function initFilters() {
+  const fm = $("#f-month"); for (let i = 1; i <= 12; i++) fm.appendChild(new Option(`${i} 月`, i));
+  const fd = $("#f-domain"); DOMAINS.forEach(d => fd.appendChild(new Option(d, d)));
+  const ft = $("#f-tier"); ["大众", "细分", "小众"].forEach(v => ft.appendChild(new Option(v, v)));
+  const fc = $("#f-comp"); COMP_ORDER.forEach(v => fc.appendChild(new Option(v, v)));
+  const fg = $("#f-flag"); ["已公布", "推算", "待公布"].forEach(v => fg.appendChild(new Option(v, v)));
+  ["#f-month", "#f-domain", "#f-tier", "#f-comp", "#f-flag"].forEach(s => $(s).onchange = renderTable);
+  $("#f-kw").oninput = renderTable;
+  $("#f-reset").onclick = () => { ["#f-month", "#f-domain", "#f-tier", "#f-comp", "#f-flag"].forEach(s => $(s).value = ""); $("#f-kw").value = ""; state.sort = null; renderTable(); };
+  $("#f-csv").onclick = () => {
+    const rs = ROWS.filter(rowMatches);
+    const head = COLS.map(c => c[1]);
+    const esc2 = v => { v = v == null ? "" : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    const lines = [head.join(",")].concat(rs.map(r => COLS.map(([k]) => esc2(k === "m" ? r.m : r[k])).join(",")));
+    const blob = new Blob(["\ufeff" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "选品日历_筛选结果.csv";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  };
+})();
+
+/* ---------- 画布工具 ---------- */
+function setup(cv, h) {
+  const dpr = window.devicePixelRatio || 1;
+  const w = cv.clientWidth || 900;
+  cv.width = w * dpr; cv.height = h * dpr; cv.style.height = h + "px";
+  const ctx = cv.getContext("2d"); ctx.scale(dpr, dpr);
+  ctx.font = "12px -apple-system,PingFang SC,Microsoft YaHei,sans-serif";
+  return { ctx, w, h };
+}
+function chartBox(title, desc) {
+  const box = el("div", "chartbox");
+  box.appendChild(el("h3", null, title));
+  box.appendChild(el("div", "desc", desc));
+  const cv = document.createElement("canvas");
+  box.appendChild(cv);
+  return { box, cv };
+}
+function axis(ctx, x, y, w, h, ymax, ylabel) {
+  ctx.strokeStyle = "#e6e2d9"; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + h); ctx.lineTo(x + w, y + h); ctx.stroke();
+  ctx.fillStyle = "#8c8578"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+  const steps = 4;
+  for (let i = 0; i <= steps; i++) {
+    const v = ymax * i / steps, yy = y + h - h * i / steps;
+    ctx.fillText(Math.round(v), x - 6, yy);
+    ctx.strokeStyle = "#f1ede4"; ctx.beginPath(); ctx.moveTo(x, yy); ctx.lineTo(x + w, yy); ctx.stroke();
+  }
+  ctx.textAlign = "left"; ctx.fillText(ylabel, x - 30, y - 10);
+}
+
+/* 1 月度考试密度 */
+function drawDensity(cv) {
+  const { ctx, w, h } = setup(cv, 300);
+  const per = Array.from({ length: 12 }, (_, i) => ROWS.filter(r => r.m === i + 1));
+  const counts = per.map(a => a.length);
+  const ymax = Math.max(...counts, 4) + 2;
+  const pad = { l: 44, r: 16, t: 18, b: 34 };
+  const iw = w - pad.l - pad.r, ih = h - pad.t - pad.b;
+  axis(ctx, pad.l, pad.t, iw, ih, ymax, "场次");
+  const bw = iw / 12 * 0.62, gap = iw / 12;
+  per.forEach((rs, i) => {
+    const n = counts[i], bh = ih * n / ymax;
+    const x = pad.l + gap * i + (gap - bw) / 2, y = pad.t + ih - bh;
+    ctx.fillStyle = "#4f7f63"; ctx.fillRect(x, y, bw, bh);
+    ctx.fillStyle = "#23211e"; ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+    if (n) ctx.fillText(n, x + bw / 2, y - 2);
+    ctx.fillStyle = "#8c8578"; ctx.textBaseline = "top";
+    ctx.fillText((i + 1) + "月", x + bw / 2, pad.t + ih + 6);
+  });
+  // 大促节点折线（电商大促，内容窗口参考）
+  const promo = META.promos; // [{m:6,label:"618"},...]
+  ctx.strokeStyle = "#b4552d"; ctx.setLineDash([5, 4]); ctx.beginPath();
+  promo.forEach((p, i) => {
+    const x = pad.l + gap * (p.m - 1) + gap / 2;
+    if (i === 0) ctx.moveTo(x, pad.t); else ctx.lineTo(x, pad.t);
+    ctx.moveTo(x, pad.t); ctx.lineTo(x, pad.t + ih);
+  });
+  ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = "#b4552d"; ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+  promo.forEach(p => ctx.fillText(p.label, pad.l + gap * (p.m - 1) + gap / 2, pad.t - 4));
+}
+
+/* 2 领域分布（按场次） */
+function donut(cv, entries, titleUnit) {
+  const { ctx, w, h } = setup(cv, 320);
+  const total = entries.reduce((s, e) => s + e.v, 0) || 1;
+  const cx = Math.min(w * 0.32, 210), cy = h / 2, R = Math.min(cy - 26, 118), r = R * 0.58;
+  let a0 = -Math.PI / 2;
+  const palette = ["#2f6f4f","#4f7f63","#7aa38a","#3a6ea5","#6b8fbd","#8a6a3f","#a98b5f","#b4552d","#c97b52","#a14b6a","#7d6b8f","#8c8578","#5e6b5a","#9c8f6b"];
+  entries.forEach((e, i) => {
+    const a1 = a0 + Math.PI * 2 * e.v / total;
+    ctx.beginPath(); ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, R, a0, a1); ctx.closePath();
+    ctx.fillStyle = palette[i % palette.length]; ctx.fill();
+    a0 = a1;
+  });
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = "#fbfaf7"; ctx.fill();
+  ctx.fillStyle = "#23211e"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.font = "600 20px -apple-system,PingFang SC,sans-serif";
+  ctx.fillText(fmt(total), cx, cy - 8);
+  ctx.font = "12px -apple-system,PingFang SC,sans-serif"; ctx.fillStyle = "#8c8578";
+  ctx.fillText(titleUnit, cx, cy + 14);
+  // legend
+  let lx = cx + R + 28, ly = 24;
+  ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.font = "12.5px -apple-system,PingFang SC,sans-serif";
+  entries.forEach((e, i) => {
+    if (ly > h - 16) { ly = 24; lx += 190; }
+    ctx.fillStyle = palette[i % palette.length]; ctx.fillRect(lx, ly - 5, 9, 9);
+    ctx.fillStyle = "#403c34";
+    const pct = (100 * e.v / total).toFixed(1);
+    ctx.fillText(`${e.k}  ${fmt(e.v)}（${pct}%）`, lx + 15, ly);
+    ly += 21;
+  });
+}
+
+/* 3 机会四象限（双对数轴：在售数与已售中位跨三个数量级） */
+function drawQuadrant(cv) {
+  const { ctx, w, h } = setup(cv, 400);
+  const pts = ROWS.filter(r => r.在售数 > 0 && r.已售中位 != null && r.已售中位 > 0);
+  const pad = { l: 62, r: 24, t: 26, b: 46 };
+  const iw = w - pad.l - pad.r, ih = h - pad.t - pad.b;
+  const bx = META.baseline.已售中位;
+  const lg = (v) => Math.log10(Math.max(1, v));
+  const xLo = Math.floor(lg(Math.min(...pts.map(p => p.在售数))) ), xHi = Math.ceil(lg(Math.max(...pts.map(p => p.在售数))) + 0.1);
+  const yLo = Math.floor(lg(Math.min(...pts.map(p => p.已售中位)))), yHi = Math.ceil(lg(Math.max(...pts.map(p => p.已售中位))) + 0.1);
+  const xOf = v => pad.l + iw * (lg(v) - xLo) / (xHi - xLo);
+  const yOf = v => pad.t + ih - ih * (lg(v) - yLo) / (yHi - yLo);
+  // 轴 + 对数刻度
+  ctx.strokeStyle = "#e6e2d9"; ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, pad.t + ih); ctx.lineTo(pad.l + iw, pad.t + ih); ctx.stroke();
+  ctx.font = "11px -apple-system,PingFang SC,sans-serif"; ctx.fillStyle = "#8c8578";
+  const ticks = [1, 3, 10, 30, 100, 300, 1000, 3000, 10000];
+  ticks.forEach(t => {
+    if (t > Math.pow(10, xHi) || t < Math.pow(10, xLo)) return;
+    ctx.textAlign = "center"; ctx.textBaseline = "top";
+    ctx.fillText(fmt(t), xOf(t), pad.t + ih + 6);
+    ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    ctx.fillText(fmt(t), pad.l - 6, yOf(t));
+    ctx.strokeStyle = "#f6f3ec"; ctx.beginPath(); ctx.moveTo(xOf(t), pad.t); ctx.lineTo(xOf(t), pad.t + ih); ctx.stroke();
+  });
+  ctx.fillStyle = "#8c8578"; ctx.textAlign = "right"; ctx.textBaseline = "top";
+  ctx.fillText("平台在售数（对数）→", pad.l + iw, pad.t + ih + 24);
+  ctx.save(); ctx.translate(16, pad.t + 90); ctx.rotate(-Math.PI / 2);
+  ctx.textAlign = "left"; ctx.fillText("已售中位（对数）↑", 0, 0); ctx.restore();
+  // 参考线
+  ctx.strokeStyle = "#c9c2b2"; ctx.setLineDash([4, 4]);
+  ctx.beginPath(); ctx.moveTo(pad.l, yOf(bx)); ctx.lineTo(pad.l + iw, yOf(bx)); ctx.stroke();
+  const xm = 40;
+  ctx.beginPath(); ctx.moveTo(xOf(xm), pad.t); ctx.lineTo(xOf(xm), pad.t + ih); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = "#b4552d"; ctx.textAlign = "left"; ctx.textBaseline = "bottom";
+  ctx.fillText(`全站已售中位 ${fmt(bx)}`, pad.l + 6, yOf(bx) - 4);
+  ctx.fillStyle = "#8c8578"; ctx.textBaseline = "top";
+  ctx.fillText("在售 40 件", xOf(xm) + 6, pad.t + 4);
+  // 象限标注
+  ctx.fillStyle = "#1f7a63"; ctx.font = "600 12.5px -apple-system,PingFang SC,sans-serif";
+  ctx.textAlign = "left"; ctx.textBaseline = "top";
+  ctx.fillText("被低估：在售少 · 卖得动", pad.l + 8, pad.t + 4);
+  ctx.fillStyle = "#b03a2e"; ctx.textAlign = "right";
+  ctx.fillText("红海：在售多 · 中位低", pad.l + iw - 8, pad.t + ih - 18);
+  ctx.font = "12px -apple-system,PingFang SC,sans-serif";
+  // 气泡（大小=价格中位）
+  const pmax = Math.max(...pts.map(p => p.价格中位 || 0), 1);
+  pts.forEach(p => {
+    const r = 3.5 + 8 * Math.sqrt((p.价格中位 || 0) / pmax);
+    const col = p.竞争强度 === "红海" ? "rgba(192,57,43,.5)" : p.竞争强度 === "蓝海" ? "rgba(31,122,99,.62)" : "rgba(122,143,125,.4)";
+    ctx.beginPath(); ctx.arc(xOf(p.在售数), yOf(p.已售中位), r, 0, Math.PI * 2);
+    ctx.fillStyle = col; ctx.fill();
+  });
+  // 标注被低估前 8（按 中位/在售 比值）
+  const top = pts.filter(p => p.竞争强度 === "蓝海").sort((a, b) => (b.已售中位 / b.在售数) - (a.已售中位 / a.在售数)).slice(0, 8);
+  ctx.fillStyle = "#1f4f3f"; ctx.font = "11.5px -apple-system,PingFang SC,sans-serif";
+  ctx.textAlign = "left"; ctx.textBaseline = "middle";
+  top.forEach(p => {
+    const nm = p.名称.replace(/^2027 ?年?/, "").replace(/（.*$/, "").slice(0, 13);
+    ctx.fillText(nm, xOf(p.在售数) + 10, yOf(p.已售中位));
+  });
+  ctx.fillStyle = "#8c8578"; ctx.textAlign = "right"; ctx.textBaseline = "top";
+  ctx.fillText(`气泡大小＝价格中位；仅画有平台样本的 ${pts.length} 场`, pad.l + iw, pad.t + ih + 24);
+}
+
+/* 4 竞争强度热力图：领域 × 月 */
+function drawHeat(cv) {
+  const domains = DOMAINS;
+  const cell = 56, rowh = 26, left = 92, top = 34;
+  const H = top + domains.length * rowh + 14;
+  const { ctx, w } = setup(cv, H);
+  const score = { 红海: 5, 偏热: 4, 均衡: 3, 蓝海: 1.5, 空白: 1, 无样本: 0 };
+  const colors = ["#f4f1ea", "#e8f2ec", "#cfe6dc", "#f3e6cc", "#efc9a8", "#e0a08c", "#c0392b"];
+  const cw = (w - left - 12) / 12;
+  ctx.font = "11.5px -apple-system,PingFang SC,sans-serif";
+  for (let m = 0; m < 12; m++) {
+    ctx.fillStyle = "#8c8578"; ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+    ctx.fillText((m + 1) + "月", left + cw * m + cw / 2, top - 6);
+  }
+  domains.forEach((d, i) => {
+    const y = top + i * rowh;
+    ctx.fillStyle = "#403c34"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    ctx.fillText(d, left - 8, y + rowh / 2 - 1);
+    for (let m = 1; m <= 12; m++) {
+      const rs = ROWS.filter(r => r.领域 === d && r.m === m);
+      let v = 0, label = "";
+      if (rs.length) { const s = rs.reduce((a, r) => a + score[r.竞争强度], 0) / rs.length; v = s; label = rs.length; }
+      const x = left + cw * (m - 1);
+      const idx = rs.length ? Math.min(6, Math.max(1, Math.round(v))) : 0;
+      ctx.fillStyle = colors[idx]; ctx.fillRect(x + 1, y + 1, cw - 2, rowh - 2);
+      ctx.fillStyle = rs.length ? "#3a352c" : "#c3bcae"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(rs.length ? String(label) : "·", x + cw / 2, y + rowh / 2);
+    }
+  });
+  ctx.fillStyle = "#8c8578"; ctx.textAlign = "left"; ctx.textBaseline = "bottom";
+  ctx.fillText("格子里的数字 = 该领域该月的场次数；颜色越红＝在售越多而中位越低（越挤）", left, H - 2);
+}
+
+/* 5 提前期甘特 */
+function drawGantt(cv) {
+  const start = new Date(2026, 9, 1).getTime();          // 2026-10 起，容纳最早的内容起跑
+  const end = new Date(2028, 0, 1).getTime();            // 到 2027-12-31
+  const SPAN = end - start;
+  const H = 34 + ROWS.length * 12 + 26;
+  const { ctx, w } = setup(cv, Math.min(H, 2760));
+  const left = 150, right = 16, top = 30;
+  const iw = w - left - right;
+  const xOf = d => left + iw * (d - start) / SPAN;
+  // 月份刻度（2026-10 起，共 15 格）
+  for (let i = 0; i < 15; i++) {
+    const yy = 2026 + Math.floor((9 + i) / 12), mm = (9 + i) % 12;
+    const d = new Date(yy, mm, 1).getTime();
+    const x = xOf(d);
+    ctx.strokeStyle = mm === 0 ? "#e0dbcf" : "#f2efe8"; ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, top + ROWS.length * 12); ctx.stroke();
+    if (mm === 0 || i === 0) { ctx.fillStyle = "#8c8578"; ctx.textAlign = "center"; ctx.textBaseline = "bottom"; ctx.fillText(yy + "/" + (mm + 1), x + 8, top - 8); }
+  }
+  const sorted = ROWS.slice().sort((a, b) => a.m - b.m || (a.d || 15) - (b.d || 15));
+  sorted.forEach((r, i) => {
+    const y = top + i * 12;
+    const examDay = new Date(2027, r.m - 1, r.d || 15).getTime();
+    const s = examDay - (r.提前天数 || 30) * 864e5;
+    const x1 = xOf(s), x2 = xOf(examDay);
+    const col = r.等级 === "已公布" ? "#2f6f4f" : r.等级 === "推算" ? "#b4552d" : "#8c8578";
+    ctx.fillStyle = col; ctx.globalAlpha = .45;
+    ctx.fillRect(x1, y + 2.5, Math.max(2, x2 - x1), 7); ctx.globalAlpha = 1;
+    ctx.fillRect(x2 - 1.5, y + 1, 3, 10);
+    ctx.fillStyle = "#5b564c"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    ctx.font = "9.5px -apple-system,PingFang SC,sans-serif";
+    ctx.fillText(r.名称.replace(/^2027 ?年?/, "").replace(/（.*$/, "").slice(0, 15), left - 6, y + 6);
+    ctx.font = "12px -apple-system,PingFang SC,sans-serif";
+  });
+}
+
+/* 6 价格带分布 */
+function drawPrice(cv) {
+  const bands = META.priceBands; // [{k:"3.8",lo,hi}]
+  const { ctx, w, h } = setup(cv, 320);
+  const counts = bands.map(b => ROWS.filter(r => (r.客单低 >= b.lo && r.客单低 < b.hi)).length);
+  const ymax = Math.max(...counts, 3) + 1;
+  const pad = { l: 46, r: 14, t: 20, b: 40 };
+  const iw = w - pad.l - pad.r, ih = h - pad.t - pad.b;
+  axis(ctx, pad.l, pad.t, iw, ih, ymax, "场次");
+  const bw = iw / bands.length * 0.6, gap = iw / bands.length;
+  bands.forEach((b, i) => {
+    const bh = ih * counts[i] / ymax;
+    const x = pad.l + gap * i + (gap - bw) / 2, y = pad.t + ih - bh;
+    ctx.fillStyle = "#8a6a3f"; ctx.globalAlpha = .78; ctx.fillRect(x, y, bw, bh); ctx.globalAlpha = 1;
+    ctx.fillStyle = "#23211e"; ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+    if (counts[i]) ctx.fillText(counts[i], x + bw / 2, y - 2);
+    ctx.fillStyle = "#8c8578"; ctx.textBaseline = "top";
+    ctx.fillText(b.k, x + bw / 2, pad.t + ih + 6);
+  });
+}
+
+/* ---------- 装载图表 ---------- */
+function renderSlots(root) {
+  root.querySelectorAll(".chartslot").forEach(slot => {
+    if (slot.dataset.done) return;
+    const type = slot.dataset.chart;
+    let box, cv;
+    if (type === "density") { ({ box, cv } = chartBox("① 月度考试密度（12 个月）", "柱＝该月考试场次；红色虚线＝电商大促所在月（内容窗口通常提前 2–4 周）")); }
+    if (type === "quadrant") { ({ box, cv } = chartBox("③ 机会四象限：在售数 × 已售中位", "左上角＝在售少而已售高，被低估；右下角＝红海。气泡＝价格中位。仅画有平台样本的场次。")); }
+    if (type === "domain") { ({ box, cv } = chartBox("② 领域分布（按场次）", "12 个领域各占多少场；口径＝日历行数")); }
+    if (type === "domainSales") { ({ box, cv } = chartBox("②′ 领域分布（按平台已售合计）", "同一批领域，改成按命中商品的已售件数合计，看谁真正出量")); }
+    if (type === "heat") { ({ box, cv } = chartBox("④ 竞争强度热力图：领域 × 月份", "颜色由该领域该月各场考试的平均竞争强度决定；数字＝场次数")); }
+    if (type === "gantt") { ({ box, cv } = chartBox("⑤ 提前期甘特：从「开始做内容」到「考试日」", "细条＝内容窗口（提前天数），深色端点是考试月；形状叠得最厚处＝排产最紧")); }
+    if (type === "price") { ({ box, cv } = chartBox("⑥ 价格带分布", "把每场考试的建议客单价下沿归到 3.8 / 9.9 / 19.9 / 49 / 99 五档")); }
+    slot.appendChild(box);
+    slot.dataset.done = "1";
+    if (type === "density") drawDensity(cv);
+    if (type === "quadrant") drawQuadrant(cv);
+    if (type === "heat") drawHeat(cv);
+    if (type === "gantt") drawGantt(cv);
+    if (type === "price") drawPrice(cv);
+    if (type === "domain") donut(cv, META.byDomain.map(d => ({ k: d.k, v: d.n })), "场次");
+    if (type === "domainSales") donut(cv, META.byDomainSales.map(d => ({ k: d.k, v: d.v })), "已售件");
+  });
+}
+
+/* ---------- 方法页 ---------- */
+$("#method-body").innerHTML = META.method;
+
+/* ---------- tabs ---------- */
+function activate(panel) {
+  const btn = document.querySelector(`#tabs button[data-panel="${panel}"]`);
+  if (!btn) return;
+  document.querySelectorAll("#tabs button").forEach(x => x.classList.remove("active"));
+  btn.classList.add("active");
+  document.querySelectorAll("section.panel").forEach(p => p.classList.remove("active"));
+  const p = $("#" + panel); p.classList.add("active");
+  renderSlots(p);
+  if (panel === "table") renderTable();
+}
+$("#tabs").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  activate(b.dataset.panel);
+  history.replaceState(null, "", "#" + b.dataset.panel);
+});
+renderSlots($("#overview"));
+renderTable();
+if (location.hash.length > 1) activate(location.hash.slice(1));
+</script>
+</body>
+</html>
