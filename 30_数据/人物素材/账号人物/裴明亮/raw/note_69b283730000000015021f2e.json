@@ -1,0 +1,162 @@
+{
+ "type": "video",
+ "user": {
+  "userId": "67bc2285000000000e02f907",
+  "nickname": "裴同学聊AI",
+  "avatar": "https://sns-avatar-qc.xhscdn.com/avatar/1040g2jo32563gkk9k46g5pts4a2jlu87ndb0tcg",
+  "xsecToken": "ABm3MBtLwcOXTs73DHc2GzNANp41SVZXS4quj8Fjd0q6c="
+ },
+ "imageList": [
+  {
+   "livePhoto": false,
+   "fileId": "spectrum/1040g0k031tk0nl2n6o005pts4a2jlu87j79b9v8",
+   "url": "",
+   "traceId": "",
+   "infoList": [
+    {
+     "imageScene": "WB_PRV",
+     "url": "http://sns-webpic-qc.xhscdn.com/202612232057/8fdecf8126a68d0637a487ace55614d5/spectrum/1040g0k031tk0nl2n6o005pts4a2jlu87j79b9v8!nd_prv_wlteh_jpg_3"
+    },
+    {
+     "imageScene": "WB_DFT",
+     "url": "http://sns-webpic-qc.xhscdn.com/202612232057/cb7caac0e0a78e8884a87f9c5568958e/spectrum/1040g0k031tk0nl2n6o005pts4a2jlu87j79b9v8!nd_dft_wlteh_jpg_3"
+    }
+   ],
+   "height": 1685,
+   "width": 1263,
+   "urlPre": "http://sns-webpic-qc.xhscdn.com/202612232057/8fdecf8126a68d0637a487ace55614d5/spectrum/1040g0k031tk0nl2n6o005pts4a2jlu87j79b9v8!nd_prv_wlteh_jpg_3",
+   "urlDefault": "http://sns-webpic-qc.xhscdn.com/202612232057/cb7caac0e0a78e8884a87f9c5568958e/spectrum/1040g0k031tk0nl2n6o005pts4a2jlu87j79b9v8!nd_dft_wlteh_jpg_3",
+   "stream": {}
+  }
+ ],
+ "video": {
+  "media": {
+   "videoId": 137837540828118770,
+   "video": {
+    "hdrType": 0,
+    "drmType": 0,
+    "streamTypes": [
+     258
+    ],
+    "bizName": 110,
+    "bizId": "281952729332850478",
+    "duration": 116,
+    "md5": "fd3e72f4fe676de228e58c05a76acf83"
+   },
+   "stream": {
+    "EF4": [
+     {
+      "audioCodec": "aac",
+      "audioDuration": 115147,
+      "backupUrls": [
+       "http://sns-bak-v1.xhscdn.com/stream/1/110/258/01e9b28359c5feef010370019ce1520c9c_258.mp4?b=c5a3b2808891459402&csig=n93jPW86B-M_INJb&oi=316904830233979387909&ou=GlQl7DjA384yQR9IoEszBcevuCc&trid=2d63597752e078cfdf9ce20d4f60a507",
+       "http://sns-bak-v6.xhscdn.com/stream/1/110/258/01e9b28359c5feef010370019ce1520c9c_258.mp4?b=c5a3b2808891459402&csig=n93jPW86B-M_INJb&oi=316904830233979387909&ou=GlQl7DjA384yQR9IoEszBcevuCc&trid=2d63597752e078cfdf9ce20d4f60a507"
+      ],
+      "psnr": 0,
+      "ssim": 0,
+      "weight": 59,
+      "width": 540,
+      "avgBitrate": 645503,
+      "videoCodec": "EF4",
+      "hdrType": 0,
+      "streamDesc": "WEB_258_skip",
+      "height": 960,
+      "duration": 115148,
+      "size": 9291053,
+      "fps": 30,
+      "videoBitrate": 582924,
+      "videoDuration": 115133,
+      "audioChannels": 2,
+      "streamType": 258,
+      "defaultStream": 0,
+      "format": "mp4",
+      "audioBitrate": 56078,
+      "rotate": 0,
+      "masterUrl": "http://sns-video-v2.xhscdn.com/stream/1/110/258/01e9b28359c5feef010370019ce1520c9c_258.mp4?b=c5a3b2808891459402&csig=n93jPW86B-M_INJb&oi=316904830233979387909&ou=GlQl7DjA384yQR9IoEszBcevuCc&sign=819ff8a38f463b58d1f168ecfd3bfcd8&t=6b30625e&trid=2d63597752e078cfdf9ce20d4f60a507",
+      "vmaf": -1,
+      "qualityType": "HD",
+      "volume": 0
+     }
+    ],
+    "EF6": [],
+    "EF5": [],
+    "EF7": []
+   }
+  },
+  "image": {
+   "thumbnailFileid": "frame/110/0/01e9b28359c5feef0010000000019ce1519652_0.webp"
+  },
+  "capa": {
+   "duration": 115
+  },
+  "mediaV2": "{\"video_id\":\"137837540828118767\",\"video\":{\"biz_name\":110,\"biz_id\":\"281952729332850478\",\"duration\":116,\"md5\":\"fd3e72f4fe676de228e58c05a76acf83\",\"hdr_type\":0,\"drm_type\":0,\"stream_types\":[258],\"width\":540,\"height\":960,\"bound\":[{\"x\":0,\"y\":0,\"w\":0,\"h\":0}],\"bbox\":{\"ocr_v5\":[{\"x\":0,\"y\":0,\"w\":0,\"h\":0}],\"ocr_v3\":[{\"x\":69,\"y\":257,\"w\":360,\"h\":469}],\"ocr_v4\":[{\"x\":0,\"y\":0,\"w\":0,\"h\":0}],\"ocr_v2\":[{\"x\":69,\"y\":82,\"w\":364,\"h\":644}]},\"opaque1\":{\"bottomAvgLuma\":\"112\",\"loudnorm\":\"{\\\"lra\\\":1.2,\\\"htp\\\":0.02,\\\"hldn\\\":-13.47,\\\"ldn\\\":-13.1,\\\"thr\\\":-23.13}\",\"domestic\":\"1\",\"isSupportSubtitle\":\"true\",\"rightAvgLuma\":\"122\",\"hasHumanVoice\":\"true\",\"videoLanguage\":\"[\\\"zh-CN\\\"]\",\"audioLevInfo\":\"{\\\"audio_quality_level\\\":\\\"E\\\",\\\"mos_overall\\\":3.9543,\\\"version\\\":\\\"3.0\\\"}\",\"insertSubtitleLanguages\":\"[\\\"zh-CN\\\"]\",\"topAvgLuma\":\"177\",\"audioClsInfo\":\"{\\\"music_ratio\\\":0.9999131254350841,\\\"freesound_ratio\\\":0.021021542555407034,\\\"speech_ratio\\\":0.9976546125985528}\"},\"subtitles\":{\"en-US\":[{\"url\":\"https://sns-subtitle-s1.xhscdn.com/subtitle/1/110/1/01e9b28359c5feef010370039ce151a90b_12.srt?sign=7a64305c4b581394b304f0e2c2e86ef2&t=6b30625e\",\"language\":\"en-US\",\"format\":0,\"type\":0}],\"source\":[{\"url\":\"https://sns-subtitle-s1.xhscdn.com/subtitle/1/110/1/01e9b28359c5feef010370039ce151a39a_1.srt?sign=55d188befd0bbd66976558b71426c139&t=6b30625e\",\"language\":\"zh-CN\",\"format\":0,\"type\":0}],\"zh-CN\":[{\"url\":\"https://sns-subtitle-s1.xhscdn.com/subtitle/1/110/1/01e9b28359c5feef010370039ce151a514_11.srt?sign=04d0f5e5ae37c5400dcf8c3a4296e717&t=6b30625e\",\"language\":\"zh-CN\",\"format\":0,\"type\":0}]}},\"stream\":{\"EF4\":[{\"stream_type\":258,\"stream_desc\":\"WEB_258_skip\",\"default_stream\":0,\"format\":\"mp4\",\"width\":540,\"height\":960,\"duration\":115148,\"size\":9291053,\"volume\":0.0,\"avg_bitrate\":645503,\"fps\":30,\"video_codec\":\"EF4\",\"video_bitrate\":582924,\"video_duration\":115133,\"audio_codec\":\"aac\",\"audio_bitrate\":56078,\"audio_duration\":115147,\"audio_channels\":2,\"rotate\":0,\"master_url\":\"http://sns-video-v2.xhscdn.com/stream/1/110/258/01e9b28359c5feef010370019ce1520c9c_258.mp4?b=c5a3b2808891459402&csig=n93jPW86B-M_INJb&oi=316904830233979387909&ou=GlQl7DjA384yQR9IoEszBcevuCc&sign=819ff8a38f463b58d1f168ecfd3bfcd8&t=6b30625e&trid=2d63597752e078cfdf9ce20d4f60a507\",\"backup_urls\":[\"http://sns-bak-v1.xhscdn.com/stream/1/110/258/01e9b28359c5feef010370019ce1520c9c_258.mp4?b=c5a3b2808891459402&csig=n93jPW86B-M_INJb&oi=316904830233979387909&ou=GlQl7DjA384yQR9IoEszBcevuCc&trid=2d63597752e078cfdf9ce20d4f60a507\",\"http://sns-bak-v6.xhscdn.com/stream/1/110/258/01e9b28359c5feef010370019ce1520c9c_258.mp4?b=c5a3b2808891459402&csig=n93jPW86B-M_INJb&oi=316904830233979387909&ou=GlQl7DjA384yQR9IoEszBcevuCc&trid=2d63597752e078cfdf9ce20d4f60a507\"],\"hdr_type\":0,\"vmaf\":-1.0,\"psnr\":0.0,\"ssim\":0.0,\"weight\":59,\"quality_type\":\"HD\",\"token\":\"\",\"sr\":0,\"opaque1\":{\"pcdn_302_flag\":\"false\",\"didLoudnorm\":\"false\",\"pcdn_supplier\":\"\",\"encode_stream\":\"0\"}}],\"EF6\":[],\"EF5\":[],\"EF7\":[]},\"user_level\":0}"
+ },
+ "tagList": [
+  {
+   "id": "6461a2a8000000001f0173f8",
+   "name": "小红书卖虚拟资料",
+   "type": "topic"
+  },
+  {
+   "name": "虚拟资料货源",
+   "type": "topic",
+   "id": "665e7492000000000301875a"
+  },
+  {
+   "id": "62e7ff4f0000000001004c8e",
+   "name": "虚拟资料",
+   "type": "topic"
+  },
+  {
+   "id": "610f50ec00000000010009cc",
+   "name": "小红书店铺",
+   "type": "topic"
+  },
+  {
+   "id": "5c203b58000000000803bc6b",
+   "name": "小红书开店",
+   "type": "topic"
+  },
+  {
+   "id": "621eddca0000000001000219",
+   "name": "小红书开店教程",
+   "type": "topic"
+  },
+  {
+   "id": "5bea884d1c236400014cacdc",
+   "name": "自媒体",
+   "type": "topic"
+  },
+  {
+   "id": "678f2634000000000400bc21",
+   "name": "小红书虚拟资料开店",
+   "type": "topic"
+  },
+  {
+   "id": "6776ad700000000004017877",
+   "name": "小红书怎么卖虚拟资料",
+   "type": "topic"
+  }
+ ],
+ "time": 1773306739000,
+ "shareInfo": {
+  "unShare": false
+ },
+ "title": "虚拟资料，穷人版玩法，能骂醒一个是一个",
+ "desc": "﻿#小红书卖虚拟资料[话题]#﻿ ﻿#虚拟资料货源[话题]#﻿ ﻿#虚拟资料[话题]#﻿ ﻿#小红书店铺[话题]#﻿ ﻿#小红书开店[话题]#﻿ ﻿#小红书开店教程[话题]#﻿ ﻿#自媒体[话题]#﻿ ﻿#小红书虚拟资料开店[话题]#﻿ ﻿#小红书怎么卖虚拟资料[话题]#",
+ "interactInfo": {
+  "liked": false,
+  "shareCount": "2",
+  "followed": true,
+  "relation": "follows",
+  "niceCount": "",
+  "likedCount": "5",
+  "collected": false,
+  "collectedCount": "5",
+  "commentCount": ""
+ },
+ "atUserList": [],
+ "lastUpdateTime": 1773306739000,
+ "noteId": "69b283730000000015021f2e",
+ "xsecToken": "AB_zOe8fEvCSj0Oalz837lA5Tp2liyKT0astA5XEzLpM8="
+}

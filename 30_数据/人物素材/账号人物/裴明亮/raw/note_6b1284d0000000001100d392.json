@@ -1,0 +1,296 @@
+{
+ "desc": "今天拆一家卖头像的店。\n案例截图里，单人款1.99元、情侣款3.99元，全店累计已售6.4万单。这里的6.4万，是整家店的销量。\n我更想研究的是：它怎么把一张小图，做成让人愿意付费的产品？\n🎨 1. 题材不同，画风连贯\n小猫、兔子、植物、风景，主题在变，但都保留了相近的笔触和色调。\n用户进入店铺，很快就能判断：这是不是自己喜欢的风格。\n🖼️ 2. 主图提前展示使用效果\n大图看画面，右下角的圆形预览看裁切效果。\n一个很小的设计，就能让用户提前看到：这张图换成头像后，主体是否清楚、效果是否好看。\n📱 3. 产品素材，也能用来做笔记\n原文展示的笔记，用两张图介绍同一个头像：一张展示作品，一张展示聊天和个人页面中的效果。\n标题也很直接，比如“可爱头像｜樱桃小猫”，分类、主角和画面元素都交代清楚了。\n🤖 4. AI辅助制作，人工负责筛选\n如果自己尝试，可以先固定风格，再按主题生成候选图，人工检查细节，最后统一制作主图和交付文件。\n需要区分的是：原文对这家店是否使用AI只是推测，这套流程属于可借鉴的制作思路。\n围绕同一种画风，还可以尝试头像与背景套装、多人组合、节日主题或宠物定制，再根据反馈逐步完善。\n这个案例给我的启发是：画风要稳定，预览要清楚，文件要好用。小小一张头像，也需要把审美和使用体验一起做好。\n#案例拆解[话题]#  #头像设计[话题]#  #AI应用[话题]#  #虚拟产品[话题]#  #内容创作[话题]#  #产品设计[话题]#",
+ "interactInfo": {
+  "liked": false,
+  "collected": false,
+  "collectedCount": "22",
+  "commentCount": "1",
+  "followed": true,
+  "likedCount": "27",
+  "shareCount": "11",
+  "relation": "follows",
+  "niceCount": ""
+ },
+ "tagList": [
+  {
+   "id": "619103620000000001001494",
+   "name": "案例拆解",
+   "type": "topic"
+  },
+  {
+   "type": "topic",
+   "id": "5ca19cbc000000000e00c0a8",
+   "name": "头像设计"
+  },
+  {
+   "name": "AI应用",
+   "type": "topic",
+   "id": "61b845c8000000000101e2bb"
+  },
+  {
+   "id": "5e833f27000000000100ad6b",
+   "name": "虚拟产品",
+   "type": "topic"
+  },
+  {
+   "id": "5cd258d5000000000e000ac0",
+   "name": "内容创作",
+   "type": "topic"
+  },
+  {
+   "id": "5c7f4e57000000000f027da9",
+   "name": "产品设计",
+   "type": "topic"
+  }
+ ],
+ "lastUpdateTime": 1796375761000,
+ "ipLocation": "四川",
+ "shareInfo": {
+  "unShare": false
+ },
+ "noteId": "6b1284d0000000001100d392",
+ "type": "normal",
+ "title": "1.99元的头像居然卖了6.4w单",
+ "user": {
+  "userId": "67bc2285000000000e02f907",
+  "nickname": "裴同学聊AI",
+  "avatar": "https://sns-avatar-qc.xhscdn.com/avatar/1040g2jo32563gkk9k46g5pts4a2jlu87ndb0tcg",
+  "xsecToken": "ABm3MBtLwcOXTs73DHc2GzNANp41SVZXS4quj8Fjd0q6c="
+ },
+ "imageList": [
+  {
+   "height": 1600,
+   "infoList": [
+    {
+     "imageScene": "WB_PRV",
+     "url": "http://sns-webpic-qc.xhscdn.com/202612231330/f5dfdb38d6c0c01122a87ed9aa75558d/spectrum/1040g34o328borte86gb05pts4a2jlu879hiqtq0!nd_prv_wlteh_jpg_3"
+    },
+    {
+     "imageScene": "WB_DFT",
+     "url": "http://sns-webpic-qc.xhscdn.com/202612231330/c9439113a14f0553859f0444c2658cc0/spectrum/1040g34o328borte86gb05pts4a2jlu879hiqtq0!nd_dft_wlteh_jpg_3"
+    }
+   ],
+   "urlPre": "http://sns-webpic-qc.xhscdn.com/202612231330/f5dfdb38d6c0c01122a87ed9aa75558d/spectrum/1040g34o328borte86gb05pts4a2jlu879hiqtq0!nd_prv_wlteh_jpg_3",
+   "stream": {},
+   "fileId": "spectrum/1040g34o328borte86gb05pts4a2jlu879hiqtq0",
+   "width": 1200,
+   "url": "",
+   "traceId": "",
+   "urlDefault": "http://sns-webpic-qc.xhscdn.com/202612231330/c9439113a14f0553859f0444c2658cc0/spectrum/1040g34o328borte86gb05pts4a2jlu879hiqtq0!nd_dft_wlteh_jpg_3",
+   "livePhoto": false
+  },
+  {
+   "width": 1200,
+   "traceId": "",
+   "infoList": [
+    {
+     "imageScene": "WB_PRV",
+     "url": "http://sns-webpic-qc.xhscdn.com/202612231330/bb6676f2a0fe04710e4f3be72f5f776e/spectrum/1040g34o328borte86gbg5pts4a2jlu875cqitg8!nd_prv_wlteh_jpg_3"
+    },
+    {
+     "imageScene": "WB_DFT",
+     "url": "http://sns-webpic-qc.xhscdn.com/202612231330/33bd45d51266c81049bad39ef1397a1d/spectrum/1040g34o328borte86gbg5pts4a2jlu875cqitg8!nd_dft_wlteh_jpg_3"
+    }
+   ],
+   "urlPre": "http://sns-webpic-qc.xhscdn.com/202612231330/bb6676f2a0fe04710e4f3be72f5f776e/spectrum/1040g34o328borte86gbg5pts4a2jlu875cqitg8!nd_prv_wlteh_jpg_3",
+   "urlDefault": "http://sns-webpic-qc.xhscdn.com/202612231330/33bd45d51266c81049bad39ef1397a1d/spectrum/1040g34o328borte86gbg5pts4a2jlu875cqitg8!nd_dft_wlteh_jpg_3",
+   "livePhoto": false,
+   "url": "",
+   "stream": {},
+   "fileId": "spectrum/1040g34o328borte86gbg5pts4a2jlu875cqitg8",
+   "height": 1600
+  },
+  {
+   "infoList": [
+    {
+     "imageScene": "WB_PRV",
+     "url": "http://sns-webpic-qc.xhscdn.com/202612231330/f54b0acc548feb4f006495ba59d28f88/spectrum/1040g34o328borte86gc05pts4a2jlu87ns4toj0!nd_prv_wlteh_jpg_3"
+    },
+    {
+     "url": "http://sns-webpic-qc.xhscdn.com/202612231330/4d045cdb6305d4c089b58258deac200f/spectrum/1040g34o328borte86gc05pts4a2jlu87ns4toj0!nd_dft_wlteh_jpg_3",
+     "imageScene": "WB_DFT"
+    }
+   ],
+   "livePhoto": false,
+   "fileId": "spectrum/1040g34o328borte86gc05pts4a2jlu87ns4toj0",
+   "height": 1600,
+   "width": 1200,
+   "urlPre": "http://sns-webpic-qc.xhscdn.com/202612231330/f54b0acc548feb4f006495ba59d28f88/spectrum/1040g34o328borte86gc05pts4a2jlu87ns4toj0!nd_prv_wlteh_jpg_3",
+   "urlDefault": "http://sns-webpic-qc.xhscdn.com/202612231330/4d045cdb6305d4c089b58258deac200f/spectrum/1040g34o328borte86gc05pts4a2jlu87ns4toj0!nd_dft_wlteh_jpg_3",
+   "stream": {},
+   "url": "",
+   "traceId": ""
+  },
+  {
+   "width": 1200,
+   "urlPre": "http://sns-webpic-qc.xhscdn.com/202612231330/5045660598d8c62d57d52d76fb953584/spectrum/1040g34o328borte86gcg5pts4a2jlu87v59vu78!nd_prv_wlteh_jpg_3",
+   "livePhoto": false,
+   "url": "",
+   "traceId": "",
+   "infoList": [
+    {
+     "imageScene": "WB_PRV",
+     "url": "http://sns-webpic-qc.xhscdn.com/202612231330/5045660598d8c62d57d52d76fb953584/spectrum/1040g34o328borte86gcg5pts4a2jlu87v59vu78!nd_prv_wlteh_jpg_3"
+    },
+    {
+     "url": "http://sns-webpic-qc.xhscdn.com/202612231330/673bf543bdd939fb75a38a1867818eff/spectrum/1040g34o328borte86gcg5pts4a2jlu87v59vu78!nd_dft_wlteh_jpg_3",
+     "imageScene": "WB_DFT"
+    }
+   ],
+   "urlDefault": "http://sns-webpic-qc.xhscdn.com/202612231330/673bf543bdd939fb75a38a1867818eff/spectrum/1040g34o328borte86gcg5pts4a2jlu87v59vu78!nd_dft_wlteh_jpg_3",
+   "stream": {},
+   "fileId": "spectrum/1040g34o328borte86gcg5pts4a2jlu87v59vu78",
+   "height": 1600
+  },
+  {
+   "urlDefault": "http://sns-webpic-qc.xhscdn.com/202612231330/9218c8d3b4d3586a57a2c6dacf10b67e/spectrum/1040g34o328borte86gd05pts4a2jlu87bdoi860!nd_dft_wlteh_jpg_3",
+   "stream": {},
+   "livePhoto": false,
+   "height": 1600,
+   "traceId": "",
+   "infoList": [
+    {
+     "imageScene": "WB_PRV",
+     "url": "http://sns-webpic-qc.xhscdn.com/202612231330/8029cf20ad4cb0f01ba0ccf6e0325948/spectrum/1040g34o328borte86gd05pts4a2jlu87bdoi860!nd_prv_wlteh_jpg_3"
+    },
+    {
+     "url": "http://sns-webpic-qc.xhscdn.com/202612231330/9218c8d3b4d3586a57a2c6dacf10b67e/spectrum/1040g34o328borte86gd05pts4a2jlu87bdoi860!nd_dft_wlteh_jpg_3",
+     "imageScene": "WB_DFT"
+    }
+   ],
+   "urlPre": "http://sns-webpic-qc.xhscdn.com/202612231330/8029cf20ad4cb0f01ba0ccf6e0325948/spectrum/1040g34o328borte86gd05pts4a2jlu87bdoi860!nd_prv_wlteh_jpg_3",
+   "fileId": "spectrum/1040g34o328borte86gd05pts4a2jlu87bdoi860",
+   "width": 1200,
+   "url": ""
+  },
+  {
+   "urlDefault": "http://sns-webpic-qc.xhscdn.com/202612231330/7c1684bc54eb0a9c7724481dd459816f/spectrum/1040g34o328borte86gdg5pts4a2jlu87f5e30qg!nd_dft_wlteh_jpg_3",
+   "stream": {},
+   "livePhoto": false,
+   "fileId": "spectrum/1040g34o328borte86gdg5pts4a2jlu87f5e30qg",
+   "url": "",
+   "traceId": "",
+   "infoList": [
+    {
+     "imageScene": "WB_PRV",
+     "url": "http://sns-webpic-qc.xhscdn.com/202612231330/4e0486f0346f2344702d118d76ab97e1/spectrum/1040g34o328borte86gdg5pts4a2jlu87f5e30qg!nd_prv_wlteh_jpg_3"
+    },
+    {
+     "url": "http://sns-webpic-qc.xhscdn.com/202612231330/7c1684bc54eb0a9c7724481dd459816f/spectrum/1040g34o328borte86gdg5pts4a2jlu87f5e30qg!nd_dft_wlteh_jpg_3",
+     "imageScene": "WB_DFT"
+    }
+   ],
+   "height": 1600,
+   "width": 1200,
+   "urlPre": "http://sns-webpic-qc.xhscdn.com/202612231330/4e0486f0346f2344702d118d76ab97e1/spectrum/1040g34o328borte86gdg5pts4a2jlu87f5e30qg!nd_prv_wlteh_jpg_3"
+  },
+  {
+   "fileId": "spectrum/1040g34o328borte86ge05pts4a2jlu87oij16e0",
+   "width": 1200,
+   "url": "",
+   "traceId": "",
+   "urlDefault": "http://sns-webpic-qc.xhscdn.com/202612231330/2c03eb898dc957b6ebee948b5401bb2f/spectrum/1040g34o328borte86ge05pts4a2jlu87oij16e0!nd_dft_wlteh_jpg_3",
+   "livePhoto": false,
+   "height": 1600,
+   "infoList": [
+    {
+     "url": "http://sns-webpic-qc.xhscdn.com/202612231330/a5638f3be5bfd314a9fab6d2f2661e58/spectrum/1040g34o328borte86ge05pts4a2jlu87oij16e0!nd_prv_wlteh_jpg_3",
+     "imageScene": "WB_PRV"
+    },
+    {
+     "imageScene": "WB_DFT",
+     "url": "http://sns-webpic-qc.xhscdn.com/202612231330/2c03eb898dc957b6ebee948b5401bb2f/spectrum/1040g34o328borte86ge05pts4a2jlu87oij16e0!nd_dft_wlteh_jpg_3"
+    }
+   ],
+   "urlPre": "http://sns-webpic-qc.xhscdn.com/202612231330/a5638f3be5bfd314a9fab6d2f2661e58/spectrum/1040g34o328borte86ge05pts4a2jlu87oij16e0!nd_prv_wlteh_jpg_3",
+   "stream": {}
+  },
+  {
+   "height": 1600,
+   "url": "",
+   "traceId": "",
+   "urlDefault": "http://sns-webpic-qc.xhscdn.com/202612231330/eafbaaf7d7ab64c5fb5f0a8eaed1a63a/spectrum/1040g34o328borte86geg5pts4a2jlu879s92kro!nd_dft_wlteh_jpg_3",
+   "stream": {},
+   "fileId": "spectrum/1040g34o328borte86geg5pts4a2jlu879s92kro",
+   "width": 1200,
+   "infoList": [
+    {
+     "imageScene": "WB_PRV",
+     "url": "http://sns-webpic-qc.xhscdn.com/202612231330/ce4e38bd9114c439745a086f1320e740/spectrum/1040g34o328borte86geg5pts4a2jlu879s92kro!nd_prv_wlteh_jpg_3"
+    },
+    {
+     "imageScene": "WB_DFT",
+     "url": "http://sns-webpic-qc.xhscdn.com/202612231330/eafbaaf7d7ab64c5fb5f0a8eaed1a63a/spectrum/1040g34o328borte86geg5pts4a2jlu879s92kro!nd_dft_wlteh_jpg_3"
+    }
+   ],
+   "urlPre": "http://sns-webpic-qc.xhscdn.com/202612231330/ce4e38bd9114c439745a086f1320e740/spectrum/1040g34o328borte86geg5pts4a2jlu879s92kro!nd_prv_wlteh_jpg_3",
+   "livePhoto": false
+  },
+  {
+   "url": "",
+   "urlDefault": "http://sns-webpic-qc.xhscdn.com/202612231330/de109b76d1eef6b5a5bdc3e9203d8bd2/spectrum/1040g34o328borte86gf05pts4a2jlu87pce74r0!nd_dft_wlteh_jpg_3",
+   "stream": {},
+   "livePhoto": false,
+   "fileId": "spectrum/1040g34o328borte86gf05pts4a2jlu87pce74r0",
+   "width": 1200,
+   "traceId": "",
+   "infoList": [
+    {
+     "imageScene": "WB_PRV",
+     "url": "http://sns-webpic-qc.xhscdn.com/202612231330/44574e6a8c8b8aba133699669943d1dc/spectrum/1040g34o328borte86gf05pts4a2jlu87pce74r0!nd_prv_wlteh_jpg_3"
+    },
+    {
+     "imageScene": "WB_DFT",
+     "url": "http://sns-webpic-qc.xhscdn.com/202612231330/de109b76d1eef6b5a5bdc3e9203d8bd2/spectrum/1040g34o328borte86gf05pts4a2jlu87pce74r0!nd_dft_wlteh_jpg_3"
+    }
+   ],
+   "urlPre": "http://sns-webpic-qc.xhscdn.com/202612231330/44574e6a8c8b8aba133699669943d1dc/spectrum/1040g34o328borte86gf05pts4a2jlu87pce74r0!nd_prv_wlteh_jpg_3",
+   "height": 1600
+  },
+  {
+   "infoList": [
+    {
+     "url": "http://sns-webpic-qc.xhscdn.com/202612231330/bec8b73da9783b47be93d146a0842bba/spectrum/1040g34o328borte86gfg5pts4a2jlu87vsdd200!nd_prv_wlteh_jpg_3",
+     "imageScene": "WB_PRV"
+    },
+    {
+     "imageScene": "WB_DFT",
+     "url": "http://sns-webpic-qc.xhscdn.com/202612231330/0c6825cec3ef8c9d2ab308f570581770/spectrum/1040g34o328borte86gfg5pts4a2jlu87vsdd200!nd_dft_wlteh_jpg_3"
+    }
+   ],
+   "urlPre": "http://sns-webpic-qc.xhscdn.com/202612231330/bec8b73da9783b47be93d146a0842bba/spectrum/1040g34o328borte86gfg5pts4a2jlu87vsdd200!nd_prv_wlteh_jpg_3",
+   "stream": {},
+   "height": 1600,
+   "url": "",
+   "urlDefault": "http://sns-webpic-qc.xhscdn.com/202612231330/0c6825cec3ef8c9d2ab308f570581770/spectrum/1040g34o328borte86gfg5pts4a2jlu87vsdd200!nd_dft_wlteh_jpg_3",
+   "livePhoto": false,
+   "fileId": "spectrum/1040g34o328borte86gfg5pts4a2jlu87vsdd200",
+   "width": 1200,
+   "traceId": ""
+  },
+  {
+   "width": 1200,
+   "url": "",
+   "traceId": "",
+   "livePhoto": false,
+   "infoList": [
+    {
+     "imageScene": "WB_PRV",
+     "url": "http://sns-webpic-qc.xhscdn.com/202612231330/7ea16a6acdb5e3fbb58ef3aed0bbb14b/spectrum/1040g34o328borte86gg05pts4a2jlu87u8pqpa8!nd_prv_wlteh_jpg_3"
+    },
+    {
+     "imageScene": "WB_DFT",
+     "url": "http://sns-webpic-qc.xhscdn.com/202612231330/d556ee0c1d91320d7fa9fb90de2d242a/spectrum/1040g34o328borte86gg05pts4a2jlu87u8pqpa8!nd_dft_wlteh_jpg_3"
+    }
+   ],
+   "urlPre": "http://sns-webpic-qc.xhscdn.com/202612231330/7ea16a6acdb5e3fbb58ef3aed0bbb14b/spectrum/1040g34o328borte86gg05pts4a2jlu87u8pqpa8!nd_prv_wlteh_jpg_3",
+   "urlDefault": "http://sns-webpic-qc.xhscdn.com/202612231330/d556ee0c1d91320d7fa9fb90de2d242a/spectrum/1040g34o328borte86gg05pts4a2jlu87u8pqpa8!nd_dft_wlteh_jpg_3",
+   "stream": {},
+   "fileId": "spectrum/1040g34o328borte86gg05pts4a2jlu87u8pqpa8",
+   "height": 1600
+  }
+ ],
+ "atUserList": [],
+ "time": 1796375760000,
+ "xsecToken": "AB0qI-vVnV5l7rDF_6Td7l4KmsAoP8joXVyso3xxc-DeE="
+}

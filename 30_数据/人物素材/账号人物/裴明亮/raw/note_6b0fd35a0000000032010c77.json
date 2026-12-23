@@ -1,0 +1,206 @@
+{
+ "imageList": [
+  {
+   "fileId": "1040g2sg32894n04rmikg5pts4a2jlu876ulqvj8",
+   "url": "",
+   "infoList": [
+    {
+     "imageScene": "WB_PRV",
+     "url": "http://sns-webpic-qc.xhscdn.com/202612231330/a58b13dfa5cd82a75fb3bce1fb9be774/1040g2sg32894n04rmikg5pts4a2jlu876ulqvj8!nd_prv_wlteh_jpg_3"
+    },
+    {
+     "url": "http://sns-webpic-qc.xhscdn.com/202612231330/c3448397e8b34f2a46699ff82ae48ab3/1040g2sg32894n04rmikg5pts4a2jlu876ulqvj8!nd_dft_wlteh_jpg_3",
+     "imageScene": "WB_DFT"
+    }
+   ],
+   "livePhoto": false,
+   "height": 1448,
+   "width": 1086,
+   "traceId": "",
+   "urlPre": "http://sns-webpic-qc.xhscdn.com/202612231330/a58b13dfa5cd82a75fb3bce1fb9be774/1040g2sg32894n04rmikg5pts4a2jlu876ulqvj8!nd_prv_wlteh_jpg_3",
+   "urlDefault": "http://sns-webpic-qc.xhscdn.com/202612231330/c3448397e8b34f2a46699ff82ae48ab3/1040g2sg32894n04rmikg5pts4a2jlu876ulqvj8!nd_dft_wlteh_jpg_3",
+   "stream": {}
+  }
+ ],
+ "video": {
+  "media": {
+   "videoId": 138221611624831620,
+   "video": {
+    "hdrType": 0,
+    "drmType": 0,
+    "streamTypes": [
+     259,
+     3117,
+     3118
+    ],
+    "bizName": 110,
+    "bizId": "282336802076429431",
+    "duration": 392,
+    "md5": "5f6ea7f0cf7cd65ceae14d53f3e728fa"
+   },
+   "stream": {
+    "EF7": [],
+    "EF4": [
+     {
+      "videoDuration": 391966,
+      "audioChannels": 2,
+      "rotate": 0,
+      "backupUrls": [
+       "http://sns-bak-v1.xhscdn.com/stream/79/110/259/01eb0fd2cd2e1a7d01037003a235d2488e_259.mp4?b=c5a3b2806a960fcd04&csig=AB8c9EC9Qga2BjYs&oi=959092376252752300372303473280232352336862853068&ou=THHv_wghcg7HMQ7Phctrnj3Z29I&trid=02d89b47cb0802b99815258384434423",
+       "http://sns-bak-v6.xhscdn.com/stream/79/110/259/01eb0fd2cd2e1a7d01037003a235d2488e_259.mp4?b=c5a3b2806a960fcd04&csig=AB8c9EC9Qga2BjYs&oi=959092376252752300372303473280232352336862853068&ou=THHv_wghcg7HMQ7Phctrnj3Z29I&trid=02d89b47cb0802b99815258384434423"
+      ],
+      "psnr": 0,
+      "ssim": 0,
+      "format": "mp4",
+      "width": 1280,
+      "height": 720,
+      "avgBitrate": 279890,
+      "fps": 30,
+      "videoBitrate": 209343,
+      "masterUrl": "http://sns-video-v4.xhscdn.com/stream/79/110/259/01eb0fd2cd2e1a7d01037003a235d2488e_259.mp4?b=c5a3b2806a960fcd04&csig=AB8c9EC9Qga2BjYs&oi=959092376252752300372303473280232352336862853068&ou=THHv_wghcg7HMQ7Phctrnj3Z29I&sign=7be85d2605e3e5b09aed6ca9f601ecc7&t=6b2ff9c5&trid=02d89b47cb0802b99815258384434423",
+      "vmaf": -1,
+      "streamType": 259,
+      "duration": 391977,
+      "volume": 0,
+      "audioBitrate": 64003,
+      "defaultStream": 0,
+      "size": 13713838,
+      "audioCodec": "aac",
+      "audioDuration": 391976,
+      "hdrType": 0,
+      "weight": 62,
+      "qualityType": "HD",
+      "streamDesc": "WEB_259",
+      "videoCodec": "EF4"
+     }
+    ],
+    "EF6": [],
+    "EF5": [
+     {
+      "weight": 62,
+      "streamType": 3117,
+      "width": 1280,
+      "videoCodec": "EF5",
+      "audioChannels": 0,
+      "rotate": 0,
+      "psnr": 47.849998474121094,
+      "format": "fmp4",
+      "height": 720,
+      "volume": 0,
+      "fps": 30,
+      "audioCodec": "",
+      "audioDuration": 0,
+      "qualityType": "HD",
+      "streamDesc": "WEB_720P_3117",
+      "defaultStream": 1,
+      "duration": 391966,
+      "avgBitrate": 327403,
+      "videoDuration": 391966,
+      "audioBitrate": 0,
+      "masterUrl": "http://sns-video-v4.xhscdn.com/stream/79/110/3117/01eb0fd2cd2e1a7d4f037001a235d35b55_3117.m4s?b=c5a3b28094f17e0c04&csig=pW_hn7MtLidl_HVR&oi=418977398417208431327761371403953622856805768636&ou=vua7_Q1PDu5y5OjrBGzBUG-nkbg&sign=24571e97d6a012873df21e5bc8b1b8f3&t=6b2ff9c5&trid=5f421309a4a2718c4ac2e525fd2cae2c",
+      "vmaf": -1,
+      "size": 16041419,
+      "videoBitrate": 327403,
+      "backupUrls": [
+       "http://sns-bak-v1.xhscdn.com/stream/79/110/3117/01eb0fd2cd2e1a7d4f037001a235d35b55_3117.m4s?b=c5a3b28094f17e0c04&csig=pW_hn7MtLidl_HVR&oi=418977398417208431327761371403953622856805768636&ou=vua7_Q1PDu5y5OjrBGzBUG-nkbg&trid=5f421309a4a2718c4ac2e525fd2cae2c",
+       "http://sns-bak-v6.xhscdn.com/stream/79/110/3117/01eb0fd2cd2e1a7d4f037001a235d35b55_3117.m4s?b=c5a3b28094f17e0c04&csig=pW_hn7MtLidl_HVR&oi=418977398417208431327761371403953622856805768636&ou=vua7_Q1PDu5y5OjrBGzBUG-nkbg&trid=5f421309a4a2718c4ac2e525fd2cae2c"
+      ],
+      "hdrType": 0,
+      "ssim": 0
+     },
+     {
+      "audioBitrate": 0,
+      "audioChannels": 0,
+      "masterUrl": "http://sns-video-v4.xhscdn.com/stream/79/110/3118/01eb0fd2cd2e1a7d4f037001a235d37d0c_3118.m4s?b=c5a3b280a15b48e204&csig=TuREEZ80TIMxmtDb&oi=524939827610180913330880869811722570492762096538&ou=1DKVp1gpM-XGzuRiBZjW4rCluCk&sign=3403c1aecc5b0f21aac6e6bcf16679e3&t=6b2ff9c5&trid=32f65e93d0bd9440b475028c50be9cae",
+      "streamType": 3118,
+      "audioDuration": 0,
+      "backupUrls": [
+       "http://sns-bak-v1.xhscdn.com/stream/79/110/3118/01eb0fd2cd2e1a7d4f037001a235d37d0c_3118.m4s?b=c5a3b280a15b48e204&csig=TuREEZ80TIMxmtDb&oi=524939827610180913330880869811722570492762096538&ou=1DKVp1gpM-XGzuRiBZjW4rCluCk&trid=32f65e93d0bd9440b475028c50be9cae",
+       "http://sns-bak-v6.xhscdn.com/stream/79/110/3118/01eb0fd2cd2e1a7d4f037001a235d37d0c_3118.m4s?b=c5a3b280a15b48e204&csig=TuREEZ80TIMxmtDb&oi=524939827610180913330880869811722570492762096538&ou=1DKVp1gpM-XGzuRiBZjW4rCluCk&trid=32f65e93d0bd9440b475028c50be9cae"
+      ],
+      "vmaf": -1,
+      "psnr": 47.867401123046875,
+      "weight": 70,
+      "format": "fmp4",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "videoBitrate": 575172,
+      "hdrType": 0,
+      "ssim": 0,
+      "qualityType": "FHD",
+      "duration": 391966,
+      "size": 28181040,
+      "avgBitrate": 575172,
+      "audioCodec": "",
+      "rotate": 0,
+      "streamDesc": "FMP4_1080P_3118_web",
+      "defaultStream": 0,
+      "volume": 0,
+      "videoCodec": "EF5",
+      "videoDuration": 391966
+     }
+    ]
+   }
+  },
+  "image": {
+   "firstFrameFileid": "frame/110/0/01eb0fd2cd2e1a7d001000000001a235d19fa5_0.jpg",
+   "thumbnailFileid": "frame/110/0/01eb0fd2cd2e1a7d001000000001a235d20050_0.webp"
+  },
+  "capa": {
+   "duration": 391
+  },
+  "mediaV2": "{\"video_id\":\"138221611624831613\",\"video\":{\"biz_name\":110,\"biz_id\":\"282336802076429431\",\"duration\":392,\"md5\":\"5f6ea7f0cf7cd65ceae14d53f3e728fa\",\"hdr_type\":0,\"drm_type\":0,\"stream_types\":[259,3117,3118],\"width\":1920,\"height\":1080,\"bound\":[{\"x\":0,\"y\":0,\"w\":0,\"h\":0}],\"bbox\":{\"ocr_v5\":[{\"x\":0,\"y\":0,\"w\":0,\"h\":0}],\"ocr_v3\":[{\"x\":189,\"y\":103,\"w\":1347,\"h\":958}],\"ocr_v4\":[{\"x\":0,\"y\":0,\"w\":0,\"h\":0}],\"ocr_v2\":[{\"x\":160,\"y\":15,\"w\":1544,\"h\":1046}]},\"opaque1\":{\"bottomAvgLuma\":\"184\",\"loudnorm\":\"{\\\"lpf\\\":11000.0,\\\"thrs\\\":-29.37,\\\"htp\\\":-1.52,\\\"hldns\\\":-22.58,\\\"lras\\\":3.7,\\\"version\\\":1.0,\\\"ldns\\\":-19.26,\\\"tps\\\":0.36,\\\"ldn\\\":-16.11,\\\"lra\\\":2.9,\\\"tp\\\":-1.33,\\\"hldn\\\":-19.3,\\\"htps\\\":-2.04,\\\"hpf\\\":500.0,\\\"thr\\\":-26.19}\",\"supported_quality_types\":\"[\\\"720p\\\",\\\"1080p\\\"]\",\"hasHumanVoice\":\"true\",\"supportAbr\":\"1\",\"backgroundLanguage\":\"[\\\"zh-CN\\\"]\",\"support_hdr\":\"false\",\"support_dolby_version\":\"false\",\"topAvgLuma\":\"224\",\"domestic\":\"1\",\"isSupportSubtitle\":\"true\",\"rightAvgLuma\":\"235\",\"videoLanguage\":\"[\\\"zh-CN\\\"]\",\"support_dolby_audio\":\"false\",\"audioLevInfo\":\"{\\\"audio_quality_level\\\":\\\"G+\\\",\\\"mos_overall\\\":3.718,\\\"version\\\":\\\"3.0\\\"}\",\"insertSubtitleLanguages\":\"[\\\"zh-CN\\\"]\",\"audioClsInfo\":\"{\\\"music_ratio\\\":0.0,\\\"freesound_ratio\\\":2.5514760223726788E-5,\\\"speech_ratio\\\":0.999719335086063}\"},\"subtitles\":{\"en-US\":[{\"url\":\"https://sns-subtitle-s2.xhscdn.com/subtitle/1/110/1/01eb0fd2cd2e1a7d01037003a235d2d2cb_502.srt?sign=7765aa550038b17ca94b4100d585a3f3&t=6B2FF9C5\",\"language\":\"en-US\",\"format\":0,\"type\":0}],\"zh-CN\":[{\"url\":\"https://sns-subtitle-s2.xhscdn.com/subtitle/1/110/1/01eb0fd2cd2e1a7d01037003a235d2cdf9_210100.srt?sign=71c165de0523a99271ea8045a5b9495b&t=6B2FF9C5\",\"language\":\"zh-CN\",\"format\":0,\"type\":0},{\"url\":\"https://sns-subtitle-s2.xhscdn.com/subtitle/1/110/1/01eb0fd2cd2e1a7d01037003a235d2d002_210201.srt?sign=c1c25d51b20e647a4881b93026792b50&t=6B2FF9C5\",\"language\":\"zh-CN\",\"format\":0,\"type\":0}]}},\"stream\":{\"EF4\":[{\"stream_type\":259,\"stream_desc\":\"WEB_259\",\"default_stream\":0,\"format\":\"mp4\",\"width\":1280,\"height\":720,\"duration\":391977,\"size\":13713838,\"volume\":0.0,\"avg_bitrate\":279890,\"fps\":30,\"video_codec\":\"EF4\",\"video_bitrate\":209343,\"video_duration\":391966,\"audio_codec\":\"aac\",\"audio_bitrate\":64003,\"audio_duration\":391976,\"audio_channels\":2,\"rotate\":0,\"master_url\":\"http://sns-video-v4.xhscdn.com/stream/79/110/259/01eb0fd2cd2e1a7d01037003a235d2488e_259.mp4?b=c5a3b2806a960fcd04&csig=AB8c9EC9Qga2BjYs&oi=959092376252752300372303473280232352336862853068&ou=THHv_wghcg7HMQ7Phctrnj3Z29I&sign=7be85d2605e3e5b09aed6ca9f601ecc7&t=6b2ff9c5&trid=02d89b47cb0802b99815258384434423\",\"backup_urls\":[\"http://sns-bak-v1.xhscdn.com/stream/79/110/259/01eb0fd2cd2e1a7d01037003a235d2488e_259.mp4?b=c5a3b2806a960fcd04&csig=AB8c9EC9Qga2BjYs&oi=959092376252752300372303473280232352336862853068&ou=THHv_wghcg7HMQ7Phctrnj3Z29I&trid=02d89b47cb0802b99815258384434423\",\"http://sns-bak-v6.xhscdn.com/stream/79/110/259/01eb0fd2cd2e1a7d01037003a235d2488e_259.mp4?b=c5a3b2806a960fcd04&csig=AB8c9EC9Qga2BjYs&oi=959092376252752300372303473280232352336862853068&ou=THHv_wghcg7HMQ7Phctrnj3Z29I&trid=02d89b47cb0802b99815258384434423\"],\"hdr_type\":0,\"vmaf\":-1.0,\"psnr\":0.0,\"ssim\":0.0,\"weight\":62,\"quality_type\":\"HD\",\"token\":\"\",\"sr\":0,\"opaque1\":{\"stream_index\":\"10000\",\"pcdn_302_flag\":\"false\",\"didLoudnorm\":\"false\",\"pcdn_supplier\":\"\",\"encode_stream\":\"0\"}}],\"EF6\":[],\"EF5\":[{\"stream_type\":3117,\"stream_desc\":\"WEB_720P_3117\",\"default_stream\":1,\"format\":\"fmp4\",\"width\":1280,\"height\":720,\"duration\":391966,\"size\":16041419,\"volume\":0.0,\"avg_bitrate\":327403,\"fps\":30,\"video_codec\":\"EF5\",\"video_bitrate\":327403,\"video_duration\":391966,\"audio_codec\":\"\",\"audio_bitrate\":0,\"audio_duration\":0,\"audio_channels\":0,\"rotate\":0,\"master_url\":\"http://sns-video-v4.xhscdn.com/stream/79/110/3117/01eb0fd2cd2e1a7d4f037001a235d35b55_3117.m4s?b=c5a3b28094f17e0c04&csig=pW_hn7MtLidl_HVR&oi=418977398417208431327761371403953622856805768636&ou=vua7_Q1PDu5y5OjrBGzBUG-nkbg&sign=24571e97d6a012873df21e5bc8b1b8f3&t=6b2ff9c5&trid=5f421309a4a2718c4ac2e525fd2cae2c\",\"backup_urls\":[\"http://sns-bak-v1.xhscdn.com/stream/79/110/3117/01eb0fd2cd2e1a7d4f037001a235d35b55_3117.m4s?b=c5a3b28094f17e0c04&csig=pW_hn7MtLidl_HVR&oi=418977398417208431327761371403953622856805768636&ou=vua7_Q1PDu5y5OjrBGzBUG-nkbg&trid=5f421309a4a2718c4ac2e525fd2cae2c\",\"http://sns-bak-v6.xhscdn.com/stream/79/110/3117/01eb0fd2cd2e1a7d4f037001a235d35b55_3117.m4s?b=c5a3b28094f17e0c04&csig=pW_hn7MtLidl_HVR&oi=418977398417208431327761371403953622856805768636&ou=vua7_Q1PDu5y5OjrBGzBUG-nkbg&trid=5f421309a4a2718c4ac2e525fd2cae2c\"],\"hdr_type\":0,\"vmaf\":-1.0,\"psnr\":47.849998474121094,\"ssim\":0.0,\"weight\":62,\"quality_type\":\"HD\",\"token\":\"\",\"sr\":0,\"opaque1\":{\"stream_index\":\"9999\",\"prefer_audio\":\"103\",\"didLoudnorm\":\"false\",\"pcdn_supplier\":\"\",\"quality_grade\":\"HD_720P\",\"pcdn_302_flag\":\"false\",\"quality_grade_name\":\"720P 高清\",\"encode_stream\":\"0\",\"quality_index\":\"130\"}},{\"stream_type\":3118,\"stream_desc\":\"FMP4_1080P_3118_web\",\"default_stream\":0,\"format\":\"fmp4\",\"width\":1920,\"height\":1080,\"duration\":391966,\"size\":28181040,\"volume\":0.0,\"avg_bitrate\":575172,\"fps\":30,\"video_codec\":\"EF5\",\"video_bitrate\":575172,\"video_duration\":391966,\"audio_codec\":\"\",\"audio_bitrate\":0,\"audio_duration\":0,\"audio_channels\":0,\"rotate\":0,\"master_url\":\"http://sns-video-v4.xhscdn.com/stream/79/110/3118/01eb0fd2cd2e1a7d4f037001a235d37d0c_3118.m4s?b=c5a3b280a15b48e204&csig=TuREEZ80TIMxmtDb&oi=524939827610180913330880869811722570492762096538&ou=1DKVp1gpM-XGzuRiBZjW4rCluCk&sign=3403c1aecc5b0f21aac6e6bcf16679e3&t=6b2ff9c5&trid=32f65e93d0bd9440b475028c50be9cae\",\"backup_urls\":[\"http://sns-bak-v1.xhscdn.com/stream/79/110/3118/01eb0fd2cd2e1a7d4f037001a235d37d0c_3118.m4s?b=c5a3b280a15b48e204&csig=TuREEZ80TIMxmtDb&oi=524939827610180913330880869811722570492762096538&ou=1DKVp1gpM-XGzuRiBZjW4rCluCk&trid=32f65e93d0bd9440b475028c50be9cae\",\"http://sns-bak-v6.xhscdn.com/stream/79/110/3118/01eb0fd2cd2e1a7d4f037001a235d37d0c_3118.m4s?b=c5a3b280a15b48e204&csig=TuREEZ80TIMxmtDb&oi=524939827610180913330880869811722570492762096538&ou=1DKVp1gpM-XGzuRiBZjW4rCluCk&trid=32f65e93d0bd9440b475028c50be9cae\"],\"hdr_type\":0,\"vmaf\":-1.0,\"psnr\":47.867401123046875,\"ssim\":0.0,\"weight\":70,\"quality_type\":\"FHD\",\"token\":\"\",\"sr\":0,\"opaque1\":{\"stream_index\":\"9998\",\"prefer_audio\":\"103\",\"didLoudnorm\":\"false\",\"pcdn_supplier\":\"\",\"quality_grade\":\"HD_1080P\",\"pcdn_302_flag\":\"false\",\"quality_grade_name\":\"1080P 高清\",\"encode_stream\":\"0\",\"quality_index\":\"110\"}}],\"EF7\":[]},\"user_level\":0,\"audio_info\":{\"stream_types\":[103,101,102]},\"audio_stream\":{\"AAC\":[{\"stream_type\":103,\"default_stream\":1,\"format\":\"FMP4\",\"size\":9514612,\"audio_codec\":\"aac\",\"audio_bitrate\":194187,\"audio_duration\":391976,\"audio_channels\":2,\"master_url\":\"http://sns-video-v4.xhscdn.com/stream/79/110/103/01eb0fd2cd2e1a7d4f037001a235d1bfc8_103.m4a?b=c5a3b2800553b1e204&csig=8HBULIRm0l6iH_vk&oi=1394171321006725003489542913258396517323048477504&ou=ASWFLOunsUpXAQNtzXgnNIo0FCk&sign=7e01b37a61977d8020c12f8b425acb43&t=6b2ff9c5&trid=59aacaa6752c60cc9ceab40d732c18f5\",\"backup_urls\":[\"http://sns-bak-v1.xhscdn.com/stream/79/110/103/01eb0fd2cd2e1a7d4f037001a235d1bfc8_103.m4a?b=c5a3b2800553b1e204&csig=8HBULIRm0l6iH_vk&oi=1394171321006725003489542913258396517323048477504&ou=ASWFLOunsUpXAQNtzXgnNIo0FCk&trid=59aacaa6752c60cc9ceab40d732c18f5\",\"http://sns-bak-v6.xhscdn.com/stream/79/110/103/01eb0fd2cd2e1a7d4f037001a235d1bfc8_103.m4a?b=c5a3b2800553b1e204&csig=8HBULIRm0l6iH_vk&oi=1394171321006725003489542913258396517323048477504&ou=ASWFLOunsUpXAQNtzXgnNIo0FCk&trid=59aacaa6752c60cc9ceab40d732c18f5\"],\"weight\":100,\"opaque1\":{\"use_pcdn\":\"1\",\"pcdn_302_flag\":\"false\"},\"audio_samplerate\":44100,\"audio_profile\":\"LC\",\"audio_bit_depth\":0,\"avg_bitrate\":194187},{\"stream_type\":101,\"default_stream\":1,\"format\":\"FMP4\",\"size\":4811109,\"audio_codec\":\"aac\",\"audio_bitrate\":98191,\"audio_duration\":391976,\"audio_channels\":2,\"master_url\":\"http://sns-video-v4.xhscdn.com/stream/79/110/101/01eb0fd2cd2e1a7d4f037001a235d1bc7c_101.m4a?b=c5a3b280c5da240204&csig=zWJF-_J47uFOvXN0&oi=772060155576514527198123230371369844106492301985&ou=t3eCwOuEhN6fjChLDJ4mBEaJN4k&sign=084847450dd9a60d63fdcadf12dbf98b&t=6b2ff9c5&trid=9a10910ec4c43c26d10b901d312d3f80\",\"backup_urls\":[\"http://sns-bak-v1.xhscdn.com/stream/79/110/101/01eb0fd2cd2e1a7d4f037001a235d1bc7c_101.m4a?b=c5a3b280c5da240204&csig=zWJF-_J47uFOvXN0&oi=772060155576514527198123230371369844106492301985&ou=t3eCwOuEhN6fjChLDJ4mBEaJN4k&trid=9a10910ec4c43c26d10b901d312d3f80\",\"http://sns-bak-v6.xhscdn.com/stream/79/110/101/01eb0fd2cd2e1a7d4f037001a235d1bc7c_101.m4a?b=c5a3b280c5da240204&csig=zWJF-_J47uFOvXN0&oi=772060155576514527198123230371369844106492301985&ou=t3eCwOuEhN6fjChLDJ4mBEaJN4k&trid=9a10910ec4c43c26d10b901d312d3f80\"],\"weight\":100,\"opaque1\":{\"use_pcdn\":\"1\",\"pcdn_302_flag\":\"false\"},\"audio_samplerate\":44100,\"audio_profile\":\"LC\",\"audio_bit_depth\":0,\"avg_bitrate\":98191},{\"stream_type\":102,\"default_stream\":1,\"format\":\"FMP4\",\"size\":6378803,\"audio_codec\":\"aac\",\"audio_bitrate\":130187,\"audio_duration\":391976,\"audio_channels\":2,\"master_url\":\"http://sns-video-v4.xhscdn.com/stream/79/110/102/01eb0fd2cd2e1a7d4f037001a235d1c0d9_102.m4a?b=c5a3b280497107fd04&csig=LJ1KezT1r7YSq9Cm&oi=1207889153917482442620787952798866903603772030296&ou=OhN-RwRYulDiJ8IrObeTdMALptI&sign=ce023f577faaab3c24d4aee3a698c450&t=6b2ff9c5&trid=79f05ced9156fb026020abc325faf07e\",\"backup_urls\":[\"http://sns-bak-v1.xhscdn.com/stream/79/110/102/01eb0fd2cd2e1a7d4f037001a235d1c0d9_102.m4a?b=c5a3b280497107fd04&csig=LJ1KezT1r7YSq9Cm&oi=1207889153917482442620787952798866903603772030296&ou=OhN-RwRYulDiJ8IrObeTdMALptI&trid=79f05ced9156fb026020abc325faf07e\",\"http://sns-bak-v6.xhscdn.com/stream/79/110/102/01eb0fd2cd2e1a7d4f037001a235d1c0d9_102.m4a?b=c5a3b280497107fd04&csig=LJ1KezT1r7YSq9Cm&oi=1207889153917482442620787952798866903603772030296&ou=OhN-RwRYulDiJ8IrObeTdMALptI&trid=79f05ced9156fb026020abc325faf07e\"],\"weight\":100,\"opaque1\":{\"use_pcdn\":\"1\",\"pcdn_302_flag\":\"false\"},\"audio_samplerate\":44100,\"audio_profile\":\"LC\",\"audio_bit_depth\":0,\"avg_bitrate\":130187}]}}"
+ },
+ "ipLocation": "四川",
+ "shareInfo": {
+  "unShare": false
+ },
+ "noteId": "6b0fd35a0000000032010c77",
+ "type": "video",
+ "user": {
+  "userId": "67bc2285000000000e02f907",
+  "nickname": "裴同学聊AI",
+  "avatar": "https://sns-avatar-qc.xhscdn.com/avatar/1040g2jo32563gkk9k46g5pts4a2jlu87ndb0tcg",
+  "xsecToken": "ABm3MBtLwcOXTs73DHc2GzNANp41SVZXS4quj8Fjd0q6c="
+ },
+ "interactInfo": {
+  "shareCount": "12",
+  "followed": true,
+  "relation": "follows",
+  "liked": false,
+  "collected": false,
+  "collectedCount": "65",
+  "niceCount": "",
+  "likedCount": "32",
+  "commentCount": "2"
+ },
+ "tagList": [
+  {
+   "id": "62e7ff4f0000000001004c8e",
+   "name": "虚拟资料",
+   "type": "topic"
+  },
+  {
+   "id": "625c2234000000000101ef9f",
+   "name": "小红书虚拟",
+   "type": "topic"
+  },
+  {
+   "id": "6a282b11000000000301ca0c",
+   "name": "AI原创资料",
+   "type": "topic"
+  },
+  {
+   "name": "PPT",
+   "type": "topic",
+   "id": "5d9caf7400000000010392c3"
+  }
+ ],
+ "atUserList": [],
+ "time": 1796199258000,
+ "lastUpdateTime": 1796199258000,
+ "title": "9.9的家长会PPT卖了3w份，这也太能卖了！",
+ "desc": "#虚拟资料[话题]# #小红书虚拟[话题]# #AI原创资料[话题]# #PPT[话题]#",
+ "xsecToken": "AB1d0IWMqlYh2wz8TH4tU7sCMCJOeDAQIyc8xIYfOv2to="
+}

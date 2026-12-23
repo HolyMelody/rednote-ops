@@ -1,0 +1,162 @@
+{
+ "time": 1768396617000,
+ "title": "0基础做小红书虚拟，保姆级教学！",
+ "desc": "﻿#小红书卖虚拟资料[话题]#﻿  ﻿#虚拟资料货源[话题]#﻿  ﻿#虚拟资料[话题]#﻿  ﻿#小红书店铺[话题]#﻿  ﻿#小红书开店[话题]#﻿  ﻿#小红书开店教程[话题]#﻿  ﻿#自媒体拆解爆款[话题]#﻿  ﻿#小红书虚拟资料开店[话题]#﻿  ﻿#小红书怎么卖虚拟资料[话题]#﻿﻿",
+ "interactInfo": {
+  "likedCount": "19",
+  "collectedCount": "21",
+  "commentCount": "2",
+  "followed": true,
+  "niceCount": "",
+  "liked": false,
+  "collected": false,
+  "shareCount": "9",
+  "relation": "follows"
+ },
+ "video": {
+  "media": {
+   "video": {
+    "bizName": 110,
+    "bizId": "281870351152636063",
+    "duration": 67,
+    "md5": "3583aa34b436b338556f47cd68a73265",
+    "hdrType": 0,
+    "drmType": 0,
+    "streamTypes": [
+     258
+    ]
+   },
+   "stream": {
+    "EF7": [],
+    "EF4": [
+     {
+      "streamDesc": "WEB_258_skip",
+      "format": "mp4",
+      "height": 1280,
+      "audioBitrate": 56111,
+      "masterUrl": "http://sns-video-v2.xhscdn.com/stream/79/110/258/01e9731ecced62ed4f0370019be9b0c7cc_258.mp4?b=c5a3b280f2a4b21402&csig=3ia6CAyS1nAeWweA&oi=1394217452639840181384&ou=y1CGCkSb5dmrGXF3s3otoX6cNpA&sign=33ab5203239b99a1d011ff3d3d62aba7&t=6b30622c&trid=5f395eb98e828b33588697c21682590d",
+      "weight": 59,
+      "streamType": 258,
+      "width": 720,
+      "size": 10843427,
+      "volume": 0,
+      "videoBitrate": 1249451,
+      "audioChannels": 2,
+      "vmaf": -1,
+      "psnr": 0,
+      "duration": 66108,
+      "fps": 30,
+      "videoDuration": 66100,
+      "audioCodec": "aac",
+      "audioDuration": 66107,
+      "backupUrls": [
+       "http://sns-bak-v1.xhscdn.com/stream/79/110/258/01e9731ecced62ed4f0370019be9b0c7cc_258.mp4?b=c5a3b280f2a4b21402&csig=3ia6CAyS1nAeWweA&oi=1394217452639840181384&ou=y1CGCkSb5dmrGXF3s3otoX6cNpA&trid=5f395eb98e828b33588697c21682590d",
+       "http://sns-bak-v6.xhscdn.com/stream/79/110/258/01e9731ecced62ed4f0370019be9b0c7cc_258.mp4?b=c5a3b280f2a4b21402&csig=3ia6CAyS1nAeWweA&oi=1394217452639840181384&ou=y1CGCkSb5dmrGXF3s3otoX6cNpA&trid=5f395eb98e828b33588697c21682590d"
+      ],
+      "ssim": 0,
+      "qualityType": "HD",
+      "defaultStream": 0,
+      "avgBitrate": 1312207,
+      "videoCodec": "EF4",
+      "rotate": 0,
+      "hdrType": 0
+     }
+    ],
+    "EF6": [],
+    "EF5": []
+   },
+   "videoId": 137767839735833330
+  },
+  "image": {
+   "thumbnailFileid": "frame/110/0/01e9731ecced62ed0010000000019be9b07058_0.webp"
+  },
+  "capa": {
+   "duration": 66
+  },
+  "mediaV2": "{\"video_id\":\"137767839735833325\",\"video\":{\"biz_name\":110,\"biz_id\":\"281870351152636063\",\"duration\":67,\"md5\":\"3583aa34b436b338556f47cd68a73265\",\"hdr_type\":0,\"drm_type\":0,\"stream_types\":[258],\"width\":1080,\"height\":1920,\"bound\":[{\"x\":0,\"y\":0,\"w\":0,\"h\":0}],\"bbox\":{\"ocr_v5\":[{\"x\":0,\"y\":0,\"w\":0,\"h\":0}],\"ocr_v3\":[{\"x\":164,\"y\":168,\"w\":743,\"h\":1285}],\"ocr_v4\":[{\"x\":0,\"y\":0,\"w\":0,\"h\":0}],\"ocr_v2\":[{\"x\":111,\"y\":104,\"w\":859,\"h\":1650}]},\"opaque1\":{\"bottomAvgLuma\":\"106\",\"loudnorm\":\"{\\\"lra\\\":2.6,\\\"htp\\\":0.56,\\\"hldn\\\":-13.13,\\\"ldn\\\":-13.52,\\\"thr\\\":-23.52}\",\"domestic\":\"1\",\"isSupportSubtitle\":\"true\",\"rightAvgLuma\":\"122\",\"hasHumanVoice\":\"true\",\"videoLanguage\":\"[\\\"zh-CN\\\"]\",\"audioLevInfo\":\"{\\\"audio_quality_level\\\":\\\"E\\\",\\\"mos_overall\\\":3.8567,\\\"version\\\":\\\"3.0\\\"}\",\"insertSubtitleLanguages\":\"[\\\"zh-CN\\\"]\",\"topAvgLuma\":\"152\",\"audioClsInfo\":\"{\\\"music_ratio\\\":0.9778955188812185,\\\"freesound_ratio\\\":0.0,\\\"speech_ratio\\\":0.9950037699469527}\"},\"subtitles\":{\"en-US\":[{\"url\":\"https://sns-subtitle-s1.xhscdn.com/subtitle/1/110/1/01e9731ecced62ed010370039be9b06364_12.srt?sign=ea5a78f44e3ee2ec94425c067dd802f1&t=6b30622c\",\"language\":\"en-US\",\"format\":0,\"type\":0}],\"source\":[{\"url\":\"https://sns-subtitle-s1.xhscdn.com/subtitle/1/110/1/01e9731ecced62ed010370039be9b05fe1_1.srt?sign=ae37fbfcf0d203dd97a41f9c74cc2f8c&t=6b30622c\",\"language\":\"zh-CN\",\"format\":0,\"type\":0}],\"zh-CN\":[{\"url\":\"https://sns-subtitle-s1.xhscdn.com/subtitle/1/110/1/01e9731ecced62ed010370039be9b0608a_11.srt?sign=5ec58259463188273baf639641b96430&t=6b30622c\",\"language\":\"zh-CN\",\"format\":0,\"type\":0}]}},\"stream\":{\"EF4\":[{\"stream_type\":258,\"stream_desc\":\"WEB_258_skip\",\"default_stream\":0,\"format\":\"mp4\",\"width\":720,\"height\":1280,\"duration\":66108,\"size\":10843427,\"volume\":0.0,\"avg_bitrate\":1312207,\"fps\":30,\"video_codec\":\"EF4\",\"video_bitrate\":1249451,\"video_duration\":66100,\"audio_codec\":\"aac\",\"audio_bitrate\":56111,\"audio_duration\":66107,\"audio_channels\":2,\"rotate\":0,\"master_url\":\"http://sns-video-v2.xhscdn.com/stream/79/110/258/01e9731ecced62ed4f0370019be9b0c7cc_258.mp4?b=c5a3b280f2a4b21402&csig=3ia6CAyS1nAeWweA&oi=1394217452639840181384&ou=y1CGCkSb5dmrGXF3s3otoX6cNpA&sign=33ab5203239b99a1d011ff3d3d62aba7&t=6b30622c&trid=5f395eb98e828b33588697c21682590d\",\"backup_urls\":[\"http://sns-bak-v1.xhscdn.com/stream/79/110/258/01e9731ecced62ed4f0370019be9b0c7cc_258.mp4?b=c5a3b280f2a4b21402&csig=3ia6CAyS1nAeWweA&oi=1394217452639840181384&ou=y1CGCkSb5dmrGXF3s3otoX6cNpA&trid=5f395eb98e828b33588697c21682590d\",\"http://sns-bak-v6.xhscdn.com/stream/79/110/258/01e9731ecced62ed4f0370019be9b0c7cc_258.mp4?b=c5a3b280f2a4b21402&csig=3ia6CAyS1nAeWweA&oi=1394217452639840181384&ou=y1CGCkSb5dmrGXF3s3otoX6cNpA&trid=5f395eb98e828b33588697c21682590d\"],\"hdr_type\":0,\"vmaf\":-1.0,\"psnr\":0.0,\"ssim\":0.0,\"weight\":59,\"quality_type\":\"HD\",\"token\":\"\",\"sr\":0,\"opaque1\":{\"pcdn_302_flag\":\"false\",\"didLoudnorm\":\"false\",\"pcdn_supplier\":\"\",\"encode_stream\":\"0\"}}],\"EF6\":[],\"EF5\":[],\"EF7\":[]},\"user_level\":0}"
+ },
+ "tagList": [
+  {
+   "id": "6461a2a8000000001f0173f8",
+   "name": "小红书卖虚拟资料",
+   "type": "topic"
+  },
+  {
+   "id": "665e7492000000000301875a",
+   "name": "虚拟资料货源",
+   "type": "topic"
+  },
+  {
+   "id": "62e7ff4f0000000001004c8e",
+   "name": "虚拟资料",
+   "type": "topic"
+  },
+  {
+   "id": "610f50ec00000000010009cc",
+   "name": "小红书店铺",
+   "type": "topic"
+  },
+  {
+   "name": "小红书开店",
+   "type": "topic",
+   "id": "5c203b58000000000803bc6b"
+  },
+  {
+   "id": "621eddca0000000001000219",
+   "name": "小红书开店教程",
+   "type": "topic"
+  },
+  {
+   "id": "64c3be9300000000250231e3",
+   "name": "自媒体拆解爆款",
+   "type": "topic"
+  },
+  {
+   "type": "topic",
+   "id": "678f2634000000000400bc21",
+   "name": "小红书虚拟资料开店"
+  },
+  {
+   "type": "topic",
+   "id": "6776ad700000000004017877",
+   "name": "小红书怎么卖虚拟资料"
+  }
+ ],
+ "lastUpdateTime": 1773023304000,
+ "shareInfo": {
+  "unShare": false
+ },
+ "noteId": "69679749000000000a02e09f",
+ "type": "video",
+ "user": {
+  "userId": "67bc2285000000000e02f907",
+  "nickname": "裴同学聊AI",
+  "avatar": "https://sns-avatar-qc.xhscdn.com/avatar/1040g2jo32563gkk9k46g5pts4a2jlu87ndb0tcg",
+  "xsecToken": "ABm3MBtLwcOXTs73DHc2GzNANp41SVZXS4quj8Fjd0q6c="
+ },
+ "imageList": [
+  {
+   "width": 1263,
+   "traceId": "",
+   "urlDefault": "http://sns-webpic-qc.xhscdn.com/202612232056/5f88d02ab5bc17a33d7b08b86346fbac/spectrum/1040g34o31rare6nl0m105pts4a2jlu879mlv8fg!nd_dft_wlteh_jpg_3",
+   "url": "",
+   "infoList": [
+    {
+     "url": "http://sns-webpic-qc.xhscdn.com/202612232056/566471d58420b5346b791804deddfe98/spectrum/1040g34o31rare6nl0m105pts4a2jlu879mlv8fg!nd_prv_wlteh_jpg_3",
+     "imageScene": "WB_PRV"
+    },
+    {
+     "imageScene": "WB_DFT",
+     "url": "http://sns-webpic-qc.xhscdn.com/202612232056/5f88d02ab5bc17a33d7b08b86346fbac/spectrum/1040g34o31rare6nl0m105pts4a2jlu879mlv8fg!nd_dft_wlteh_jpg_3"
+    }
+   ],
+   "urlPre": "http://sns-webpic-qc.xhscdn.com/202612232056/566471d58420b5346b791804deddfe98/spectrum/1040g34o31rare6nl0m105pts4a2jlu879mlv8fg!nd_prv_wlteh_jpg_3",
+   "stream": {},
+   "livePhoto": false,
+   "fileId": "spectrum/1040g34o31rare6nl0m105pts4a2jlu879mlv8fg",
+   "height": 1685
+  }
+ ],
+ "atUserList": [],
+ "xsecToken": "ABtbUtsinKiIywE3GZRaRmTQ3DhGYfBHZ1Eo_mjhOcW5U="
+}

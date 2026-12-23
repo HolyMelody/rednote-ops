@@ -8,10 +8,10 @@
       "成都流量蜂文化传媒有限公司"
     ],
     "schemaVersion": 1,
-    "status": "blocked",
+    "status": "partial",
     "articles": 4,
     "blockedReason": "零登录、零付费条件下无法枚举该公众号历史文章清单：微信不提供匿名「按公众号名称列出历史文章」的入口，而所有第三方通道（搜狗微信、取阅、wechat2rss、次幂数据、聚合站）要么被验证码/登录墙拦住，要么未收录该号。缺一个「该号任一篇文章的链接」作为唯一入口。",
-    "nextInputNeeded": "其余文章（11-19、10-30、10-21 及更早）的 mid/sn：在微信内置浏览器逐篇打开后会落到本地缓存，或直接在客户端点开复制链接",
+    "nextInputNeeded": "三篇（11-19、10-30、10-21）的 mid/sn：在已登录微信内置浏览器逐篇点开后落到 leveldb，或客户端内直接复制文章链接；匿名枚举与站外检索均未命中。",
     "fields": {
       "id": "序号（按发布时间排序后的展示序号）",
       "url": "文章原始链接",
@@ -41,7 +41,7 @@
         "_工具/探路脚本/（全部探路脚本，可复跑）"
       ]
     },
-    "updatedAt": "2026-12-23T05:29:44.091Z",
+    "updatedAt": "2026-12-23T13:05:39.419Z",
     "biz": "Mzg3MDU3MDU3Mg==",
     "pending": 3,
     "fetchRecipe": "匿名可读的文章页需带 chksm 与 scene=38：https://mp.weixin.qq.com/s?__biz=..&mid=..&idx=..&sn=..&chksm=<任意已见值>&scene=38"
@@ -147,14 +147,31 @@
       "like": 9,
       "looking": null,
       "comments": [],
-      "metricsNote": "主页卡片截图 _ui/ex7.png「阅读457 赞9 1个朋友转发」；卡片标题被截断，文章链接未取得",
+      "metricsNote": "主页卡片截图 _ui/ex7.png「阅读457 赞9 1个朋友转发」；卡片标题被截断，文章链接未取得；2026-12-23 第二轮匿名复测（合集枚举 / 本机 leveldb / 站外检索）均未取得链接，仍缺链接与正文",
       "metricsSource": "profile-card-screenshot",
       "bodyFile": null,
       "bodyChars": null,
       "images": null,
       "httpStatus": null,
       "fetchedAt": "2026-12-23T05:27:09.065Z",
-      "source": "mp.weixin.qq.com 公众号主页卡片（微信内置浏览器）"
+      "source": "mp.weixin.qq.com 公众号主页卡片（微信内置浏览器）",
+      "probeResult": {
+        "conclusion": "未取到",
+        "routes": {
+          "A_album": "4 篇已入库文章页 200 可读，正文 HTML 中 0 处有效 album_id/appmsgalbum 引用；getalbum(album_id=0/1, scene=38) 返回 {\"base_resp\":{\"exportkey_token\":\"\",\"ret\":10004}}；action=list 返回 {\"base_resp\":{\"ret\":-3,\"errmsg\":\"no session\",\"cookie_count\":0}}；profile_ext?action=home 返回 2034B「验证」拦截页",
+          "B_leveldb": "扫本机微信 web leveldb（live + _工具/缓存 副本，675 文件），命中 8 条记录全部对应已入库 4 个 mid（2247484460/4489/4268/4145）；无 2025-10/11 三篇的 mid/sn；订阅缓存 ZIP（SubscriptionDisorder/Profile）为通用模板，未含本号数据",
+          "C_web": "搜狗微信 weixin.sogou.com type=1/2 返回 200 但 body 为空（反爬）；公网检索「卖结构化面试资料 一份49」「团队月GMV20w」「裴同学玩AI」均无 mp.weixin.qq.com 落地链接；本机缓存 28 条短链逐一解析，仅 4 条属于本号（即已入库 4 篇），其余为他号"
+        },
+        "blocker": "匿名无法枚举该号历史文章清单；mid/sn 需在已登录微信客户端内逐篇打开后才落到本地缓存。无 sn 时仅凭 biz+mid 访问返回 31975B 空壳（无 js_content / og:title）。",
+        "reproduce": [
+          "node _工具/scan_biz_records.mjs",
+          "node _工具/fetch_album_probe.mjs",
+          "node _工具/probe_profile.mjs",
+          "node _工具/probe_sogou.mjs",
+          "node _工具/resolve_shorts.mjs _工具/_wx_cache_urls.txt"
+        ]
+      },
+      "updatedAt": "2026-12-23T13:05:39.315Z"
     },
     {
       "id": 6,
@@ -168,14 +185,31 @@
       "like": 4,
       "looking": null,
       "comments": [],
-      "metricsNote": "主页卡片截图 _ui/ex7.png「阅读504 赞4」；标题被截断，文章链接未取得",
+      "metricsNote": "主页卡片截图 _ui/ex7.png「阅读504 赞4」；标题被截断，文章链接未取得；2026-12-23 第二轮匿名复测（合集枚举 / 本机 leveldb / 站外检索）均未取得链接，仍缺链接与正文",
       "metricsSource": "profile-card-screenshot",
       "bodyFile": null,
       "bodyChars": null,
       "images": null,
       "httpStatus": null,
       "fetchedAt": "2026-12-23T05:27:09.065Z",
-      "source": "mp.weixin.qq.com 公众号主页卡片（微信内置浏览器）"
+      "source": "mp.weixin.qq.com 公众号主页卡片（微信内置浏览器）",
+      "probeResult": {
+        "conclusion": "未取到",
+        "routes": {
+          "A_album": "4 篇已入库文章页 200 可读，正文 HTML 中 0 处有效 album_id/appmsgalbum 引用；getalbum(album_id=0/1, scene=38) 返回 {\"base_resp\":{\"exportkey_token\":\"\",\"ret\":10004}}；action=list 返回 {\"base_resp\":{\"ret\":-3,\"errmsg\":\"no session\",\"cookie_count\":0}}；profile_ext?action=home 返回 2034B「验证」拦截页",
+          "B_leveldb": "扫本机微信 web leveldb（live + _工具/缓存 副本，675 文件），命中 8 条记录全部对应已入库 4 个 mid（2247484460/4489/4268/4145）；无 2025-10/11 三篇的 mid/sn；订阅缓存 ZIP（SubscriptionDisorder/Profile）为通用模板，未含本号数据",
+          "C_web": "搜狗微信 weixin.sogou.com type=1/2 返回 200 但 body 为空（反爬）；公网检索「卖结构化面试资料 一份49」「团队月GMV20w」「裴同学玩AI」均无 mp.weixin.qq.com 落地链接；本机缓存 28 条短链逐一解析，仅 4 条属于本号（即已入库 4 篇），其余为他号"
+        },
+        "blocker": "匿名无法枚举该号历史文章清单；mid/sn 需在已登录微信客户端内逐篇打开后才落到本地缓存。无 sn 时仅凭 biz+mid 访问返回 31975B 空壳（无 js_content / og:title）。",
+        "reproduce": [
+          "node _工具/scan_biz_records.mjs",
+          "node _工具/fetch_album_probe.mjs",
+          "node _工具/probe_profile.mjs",
+          "node _工具/probe_sogou.mjs",
+          "node _工具/resolve_shorts.mjs _工具/_wx_cache_urls.txt"
+        ]
+      },
+      "updatedAt": "2026-12-23T13:05:39.316Z"
     },
     {
       "id": 7,
@@ -189,14 +223,31 @@
       "like": null,
       "looking": null,
       "comments": [],
-      "metricsNote": "主页卡片截图 _ui/ex7.png 底部露出「10月21日」卡片，尚未滚动展开",
+      "metricsNote": "主页卡片截图 _ui/ex7.png 底部露出「10月21日」卡片，尚未滚动展开；2026-12-23 第二轮匿名复测（合集枚举 / 本机 leveldb / 站外检索）均未取得链接，仍缺链接与正文",
       "metricsSource": "profile-card-screenshot",
       "bodyFile": null,
       "bodyChars": null,
       "images": null,
       "httpStatus": null,
       "fetchedAt": "2026-12-23T05:27:09.065Z",
-      "source": "mp.weixin.qq.com 公众号主页卡片（微信内置浏览器）"
+      "source": "mp.weixin.qq.com 公众号主页卡片（微信内置浏览器）",
+      "probeResult": {
+        "conclusion": "未取到",
+        "routes": {
+          "A_album": "4 篇已入库文章页 200 可读，正文 HTML 中 0 处有效 album_id/appmsgalbum 引用；getalbum(album_id=0/1, scene=38) 返回 {\"base_resp\":{\"exportkey_token\":\"\",\"ret\":10004}}；action=list 返回 {\"base_resp\":{\"ret\":-3,\"errmsg\":\"no session\",\"cookie_count\":0}}；profile_ext?action=home 返回 2034B「验证」拦截页",
+          "B_leveldb": "扫本机微信 web leveldb（live + _工具/缓存 副本，675 文件），命中 8 条记录全部对应已入库 4 个 mid（2247484460/4489/4268/4145）；无 2025-10/11 三篇的 mid/sn；订阅缓存 ZIP（SubscriptionDisorder/Profile）为通用模板，未含本号数据",
+          "C_web": "搜狗微信 weixin.sogou.com type=1/2 返回 200 但 body 为空（反爬）；公网检索「卖结构化面试资料 一份49」「团队月GMV20w」「裴同学玩AI」均无 mp.weixin.qq.com 落地链接；本机缓存 28 条短链逐一解析，仅 4 条属于本号（即已入库 4 篇），其余为他号"
+        },
+        "blocker": "匿名无法枚举该号历史文章清单；mid/sn 需在已登录微信客户端内逐篇打开后才落到本地缓存。无 sn 时仅凭 biz+mid 访问返回 31975B 空壳（无 js_content / og:title）。",
+        "reproduce": [
+          "node _工具/scan_biz_records.mjs",
+          "node _工具/fetch_album_probe.mjs",
+          "node _工具/probe_profile.mjs",
+          "node _工具/probe_sogou.mjs",
+          "node _工具/resolve_shorts.mjs _工具/_wx_cache_urls.txt"
+        ]
+      },
+      "updatedAt": "2026-12-23T13:05:39.316Z"
     }
   ],
   "status": "partial"
