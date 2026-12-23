@@ -63,6 +63,10 @@ ssh -o BatchMode=yes -o ConnectTimeout=5 xyh@192.168.2.251 hostname   # debian-l
 | 选品数据 | 全量 30,887 商品 / 8,835 店铺，离线 Demo 0.67–0.95s 加载，zip 2.30MB |
 | 备份落点 | `/data/backup/xhs/{01_成品,02_模板与skill,03_数据,04_脚本,05_归档}` 已建 |
 | 竞品情报日更 | 流水线 `20_系统\竞品情报\`（collect→compose→send→mark）本机实跑通过：2026-12-23 两次实发均 `code=0 msg=success`，去重与状态自愈验证通过；计划任务 `RedNote-竞品日报` Ready，Next Run Time 2026/12/24 09:00（Limited，仅交互登录时运行）。**该通道回显不含 message_id**，验收以 code/msg + 群内可见为准 |
+| 小红书公开档案 SSR 直读 | 已通。curl 带 cookie + 桌面 UA + Referer，解析 `window.__INITIAL_STATE__`（三步清洗 `undefined`/`new Set`/`new Map`）。2026-12-23 实测两号：裴同学聊AI（redId 63019008062，8653 粉 / 79 篇）、尹星河 Ai 虚拟版（redId 95666669420，4795 粉 / 10 篇）档案与 40 篇笔记详情（精确赞/藏/评）全部取到。脚本见 `04_小红书\_工具\xhs_ssr.py`、`fetch_notes.py`、`parse_yin.py` |
+| 小红书评论区（部分） | 已通但只到前 12–20 条：两条爆款笔记的置顶评论与高赞评论已读（导流钩子为「领取🆓虚拟资料或 skill」/「进群领🆓ai教程资料」，不露微信号）。之后遇「登录查看全部评论内容」 |
+| 公众号 chksm 匿名正文 | 已通。`s?__biz&mid&idx&sn` 加 `chksm=<同号任一文章值>&scene=38` 才 200；只补其一均回「环境异常」 |
+| 公众号互动数 | 已通（限本机）：微信已登录且文章被点开过，`Local Storage\leveldb` 取 `read_num`/`like_count`/`comment_count`，脚本 `wx_metrics.mjs` + `merge_metrics.mjs` |
 
 ### 没通 / 没验
 
@@ -74,6 +78,11 @@ ssh -o BatchMode=yes -o ConnectTimeout=5 xyh@192.168.2.251 hostname   # debian-l
 | 非 AI 用户操作面 | 无界面，仍靠人看脚本 | topic sheet → 成品 + 判定报告，中间不暴露 json |
 | T-25 网盘自动发货细则 | 未核实 | 查类目官方能力原文 |
 | 建群后拉人 | 未做（用户自己拉） | — |
+| 微信 4.x 取密钥 | **不通**。wechatDownload 4.7 的 MCP（`127.0.0.1:4545/mcp`，serverInfo wechat-download-mcp 1.0.0，4 方法）能连，但 `profile_ext` 打开后日志卡在「开始获取密钥…」，批量下载被拒 | 本机微信是 4.x 时放弃批量下载，改「逐篇点开 → leveldb 取 mid/sn 与互动数 → 匿名补 chksm 抓正文」 |
+| 小红书站内 API | **不通**。`/api/sns/web/v2/user/me` → `guest=true`；`/v1/search/notes` → `code=-104`；`usersearch` → 406。cookie 注入成功但服务端不认 | 全部改走 SSR 直读（见「已经通了」）；不要再试任何 `/api/sns/web/*` |
+| 小红书 SSR 翻页 / tab 切换 | **不通**。带 `page`/`cursor`/`tab` 六个变体返回完全相同首屏（同 first_id、同 cursor、hasMore 仍 true） | 服务端固定渲染 tab0/page1；剩余 49 篇暂时取不到，写 NOT RUN 不猜 |
+| 小红书店铺/商品 tab（PC 侧） | **不存在**。两号主页只有「笔记/收藏」两个 tab，SSR 无 shop/goods 字段 | 店铺名/在售数/价格带需 App 端或用户提供店铺链接 |
+| 小红书搜索 | **不通**。游客态 `-104`/406，搜索页 SSR 与 m 站一律「登录后查看搜索结果」 | 只能靠用户给主页链接，或从已知号的关系链扩 |
 
 ---
 

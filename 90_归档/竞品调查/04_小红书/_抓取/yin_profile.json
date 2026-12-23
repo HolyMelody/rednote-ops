@@ -1,0 +1,88 @@
+{
+  "nickname": "尹星河 Ai 虚拟版",
+  "redId": "95666669420",
+  "userId": "67cc7711000000000e012166",
+  "ipLocation": "四川",
+  "desc": "做小红书虚拟 3 年｜团队 10 人｜月 GMV 20w 📈\n现在全面转 AI 虚拟，只做原创产品 ✍️\n每天烧 20 亿 token，工作流全做成 skill 🤖\n分享 AI 虚拟从选品到出单的完整打法 👇",
+  "gender": 2,
+  "verifyInfo": null,
+  "interactions": [
+    {
+      "show": true,
+      "type": "follows",
+      "name": "关注",
+      "count": "7",
+      "i18nCount": "7"
+    },
+    {
+      "i18nCount": "4.8K",
+      "show": true,
+      "type": "fans",
+      "name": "粉丝",
+      "count": "4795"
+    },
+    {
+      "type": "interaction",
+      "name": "获赞与收藏",
+      "count": "22647",
+      "i18nCount": "22.6K"
+    }
+  ],
+  "tabPublic": {
+    "collection": true,
+    "collectionNote": {
+      "display": true,
+      "lock": false,
+      "count": 9
+    },
+    "collectionBoard": {
+      "display": true,
+      "lock": false,
+      "count": 0
+    },
+    "collectionFile": {
+      "lock": false,
+      "count": 0,
+      "display": true
+    }
+  },
+  "noteQueries": [
+    {
+      "num": 30,
+      "cursor": "",
+      "userId": "67cc1aec000000000601e2b9",
+      "page": 1,
+      "hasMore": false
+    },
+    {
+      "num": 30,
+      "cursor": "",
+      "userId": "67cc1aec000000000601e2b9",
+      "page": 1,
+      "hasMore": true
+    },
+    {
+      "num": 30,
+      "cursor": "",
+      "userId": "67cc1aec000000000601e2b9",
+      "page": 1,
+      "hasMore": true
+    },
+    {
+      "num": 30,
+      "cursor": "",
+      "userId": "67cc1aec000000000601e2b9",
+      "page": 1,
+      "hasMore": true
+    },
+    {
+      "num": 30,
+      "cursor": "",
+      "userId": "67cc1aec000000000601e2b9",
+      "page": 1,
+      "hasMore": true
+    }
+  ],
+  "notesCount": 10,
+  "rawLoggedIn": true
+}
