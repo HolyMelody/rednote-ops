@@ -1,0 +1,182 @@
+{
+  "title": "流量蜂端到端流水线复原 · 12 道工序",
+  "baseline_date": "2026-12-23",
+  "source_doc": "https://my.feishu.cn/docx/QrU0dKyLvoAejbxKPkqcURVUnpf",
+  "doc_section": "六、流水线复原（6.1 端到端工序表）",
+  "field_spec": [
+    "seq",
+    "step",
+    "input",
+    "tool_or_model",
+    "output_and_naming",
+    "evidence",
+    "our_alternative",
+    "blocker"
+  ],
+  "steps": [
+    {
+      "seq": 1,
+      "step": "选题：聚光关键词→赛道",
+      "input": "聚光后台导出的关键词表，六个字段：keyword、search_index、bid、competition、category、note",
+      "tool_or_model": "`juguang-keyword-topic-planner`：脚本 `keyword_topic_pipeline.py` 做分位阈值分级，LLM 做语义剔除与赛道归并",
+      "output_and_naming": "`output/runs/<YYYYMMDD-HHMM>-<类目slug>/`，内含 `process/01-keyword-library.csv`…`05-analysis-conclusion.md`、`report/keyword-topic-report.md/.html`、`memory/long-term-topic-memory.md`",
+      "evidence": "镜像 `juguang-keyword-topic-planner/references/scoring-rules.md`：分级「S 高搜索+低/缺出价；A 中高搜索+低/缺出价；B 中高搜索+本表高出价；C 其余」；代码 `adaptive_thresholds()` 取 p75=0.75、p40=0.40",
+      "our_alternative": "本地选品站 + 自建只读采集 + 竞品 base，把聚光表换成站内搜索词与千帆榜词",
+      "blocker": "关键词表必须人工导出；脚本不联网，需求节点要靠人补；缺出价字段只能降级出 S/A/B"
+    },
+    {
+      "seq": 2,
+      "step": "对标拆解",
+      "input": "对标账号主页、商品链接、笔记链接",
+      "tool_or_model": "安卓模拟器挂矩阵号 + AI Agent 采集，再由模型出分析报告；`content-creator/references/topic-selection.md` 给五维拆法：痛点、承诺、标题框架、结构、关键词",
+      "output_and_naming": "选品报告表：序号、商品名、单价、总销量、店铺粉丝、低粉高销分、总分、选品关键词；笔记按发布时间排列找出\"布局起点\"",
+      "evidence": "公众号 001：「帮我采集小红书千帆成交榜排名前 200 的优秀账号，筛选出粉丝数量低于 2000 的账号……最后生成一份选品报告」；`xiaohongshu-xuanpin-skill/references/xuan-pin-guifan.md`：在售商品数 <100 记蓝海、>500 记激烈，近 7 天笔记 ≥30 赞为需求启动信号",
+      "our_alternative": "现成的 42 篇笔记流水 + 竞品 base 八表，先做\"他们拆别人\"的复刻版再扩",
+      "blocker": "要登录态；对标拆解在仓库里只有口径、没有成文的维度表（未成文）"
+    },
+    {
+      "seq": 3,
+      "step": "资料采集与清洗",
+      "input": "千帆榜单页、搜索关键词、店铺页",
+      "tool_or_model": "`xhs-selection-platform`：安卓模拟器被动抓包（MuMu/雷电 9 + ADB + 证书）、Playwright 复用正常会话、千帆原生页触发；落 PostgreSQL 16",
+      "output_and_naming": "表 `shops/goods/notes/keywords/source_hits/evidence_files/collection_observations`；千帆导出 `report.xlsx`、`report.md`、`result.json`、`evidence-manifest.json`",
+      "evidence": "字段原文 `mobile/goods/ingestion.py`：`title, sales, price, sales_precision, collector_type, observed_at, parser_version, source`；去重策略 `id-and-exact-title-v1` + `pg_advisory_xact_lock`；概数单独标 precision，`sales<10` 置空",
+      "our_alternative": "自建只读采集（不上线、不对外分发、不卖数据），已有 notes.ndjson 与 base 流水",
+      "blocker": "Cookie+localStorage 同时丢不承诺找回；461 软风控按 60/120/300/600/1200 秒退避；证书与 App 信任要分别核"
+    },
+    {
+      "seq": 4,
+      "step": "AI 原创（怎么不侵权）",
+      "input": "三个文件夹：`1_教材课本`（官方电子课本）、`2_对标资料`（3～5 份同类）、`3_参考版式`（截图，只学版式）",
+      "tool_or_model": "`jiaofu-ziliaobao-skill`：三阶段出规划→出样张→出成品，脚本链 `ingest.py → author.py → build_docx.py → export_pdf.py → cover.py → check.py → gates.py`",
+      "output_and_naming": "`输出项目/YYYY-MM-DD_<资料包名称>/`，下分 `1_规划/`、`2_样张/`、`3_成品/`；成品 `<书名>（背诵版）.docx/.pdf` 与 `<书名>（默写版）.docx/.pdf`；插图 `M_p<页>_<图名>.png`；主图 3 张 3:4 存 `3_成品/主图/01–03.png`",
+      "evidence": "红线原文：「知识不编」「每块有出处〔S03 p12〕」「不留原作者信息」；`references/取材规范.md` 第十节：「出版社电子书（有 ISBN）、大机构网课原文不直接搬」；`config/检查词表.json` 用正则 + 区域 + error/warn 拦 AI 腔",
+      "our_alternative": "我们的拆书流水线（book-to-skill / book-distill）+ docx / pdf 能力，直接照抄它的\"三阶段 + 三个确认点 + 每块出处\"",
+      "blocker": "人审省不了：002 原话「成品检查这一步也省不了」；手写字体商用授权要另核；教材版本必须对"
+    },
+    {
+      "seq": 5,
+      "step": "排版与成品化（PPT / 教辅 / 表格）",
+      "input": "已定稿内容稿、模板、主题包",
+      "tool_or_model": "`ppt-skill-v4-editable` 直出可编辑 pptx（content.json + 场景包 + 主题 + 20 种页型）；`ppt-skill-v3-codex-editable` 走图片版 PPT（默认 GRSAI 中转 `gpt-image-2.5`）；`jiaofu` 6 套模板 + 样式库 + 闸门；`secondary-knowledge-base` 管 PDF 排版",
+      "output_and_naming": "`<编号> <主题>｜可编辑PPT.pptx`、`｜图片版PPT.pdf`、`｜逐字稿.docx`、`｜教案设计.docx`；过程 JSON/manifest 全进 `_state/`；教辅 `<书名>（背诵版/默写版）.docx/.pdf`",
+      "evidence": "命名规范 `交付文件命名规范.md`：前缀取封面第一页主题、全角「｜」分隔；v4 主题 9 套（k12_forest、academic_blue…）、k12 页型 20 种（cover/goals/observe/experiment/blanks/quiz…）",
+      "our_alternative": "现有 ppt / sheet / word / html 四套能力 + 模板化，先做可编辑路线（v4），不做图片版",
+      "blocker": "LibreOffice、poppler 是硬依赖；动画只支持 350ms 淡入；细胞、解剖、地图、电路、数据图禁止 AI 画，必须人工"
+    },
+    {
+      "seq": 6,
+      "step": "封面首图批量生成",
+      "input": "商品内页图 + 3～5 张参考封面",
+      "tool_or_model": "`ai-content-image`（12 段式 prompt schema：平台用途→比例→读者→可见文字→画面结构→风格锁→文字策略→负向约束）+ `xhs-notes-skill` 6 类封面（poster/firstpage/collage/product/photo/free）与 8 套色卡、6 款手写字体",
+      "output_and_naming": "小红书 `xhs-01-cover.png`…`xhs-18-page.png`，封面 2484×3312（3:4）；公众号 `wechat-cover-2100x900.png`、正文图 `wechat-article-illustration-1920x1080.png`",
+      "evidence": "prompt 原文 `prompt-presets.md`：「笔记本风格，真实螺旋笔记本页面，暖白纸张，桌面轻微阴影，黑色手写中文，红色重点标记……」；`rules.json` 封面颜色 ≤3 种、大字报 4–6 行每行 ≤9 字",
+      "our_alternative": "现有 image_gen / image_edit + html 模板出图，批量参数写进配置",
+      "blocker": "一次批量几张仓库里没有取值证据（未确证）；Windows 缺「兰亭黑·特黑」，特粗大字报要降一档"
+    },
+    {
+      "seq": 7,
+      "step": "文案与标题公式",
+      "input": "从成品文件里提的卖点（一套 64 份文件可拆 5 个卖点）",
+      "tool_or_model": "`content-creator`：5 条标题公式 + persona 字段；`xhs-notes-skill` 硬规则（标题 10–20 字、正文 40–200 字、标签正好 10 个）",
+      "output_and_naming": "每篇 `note.json`、`文案.md`、`预览.jpg`；一篇 12–18 图",
+      "evidence": "公式原文：「[小投入/短时间]，[大结果]」「从[起点]到[结果]，我只做了[关键动作]」「[大家都以为A]，其实[B]」「还在[错误做法]？难怪你[痛苦结果]」「如果我从 0 开始做[目标]，我会先做这几步」",
+      "our_alternative": "现有标题库与笔记模板，按卖点分篇（同品 5 篇测 5 个卖点）",
+      "blocker": "禁用词 18 个（姐妹们/家人们/私信/加V/最全/100%…）；平台同质化判定会连换色换字的也算"
+    },
+    {
+      "seq": 8,
+      "step": "多账号排期",
+      "input": "审过的笔记（图 + 标题 + 正文 + 标签）",
+      "tool_or_model": "飞书多维表格做排期表，一篇一行；自有客户端「矩阵发布工作台 1.7.0」读表发布",
+      "output_and_naming": "base 记录：标题、正文、标签、图片按发布顺序排列；001 原话「从第1行开始上传飞书表格」",
+      "evidence": "`liuliangfeng-app-releases/README.md`：`Liuliangfeng-1.7.0-Mac-Apple-Silicon.dmg`，标签 `macos-tools-2026.09.11`",
+      "our_alternative": "现成飞书 base + 定时任务，按行排期，人工点发布",
+      "blocker": "客户端只有 Mac Apple Silicon，Windows 用户是空白；上传 50 图 + 文案约 3 分钟属自述口径"
+    },
+    {
+      "seq": 9,
+      "step": "发布",
+      "input": "base 记录 / 草稿",
+      "tool_or_model": "两条路：自有 MCP 一键发布（create_draft → add_media → reorder_media → get_draft）；飞书「字段捷径」插件 POST 到 `publish.liuliangfeng.com/api/integrations/feishu/xhs-field-shortcut/execute`",
+      "output_and_naming": "小红书笔记（1–18 图，首图封面，标题截断前 20 字）；插件回传二维码 `xiaohongshu_qr.png`",
+      "evidence": "`feishu-xhs-field-shortcu/src/index.ts`：`API_BASE = 'https://publish.liuliangfeng.com/api'`；`references/upload/workbench.md`：「工具不可用或返回业务错误时，说明原因并停止；不要改用 HTTP、数据库或桌面 UI 绕过 MCP」",
+      "our_alternative": "半自动：我们只做只读监控 + 人工发布，不碰代发接口",
+      "blocker": "必须本人在 App 扫码；字段捷径按次计费（402/额度耗尽）；429 限流"
+    },
+    {
+      "seq": 10,
+      "step": "私域承接",
+      "input": "笔记结尾、评论区、公众号二维码",
+      "tool_or_model": "个人微信 + 备注词「AI工作流」；三档报价单",
+      "output_and_naming": "加微→进群→报价→陪跑；话术只有 5 句可引：备注词、进群钩子、三档价格、两句异议回应",
+      "evidence": "客户面 160 条：加微备注词「AI工作流」、报价 4580/半年 与 3880/年、19800/3 个月；公众号 001 结尾「欢迎扫码咨询」",
+      "our_alternative": "只做 3.8–12.9 元走量，把话术压成一句交付说明，不做陪跑",
+      "blocker": "160 条证据里没有一条真实私信逐字对话（缺）；两套报价之间的销售话术解释未取得"
+    },
+    {
+      "seq": 11,
+      "step": "发货履约（网盘）",
+      "input": "`3_成品` 里的 PDF / docx",
+      "tool_or_model": "网盘交付（仓库无实现）；`secondary-knowledge-base` 阶段 4 只管包装与验收",
+      "output_and_naming": "`04交付区/PDF/`：成品.pdf、可编辑母版.docx、PDF验收记录.md、`_qa/`；`validate_pdf_manifest.py`、`validate_pdf_delivery.py` 校验",
+      "evidence": "`阶段4_包装交付.md`：载体三选一 ima 问答版 / 飞书阅读版 / PDF；全仓仅 `SKILL.md` 一句提到\"网盘\"，无链接、提取码、订单或发货流程",
+      "our_alternative": "用飞书直链交付，压掉网盘这一层",
+      "blocker": "仓库无网盘发货证据（缺口，不是没做，是没留下证据）"
+    },
+    {
+      "seq": 12,
+      "step": "复盘淘汰",
+      "input": "日增销量、投流花费、单量、退款",
+      "tool_or_model": "选品站按日增销量排序；全域推广设目标 ROI + 日预算；周度复盘",
+      "output_and_naming": "加预算 / 停品 / 系列化扩张（七上跑通→七下→八上→其他版本教材）",
+      "evidence": "001：「每天打开选品网站，直接按照日增销量排序」；002：「近 30 天，三家店合计出了 3100 多单，GMV 约 3.7 万元。投流花了销售额的三成多」",
+      "our_alternative": "现成 base 每日变更日志 + 单品行表",
+      "blocker": "没有成文的淘汰规则（未成文），只有一个\"看有没有人下单\"的口径"
+    }
+  ],
+  "three_questions": {
+    "capacity_bottleneck": {
+      "answer": "瓶颈在账号与发布端，不在 AI 生成端",
+      "numbers": {
+        "single_shop_monthly_gmv_yuan": 12333,
+        "twenty_shops_monthly_gmv_yuan": 246660,
+        "ops_headcount_derived": 6.67,
+        "daily_orders": 103,
+        "avg_order_value_yuan": 11.94,
+        "claimed_tokens_per_day": "20 亿",
+        "token_overstatement_factor": "6.67~100 倍",
+        "note_sample_rate_pct": 37.97,
+        "account_sample_rate_pct": 45.65
+      },
+      "note": "42 篇为采样（92 篇发布），裴号 30/79=38%；20 亿/天 在 1–8 并发、窗口串行的架构下无落点"
+    },
+    "real_barrier_vs_grunt": {
+      "barriers": [
+        "内容与话术（不可复制）",
+        "流程拆解与 AI 调度（skill 化）",
+        "选题有数据源（聚光取词）"
+      ],
+      "grunt": [
+        "采集抓包与去重",
+        "PPT 排版与封面批量出图",
+        "多平台发布排程",
+        "客服与私域跟进"
+      ]
+    },
+    "minimal_five_steps": [
+      "选题：站内搜索词 + 千帆榜词，落本地关键词库",
+      "对标：在售<100 蓝海、粉丝<2000、近 7 天笔记≥30 赞 三条筛子",
+      "原创：三阶段 + 八条红线（知识不编、每块有出处、填充率≥80%）",
+      "排版封面：模板化出片，封面 3:4、主图 3 张",
+      "发布履约：先手动发布 + 表内台账，跑通再谈自动化"
+    ]
+  },
+  "sources": {
+    "mirror_root": "D:/RedNoteOps/30_数据/竞品仓库镜像/",
+    "wechat_articles": "D:/RedNoteOps/90_归档/竞品调查/03_公众号抓取/正文/001…004*.md",
+    "client_reverse": "D:/RedNoteOps/90_归档/竞品调查/08_客户端逆向/_work/",
+    "company_and_email": "D:/RedNoteOps/90_归档/竞品调查/10_公司与邮箱/公司与邮箱.md",
+    "calendar": "D:/RedNoteOps/40_成品/选品日历/"
+  }
+}
