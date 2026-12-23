@@ -1,0 +1,68 @@
+{
+  "meta": {
+    "target": "裴同学玩AI",
+    "source": "mp.weixin.qq.com 文章页直读（匿名）",
+    "generatedAt": "2026-12-23T12:40:00+08:00",
+    "aliases": [
+      "流量蜂",
+      "成都流量蜂文化传媒有限公司"
+    ],
+    "schemaVersion": 1,
+    "status": "blocked",
+    "articles": 1,
+    "blockedReason": "零登录、零付费条件下无法枚举该公众号历史文章清单：微信不提供匿名「按公众号名称列出历史文章」的入口，而所有第三方通道（搜狗微信、取阅、wechat2rss、次幂数据、聚合站）要么被验证码/登录墙拦住，要么未收录该号。缺一个「该号任一篇文章的链接」作为唯一入口。",
+    "nextInputNeeded": "该微信公众号任意一篇文章的完整链接（形如 https://mp.weixin.qq.com/s?__biz=...&mid=...&idx=...&sn=... 或 https://mp.weixin.qq.com/s/xxxx），或一个微信登录会话。",
+    "fields": {
+      "id": "序号（按发布时间排序后的展示序号）",
+      "url": "文章原始链接",
+      "title": "标题（页内 og:title）",
+      "account": "公众号昵称（页内 var nickname）",
+      "author": "署名作者（页内 var author，可能为空）",
+      "publishTime": "发布时间（由页内 var ct 时间戳换算，本地时区）",
+      "read": "阅读量；匿名页取不到，恒为 null",
+      "like": "点赞数；匿名页取不到，恒为 null",
+      "looking": "在看数；匿名页取不到，恒为 null",
+      "comments": "留言；匿名页取不到，恒为空数组",
+      "metricsNote": "为什么这三个字段是空的（口径说明，不写估算值）",
+      "bodyFile": "正文 Markdown 相对路径",
+      "bodyChars": "正文字符数",
+      "images": "正文图片数（外链指向 mmbiz.qpic.cn）",
+      "fetchedAt": "抓取时刻（ISO 8601）",
+      "source": "本条数据的取得方式"
+    },
+    "metricsCaveat": "阅读 / 在看 / 点赞 / 留言四类数值由微信客户端会话异步返回，未登录状态下页面只有空占位变量（var read_num = \"\"、bar.comment_count 等），实测 getappmsgext 匿名调用返回 ret:0 但不含计数字段。因此本文件任何情况下都不出现估算值；要真实互动量必须走 PC 微信或公众号后台会话。",
+    "evidence": {
+      "channelProbe": "_工具/通道探测.md（12 类通道逐条实测：URL + 状态码 + 原文摘录 + 三态判定）",
+      "probeLogs": [
+        "_工具/_sogou_home.html（搜狗微信首页 200 的原始快照）",
+        "_工具/_sogou_search.html（首页搜索框提交后的落地快照）",
+        "_工具/p1_fetch_result.json（首轮直连 fetch 探测结果）",
+        "_工具/_p4_browser_result.json（浏览器实测结果）",
+        "_工具/探路脚本/（全部探路脚本，可复跑）"
+      ]
+    },
+    "updatedAt": "2026-12-23T04:53:06.173Z"
+  },
+  "articles": [
+    {
+      "id": 1,
+      "url": "https://mp.weixin.qq.com/s/sSxh83irXAIffTexN4QIgQ",
+      "title": "用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？",
+      "account": "裴同学玩AI",
+      "author": "山醒时分",
+      "publishTime": "2026-12-15 18:54",
+      "publishTs": 1797332079,
+      "read": null,
+      "like": null,
+      "looking": null,
+      "comments": [],
+      "metricsNote": "阅读/在看/点赞/留言由微信客户端会话异步返回；匿名页面只有空占位变量，本次未取得，不做估算",
+      "bodyFile": "正文/001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "bodyChars": 24845,
+      "images": 40,
+      "httpStatus": 200,
+      "fetchedAt": "2026-12-23T04:53:01.357Z",
+      "source": "mp.weixin.qq.com 文章页直读（iPhone MicroMessenger UA，匿名）"
+    }
+  ]
+}

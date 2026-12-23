@@ -1,0 +1,127 @@
+# 验收记录（2026-12-23，本机实跑）
+
+## 1. 干跑 collect + compose（无变化场景）
+
+命令：
+```
+C:\Users\xyh\AppData\Local\Programs\Python\Python313\python.exe collect.py
+C:\Users\xyh\AppData\Local\Programs\Python\Python313\python.exe compose.py
+```
+
+真实 stdout（初始基线已登记既有公众号文章）：
+```
+collect: 公众号 0 篇, 小红书 0 条, 站点变更 0 项, 招聘新增 0 / 下线 0
+  站点 liuliangfeng.com: status=200 reachable=True
+  站点 data.liuliangfeng.com: status=200 reachable=True
+collect exit=0
+compose exit=3
+```
+
+结论：collect 退出 0；compose 退出 3（今日无变化，不发），未产生发送请求。
+
+## 2. 实发记录（共两次，均 code=0）
+
+### 2.1 TEST 自检条目
+
+正式日报跑通前，按验收要求在 data/inbox.json 临时投入一条标注 TEST 的条目，验证链路后已回滚状态并删除该文件。
+
+compose 真实 stdout（退出码 0）：
+```
+【流量蜂竞品日报 2026-12-23】新增 1 条
+· 小红书：1 条（TEST 条目：竞品日报链路自检（验收后移除） 赞 1 · 藏 1 · 评 0）
+证据：D:\RedNoteOps\20_系统\竞品情报\data\today.json
+```
+
+### 2.2 正式日报：4 条小红书
+
+上游小红书路由产出 notes.json（meta.status=partial，标题级样例，无 URL / 发布时间 / 互动数），流水线采集到 4 条新笔记并实发。
+
+compose 真实 stdout（退出码 0）：
+```
+【流量蜂竞品日报 2026-12-23】新增 4 条
+· 小红书：4 条（3块8的小学练字帖 一个链接卖了2.3万单；不到1w粉，3.8元练字帖卖72.3w单；9.9元的心理测试，居然卖了3w单；12.22 直播回顾）
+证据：D:\RedNoteOps\20_系统\竞品情报\data\today.json
+```
+
+send 日志 logs/send-2026-12-23.log 原文：
+```
+[2026-12-23T13:04:56] send ok
+response: {"StatusCode":0,"StatusMessage":"success","code":0,"data":{},"msg":"success"}
+code: 0 msg: success
+[2026-12-23T13:15:18] send ok
+response: {"StatusCode":0,"StatusMessage":"success","code":0,"data":{},"msg":"success"}
+code: 0 msg: success
+```
+
+- 通道回显：两次均 code=0，msg=success。
+- message_id：本通道回显不含 message_id 字段，日志记录 code/msg；该项无法实测 message_id（NOT RUN，原因：响应体无该字段；复现见第 6 节）。
+
+## 3. 去重验证（真实条目不重复发）
+
+4 条正式条目仍在输入中的情况下，整链重跑 run_daily.bat：
+
+真实 stdout：
+```
+collect: 公众号 0 篇, 小红书 0 条, 站点变更 0 项, 招聘新增 0 / 下线 0
+  站点 liuliangfeng.com: status=200 reachable=True
+  站点 data.liuliangfeng.com: status=200 reachable=True
+pipeline exit=0
+```
+
+运行日志尾部：
+```
+[2026-12-23T13:15:14+08:00] compose 完成：待发条目 4，正文 153 字
+[2026-12-23T13:15:28+08:00] mark 完成：已记录 4 个条目为已推送
+[2026-12-23T13:16:07+08:00] collect 完成：条目 0，站点变更 0，招聘新增 0，下线 0
+[2026-12-23T13:16:11+08:00] 今日无变化，未推送
+```
+
+send 日志 `send ok` 计数保持 2 条，未重复推送。TEST 条目状态已回滚，临时投入文件已删除；4 条正式条目保留在 seen.json 作为已推送基线。
+
+## 4. 计划任务回读
+
+注册命令（Register-ScheduledTask，当前用户 xyh，Daily 09:00）：
+```
+schtasks /query /tn "RedNote-竞品日报" /v /fo LIST
+```
+
+回读关键项：
+```
+TaskName:            \RedNote-竞品日报
+Next Run Time:       2026/12/24 9:00:00
+Status:              Ready
+Logon Mode:          Interactive only
+Run As User:         xyh
+Task To Run:         cmd.exe /c "D:\RedNoteOps\20_系统\竞品情报\run_daily.bat"
+Start In:            D:\RedNoteOps\20_系统\竞品情报
+Schedule Type:       Daily
+Start Time:          9:00:00
+```
+
+备注：以 Highest 权限注册时系统返回「拒绝访问」，故按 Limited 权限注册（任务要求 Highest 视需要）。
+
+## 5. 状态自愈验证
+
+构造损坏的 state/seen.json（非法 JSON）后运行 collect.py：
+
+- 损坏文件备份至 `state/seen.corrupt-<时间戳>.json`；
+- 自动重建为合法空状态 `{"seen": {}}`；
+- logs/state-repair.log 写明备份路径与重建动作；
+- collect 退出 0，未中断流水线。
+
+修复后已重新写入初始基线，测试备份已清理。
+
+## 6. NOT RUN 与复现命令
+
+- message_id 实测：NOT RUN。原因：通道回显体为 `{"StatusCode":0,"StatusMessage":"success","code":0,"data":{},"msg":"success"}`，无 message_id 字段。复现：运行 send.ps1 后查看 logs/send-<日期>.log 的 response 行。
+- 招聘下线检测：当前 jobs.json 不存在，基线为空；新增/下线比对逻辑已随 collect 落地，待上游产出文件后首跑建立基线。
+- 公众号历史枚举：输入 meta.status=blocked，本流水线只消费已有 articles，不做登录绕过。
+- 小红书笔记详情：当前 notes.json 为截图转述的标题级样例，无 URL / 时间 / 互动数；详情与互动量待上游补齐后纳入。
+
+## 7. 流水线外的一处环境修复（含回滚）
+
+MODIFIED    : C:\Users\xyh\.rn-ops\notify.ps1
+DIFF        : 文件头补 UTF-8 BOM（EF BB BF）；脚本正文与参数未改。原因为该文件为 UTF-8 无 BOM，Windows PowerShell 5.1 按 GBK 误读，emoji 字节吞掉引号导致解析失败（ParserError: Unexpected token 'alert'）。
+VERIFICATION: DryRun 退出 0，回显 `{"msg_type":"text","content":{"text":"• RedNote encoding probe"}}`；两次实发 code=0。
+ROLLBACK    : 备份文件 C:\Users\xyh\.rn-ops\notify.ps1.bak-20261223，覆盖还原即可：
+              `Copy-Item "C:\Users\xyh\.rn-ops\notify.ps1.bak-20261223" "C:\Users\xyh\.rn-ops\notify.ps1" -Force`

@@ -38,6 +38,7 @@ ssh -o BatchMode=yes -o ConnectTimeout=5 xyh@192.168.2.251 hostname   # debian-l
 | 东西 | 只许存在 | 绝对禁止 |
 |---|---|---|
 | 群机器人 webhook | `C:\Users\xyh\.rn-ops\webhook.json` | 进仓库、进文档、进表格、进云空间、进聊天 |
+| 小红书登录 cookie | `C:\Users\xyh\.rn-ops\xhs-cookie.txt`（Netscape 格式） | 进仓库、进文档、进表格、进日志正文、进任何交付物；过期就删除旧文件后重新登录导出覆盖，不许两份并存 |
 | 飞书 token / cookie | 平台凭据库 | 同上 |
 | 251 的 sudo 密码 | 本机命令与 `~/.sudopw` | 写进任何会被分发的文件 |
 
@@ -61,12 +62,13 @@ ssh -o BatchMode=yes -o ConnectTimeout=5 xyh@192.168.2.251 hostname   # debian-l
 | 判定打分 | 自动 20 项满分 85/100 → 判定"可发但记待改"；剩 15 分必须人工 |
 | 选品数据 | 全量 30,887 商品 / 8,835 店铺，离线 Demo 0.67–0.95s 加载，zip 2.30MB |
 | 备份落点 | `/data/backup/xhs/{01_成品,02_模板与skill,03_数据,04_脚本,05_归档}` 已建 |
+| 竞品情报日更 | 流水线 `20_系统\竞品情报\`（collect→compose→send→mark）本机实跑通过：2026-12-23 两次实发均 `code=0 msg=success`，去重与状态自愈验证通过；计划任务 `RedNote-竞品日报` Ready，Next Run Time 2026/12/24 09:00（Limited，仅交互登录时运行）。**该通道回显不含 message_id**，验收以 code/msg + 群内可见为准 |
 
 ### 没通 / 没验
 
 | 缺口 | 现状 | 下一步 |
 |---|---|---|
-| 每天 08:30 汇总 | **未建**。base 内自动化做不了（计数要多次取 recordNum，"失败告警"没有记录来源） | 本机计划任务调 `notify.ps1`，脚本只出文案 |
+| 每天 08:30 汇总（资料线） | **未建**。base 内自动化做不了（计数要多次取 recordNum，"失败告警"没有记录来源） | 本机计划任务调 `notify.ps1`，脚本只出文案。注：竞品情报那条线已按 09:00 建好，见上一节 |
 | 大文件上 251 | 落点已建，**数据还没搬**（38.6MB 打包已就绪） | 从云空间下载 → `scp` 到对应目录 → `du -sb` 对账 |
 | 判定器规则包 | 四类规则已写，**阈值未校准**（K12 规则包阈值待定） | 用已有 30 单跑回归，定阈值 |
 | 非 AI 用户操作面 | 无界面，仍靠人看脚本 | topic sheet → 成品 + 判定报告，中间不暴露 json |

@@ -1,0 +1,99 @@
+{
+  "meta": {
+    "target": "流量蜂相关小红书账号矩阵",
+    "source": "用户手机端小红书截图（2026-12-23）转述 + 本机公开可读校验",
+    "generatedAt": "2026-12-23T13:20:00+08:00",
+    "status": "partial",
+    "loggedInBrowse": false,
+    "loggedInBrowseNote": "登录态浏览 NOT RUN：cookie 注入（Netscape 16 条，含 web_session）后，站内 /api/sns/web/v2/user/me 返回 guest=true，搜索接口 /api/sns/web/v1/search/notes 返回 code=-104「当前登录的账号没有权限访问」，搜索页 SSR 与前端均显示「登录后查看搜索结果」。扫码登录交接被用户跳过。因此搜索结果、关注列表、评论区、店铺详情页均无法读取。",
+    "schemaVersion": 2,
+    "fields": ["nickname", "red_id", "fans", "likes_collects", "ip_location", "cert_subject", "shop_name", "shop_rating", "shop_items", "price_band", "profile_url", "relation", "evidence"]
+  },
+  "accounts": [
+    {
+      "key": "xhs-yinxinghe",
+      "nickname": "尹星河 Ai 虚拟版",
+      "red_id": "9566669420",
+      "fans": 4793,
+      "follows": 7,
+      "likes_collects": "2.3万",
+      "ip_location": "四川",
+      "cert_subject": null,
+      "shop_name": null,
+      "shop_badge_image": "AI原创 虚拟产品 完全指南",
+      "shop_rating": null,
+      "shop_items": null,
+      "price_band": null,
+      "profile_url": null,
+      "profile_url_note": "未取得 user_id，无法拼 /user/profile/<id>；游客态无法搜索定位",
+      "bio": "做小红书虚拟3年｜团队10人｜月GMV 20w；现在全面转AI虚拟，只做原创产品；每天烧20亿token，工作流全做成skill；分享AI虚拟从选品到出单的完整打法",
+      "live_tab": true,
+      "relation": "probable",
+      "relation_basis": "① 与成都流量蜂股东「尹胜」同姓，② 业务同构（小红书虚拟资料 + AI 原创 + skill 工作流），③ IP 属地四川与成都一致，④ 自称团队 10 人与流量蜂参保/团队量级不冲突；无任何公开文书直接指认，故 probable 而非 confirmed"
+    },
+    {
+      "key": "xhs-peitongxue",
+      "nickname": "裴同学聊AI",
+      "red_id": null,
+      "fans": 8653,
+      "follows": 20,
+      "likes_collects": "5.1万",
+      "ip_location": "四川",
+      "cert_subject": "天津市和平区福熙怡信息咨询工作室（蓝V认证主体，截图所示主体名被折叠，需复核全称）",
+      "shop_name": null,
+      "shop_badge_image": null,
+      "shop_rating": "4.0",
+      "shop_items": null,
+      "price_band": null,
+      "profile_url": null,
+      "profile_url_note": "同上，游客态无法反查 user_id",
+      "bio": "00后，从大学开始创业，变现八位数；目前深耕小红书虚拟资料，多家小红书店铺，日常分享虚拟类目玩法；专注于AI原创产品",
+      "live_tab": true,
+      "relation": "probable",
+      "relation_basis": "① 昵称「裴同学」与流量蜂股东「裴明亮」同姓，且与官方公众号「裴同学玩AI」同号源；② 同赛道同地域（四川/成都）；③ 认证主体为天津个体户，与成都流量蜂非同一主体，故主体关系本身 unverified"
+    },
+    {
+      "key": "xhs-guangfang-liuliangfeng",
+      "nickname": "流量蜂（品牌号）",
+      "red_id": null,
+      "fans": null,
+      "likes_collects": null,
+      "ip_location": null,
+      "cert_subject": null,
+      "shop_name": null,
+      "shop_rating": null,
+      "shop_items": null,
+      "price_band": null,
+      "profile_url": null,
+      "bio": null,
+      "relation": "unverified",
+      "relation_basis": "游客态无法检索，未定位到以「流量蜂」为名的账号；不得据此判断不存在"
+    }
+  ],
+  "edges": [
+    {
+      "from": "xhs-peitongxue",
+      "to": "xhs-yinxinghe",
+      "type": "follows",
+      "evidence": "用户截图：② 关注列表可见 ①",
+      "confidence": "confirmed(截图)"
+    }
+  ],
+  "note_samples": [
+    { "account": "xhs-yinxinghe", "title": "3块8的小学练字帖 一个链接卖了2.3万单", "series": "案例拆解 No.07" },
+    { "account": "xhs-peitongxue", "title": "不到1w粉，3.8元练字帖卖72.3w单" },
+    { "account": "xhs-peitongxue", "title": "9.9元的心理测试，居然卖了3w单" },
+    { "account": "xhs-peitongxue", "title": "12.22 直播回顾（live replay）" }
+  ],
+  "entity_mismatch_alert": {
+    "finding": "小红书账号 ② 的蓝V认证主体是「天津市和平区福熙怡信息咨询工作室」，与成都流量蜂文化传媒有限公司（91510100MAED2K3K2D）不是同一主体",
+    "implication": "对外披露的主体、收款主体与工具（liuliangfeng.com / Chrome 采集助手）主体三者不一致，属于需要单独列账的关系线索；不代表违规，仅代表工商关系未核实",
+    "status": "unverified"
+  },
+  "dead_ends": [
+    { "what": "Cookie 注入登录态", "why": "web_session 注入成功但服务端 guest=true；搜索 -104", "status": "NOT RUN 等价失败" },
+    { "what": "扫码登录内置浏览器", "why": "用户跳过交接", "status": "PENDING USER" },
+    { "what": "站内搜索 / 用户搜索", "why": "游客态被拒（-104 / 406）", "status": "BLOCKED" },
+    { "what": "机器搜索引擎反查小红书主页", "why": "cn.bing.com 对中文昵称返回字典噪音，0 命中", "status": "BLOCKED" }
+  ]
+}

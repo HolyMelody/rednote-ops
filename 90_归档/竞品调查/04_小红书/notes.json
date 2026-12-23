@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "target": "流量蜂系小红书账号笔记",
+    "source": "用户手机端截图转述（2026-12-23）",
+    "generatedAt": "2026-12-23T13:22:00+08:00",
+    "status": "partial",
+    "note": "仅标题级样例，无笔记 ID、无 URL、无发布时间、无互动数；游客态无法进入笔记详情与作者主页，互动数一律空值，禁止估算。",
+    "fields": ["id", "title", "url", "author", "publishTime", "likes", "collects", "comments", "type"]
+  },
+  "notes": [
+    {
+      "id": "shot-20261223-yxh-01",
+      "title": "3块8的小学练字帖 一个链接卖了2.3万单",
+      "series": "案例拆解 No.07",
+      "url": null,
+      "author": "尹星河 Ai 虚拟版",
+      "publishTime": null,
+      "likes": null,
+      "collects": null,
+      "comments": null,
+      "type": "案例拆解"
+    },
+    {
+      "id": "shot-20261223-ptx-01",
+      "title": "不到1w粉，3.8元练字帖卖72.3w单",
+      "url": null,
+      "author": "裴同学聊AI",
+      "publishTime": null,
+      "likes": null,
+      "collects": null,
+      "comments": null,
+      "type": "数据复盘"
+    },
+    {
+      "id": "shot-20261223-ptx-02",
+      "title": "9.9元的心理测试，居然卖了3w单",
+      "url": null,
+      "author": "裴同学聊AI",
+      "publishTime": null,
+      "likes": null,
+      "collects": null,
+      "comments": null,
+      "type": "数据复盘"
+    },
+    {
+      "id": "shot-20261223-ptx-03",
+      "title": "12.22 直播回顾",
+      "url": null,
+      "author": "裴同学聊AI",
+      "publishTime": "2026-12-22",
+      "likes": null,
+      "collects": null,
+      "comments": null,
+      "type": "直播回顾"
+    }
+  ]
+}

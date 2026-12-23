@@ -1,0 +1,20 @@
+{
+  "seen": {
+    "wechat:1": {
+      "firstSeen": "2026-12-23T13:08:30+08:00",
+      "note": "initial baseline: article known before pipeline existed"
+    },
+    "xhs:shot-20261223-yxh-01": {
+      "firstSeen": "2026-12-23T13:15:28+08:00"
+    },
+    "xhs:shot-20261223-ptx-01": {
+      "firstSeen": "2026-12-23T13:15:28+08:00"
+    },
+    "xhs:shot-20261223-ptx-02": {
+      "firstSeen": "2026-12-23T13:15:28+08:00"
+    },
+    "xhs:shot-20261223-ptx-03": {
+      "firstSeen": "2026-12-23T13:15:28+08:00"
+    }
+  }
+}
