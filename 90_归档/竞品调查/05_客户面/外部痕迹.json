@@ -1,0 +1,131 @@
+{
+  "meta": {
+    "target": "公众号「裴同学玩AI」（作者署名「山醒时分」，四川成都）；疑似主体「成都流量蜂文化传媒有限公司」",
+    "product": "AI 原创虚拟产品 + 小红书店铺运营陪跑（陪跑 5.0、教辅资料、结构化面试资料、PPT 课件）",
+    "surveyed_at": "2026-12-23 (UTC+8)",
+    "scope_rule": "仅记录真实打开并确认过的公开页面；未取得可核实页面的平台记「未检索到」；不登录、不关注、不私信；未记录任何 cookie/token/webhook/登录态",
+    "evidence_rule": "一条 hit 同时具备可点 URL 与页面原文片段方为 verified；缺字段者降为 unverified 并在 note 写明缺什么"
+  },
+  "query_log": [
+    {"kw": "成都流量蜂文化传媒 公司", "platform": "web", "engine": "general_search", "time": "2026-12-23 13:41 (UTC+8)"},
+    {"kw": "裴同学玩AI 小红书", "platform": "xiaohongshu", "engine": "general_search", "time": "2026-12-23 13:41 (UTC+8)"},
+    {"kw": "山醒时分 裴同学玩AI", "platform": "web", "engine": "general_search", "time": "2026-12-23 13:41 (UTC+8)"},
+    {"kw": "裴同学玩AI", "platform": "xiaohongshu", "engine": "web_fetch 直达搜索页", "time": "2026-12-23 13:42 (UTC+8)"},
+    {"kw": "流量蜂", "platform": "github", "engine": "GitHub Search API (repositories)", "time": "2026-12-23 13:42 (UTC+8)"},
+    {"kw": "liuliangfeng", "platform": "github", "engine": "GitHub Search API (repositories)", "time": "2026-12-23 13:45 (UTC+8)"},
+    {"kw": "裴同学", "platform": "github", "engine": "GitHub Search API (repositories)", "time": "2026-12-23 13:46 (UTC+8)"},
+    {"kw": "流量蜂（品牌发布仓 forks）", "platform": "github", "engine": "GitHub REST API forks", "time": "2026-12-23 13:45 (UTC+8)"},
+    {"kw": "yinsheng508-byte 名下仓库", "platform": "github", "engine": "GitHub Search API (repositories)", "time": "2026-12-23 13:48 (UTC+8)"},
+    {"kw": "流量蜂", "platform": "bilibili", "engine": "curl api.bilibili.com 搜索接口", "time": "2026-12-23 13:46 (UTC+8)"},
+    {"kw": "流量蜂", "platform": "bilibili", "engine": "web_fetch search.bilibili.com", "time": "2026-12-23 13:47 (UTC+8)"},
+    {"kw": "裴同学玩AI", "platform": "weibo", "engine": "curl s.weibo.com 公开搜索", "time": "2026-12-23 13:47 (UTC+8)"},
+    {"kw": "流量蜂", "platform": "zhihu", "engine": "web_fetch 知乎搜索页", "time": "2026-12-23 13:47 (UTC+8)"},
+    {"kw": "流量蜂 / 裴同学玩AI", "platform": "tieba", "engine": "curl tieba.baidu.com 吧内搜索", "time": "2026-12-23 13:47 (UTC+8)"},
+    {"kw": "裴同学玩AI", "platform": "douban", "engine": "curl douban.com 搜索", "time": "2026-12-23 13:47 (UTC+8)"},
+    {"kw": "流量蜂", "platform": "黑猫投诉", "engine": "curl tousu.sina.com.cn 搜索", "time": "2026-12-23 13:47 (UTC+8)"},
+    {"kw": "流量蜂 AI虚拟产品 陪跑 复盘 避雷 小红书 教辅资料", "platform": "web", "engine": "general_search", "time": "2026-12-23 13:47 (UTC+8)"},
+    {"kw": "流量蜂/裴同学玩AI 投诉 退款 黑猫 学员 晒单", "platform": "web", "engine": "general_search", "time": "2026-12-23 13:47 (UTC+8)"}
+  ],
+  "hits": [
+    {
+      "platform": "工商信用平台（水滴信用）",
+      "title": "成都流量蜂文化传媒有限公司 - 水滴信用",
+      "url": "https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html",
+      "quote": "统一社会信用代码：91510100MAED2K3K2D；法定代表人：杨豪；注册资本：100万人民币；成立日期：2025-03-11；官网：www.liuliangfeng.com；地址：中国(四川)自由贸易试验区成都高新区吉庆四路188号1栋1单元6层603号；国标行业：文艺创作与表演",
+      "fetched_at": "2026-12-23 13:41 (UTC+8)",
+      "third_party": true,
+      "relevance": "主体登记信息（非买家/学员痕迹；第三方登记平台）",
+      "note": "verified：页面已打开并回读工商字段。该页仅证明公司主体存在，未在同页出现「裴同学玩AI」「山醒时分」字样，笔名与公司的对应关系本页未证实。"
+    },
+    {
+      "platform": "官网",
+      "title": "流量蜂 - 小红书获客系统化咨询官网",
+      "url": "https://www.liuliangfeng.com",
+      "quote": "流量蜂传媒 · 小红书获客系统化咨询；虚拟电商培训 3880/年；获客陪跑 19800/3个月；流量蜂虚拟笔记工具 将 Word/PPT/PDF 一键转为高清晰度笔记素材，用于虚拟资料、教辅、知识产品的快速起号与发布；联系微信：gengxu04",
+      "fetched_at": "2026-12-23 13:42 (UTC+8)",
+      "third_party": false,
+      "relevance": "主体自有渠道（非第三方买家痕迹）",
+      "note": "verified：页面已打开并回读产品与价格带。页面未出现「裴同学玩AI」「山醒时分」；自有渠道内容不计为第三方评价。"
+    },
+    {
+      "platform": "GitHub",
+      "title": "yinsheng508-byte/liuliangfeng-app-releases",
+      "url": "https://github.com/yinsheng508-byte/liuliangfeng-app-releases",
+      "quote": "description：流量蜂矩阵发布工作台与虚拟笔记工具的 Mac 安装包、安装说明。；forks_count：1；stargazers_count：0；owner login：yinsheng508-byte；created_at：2026-09-10T16:15:01Z；pushed_at：2026-11-07T03:37:56Z",
+      "fetched_at": "2026-12-23 13:45 (UTC+8)",
+      "third_party": false,
+      "relevance": "主体自有开源仓库（非第三方买家痕迹）",
+      "note": "unverified（缺 fork 者字段）：仓库元数据来自 GitHub 搜索 API 回读；forks_count=1，但 forks 明细接口被限流/页面不可达，fork 者用户名未取得，不填推测值。账号与流量蜂的归属判 probable，详见 01_原始证据/E_股东与账号足迹.md 3.3–3.4。"
+    },
+    {
+      "platform": "小红书",
+      "title": "未检索到（搜索页直达返回「你访问的页面不见了」）",
+      "url": "https://www.xiaohongshu.com/search_result?keyword=%E8%A3%B4%E5%90%8C%E5%AD%A6%E7%8E%A9AI",
+      "quote": "你访问的页面不见了，你还可以 返回上一页",
+      "fetched_at": "2026-12-23 13:42 (UTC+8)",
+      "third_party": true,
+      "relevance": "无（未取得可核实的买家/学员痕迹）",
+      "note": "未检索到：直达搜索页在游客态返回页面缺失；通用检索「裴同学玩AI」「山醒时分」「流量蜂」「AI虚拟产品 陪跑」「教辅资料 AI 小红书」均未返回可打开的相关笔记页；site: 限定查询 0 结果。缺晒单/复盘/避雷/求带原文页面，无法判定站内是否存在未被索引的笔记。"
+    },
+    {
+      "platform": "B站",
+      "title": "未检索到（搜索接口风控，未取得第三方视频）",
+      "url": "https://search.bilibili.com/all?keyword=%E6%B5%81%E9%87%8F%E8%9C%82",
+      "quote": "",
+      "fetched_at": "2026-12-23 13:47 (UTC+8)",
+      "third_party": true,
+      "relevance": "无（未取得第三方测评/搬运/吐槽）",
+      "note": "未检索到：搜索 API 返回出错/验证码页，搜索 HTML 页被拦截；未打开任何可核实视频。缺视频 URL 与页面原文片段，故不计入。"
+    },
+    {
+      "platform": "知乎",
+      "title": "未检索到（搜索页被拦截）",
+      "url": "https://www.zhihu.com/search?type=content&q=%E6%B5%81%E9%87%8F%E8%9C%82",
+      "quote": "",
+      "fetched_at": "2026-12-23 13:47 (UTC+8)",
+      "third_party": true,
+      "relevance": "无（未取得第三方提及）",
+      "note": "未检索到：搜索页不可达；缺问题/回答 URL 与原文片段。"
+    },
+    {
+      "platform": "微博",
+      "title": "未检索到（公开搜索需登录，空响应）",
+      "url": "https://s.weibo.com/weibo?q=%E8%A3%B4%E5%90%8C%E5%AD%A6%E7%8E%A9AI",
+      "quote": "",
+      "fetched_at": "2026-12-23 13:47 (UTC+8)",
+      "third_party": true,
+      "relevance": "无（未取得第三方提及）",
+      "note": "未检索到：公开搜索返回空响应、需登录态；缺微博原文 URL 与片段。"
+    },
+    {
+      "platform": "贴吧",
+      "title": "未检索到（百度安全验证）",
+      "url": "https://tieba.baidu.com/f?kw=%E6%B5%81%E9%87%8F%E8%9C%82",
+      "quote": "百度安全验证",
+      "fetched_at": "2026-12-23 13:47 (UTC+8)",
+      "third_party": true,
+      "relevance": "无（未取得第三方提及）",
+      "note": "未检索到：吧内搜索被安全验证拦截；缺帖子 URL 与原文片段。"
+    },
+    {
+      "platform": "豆瓣",
+      "title": "未检索到（需登录）",
+      "url": "https://www.douban.com/search?q=%E8%A3%B4%E5%90%8C%E5%AD%A6%E7%8E%A9AI",
+      "quote": "登录",
+      "fetched_at": "2026-12-23 13:47 (UTC+8)",
+      "third_party": true,
+      "relevance": "无（未取得第三方提及）",
+      "note": "未检索到：搜索要求登录；缺日记/讨论/小组帖子 URL 与原文片段。"
+    },
+    {
+      "platform": "黑猫投诉",
+      "title": "未检索到（搜索被拦截）",
+      "url": "https://tousu.sina.com.cn/search/?keywords=%E6%B5%81%E9%87%8F%E8%9C%82",
+      "quote": "",
+      "fetched_at": "2026-12-23 13:47 (UTC+8)",
+      "third_party": true,
+      "relevance": "无（未取得投诉记录）",
+      "note": "未检索到：投诉搜索返回空响应/被拦截；缺投诉单号与原文片段。"
+    }
+  ]
+}
