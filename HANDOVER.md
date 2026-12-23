@@ -85,7 +85,33 @@ ssh -o BatchMode=yes -o ConnectTimeout=5 xyh@192.168.2.251 hostname   # debian-l
 
 ---
 
-## 6. 不要做的事
+## 6. 新电脑接管：三条命令 + 两件手工
+
+```powershell
+# 1) 取回系统（私有库，需 GitHub 账号 HolyMelody 的凭据）
+gh repo clone HolyMelody/rednote-ops D:\RedNoteOps
+#    没有 gh：git clone https://github.com/HolyMelody/rednote-ops.git D:\RedNoteOps
+#    国内网络需代理：git config --global http.proxy http://127.0.0.1:7890
+
+# 2) 重建通知通道（webhook 不在仓库里，必须重取）
+#    在桌面端飞书群 RedNote Ops → 设置 → 群机器人 → 自定义机器人 → 复制地址
+#    写入 C:\Users\xyh\.rn-ops\webhook.json（字段见本文件第 3 节）
+pwsh -File C:\Users\xyh\.rn-ops\notify.ps1 -Text "新电脑接管自检" -Level ok
+
+# 3) 恢复大件（可选，先确认 251 在线）
+ssh -o BatchMode=yes xyh@192.168.2.251 hostname
+scp -r xyh@192.168.2.251:/data/backup/xhs/03_数据 D:\RedNoteOps\30_数据\
+```
+
+两件必须人工确认的事：
+1. **飞书身份**：新机器上 `lark-cli` 要重新授权（附加账号 `lark_connector`），否则读写文档/表格全废；
+2. **代理端口**：本机代理在 `127.0.0.1:7890`，新机器端口若不同，改 `git config --global http.proxy`。
+
+克隆完之后，按第 5 节"接手第一小时"的顺序走一遍，就算接管完成。
+
+---
+
+## 7. 不要做的事
 
 - 不要把 webhook / token 写进任何交付物；
 - 不要自动发小红书（平台红线，只会封号）；
