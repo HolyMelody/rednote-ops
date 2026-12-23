@@ -1,0 +1,17 @@
+{
+ "audio": {
+  "bitrate": 64005,
+  "channels": 2,
+  "codec": "aac",
+  "duration": 829.674,
+  "sample_rate": 44100
+ },
+ "format": {
+  "bitrate": 163406,
+  "container": "MP4",
+  "duration": 829.674,
+  "md5": "",
+  "size": 16946762
+ },
+ "status": "completed"
+}

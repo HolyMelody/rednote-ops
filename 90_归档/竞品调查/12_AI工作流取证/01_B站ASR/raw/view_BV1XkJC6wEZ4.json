@@ -1,0 +1,120 @@
+{
+ "code": 0,
+ "message": "OK",
+ "ttl": 1,
+ "data": {
+  "bvid": "BV1XkJC6wEZ4",
+  "aid": 117442911209869,
+  "videos": 1,
+  "tid": 161,
+  "tid_v2": 2098,
+  "tname": "",
+  "tname_v2": "",
+  "copyright": 1,
+  "pic": "http://i2.hdslb.com/bfs/archive/febcc7cba3d1829a2077756810e40816b98f2511.jpg",
+  "title": "AI原创产品案例：卖1.99的头像，卖了6.4万单",
+  "pubdate": 1792036764,
+  "ctime": 1792036765,
+  "desc": "",
+  "desc_v2": null,
+  "state": 0,
+  "duration": 409,
+  "rights": {
+   "bp": 0,
+   "elec": 0,
+   "download": 1,
+   "movie": 0,
+   "pay": 0,
+   "hd5": 0,
+   "no_reprint": 1,
+   "autoplay": 1,
+   "ugc_pay": 0,
+   "is_cooperation": 0,
+   "ugc_pay_preview": 0,
+   "no_background": 0,
+   "clean_mode": 0,
+   "is_stein_gate": 0,
+   "is_360": 0,
+   "no_share": 0,
+   "arc_pay": 0,
+   "free_watch": 0
+  },
+  "owner": {
+   "mid": 400287229,
+   "name": "裴同学聊赚钱",
+   "face": "https://i1.hdslb.com/bfs/face/9e2a181f1c61c462e2987e7d5fd97a1476c3a4e9.jpg"
+  },
+  "stat": {
+   "aid": 117442911209869,
+   "view": 169,
+   "danmaku": 0,
+   "reply": 0,
+   "favorite": 3,
+   "coin": 0,
+   "share": 0,
+   "now_rank": 0,
+   "his_rank": 0,
+   "like": 6,
+   "dislike": 0,
+   "evaluation": "",
+   "vt": 0
+  },
+  "argue_info": {
+   "argue_msg": "",
+   "argue_type": 0,
+   "argue_link": ""
+  },
+  "dynamic": "",
+  "cid": 42755031277,
+  "dimension": {
+   "width": 3840,
+   "height": 2160,
+   "rotate": 0
+  },
+  "premiere": null,
+  "teenage_mode": 1,
+  "is_chargeable_season": false,
+  "is_story": false,
+  "is_upower_exclusive": false,
+  "is_upower_play": false,
+  "is_upower_preview": false,
+  "enable_vt": 0,
+  "vt_display": "",
+  "is_upower_exclusive_with_qa": false,
+  "is_hua_sheng": false,
+  "no_cache": false,
+  "pages": [
+   {
+    "cid": 42755031277,
+    "page": 1,
+    "from": "vupload",
+    "part": "AI原创产品案例：卖1.99的头像，卖了6.4万单",
+    "duration": 409,
+    "vid": "",
+    "weblink": "",
+    "dimension": {
+     "width": 3840,
+     "height": 2160,
+     "rotate": 0
+    },
+    "first_frame": "http://i1.hdslb.com/bfs/storyff/_00000dwisyuquwusr2ibsevfoifdl7b_firsti.jpg",
+    "ctime": 1792036765,
+    "asr_language": "cmn"
+   }
+  ],
+  "subtitle": {
+   "allow_submit": false,
+   "list": []
+  },
+  "is_season_display": false,
+  "user_garb": {
+   "url_image_ani_cut": ""
+  },
+  "honor_reply": {},
+  "like_icon": "",
+  "need_jump_bv": false,
+  "disable_show_up_info": false,
+  "is_story_play": 1,
+  "is_view_self": false
+ }
+}

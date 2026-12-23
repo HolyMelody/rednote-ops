@@ -1,0 +1,5090 @@
+{
+ "generatedAt": "2026-12-23 16:58:36",
+ "repo_count": 15,
+ "repos": [
+  {
+   "repo": "ai-content-image",
+   "head": "6e978dbc4280ab358ef837cb502c13161b884c75",
+   "authors": [
+    {
+     "name": "yinxinhe",
+     "email": "yinsheng508@gmail.com",
+     "commits": 1
+    }
+   ],
+   "mcp_notes": [],
+   "asset_count": 11,
+   "by_type": {
+    "系统提示词": 1,
+    "README": 1,
+    "SKILL主控": 1,
+    "Agent配置": 1,
+    "规范参考": 7
+   },
+   "assets": [
+    {
+     "type": "系统提示词",
+     "path": "memory.md",
+     "lines": 72,
+     "sha256_10": "ce05d726e4",
+     "excerpt": "# 配图长期记忆 / > 这个文件用于记录用户长期稳定的业务情况和配图偏好。只写可复用信息，不写一次性任务、密钥、账号密码或隐私数据。"
+    },
+    {
+     "type": "README",
+     "path": "README.md",
+     "lines": 219,
+     "sha256_10": "dc5783ed22",
+     "excerpt": "# AI 配图 Skill / 面向内容创作者和学员的 AI 配图 skill。它帮助 AI 在生成公众号、小红书、文章插图、封面图和笔记本风格配图时，先理解业务和平台，再规划画面与文字，最后调用 AI 生图工具生成图片。"
+    },
+    {
+     "type": "SKILL主控",
+     "path": "SKILL.md",
+     "lines": 83,
+     "sha256_10": "a2d952b469",
+     "excerpt": "name: ai-content-image / description: 面向内容创作者和学员的 AI 配图工作流。用户提出 /AI生图、/公众号配图、/小红书配图、/AI文章插图、/AI封面图、/笔记本风格、公众号头图、公众号正文插图、小红书封面、小红书轮播图文、文章配图、封面图、笔记本风格配图、AI 生图规划、长期配图记忆或自定义配图风格时使用。最终图"
+    },
+    {
+     "type": "Agent配置",
+     "path": "agents/openai.yaml",
+     "lines": 4,
+     "sha256_10": "58a97d7799",
+     "excerpt": "interface: / display_name: \"AI 配图\""
+    },
+    {
+     "type": "规范参考",
+     "path": "references/custom-styles.md",
+     "lines": 187,
+     "sha256_10": "db492793c8",
+     "excerpt": "# 自定义风格规范 / 这份文档用于处理 `/笔记本风格`，以及后续新增类似 `/黑板报风格`、`/课程讲义风格`、`/手账风格` 的自定义风格。"
+    },
+    {
+     "type": "规范参考",
+     "path": "references/imagegen-spec.md",
+     "lines": 397,
+     "sha256_10": "addc486f42",
+     "excerpt": "# AI 生图完整规范 / 这份文档是本 skill 的核心执行规范。凡是最终图片生成，都必须遵守这里的规则。"
+    },
+    {
+     "type": "规范参考",
+     "path": "references/platform-wechat.md",
+     "lines": 225,
+     "sha256_10": "ca3e6ba561",
+     "excerpt": "# 公众号配图规范 / 用于 `/公众号配图`、`/AI文章插图`，以及目标平台为公众号的 `/AI封面图`。"
+    },
+    {
+     "type": "规范参考",
+     "path": "references/platform-xiaohongshu.md",
+     "lines": 282,
+     "sha256_10": "3fdfbcedec",
+     "excerpt": "# 小红书配图规范 / 用于 `/小红书配图`、小红书场景下的 `/AI封面图`，以及 `/笔记本风格` 生成小红书图文时。"
+    },
+    {
+     "type": "规范参考",
+     "path": "references/prompt-presets.md",
+     "lines": 306,
+     "sha256_10": "613eebb98b",
+     "excerpt": "# Prompt 预设库 / 这里的预设用于减少 AI 生图的随机性。预设不是模板，不要求每次一模一样；它们提供平台感、构图语言、材质和文字密度方向。"
+    },
+    {
+     "type": "规范参考",
+     "path": "references/qa-checklist.md",
+     "lines": 179,
+     "sha256_10": "150e6d68d8",
+     "excerpt": "# 出图 QA 检查清单 / 生成图片后，必须先检查，再展示给用户。检查的目的不是追求完美，而是避免明显不能用的图被当成成品交付。"
+    },
+    {
+     "type": "规范参考",
+     "path": "references/workflow.md",
+     "lines": 167,
+     "sha256_10": "58063b9666",
+     "excerpt": "# 标准工作流 / 这份文档说明本 skill 每次处理 AI 配图任务时应该怎么走流程。完整 prompt、文字、风格锁、重试和记录规范见 `imagegen-spec.md`。"
+    }
+   ]
+  },
+  {
+   "repo": "ai-project-template",
+   "head": "a6c6f627ab74d7d7d324c92639cc9d42121c72fd",
+   "authors": [
+    {
+     "name": "yinxinhe",
+     "email": "yinsheng508@gmail.com",
+     "commits": 13
+    },
+    {
+     "name": "yinsheng508-byte",
+     "email": "yinsheng508@gmail.com",
+     "commits": 2
+    }
+   ],
+   "mcp_notes": [],
+   "asset_count": 16,
+   "by_type": {
+    "系统提示词": 4,
+    "README": 2,
+    "提示词模板": 10
+   },
+   "assets": [
+    {
+     "type": "系统提示词",
+     "path": "AGENTS.md",
+     "lines": 180,
+     "sha256_10": "14c9ad8cb9",
+     "excerpt": "# AGENTS.md / > 唯一权威入口。所有 agent 开工前必读。所有协作规则以本文件为准。"
+    },
+    {
+     "type": "系统提示词",
+     "path": "CLAUDE.md",
+     "lines": 64,
+     "sha256_10": "487749164d",
+     "excerpt": "# CLAUDE.md / > 协作规则以 AGENTS.md 为准。本文件仅描述 Claude 的具体职责与操作步骤。"
+    },
+    {
+     "type": "系统提示词",
+     "path": "CODEX.md",
+     "lines": 65,
+     "sha256_10": "1f6ee65061",
+     "excerpt": "# CODEX.md / > AGENTS.md 是 Codex 的权威入口，开工前必须先读 AGENTS.md。"
+    },
+    {
+     "type": "系统提示词",
+     "path": "GEMINI.md",
+     "lines": 49,
+     "sha256_10": "234b146802",
+     "excerpt": "# GEMINI.md / > 协作规则以 AGENTS.md 为准。Gemini 严禁修改任何文件。"
+    },
+    {
+     "type": "README",
+     "path": "README.md",
+     "lines": 83,
+     "sha256_10": "6a99221711",
+     "excerpt": "# AI 项目模板仓库 / 面向单人 / 小团队长期迭代项目的 AI 协作开发模板。"
+    },
+    {
+     "type": "README",
+     "path": "code/README.md",
+     "lines": 35,
+     "sha256_10": "890c670a6e",
+     "excerpt": "# code / `code/` 是项目可运行、可交付、可打包的完整主体。"
+    },
+    {
+     "type": "提示词模板",
+     "path": "docs/templates/acceptance-checklist.md",
+     "lines": 49,
+     "sha256_10": "8afd42be93",
+     "excerpt": "# acceptance-checklist / ## 最终只需要看这几件事"
+    },
+    {
+     "type": "提示词模板",
+     "path": "docs/templates/acceptance.md",
+     "lines": 31,
+     "sha256_10": "2cad43b7c7",
+     "excerpt": "# acceptance / slug: <slug>"
+    },
+    {
+     "type": "提示词模板",
+     "path": "docs/templates/review-checklist.md",
+     "lines": 37,
+     "sha256_10": "cff5dea085",
+     "excerpt": "# review-checklist / ## review 的目标"
+    },
+    {
+     "type": "提示词模板",
+     "path": "docs/templates/review.md",
+     "lines": 30,
+     "sha256_10": "e933b587a7",
+     "excerpt": "# review / slug: <slug>"
+    },
+    {
+     "type": "提示词模板",
+     "path": "docs/templates/task-template.md",
+     "lines": 45,
+     "sha256_10": "fa49ba04ed",
+     "excerpt": "# task-template（垂直 Slice 格式） / > 每个任务 = 一条端到端用户路径，而非单一技术层。"
+    },
+    {
+     "type": "提示词模板",
+     "path": "docs/templates/tasks.md",
+     "lines": 53,
+     "sha256_10": "b82d0e7f4b",
+     "excerpt": "# tasks / > 每个任务 = 一条端到端用户路径，而非单一技术层。"
+    },
+    {
+     "type": "提示词模板",
+     "path": "docs/templates/requirements/bugfix.md",
+     "lines": 52,
+     "sha256_10": "962aa7f921",
+     "excerpt": "# 需求文档：Bug 修复型 / 类型: bugfix"
+    },
+    {
+     "type": "提示词模板",
+     "path": "docs/templates/requirements/feature.md",
+     "lines": 65,
+     "sha256_10": "2764d390f2",
+     "excerpt": "# 需求文档：功能型 / 类型: feature"
+    },
+    {
+     "type": "提示词模板",
+     "path": "docs/templates/requirements/ops.md",
+     "lines": 42,
+     "sha256_10": "845308992d",
+     "excerpt": "# 需求文档：运维部署型 / 类型: ops"
+    },
+    {
+     "type": "提示词模板",
+     "path": "docs/templates/requirements/refactor.md",
+     "lines": 46,
+     "sha256_10": "ea8f6fd641",
+     "excerpt": "# 需求文档：重构型 / 类型: refactor"
+    }
+   ]
+  },
+  {
+   "repo": "content-creator",
+   "head": "6b31f5e2d7419f0625ae0726106129fbaa07d045",
+   "authors": [
+    {
+     "name": "yinxinhe",
+     "email": "yinsheng508@gmail.com",
+     "commits": 1
+    }
+   ],
+   "mcp_notes": [],
+   "asset_count": 15,
+   "by_type": {
+    "README": 1,
+    "SKILL主控": 1,
+    "Agent配置": 1,
+    "规范参考": 12
+   },
+   "assets": [
+    {
+     "type": "README",
+     "path": "README.md",
+     "lines": 132,
+     "sha256_10": "f6481fd841",
+     "excerpt": "# content-creator / `content-creator` 是一个可分享的 Codex Skill，用来协助完成小红书图文、公众号、短视频和朋友圈内容生产。"
+    },
+    {
+     "type": "SKILL主控",
+     "path": "SKILL.md",
+     "lines": 145,
+     "sha256_10": "1f4dae77bf",
+     "excerpt": "name: content-creator / description: 内容创作全流程助手。用于小红书图文、公众号、短视频、朋友圈的选题、素材、标题、大纲、写作、润色和 Markdown 排版。触发词包括 /选题 /公众号选题 /小红书选题 /素材 /大纲 /小红书图文写作 /小红书写作 /公众号写作 /短视频写作 /短视频标题 /朋友圈 /朋友圈写作 /"
+    },
+    {
+     "type": "Agent配置",
+     "path": "agents/openai.yaml",
+     "lines": 7,
+     "sha256_10": "94fb6b7ac6",
+     "excerpt": "interface: / display_name: \"内容创作助手\""
+    },
+    {
+     "type": "规范参考",
+     "path": "references/config.md",
+     "lines": 70,
+     "sha256_10": "3785f90996",
+     "excerpt": "# 本地配置模板 / 本文件用于安装后个性化配置。公开分发版本必须保持空模板，不写入任何私人路径、账号信息、客户信息、收入数据或不可公开案例。"
+    },
+    {
+     "type": "规范参考",
+     "path": "references/format.md",
+     "lines": 58,
+     "sha256_10": "31e8fe2c14",
+     "excerpt": "# Markdown 排版规范 / 适用：公众号 / 小红书图文。只调整格式，不改内容含义。"
+    },
+    {
+     "type": "规范参考",
+     "path": "references/material.md",
+     "lines": 128,
+     "sha256_10": "f27529f71c",
+     "excerpt": "# 素材搜集 / 适用渠道：公众号 / 小红书图文 / 需要论据支撑的短视频。"
+    },
+    {
+     "type": "规范参考",
+     "path": "references/moments-framework.md",
+     "lines": 77,
+     "sha256_10": "460d8249c2",
+     "excerpt": "# 朋友圈运营框架 / 适用：朋友圈内容规划、朋友圈选题、私域内容结构。"
+    },
+    {
+     "type": "规范参考",
+     "path": "references/moments-writing.md",
+     "lines": 79,
+     "sha256_10": "e88fa74460",
+     "excerpt": "# 朋友圈写作规范 / 适用：朋友圈短文、朋友圈改写、朋友圈成交文案。"
+    },
+    {
+     "type": "规范参考",
+     "path": "references/outline.md",
+     "lines": 147,
+     "sha256_10": "c8d57316f5",
+     "excerpt": "# 大纲规划 / 适用渠道：公众号 / 小红书图文。"
+    },
+    {
+     "type": "规范参考",
+     "path": "references/persona.md",
+     "lines": 73,
+     "sha256_10": "e4e0540d41",
+     "excerpt": "# 写作人设配置 / 本文件是写作人设模板。公开版本默认留空，安装后由使用者填写。AI 不得把 Skill 原作者的信息当成使用者信息。"
+    },
+    {
+     "type": "规范参考",
+     "path": "references/short-video-title.md",
+     "lines": 79,
+     "sha256_10": "bd45684083",
+     "excerpt": "# 短视频标题 / 适用：短视频标题、封面标题、口播开头选题。"
+    },
+    {
+     "type": "规范参考",
+     "path": "references/topic-selection.md",
+     "lines": 169,
+     "sha256_10": "a3379c1407",
+     "excerpt": "# 选题挖掘与标题生成 / 适用渠道：公众号 / 小红书图文。"
+    },
+    {
+     "type": "规范参考",
+     "path": "references/writing-shortvideo.md",
+     "lines": 77,
+     "sha256_10": "32e28532e0",
+     "excerpt": "# 短视频口播写作 / 适用：短视频口播、短视频脚本、视频号/抖音/小红书视频文案。"
+    },
+    {
+     "type": "规范参考",
+     "path": "references/writing-wechat.md",
+     "lines": 93,
+     "sha256_10": "8847dd5768",
+     "excerpt": "# 公众号写作 / 适用：公众号长文，建议 3000-6000 字。"
+    },
+    {
+     "type": "规范参考",
+     "path": "references/writing-xiaohongshu.md",
+     "lines": 86,
+     "sha256_10": "74902de2bb",
+     "excerpt": "# 小红书图文写作 / 适用：小红书图文笔记，建议 500-2000 字。"
+    }
+   ]
+  },
+  {
+   "repo": "feishu-xhs-field-shortcu",
+   "head": "6029d5db8a9a703a71ad638a3f67da16ddd7a468",
+   "authors": [
+    {
+     "name": "yinxinhe",
+     "email": "yinsheng508@gmail.com",
+     "commits": 6
+    },
+    {
+     "name": "yinsheng508-byte",
+     "email": "yinsheng508@gmail.com",
+     "commits": 1
+    }
+   ],
+   "mcp_notes": [],
+   "asset_count": 2,
+   "by_type": {
+    "README": 1,
+    "工作流源码": 1
+   },
+   "assets": [
+    {
+     "type": "README",
+     "path": "README.md",
+     "lines": 135,
+     "sha256_10": "0ddf74de86",
+     "excerpt": "# 小红书扫码发布 - 飞书多维表格字段捷径 / 一键生成小红书笔记发布二维码，扫码即可在小红书 APP 完成发布。"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/index.ts",
+     "lines": 1075,
+     "sha256_10": "2acc11e6ca",
+     "excerpt": "import { / basekit,"
+    }
+   ]
+  },
+  {
+   "repo": "jiaofu-ziliaobao-skill",
+   "head": "f8268b8b4b59e7d44128cac6a91c3e337140678e",
+   "authors": [
+    {
+     "name": "yinxinhe",
+     "email": "yinsheng508@gmail.com",
+     "commits": 1
+    }
+   ],
+   "mcp_notes": [
+    "MCP 相关源码: .skill\\scripts\\run.py"
+   ],
+   "asset_count": 74,
+   "by_type": {
+    "README": 2,
+    "SKILL主控": 4,
+    "配置词表": 2,
+    "规范参考": 8,
+    "工作流源码": 19,
+    "提示词模板": 15,
+    "版式模板JSON": 24
+   },
+   "assets": [
+    {
+     "type": "README",
+     "path": "README.md",
+     "lines": 23,
+     "sha256_10": "6f3d476673",
+     "excerpt": "# 教辅资料包 Skill / 把参考资料、电子课本和你自己整理的资料，用 AI 整合升级成一份更清晰、更完整、更丰富的原创资料产品：Word 精排 + PDF，或者 A4 手写风笔记。"
+    },
+    {
+     "type": "README",
+     "path": ".skill/README.md",
+     "lines": 73,
+     "sha256_10": "94d9a2ce9d",
+     "excerpt": "# 教辅资料包 skill / 把你手里的**参考资料**（同行成品、截图、讲义、真题）、**电子课本**和**自己整理的资料**，用 AI 整合升级成一份更清晰、更完整、内容更丰富的**原创资料产品**：Word 精排 + PDF，或者 A4 手写风笔记。学生、家长、老师、大学生、考研、考公、教资、求职……各类资料都能做。Mac 和 Windows 都能用"
+    },
+    {
+     "type": "SKILL主控",
+     "path": ".skill/SKILL.md",
+     "lines": 189,
+     "sha256_10": "c8f3173d2d",
+     "excerpt": "name: 教辅资料包 / description: 把用户提供的参考资料、电子课本和用户自己整理的资料，用 AI 整合升级成一份更清晰、更完整、内容更丰富的 AI 原创虚拟资料产品（Word 精排 + PDF，或 A4 手写风笔记），面向学生、家长、老师、大学生、考研、考公、教资、求职等各类用户。用户输入 /资料包 <资料路径>，或说「把这些资料做成资料包"
+    },
+    {
+     "type": "配置词表",
+     "path": ".skill/config/排版参数.json",
+     "lines": 441,
+     "sha256_10": "2073760de9",
+     "excerpt": "{ / \"_说明\": \"教辅资料包排版参数，build_docx.py 直接读取。颜色为 RGB 十六进制；字号单位磅(pt)；line 为固定行距(磅)；before/after 为段前段后(磅)。参照一份市售的《三上语文阅读理解考点与答题模板》实测取色。改这里即全书生效，规范说明见排版规范.md。\","
+    },
+    {
+     "type": "配置词表",
+     "path": ".skill/config/检查词表.json",
+     "lines": 170,
+     "sha256_10": "6766c18f66",
+     "excerpt": "{ / \"_说明\": \"机器味检查词表，check.py 读取。zones 为生效区域：explain 讲解区 / exercise 练习区 / answer 答案区 / all。level：error 必须改，warn 逐条判断。用户新反馈的机器味写法补在这里（references/文风规范.md 第二节同步）。\","
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/内容规范.md",
+     "lines": 101,
+     "sha256_10": "73d75d32b4",
+     "excerpt": "# 内容规范（第 ⑤ ⑥ ⑦ 步）：更清晰、更完整、更丰富 / 目录"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/取材规范.md",
+     "lines": 135,
+     "sha256_10": "4d92769b11",
+     "excerpt": "# 取材规范（第 ② ③ ⑤ 步）：内容从哪里来 / 目录"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/安装配置.md",
+     "lines": 159,
+     "sha256_10": "9871ebce7e",
+     "excerpt": "# 安装配置（首次使用时让 AI 照着做） / **用法**：解压后用 Claude Code 打开「教辅资料包制作 skills」文件夹，说一句："
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/文风规范.md",
+     "lines": 71,
+     "sha256_10": "786a2e787b",
+     "excerpt": "# 文风规范（第 ⑤ ⑦ 步）：像老师写的，不像 AI 写的 / 目录"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/模板指南.md",
+     "lines": 110,
+     "sha256_10": "ecbab036d1",
+     "excerpt": "# 模板指南（第 ④ ⑤ ⑩ 步）：套模板、搭工具、沉淀模板 / 目录"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/视觉规范.md",
+     "lines": 115,
+     "sha256_10": "ef4c4e254c",
+     "excerpt": "# 视觉规范（第 ④ ⑤ ⑥ 步）：清晰、好看、像老师在 Word 里精调 / 目录"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/质检与交付.md",
+     "lines": 94,
+     "sha256_10": "b56f8d755d",
+     "excerpt": "# 质检与交付（第 ⑥ ⑧ ⑨ ⑪ 步） / 目录"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/需求与方案.md",
+     "lines": 155,
+     "sha256_10": "05e910d069",
+     "excerpt": "# 需求与方案（第 ① ④ 步） / 目录"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/assemble.py",
+     "lines": 85,
+     "sha256_10": "154df03468",
+     "excerpt": "\"\"\"把每章的 讲解.md + pick.py 取出的题和答案拼成 内容稿.md。 / 用法：python3 assemble.py <项目> <章键>... [--answers chapter|end]"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/author.py",
+     "lines": 323,
+     "sha256_10": "c6a53b98e6",
+     "excerpt": "\"\"\"原作者信息清查：成品里不能留原素材的作者名、网名、机构/店铺名、系列品牌、水印、联系方式和引流语。 / 三处用到："
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/build_docx.py",
+     "lines": 829,
+     "sha256_10": "b55e7a76d1",
+     "excerpt": "\"\"\"内容稿.md → Word 母稿（.docx）。格式全部写进 Word 样式，参数来自排版参数.json，标记见templates/考点答题模板/标记写法.md。 / python3 build_docx.py <内容稿.md> <输出.docx> [--variant 完整版] [--pages pages.json] [--show-sources"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/check.py",
+     "lines": 200,
+     "sha256_10": "9ec29e1bec",
+     "excerpt": "\"\"\"内容稿检查：出处覆盖、【缺】、机器味、题目和答案对不对得上。生成《检查报告.md》。 / python3 check.py <内容稿.md> [--out 检查报告.md]"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/cover.py",
+     "lines": 46,
+     "sha256_10": "9c17aaacf6",
+     "excerpt": "\"\"\"封面：项目里的 封面/封面.html 用 Chrome 无界面导出成 A4 PDF，拼到完整版 PDF 最前面。 / 页码标签：封面标「封面」，正文从 1 起，阅读器里显示的页码和目录、页脚一致。"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/docx_kit.py",
+     "lines": 274,
+     "sha256_10": "dc143cdeb8",
+     "excerpt": "\"\"\"Word 排版积木：所有 Word 类模板共用。模板的 build.py 这样用： / import sys; sys.path.insert(0, str(<skill>/scripts))"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/export_pdf.py",
+     "lines": 266,
+     "sha256_10": "b4b6775001",
+     "excerpt": "\"\"\"Word 母稿 → PDF，并提供目录页码查找。 / python3 export_pdf.py <文件.docx> [--engine word|wps|lo]"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/gates.py",
+     "lines": 219,
+     "sha256_10": "7bea37b734",
+     "excerpt": "\"\"\"成品闸门：build 之后自动跑，也可以单独跑  python3 run.py gates <项目> / 拦截（不通过不能进确认点）：重开校验（Word / PDF 打得开）、版本页数一致（背诵 / 默写、学生 / 答案……）"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/handnote.py",
+     "lines": 1019,
+     "sha256_10": "eb102feb11",
+     "excerpt": "\"\"\"手写笔记排版：手写稿.md → A4 图片 + 可打印 PDF（尺寸: 小红书 时出 3:4 图）（规范见 ../templates/手写笔记/手写笔记规范.md）。 / python3 handnote.py <手写稿.md>... [--out 目录] [--font 09] [--scale 2] [--pages 1-3] [--no-pdf]"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/handnote_book.py",
+     "lines": 104,
+     "sha256_10": "c2d7da53c4",
+     "excerpt": "\"\"\"手写笔记合订：按顺序出每一章（页码全书连续、答案放章末），再合成一本可打印的小册子。 / python3 run.py notebook <项目>/手写笔记 --name <书名> [--all]"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/ingest.py",
+     "lines": 213,
+     "sha256_10": "73d2eeabd0",
+     "excerpt": "\"\"\"素材入库：把用户给的资料逐份编号（S01、S02…），按页抽成文字，生成《素材清单.md》。原文件不移动。 / python3 ingest.py <项目目录> <资料文件或目录>..."
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/mainimg.py",
+     "lines": 510,
+     "sha256_10": "c9a6b030a0",
+     "excerpt": "#!/usr/bin/env python3 / \"\"\"商品主图 / 详情图渲染：spec.json -> 每页 HTML -> Chrome / Edge 无头截图 PNG（1242x1656，3:4）。"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/paths.py",
+     "lines": 76,
+     "sha256_10": "2a29fc56ae",
+     "excerpt": "\"\"\"项目文件夹的统一路径：所有脚本和模板都从这里取路径，不各自拼。 / 输出项目/<日期>_<资料包名称>/"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/pick.py",
+     "lines": 324,
+     "sha256_10": "cc9f8d44d8",
+     "excerpt": "\"\"\"从素材 txt 里按题号原样取题、答案、解析，转成内容稿标记。只做格式转换，不改字。 / 用法：python3 pick.py <素材目录> <配置json>  → 打印 {\"ex\": 练习区文本, \"ans\": 答案区文本}"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/project.py",
+     "lines": 224,
+     "sha256_10": "1839441df7",
+     "excerpt": "\"\"\"项目文档、偏好、模板库、主题库。由 run.py 调用： / run.py prefs [<项目>]                    看偏好（工作文件夹的 偏好.md + 项目里的 偏好.md）；没有就给出模板"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/qa.py",
+     "lines": 180,
+     "sha256_10": "731a638a2b",
+     "excerpt": "\"\"\"取题和自查的小工具（check 查不到的地方）。用法：python3 qa.py <子命令> ... / stems   <项目> <Sxx> <起行> <止行>   列素材某段的题号行、选项和【答案】（跳过解析），挑题用"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/render.py",
+     "lines": 53,
+     "sha256_10": "51f7b52dfe",
+     "excerpt": "\"\"\"PDF → 逐页预览图 + 拼版总览，供 Agent 用 Read 逐页检查排版。 / python3 render.py <文件.pdf> <输出目录> [--dpi 70] [--pages 2-4]"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/run.py",
+     "lines": 500,
+     "sha256_10": "da037a44a9",
+     "excerpt": "\"\"\"教辅资料包统一入口。 / python3 run.py setup                                    首次安装：装 Python 依赖和 /手写笔记 快捷指令，再自检（详见 references/安装配置.md）"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/verify.py",
+     "lines": 81,
+     "sha256_10": "ad87698ffb",
+     "excerpt": "\"\"\"答案复核：按 选题配置/*.json 回到素材原文，用独立的扫描方式找每道题的【答案】，和内容稿答案区逐条比对。 / 用法：python3 verify.py <项目目录> <单元键>...   输出不符的条目；全部一致时打印「全部一致」。"
+    },
+    {
+     "type": "SKILL主控",
+     "path": ".skill/shortcuts/主图/SKILL.md",
+     "lines": 30,
+     "sha256_10": "e04c7f185f",
+     "excerpt": "name: 主图 / description: 「/商品主图」的简写入口。用户输入 /主图 <产品主题或资料包项目> [店铺名] 时使用：做 3 张 3:4 商品主图 / 详情图（商品主图、购前须知、卖点展示）。"
+    },
+    {
+     "type": "SKILL主控",
+     "path": ".skill/shortcuts/商品主图/SKILL.md",
+     "lines": 30,
+     "sha256_10": "6814f7548b",
+     "excerpt": "name: 商品主图 / description: 商品主图 / 详情图快捷入口。用户输入 /商品主图 <产品主题或资料包项目> [店铺名]，或说「做商品主图」「做小红书商品图」「做主图详情图」时使用：给虚拟资料商品做 3 张 3:4 图（商品主图、购前须知、卖点展示），卖点自己挖、店铺名由用户提供、可选多套主图配色模板。"
+    },
+    {
+     "type": "SKILL主控",
+     "path": ".skill/shortcuts/手写笔记/SKILL.md",
+     "lines": 48,
+     "sha256_10": "2a3e3b2665",
+     "excerpt": "name: 手写笔记 / description: 手写笔记排版快捷入口。用户输入 /手写笔记 <资料路径或项目> [版式/纸张/字体/页数要求]，或说「做成手写笔记」「排成手写风」「出一份能打印的手写笔记」时使用：把资料或已有资料包项目的内容排成 A4 手写风笔记（PNG + 可打印 PDF），内容只取素材、不凭感觉原创。"
+    },
+    {
+     "type": "提示词模板",
+     "path": ".skill/templates/商品主图/spec格式.md",
+     "lines": 56,
+     "sha256_10": "6285885bf6",
+     "excerpt": "# spec.json 格式 / 完整示例：`templates/商品主图/示例/spec-example.json`。图片路径可写相对 spec.json 的路径。"
+    },
+    {
+     "type": "提示词模板",
+     "path": ".skill/templates/商品主图/卖点挖掘.md",
+     "lines": 32,
+     "sha256_10": "549181b781",
+     "excerpt": "# 卖点挖掘 / 目标：用户只给一个产品主题（如「三年级上册语文同步练习」「考研英语单词书PDF」「小学数学口算题卡」），我们自己找出 3 张图能讲清楚、能促成下单的卖点。"
+    },
+    {
+     "type": "提示词模板",
+     "path": ".skill/templates/商品主图/模板说明.md",
+     "lines": 100,
+     "sha256_10": "a68639e799",
+     "excerpt": "# 商品主图 / 详情图（/商品主图、/主图） / 适用：小红书等店铺的虚拟商品主图和详情图（3:4，1242×1656），教辅资料、电子书、考证考研资料、课程、PPT / 简历 / 表格模板、素材包都能用。固定出 3 张：**01 商品主图 → 02 购前须知 → 03 卖点展示**。"
+    },
+    {
+     "type": "版式模板JSON",
+     "path": ".skill/templates/商品主图/示例/spec-example.json",
+     "lines": 68,
+     "sha256_10": "c5ad5de683",
+     "excerpt": "{ / \"模板\": \"经典蓝框红字\","
+    },
+    {
+     "type": "提示词模板",
+     "path": ".skill/templates/手写笔记/手写笔记规范.md",
+     "lines": 496,
+     "sha256_10": "75c8546862",
+     "excerpt": "# 手写笔记排版规范（A4 打印 / 小红书图文） / 把整理好的内容排成「像手写、但工整好读」的笔记，**默认 A4**（方便学习和打印），同时出逐页 PNG。和 Word 版是两条出路：**内容规则完全一样**（references/取材规范.md、内容规范.md、文风规范.md：知识只取素材、标出处、缺的标【缺】、不留原作者信息），只有排版换成这里的手"
+    },
+    {
+     "type": "提示词模板",
+     "path": ".skill/templates/手写笔记/模板说明.md",
+     "lines": 18,
+     "sha256_10": "e63a808801",
+     "excerpt": "# 模板：手写笔记（A4 打印 / 小红书 3:4） / 适用：把整理好的内容排成「像手写、但工整好读」的笔记：知识点笔记、例题精讲、思维导图、文言逐字注、背诵挖空、错题本、英语抄写、生字练习等，出逐页 PNG + 可打印 A4 PDF；多章可以合订成一本。"
+    },
+    {
+     "type": "版式模板JSON",
+     "path": ".skill/templates/知识手册_背诵默写/build.py",
+     "lines": 553,
+     "sha256_10": "b83ee5b5a1",
+     "excerpt": "\"\"\"知识手册（背诵版 / 默写版）：内容稿.md → 两个 Word（再用 Word 导出 PDF、回填目录页码、拼封面） / python3 排版/build.py <项目> [--only 背诵|默写] [--pdf]"
+    },
+    {
+     "type": "版式模板JSON",
+     "path": ".skill/templates/知识手册_背诵默写/图框.py",
+     "lines": 19,
+     "sha256_10": "5d969165c9",
+     "excerpt": "\"\"\"列出课本页里的位图框（页面比例坐标），并在页图上标号：python3 -I 排版/图框.py 课本页... / 输出 排版/图框/b<页>.png 与终端坐标（x0 y0 x1 y1）\"\"\""
+    },
+    {
+     "type": "版式模板JSON",
+     "path": ".skill/templates/知识手册_背诵默写/封面.py",
+     "lines": 71,
+     "sha256_10": "20feae106f",
+     "excerpt": "\"\"\"封面：<项目>/封面/封面模板.html → 封面_背诵版.pdf / 封面_默写版.pdf（Chrome / Edge 无界面导出）。 / build.py --pdf 时自动调用；也可以单独跑：python3 排版/封面.py <项目> <关键词数>"
+    },
+    {
+     "type": "版式模板JSON",
+     "path": ".skill/templates/知识手册_背诵默写/手工裁图.py",
+     "lines": 24,
+     "sha256_10": "55c8a76e52",
+     "excerpt": "\"\"\"按 手工裁图.tsv（PDF页 x0 y0 x1 y1 图名 [抹白框]，页面比例）裁图到 插图/M_图名.png / PDF页写 S02:1 / S04:2 表示参考资料第几页（200dpi 页图）\"\"\""
+    },
+    {
+     "type": "版式模板JSON",
+     "path": ".skill/templates/知识手册_背诵默写/查图.py",
+     "lines": 19,
+     "sha256_10": "9fb659644f",
+     "excerpt": "\"\"\"列出内容稿用到的插图及来源：python3 -I 排版/查图.py\"\"\" / import re"
+    },
+    {
+     "type": "版式模板JSON",
+     "path": ".skill/templates/知识手册_背诵默写/样式.json",
+     "lines": 107,
+     "sha256_10": "04694f78dc",
+     "excerpt": "{ / \"_说明\": \"知识手册（背诵版 / 默写版）的样式。换学科只改这里：书名、colors（主色 main / 深色 deep 等，全书 ≤5 种色相）、框的种类、标题细节。默认值是生物学青碧主题。\","
+    },
+    {
+     "type": "提示词模板",
+     "path": ".skill/templates/知识手册_背诵默写/模板说明.md",
+     "lines": 52,
+     "sha256_10": "743154c5e3",
+     "excerpt": "# 模板：知识手册（背诵版 + 默写版） / 适用：按课本章节整理的知识点手册，一份内容稿同时出「背诵版」（关键词红字下划线）和「默写版」（关键词原位挖空，页码和背诵版一一对应）。初中小四门（生物、地理、历史、道法）期末复习、教资 / 考研背诵手册都能用。"
+    },
+    {
+     "type": "版式模板JSON",
+     "path": ".skill/templates/知识手册_背诵默写/网格.py",
+     "lines": 27,
+     "sha256_10": "6d81ccd5a0",
+     "excerpt": "\"\"\"python3 -I 排版/网格.py 页 页 …（两页一行）：课本 PDF 页加 5% 网格（标比例），拼成 网格/起-止.png，用来定裁图坐标\"\"\" / import sys"
+    },
+    {
+     "type": "版式模板JSON",
+     "path": ".skill/templates/知识手册_背诵默写/裁图.py",
+     "lines": 128,
+     "sha256_10": "ca41056d7d",
+     "excerpt": "\"\"\"从课本页图里自动裁出插图，按图注命名。 / python3 -I 排版/裁图.py           （在项目目录运行）"
+    },
+    {
+     "type": "提示词模板",
+     "path": ".skill/templates/知识手册_背诵默写/项目规范.md",
+     "lines": 28,
+     "sha256_10": "ea17bc1fe8",
+     "excerpt": "# 内容稿标记（知识手册） / ```"
+    },
+    {
+     "type": "版式模板JSON",
+     "path": ".skill/templates/知识手册_背诵默写/封面/封面模板.html",
+     "lines": 81,
+     "sha256_10": "8fe806e5c3",
+     "excerpt": "<!doctype html> / <html lang=\"zh-CN\">"
+    },
+    {
+     "type": "版式模板JSON",
+     "path": ".skill/templates/知识手册_背诵默写/样式库/地理墨绿.json",
+     "lines": 109,
+     "sha256_10": "95ae0f1507",
+     "excerpt": "{ / \"_说明\": \"知识手册（背诵版 / 默写版）的样式。换学科只改这里：书名、colors（主色 main / 深色 deep 等，全书 ≤5 种色相）、框的种类、标题细节。默认值是生物学青碧主题。\","
+    },
+    {
+     "type": "版式模板JSON",
+     "path": ".skill/templates/知识手册_背诵默写/样式库/生物青碧.json",
+     "lines": 107,
+     "sha256_10": "04694f78dc",
+     "excerpt": "{ / \"_说明\": \"知识手册（背诵版 / 默写版）的样式。换学科只改这里：书名、colors（主色 main / 深色 deep 等，全书 ≤5 种色相）、框的种类、标题细节。默认值是生物学青碧主题。\","
+    },
+    {
+     "type": "提示词模板",
+     "path": ".skill/templates/考点答题模板/标记写法.md",
+     "lines": 152,
+     "sha256_10": "f7c8ba0302",
+     "excerpt": "# 内容稿标记（内容稿.md 怎么写） / 内容稿是**纯文字 + 少量标记**。只管内容和结构，颜色、字号、行距、分页全部由 `build_docx.py` 按 `排版参数.json` 套 Word 样式。"
+    },
+    {
+     "type": "提示词模板",
+     "path": ".skill/templates/考点答题模板/模板说明.md",
+     "lines": 27,
+     "sha256_10": "e802bacc6f",
+     "excerpt": "# 模板：考点答题模板（经典引擎，5 个版本） / 适用：小学、初中「有题型、有答法」的专题资料，如语文阅读理解考点与答题模板、作文方法、专项题库、单元试卷；一份内容稿拆出完整版 / 考点模板 / 练习题 / 参考答案 / 背诵默写 5 个版本（用户要哪几个由方案定，`--variants` 选）。"
+    },
+    {
+     "type": "提示词模板",
+     "path": ".skill/templates/考点答题模板/经典版式规范.md",
+     "lines": 187,
+     "sha256_10": "6b11d95325",
+     "excerpt": "# 经典版式规范（考点答题模板、英语语法手册共用的 build_docx 引擎） / Word 版（含 PDF）怎么排。通用视觉要求见 references/视觉规范.md；手写笔记版见 templates/手写笔记/。"
+    },
+    {
+     "type": "提示词模板",
+     "path": ".skill/templates/考点答题模板/资料框架.md",
+     "lines": 182,
+     "sha256_10": "a27c4dcbfd",
+     "excerpt": "# 资料框架 / 搭目录方案时先按资料类型选框架，再按教材单元铺开。五类框架（知识清单下另有「英语语法手册」细分）共用一套排版（排版规范.md）和一套标记（标记写法.md），区别只在「每个单元里放什么栏目」。"
+    },
+    {
+     "type": "版式模板JSON",
+     "path": ".skill/templates/考点答题模板/封面样板/封面_A深蓝.html",
+     "lines": 130,
+     "sha256_10": "897bcce71c",
+     "excerpt": "<!doctype html> / <html lang=\"zh-CN\">"
+    },
+    {
+     "type": "版式模板JSON",
+     "path": ".skill/templates/考点答题模板/封面样板/封面_B墨绿.html",
+     "lines": 130,
+     "sha256_10": "da175bbe7d",
+     "excerpt": "<!doctype html> / <html lang=\"zh-CN\">"
+    },
+    {
+     "type": "版式模板JSON",
+     "path": ".skill/templates/考点答题模板/封面样板/封面_C酒红（推荐）.html",
+     "lines": 100,
+     "sha256_10": "01e2ef0d63",
+     "excerpt": "<!doctype html> / <html lang=\"zh-CN\">"
+    },
+    {
+     "type": "版式模板JSON",
+     "path": ".skill/templates/考点表格_背诵默写/build.py",
+     "lines": 676,
+     "sha256_10": "5c2d3a778e",
+     "excerpt": "\"\"\"考点笔记（考点表格风，背诵版 / 默写版）：基于 知识手册_背诵默写 模板改，新增 @考点 / [点拨] / 红框表格 / 双线页眉。 / 知识手册（背诵版 / 默写版）：内容稿.md → 两个 Word（再用 Word 导出 PDF、回填目录页码、拼封面）"
+    },
+    {
+     "type": "版式模板JSON",
+     "path": ".skill/templates/考点表格_背诵默写/图框.py",
+     "lines": 19,
+     "sha256_10": "5d969165c9",
+     "excerpt": "\"\"\"列出课本页里的位图框（页面比例坐标），并在页图上标号：python3 -I 排版/图框.py 课本页... / 输出 排版/图框/b<页>.png 与终端坐标（x0 y0 x1 y1）\"\"\""
+    },
+    {
+     "type": "版式模板JSON",
+     "path": ".skill/templates/考点表格_背诵默写/封面.py",
+     "lines": 71,
+     "sha256_10": "20feae106f",
+     "excerpt": "\"\"\"封面：<项目>/封面/封面模板.html → 封面_背诵版.pdf / 封面_默写版.pdf（Chrome / Edge 无界面导出）。 / build.py --pdf 时自动调用；也可以单独跑：python3 排版/封面.py <项目> <关键词数>"
+    },
+    {
+     "type": "版式模板JSON",
+     "path": ".skill/templates/考点表格_背诵默写/手工裁图.py",
+     "lines": 24,
+     "sha256_10": "55c8a76e52",
+     "excerpt": "\"\"\"按 手工裁图.tsv（PDF页 x0 y0 x1 y1 图名 [抹白框]，页面比例）裁图到 插图/M_图名.png / PDF页写 S02:1 / S04:2 表示参考资料第几页（200dpi 页图）\"\"\""
+    },
+    {
+     "type": "版式模板JSON",
+     "path": ".skill/templates/考点表格_背诵默写/查图.py",
+     "lines": 19,
+     "sha256_10": "9fb659644f",
+     "excerpt": "\"\"\"列出内容稿用到的插图及来源：python3 -I 排版/查图.py\"\"\" / import re"
+    },
+    {
+     "type": "版式模板JSON",
+     "path": ".skill/templates/考点表格_背诵默写/样式.json",
+     "lines": 114,
+     "sha256_10": "106147508c",
+     "excerpt": "{ / \"_说明\": \"考点表格风笔记的样式。主题取 assets/主题/考点表格风，下面覆盖要改的键。书名、封面文字是来源项目（七上道法）的示例，换书时全部改掉。\","
+    },
+    {
+     "type": "提示词模板",
+     "path": ".skill/templates/考点表格_背诵默写/模板说明.md",
+     "lines": 35,
+     "sha256_10": "29a20453f4",
+     "excerpt": "# 模板：考点表格_背诵默写 / 适用：教资、考公、考研、初高中政治 / 道法这类「按考点背诵」的资料，做成考点表格风的笔记（「考点 N」标签 + 考频 / 页码标签 + 红框表格 + 点拨框），一份内容稿出背诵版、默写版两版。参考样式见视觉规范第七节「考点表格风」。"
+    },
+    {
+     "type": "版式模板JSON",
+     "path": ".skill/templates/考点表格_背诵默写/网格.py",
+     "lines": 27,
+     "sha256_10": "6d81ccd5a0",
+     "excerpt": "\"\"\"python3 -I 排版/网格.py 页 页 …（两页一行）：课本 PDF 页加 5% 网格（标比例），拼成 网格/起-止.png，用来定裁图坐标\"\"\" / import sys"
+    },
+    {
+     "type": "版式模板JSON",
+     "path": ".skill/templates/考点表格_背诵默写/裁图.py",
+     "lines": 128,
+     "sha256_10": "ca41056d7d",
+     "excerpt": "\"\"\"从课本页图里自动裁出插图，按图注命名。 / python3 -I 排版/裁图.py           （在项目目录运行）"
+    },
+    {
+     "type": "提示词模板",
+     "path": ".skill/templates/考点表格_背诵默写/项目规范.md",
+     "lines": 27,
+     "sha256_10": "2d6a75ad5a",
+     "excerpt": "# 内容稿标记（考点表格风笔记） / ```"
+    },
+    {
+     "type": "版式模板JSON",
+     "path": ".skill/templates/考点表格_背诵默写/封面/封面模板.html",
+     "lines": 81,
+     "sha256_10": "8fe806e5c3",
+     "excerpt": "<!doctype html> / <html lang=\"zh-CN\">"
+    },
+    {
+     "type": "提示词模板",
+     "path": ".skill/templates/英语语法手册/取题流程.md",
+     "lines": 92,
+     "sha256_10": "1c7fd3ba66",
+     "excerpt": "# 取题流程（解析版 Word 卷子） / 适用：同步练习、单元精练、刷题本这类「题 +【答案】+【解析 / 详解 / 分析】」格式的 docx / PDF。这类素材**不手写内容稿**，按本流程一章一章取题拼稿。"
+    },
+    {
+     "type": "提示词模板",
+     "path": ".skill/templates/英语语法手册/模板说明.md",
+     "lines": 24,
+     "sha256_10": "4c5ee28f60",
+     "excerpt": "# 模板：英语语法手册（知识清单 + 分层练习） / 适用：素材是「题 +【答案】+【解析】」的解析版 Word 卷子（同步练习、单元精练、刷题本）时，按章取题拼稿，做成「语法知识清单 + 基础 / 提升分层练习 + 章末答案」。七上、八上、九年级、中考总复习、四到六年级英语都用这个做过。"
+    }
+   ]
+  },
+  {
+   "repo": "juguang-keyword-topic-planner",
+   "head": "72ad36909fba8ca376f97665347172c526403e8e",
+   "authors": [
+    {
+     "name": "yinxinhe",
+     "email": "yinsheng508@gmail.com",
+     "commits": 1
+    }
+   ],
+   "mcp_notes": [],
+   "asset_count": 8,
+   "by_type": {
+    "README": 1,
+    "SKILL主控": 1,
+    "Agent配置": 1,
+    "规范参考": 4,
+    "工作流源码": 1
+   },
+   "assets": [
+    {
+     "type": "README",
+     "path": "README.md",
+     "lines": 100,
+     "sha256_10": "f212c926df",
+     "excerpt": "# 聚光关键词获客选题库规划 Skill / 这是一个用于小红书聚光关键词数据分析的 Codex Skill。它可以把一份或多份聚光关键词 Excel/CSV 表格，整理成可长期迭代的搜索获客选题库，并生成本地 HTML 报告。"
+    },
+    {
+     "type": "SKILL主控",
+     "path": "SKILL.md",
+     "lines": 263,
+     "sha256_10": "6b5c30846c",
+     "excerpt": "name: juguang-keyword-topic-planner / description: 小红书聚光关键词获客选题库规划 Skill。Use when the user provides or asks to analyze one or more Juguang/Xiaohongshu keyword Excel/CSV tables, or "
+    },
+    {
+     "type": "Agent配置",
+     "path": "agents/openai.yaml",
+     "lines": 6,
+     "sha256_10": "4931075f2c",
+     "excerpt": "interface: / display_name: \"聚光获客选题库规划\""
+    },
+    {
+     "type": "规范参考",
+     "path": "references/input-schema.md",
+     "lines": 66,
+     "sha256_10": "041a0cadd9",
+     "excerpt": "# 输入表格规范 / ## 最低输入"
+    },
+    {
+     "type": "规范参考",
+     "path": "references/report-template.md",
+     "lines": 65,
+     "sha256_10": "9381f3525e",
+     "excerpt": "# 报告模板 / HTML 报告由脚本根据过程 Markdown 自动渲染。过程文档建议使用以下顺序："
+    },
+    {
+     "type": "规范参考",
+     "path": "references/scoring-rules.md",
+     "lines": 119,
+     "sha256_10": "22255f9249",
+     "excerpt": "# 数据指标与评分规则 / ## 核心原则：固定指标是参考，不是硬规范"
+    },
+    {
+     "type": "规范参考",
+     "path": "references/workflow-prompts.md",
+     "lines": 608,
+     "sha256_10": "8ad96dfa88",
+     "excerpt": "# 四个资产库完整执行规则 / 本文件保留从 Coze Agent 迁移而来的核心规则。执行本 Skill 时，不要把这些规则压缩成摘要；每个资产库模块都必须按 Role、Input、Process、Output、Handoff、Constraints 执行。"
+    },
+    {
+     "type": "工作流源码",
+     "path": "scripts/keyword_topic_pipeline.py",
+     "lines": 1368,
+     "sha256_10": "50810b225f",
+     "excerpt": "#!/usr/bin/env python3 / \"\"\"Utilities for the Juguang keyword topic planning skill."
+    }
+   ]
+  },
+  {
+   "repo": "liuliangfeng-app-releases",
+   "head": "9bcd45d4ec34d15603c8f066fb282f0705b3a94f",
+   "authors": [
+    {
+     "name": "yinxinhe",
+     "email": "yinsheng508@gmail.com",
+     "commits": 3
+    }
+   ],
+   "mcp_notes": [],
+   "asset_count": 1,
+   "by_type": {
+    "README": 1
+   },
+   "assets": [
+    {
+     "type": "README",
+     "path": "README.md",
+     "lines": 28,
+     "sha256_10": "66623ff6e0",
+     "excerpt": "# 流量蜂工具下载 / 适用于 **Mac · Apple 芯片（M 系列）**。"
+    }
+   ]
+  },
+  {
+   "repo": "my-site",
+   "head": "481d77bfe204d65ab971695a0a0919479176ad35",
+   "authors": [
+    {
+     "name": "yinsheng508-byte",
+     "email": "yinsheng508@gmail.com",
+     "commits": 1
+    }
+   ],
+   "mcp_notes": [],
+   "asset_count": 3,
+   "by_type": {
+    "站点前端": 2,
+    "README": 1
+   },
+   "assets": [
+    {
+     "type": "站点前端",
+     "path": "404.html",
+     "lines": 11,
+     "sha256_10": "a6f537ce40",
+     "excerpt": "<!doctype html> / <html lang=\"zh-CN\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />"
+    },
+    {
+     "type": "站点前端",
+     "path": "index.html",
+     "lines": 77,
+     "sha256_10": "01215009b3",
+     "excerpt": "<!doctype html> / <html lang=\"zh-CN\">"
+    },
+    {
+     "type": "README",
+     "path": "README.md",
+     "lines": 45,
+     "sha256_10": "f154551b3e",
+     "excerpt": "# 超简静态网站模板（适合 GitHub Pages / Netlify） / > 中文新手友好，一次部署，马上上线。"
+    }
+   ]
+  },
+  {
+   "repo": "ppt-skill-v3-codex-editable",
+   "head": "93d9cb54b4810158c0887bd97b0d512a7823efe7",
+   "authors": [
+    {
+     "name": "yinxinhe",
+     "email": "yinsheng508@gmail.com",
+     "commits": 16
+    },
+    {
+     "name": "yinsheng508-byte",
+     "email": "yinsheng508@gmail.com",
+     "commits": 1
+    }
+   ],
+   "mcp_notes": [],
+   "asset_count": 104,
+   "by_type": {
+    "系统提示词": 1,
+    "README": 1,
+    "SKILL主控": 1,
+    "Agent配置": 1,
+    "规范参考": 29,
+    "工作流源码": 71
+   },
+   "assets": [
+    {
+     "type": "系统提示词",
+     "path": "AGENTS.md",
+     "lines": 35,
+     "sha256_10": "11c2597cab",
+     "excerpt": "# AGENTS.md / ## 当前主体"
+    },
+    {
+     "type": "README",
+     "path": "README.md",
+     "lines": 69,
+     "sha256_10": "b56f2c3147",
+     "excerpt": "# PPT Skill v3（简易版） / 中文 AI PPT 主控 Skill：把资料、文章、教案或旧 PPT 做成**图片版 PPT**，再输出逐字稿（K12 课件同时出教案），最后整理成交付文件夹。另带 `/动画`（给现有 PPT 原位加动画）和 `/canva`（国际版 Canva 辅助编辑）两个快捷入口。"
+    },
+    {
+     "type": "SKILL主控",
+     "path": ".skill/SKILL.md",
+     "lines": 84,
+     "sha256_10": "99cb5e2dcc",
+     "excerpt": "name: ppt-skill-v3 / description: \"中文 AI PPT 主控 Skill，按阶段0到阶段4把资料做成图片版PPT、逐字稿/教案并整理交付。用户说做课件、做PPT、把资料/文章/教案做成PPT、答辩/汇报/述职PPT、旧PPT改造美化升级、PPT审查、出逐字稿或教案、继续某个PPT项目时都用它，即使没说“Skill”。/动画、"
+    },
+    {
+     "type": "Agent配置",
+     "path": ".skill/agents/openai.yaml",
+     "lines": 6,
+     "sha256_10": "17c7b466b0",
+     "excerpt": "interface: / display_name: \"PPT Skill v3\""
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/Canva辅助编辑任务规范.md",
+     "lines": 213,
+     "sha256_10": "79d90a13eb",
+     "excerpt": "# Canva 辅助编辑任务规范 / > 什么时候读：用户输入 /canva、/可画 或明确要求用 Canva 编辑时。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/K12教案设计规范.md",
+     "lines": 256,
+     "sha256_10": "d05e892659",
+     "excerpt": "# K12 教案设计规范 / > 什么时候读：K12 课件项目在阶段3写教案设计时。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/PPT一致性文档规范.md",
+     "lines": 141,
+     "sha256_10": "e4df0e3aff",
+     "excerpt": "# PPT一致性文档规范 / > 什么时候读：阶段1写《风格规范》里的版式统一规则（标题、模块页、公共元素、例外、禁用项）时。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/PPT动画轻量规范.md",
+     "lines": 103,
+     "sha256_10": "9391c70c77",
+     "excerpt": "# PPT 动画轻量规范 / > 什么时候读：/动画、/加动画 或只要求给现有 PPT 加动画时。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/PPT路线分流规范.md",
+     "lines": 207,
+     "sha256_10": "c0311e22c5",
+     "excerpt": "# PPT路线分流规范 / > 什么时候读：阶段1判断这套 PPT 属于哪类路线（教学、汇报、答辩、仿做升级等）时。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/QA与doctor规范.md",
+     "lines": 95,
+     "sha256_10": "15f002e032",
+     "excerpt": "# QA 与 doctor 规范 / > 什么时候读：运行 doctor、做交付审查或判断 QA 职责分工时。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/主控决策协议.md",
+     "lines": 302,
+     "sha256_10": "940ce04ce6",
+     "excerpt": "# 主控决策协议 / > 什么时候读：写任何阶段切换或用户确认决策（make-decision / record-decision）时。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/交付文件命名规范.md",
+     "lines": 91,
+     "sha256_10": "a57f3555e0",
+     "excerpt": "# 交付文件命名规范 / > 什么时候读：阶段2、阶段3或阶段4涉及正式文件命名时。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/动画编排与执行示例.md",
+     "lines": 115,
+     "sha256_10": "fd2e8e7cfb",
+     "excerpt": "# 动画编排与执行示例 / > 什么时候读：第一次写动画计划，或动画归组拿不准时。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/图片风格与提示词交付规范.md",
+     "lines": 82,
+     "sha256_10": "a5f8dae589",
+     "excerpt": "# 图片风格与提示词交付规范 / > 什么时候读：阶段1写《风格规范》的画面风格部分、登记参考图时；阶段2交付《图片生成提示词》时。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/封面风格候选规范.md",
+     "lines": 193,
+     "sha256_10": "e14a4914c0",
+     "excerpt": "# 封面风格候选规范 / > 什么时候读：阶段2准备四张封面候选、用户选封面和封面转正时。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/恢复与防漂移协议.md",
+     "lines": 118,
+     "sha256_10": "3cb0572506",
+     "excerpt": "# 恢复与防漂移协议 / > 什么时候读：继续旧项目、长任务、上下文压缩后或交付前。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/提示词建设规范.md",
+     "lines": 252,
+     "sha256_10": "1027c93639",
+     "excerpt": "# 提示词建设规范 / > 什么时候读：阶段2准备任何一页（含封面候选）的画面计划、派发或返工生图之前。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/术语表.md",
+     "lines": 25,
+     "sha256_10": "65d34734dc",
+     "excerpt": "# 术语表 / > 什么时候读：读规范时遇到不确定的词，或写新规范、改规范前。各规范统一用下表左列的叫法。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/核心不变量.md",
+     "lines": 68,
+     "sha256_10": "e435f804c4",
+     "excerpt": "# 核心不变量 / > 什么时候读：具体 PPT 项目开始、恢复、确认、返工、阶段切换或交付前。跨阶段红线只在本文件写一次，其他规范引用这里，不再重复。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/生图证据链.md",
+     "lines": 309,
+     "sha256_10": "e70f448440",
+     "excerpt": "# 生图证据链 / > 什么时候读：排查生图路线、请求记录、尺寸、证据或历史请求问题时；日常出图不必通读。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/质量审查标准.md",
+     "lines": 155,
+     "sha256_10": "20d383b37c",
+     "excerpt": "# 质量审查标准 / > 什么时候读：阶段1提交确认前、阶段2每批图片生成后、交付审查时。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/踩坑表.md",
+     "lines": 27,
+     "sha256_10": "1d4749030b",
+     "excerpt": "# 踩坑表 / > 什么时候读：阶段1提交确认前、阶段2写画面计划和对清单核对时快速扫一遍；用户否定一次产物后，按本表最后一节补一条。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/通用视觉美学规范.md",
+     "lines": 91,
+     "sha256_10": "4d29016196",
+     "excerpt": "# 通用视觉美学规范 / > 什么时候读：阶段1写《风格规范》和配图说明、阶段2看图判断好不好时。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/阶段0微信公众号资料处理规范.md",
+     "lines": 489,
+     "sha256_10": "dda0ab80b2",
+     "excerpt": "# 阶段0微信公众号资料处理规范 / > 什么时候读：微信公众号链接、截图、PDF 或全文要完整提取、复刻或改造成 PPT 时。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/阶段1内容规划规范.md",
+     "lines": 121,
+     "sha256_10": "8013657e14",
+     "excerpt": "# 阶段1内容规划规范 / > 什么时候读：阶段1写 `content.json`（每页文字、配图说明、保留原图、原稿去向、原图分类）时；用户对《内容规划》提修改时。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/阶段1设计合同规范.md",
+     "lines": 190,
+     "sha256_10": "cccf4b069c",
+     "excerpt": "# 阶段1设计合同规范 / > 什么时候读：阶段1写 `design_contract.json` 和《风格规范》时。每页文字、原稿去向和原图分类见 [阶段1内容规划规范.md](阶段1内容规划规范.md)。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/阶段3逐字稿与教案输出规范.md",
+     "lines": 143,
+     "sha256_10": "088e1f443b",
+     "excerpt": "# 阶段3逐字稿与教案输出规范 / > 什么时候读：阶段3输出逐字稿、Word、PDF 或确定锁定稿来源时。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/阶段4整理交付规范.md",
+     "lines": 123,
+     "sha256_10": "2d86ecc550",
+     "excerpt": "# 阶段4整理交付规范 / > 什么时候读：阶段3完成后整理最终交付物时。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/阶段流程.md",
+     "lines": 179,
+     "sha256_10": "77cbf8c03d",
+     "excerpt": "# 阶段流程 / > 什么时候读：开始、恢复、确认、返工或阶段切换时。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/页面角色与版式语法规范.md",
+     "lines": 89,
+     "sha256_10": "a7fb170017",
+     "excerpt": "# 页面角色与版式语法规范 / > 什么时候读：阶段1给每页定页面角色和版式时。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/项目目录规范.md",
+     "lines": 213,
+     "sha256_10": "8e25e4eb11",
+     "excerpt": "# 项目目录规范 / > 什么时候读：新建项目、定位项目或检查目录时。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/题答动画处理规范.md",
+     "lines": 76,
+     "sha256_10": "1d1c8e279f",
+     "excerpt": "# 题答动画处理规范 / > 什么时候读：动画任务里有题目和答案需要分步出现时。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/风格模板使用规范.md",
+     "lines": 96,
+     "sha256_10": "2f5469f725",
+     "excerpt": "# 风格模板使用规范 / > 什么时候读：用户触发 /医学PPT 等风格模板入口或维护模板时。"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/package_skill.py",
+     "lines": 27,
+     "sha256_10": "b679fcd799",
+     "excerpt": "#!/usr/bin/env python3 / from __future__ import annotations"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/pptctl.py",
+     "lines": 31,
+     "sha256_10": "94de54ca62",
+     "excerpt": "#!/usr/bin/env python3 / from __future__ import annotations"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/box_utils.py",
+     "lines": 92,
+     "sha256_10": "d0589ef0ce",
+     "excerpt": "from __future__ import annotations / from typing import Any"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/canonical_images.py",
+     "lines": 86,
+     "sha256_10": "8397bbd212",
+     "excerpt": "from __future__ import annotations / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/canva_task.py",
+     "lines": 898,
+     "sha256_10": "b421ec8f05",
+     "excerpt": "from __future__ import annotations / import json"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/cli.py",
+     "lines": 760,
+     "sha256_10": "c3a2e6e4e9",
+     "excerpt": "from __future__ import annotations / import argparse"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/control.py",
+     "lines": 571,
+     "sha256_10": "a08bc6f169",
+     "excerpt": "from __future__ import annotations / import json"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/cover_options.py",
+     "lines": 476,
+     "sha256_10": "aa75989df4",
+     "excerpt": "from __future__ import annotations / import shutil"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/decisions.py",
+     "lines": 578,
+     "sha256_10": "68c723db29",
+     "excerpt": "from __future__ import annotations / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/decision_factory.py",
+     "lines": 180,
+     "sha256_10": "dd2f71e16b",
+     "excerpt": "from __future__ import annotations / from pathlib import Path"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/deliverable_naming.py",
+     "lines": 372,
+     "sha256_10": "6a68c03ec0",
+     "excerpt": "from __future__ import annotations / import json"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/deliverable_organizer.py",
+     "lines": 271,
+     "sha256_10": "6ab151946c",
+     "excerpt": "from __future__ import annotations / import shutil"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/dev_mode.py",
+     "lines": 13,
+     "sha256_10": "b30751cdb3",
+     "excerpt": "from __future__ import annotations / import os"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/doctor.py",
+     "lines": 776,
+     "sha256_10": "4ca728059d",
+     "excerpt": "from __future__ import annotations / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/document_rendering.py",
+     "lines": 151,
+     "sha256_10": "bf39218499",
+     "excerpt": "from __future__ import annotations / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/drift_check.py",
+     "lines": 470,
+     "sha256_10": "06a90e974d",
+     "excerpt": "from __future__ import annotations / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/education_context.py",
+     "lines": 756,
+     "sha256_10": "2fce79b1e7",
+     "excerpt": "from __future__ import annotations / import re"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/events.py",
+     "lines": 33,
+     "sha256_10": "157a3aae75",
+     "excerpt": "from __future__ import annotations / import json"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/file_hashing.py",
+     "lines": 9,
+     "sha256_10": "bce2946def",
+     "excerpt": "from __future__ import annotations / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/image_api.py",
+     "lines": 912,
+     "sha256_10": "d9f8ade2f1",
+     "excerpt": "from __future__ import annotations / import base64"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/image_api_defaults.py",
+     "lines": 38,
+     "sha256_10": "c8f7c102dd",
+     "excerpt": "from __future__ import annotations / from pathlib import Path"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/image_batches.py",
+     "lines": 262,
+     "sha256_10": "9a6fa15ccb",
+     "excerpt": "from __future__ import annotations / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/image_deck.py",
+     "lines": 155,
+     "sha256_10": "58b7659995",
+     "excerpt": "from __future__ import annotations / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/image_geometry.py",
+     "lines": 86,
+     "sha256_10": "e004ecdd3d",
+     "excerpt": "from __future__ import annotations / import math"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/image_packets.py",
+     "lines": 308,
+     "sha256_10": "86fa0b0df9",
+     "excerpt": "from __future__ import annotations / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/image_prompt_docs.py",
+     "lines": 349,
+     "sha256_10": "67eb6d2236",
+     "excerpt": "\"\"\"Exact prompt ledger and rebuildable human-facing document for both image routes.\"\"\" / from __future__ import annotations"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/image_prompt_plan.py",
+     "lines": 353,
+     "sha256_10": "5f807ea789",
+     "excerpt": "\"\"\"Controller-authored visual plans; deterministic preparation and request checks. / Plans are derived fields in existing briefs/cover option briefs. No code here"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/image_results.py",
+     "lines": 761,
+     "sha256_10": "9d6c5a1800",
+     "excerpt": "from __future__ import annotations / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/image_routes.py",
+     "lines": 189,
+     "sha256_10": "a9da352960",
+     "excerpt": "from __future__ import annotations / from pathlib import Path"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/image_style.py",
+     "lines": 377,
+     "sha256_10": "a09624f0a0",
+     "excerpt": "\"\"\"Controller-authored image style; reads never create or confirm project assets.\"\"\" / from __future__ import annotations"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/installation.py",
+     "lines": 252,
+     "sha256_10": "8724cdb82e",
+     "excerpt": "from __future__ import annotations / import shutil"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/json_io.py",
+     "lines": 18,
+     "sha256_10": "643e00b81b",
+     "excerpt": "from __future__ import annotations / import json"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/layout_migration.py",
+     "lines": 74,
+     "sha256_10": "f10622598f",
+     "excerpt": "from __future__ import annotations / import shutil"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/layout_safety_contract.py",
+     "lines": 175,
+     "sha256_10": "c3b13713d9",
+     "excerpt": "from __future__ import annotations / import shutil"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/lesson_plan.py",
+     "lines": 1390,
+     "sha256_10": "c184674208",
+     "excerpt": "from __future__ import annotations / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/lesson_plan_context.py",
+     "lines": 344,
+     "sha256_10": "72cbb2ac26",
+     "excerpt": "from __future__ import annotations / from pathlib import Path"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/lesson_plan_qa.py",
+     "lines": 108,
+     "sha256_10": "3225ff57a3",
+     "excerpt": "from __future__ import annotations / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/materials.py",
+     "lines": 245,
+     "sha256_10": "b8d7f48424",
+     "excerpt": "from __future__ import annotations / import os"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/migration_v1.py",
+     "lines": 158,
+     "sha256_10": "66119a293e",
+     "excerpt": "from __future__ import annotations / import json"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/package_skill.py",
+     "lines": 165,
+     "sha256_10": "a8854aa3ff",
+     "excerpt": "from __future__ import annotations / import zipfile"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/page_status.py",
+     "lines": 228,
+     "sha256_10": "7aa4b36b0c",
+     "excerpt": "\"\"\"Stage 2 page status cards: one card per page, one summary table. / Each card answers \"where is this page\": 待生成 → 已生成 → 核对未过 → 核对通过 →"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/paths.py",
+     "lines": 63,
+     "sha256_10": "4e857fbfe6",
+     "excerpt": "from __future__ import annotations / from pathlib import Path"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/pdf_page_images.py",
+     "lines": 271,
+     "sha256_10": "cb4c3e3bfa",
+     "excerpt": "from __future__ import annotations / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/planning_assets.py",
+     "lines": 103,
+     "sha256_10": "7772a03b56",
+     "excerpt": "from __future__ import annotations / from pathlib import Path"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/ppt_consistency.py",
+     "lines": 272,
+     "sha256_10": "df29eab2d1",
+     "excerpt": "\"\"\"Project-level PPT consistency rules for stage1 and prompt planning.\"\"\" / from __future__ import annotations"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/project_init.py",
+     "lines": 102,
+     "sha256_10": "5add434e05",
+     "excerpt": "from __future__ import annotations / from pathlib import Path"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/prompt_compiler.py",
+     "lines": 115,
+     "sha256_10": "ed58e9d0ed",
+     "excerpt": "\"\"\"Render only resolved visual instructions; page copy is never cleaned.\"\"\" / from __future__ import annotations"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/prompt_rule_utils.py",
+     "lines": 140,
+     "sha256_10": "331883a9d9",
+     "excerpt": "\"\"\"Small deterministic helpers for source rules before they become prompts.\"\"\" / from __future__ import annotations"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/qa_drafts.py",
+     "lines": 39,
+     "sha256_10": "faad0c4006",
+     "excerpt": "from __future__ import annotations / from pathlib import Path"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/reference_images.py",
+     "lines": 124,
+     "sha256_10": "1db3a910a7",
+     "excerpt": "\"\"\"Reference images that travel with each Stage 2 image request. / Three kinds, in this order:"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/source_inventory.py",
+     "lines": 466,
+     "sha256_10": "0ab1bd9ce3",
+     "excerpt": "\"\"\"Source deck inventory and Stage 1 coverage checks. / The inventory lists everything a source PPTX contains — visible text, text"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/speaker_script.py",
+     "lines": 607,
+     "sha256_10": "16552dabea",
+     "excerpt": "from __future__ import annotations / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/stage1_docs.py",
+     "lines": 88,
+     "sha256_10": "2e5575a89e",
+     "excerpt": "\"\"\"Stage 1 user-facing document layout. / New projects confirm two documents:"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/stage1_plan.py",
+     "lines": 852,
+     "sha256_10": "041445d5dd",
+     "excerpt": "from __future__ import annotations / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/stage2_trial.py",
+     "lines": 696,
+     "sha256_10": "56b51333ef",
+     "excerpt": "from __future__ import annotations / import shutil"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/stage2_visual_qa.py",
+     "lines": 68,
+     "sha256_10": "ee8a0a9e57",
+     "excerpt": "from __future__ import annotations / from pathlib import Path"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/stage_docs.py",
+     "lines": 80,
+     "sha256_10": "777c036914",
+     "excerpt": "from __future__ import annotations / from pathlib import Path"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/state.py",
+     "lines": 209,
+     "sha256_10": "0f82f2c237",
+     "excerpt": "from __future__ import annotations / from pathlib import Path"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/style_templates.py",
+     "lines": 213,
+     "sha256_10": "c3d2fc94ed",
+     "excerpt": "from __future__ import annotations / import re"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/time_utils.py",
+     "lines": 7,
+     "sha256_10": "c62e2b74c6",
+     "excerpt": "from __future__ import annotations / from datetime import datetime, timezone"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/validation.py",
+     "lines": 1528,
+     "sha256_10": "6f9afc39d6",
+     "excerpt": "from __future__ import annotations / from dataclasses import dataclass"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/workspace_paths.py",
+     "lines": 84,
+     "sha256_10": "9d525cb7cf",
+     "excerpt": "from __future__ import annotations / import os"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/work_packets.py",
+     "lines": 268,
+     "sha256_10": "c1b3fe5e48",
+     "excerpt": "from __future__ import annotations / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/__init__.py",
+     "lines": 7,
+     "sha256_10": "cd4d47063c",
+     "excerpt": "\"\"\"Passive runtime helpers for the stable ppt-skill-v3 skill identifier. / The runtime package name is ppt_skill_v3. Historical v2 project fields are"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/animation/cli.py",
+     "lines": 49,
+     "sha256_10": "6e09a6a3a2",
+     "excerpt": "\"\"\"Animation CLI kept independent of optional dependencies in other PPT stages.\"\"\" / from __future__ import annotations"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/animation/compiler.py",
+     "lines": 120,
+     "sha256_10": "cf3dec16d3",
+     "excerpt": "from __future__ import annotations / import io"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/animation/plan.py",
+     "lines": 106,
+     "sha256_10": "23ade84614",
+     "excerpt": "from __future__ import annotations / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/animation/reader.py",
+     "lines": 133,
+     "sha256_10": "b080b49c5b",
+     "excerpt": "from __future__ import annotations / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/animation/task.py",
+     "lines": 162,
+     "sha256_10": "c39fe38f28",
+     "excerpt": "from __future__ import annotations / import json"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/animation/verify.py",
+     "lines": 106,
+     "sha256_10": "10eeeb64e9",
+     "excerpt": "from __future__ import annotations / import io"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/runtime/ppt_skill_v3/animation/__init__.py",
+     "lines": 3,
+     "sha256_10": "3690044b48",
+     "excerpt": "\"\"\"Content-preserving, standard-library-only PowerPoint animation tools.\"\"\" / PROFILE = \"linear_fade_b_v1\""
+    }
+   ]
+  },
+  {
+   "repo": "ppt-skill-v4-editable",
+   "head": "5f6d9a08ce45e9dc3d5520f455aad280ad5f5321",
+   "authors": [
+    {
+     "name": "yinsheng508-byte",
+     "email": "yinsheng508-byte@users.noreply.github.com",
+     "commits": 1
+    }
+   ],
+   "mcp_notes": [],
+   "asset_count": 55,
+   "by_type": {
+    "系统提示词": 4,
+    "README": 1,
+    "SKILL主控": 1,
+    "规范参考": 16,
+    "工作流源码": 33
+   },
+   "assets": [
+    {
+     "type": "系统提示词",
+     "path": "AGENTS.md",
+     "lines": 8,
+     "sha256_10": "4fb70980d0",
+     "excerpt": "# PPT 工作区 / 1. 当前目录是工作区，不是 Skill 根目录，也不是具体 PPT 项目。"
+    },
+    {
+     "type": "系统提示词",
+     "path": "CLAUDE.md",
+     "lines": 1,
+     "sha256_10": "336cc4fbf1",
+     "excerpt": "@AGENTS.md"
+    },
+    {
+     "type": "系统提示词",
+     "path": "CODEBUDDY.md",
+     "lines": 8,
+     "sha256_10": "4fb70980d0",
+     "excerpt": "# PPT 工作区 / 1. 当前目录是工作区，不是 Skill 根目录，也不是具体 PPT 项目。"
+    },
+    {
+     "type": "系统提示词",
+     "path": "GEMINI.md",
+     "lines": 8,
+     "sha256_10": "4fb70980d0",
+     "excerpt": "# PPT 工作区 / 1. 当前目录是工作区，不是 Skill 根目录，也不是具体 PPT 项目。"
+    },
+    {
+     "type": "README",
+     "path": "README.md",
+     "lines": 37,
+     "sha256_10": "40bfc85946",
+     "excerpt": "# PPT Skill 直出版（AI 直出可编辑 PPT） / 把资料（课件、电子课本、教案、论文、报告、病例、公众号文章）直接做成**可编辑的 PPTX**：文字、形状、表格、图表都是 PPT 原生对象，打开就能改；带点击出答案、过渡动画、逐字稿（写进备注）和教案。"
+    },
+    {
+     "type": "SKILL主控",
+     "path": ".skill/SKILL.md",
+     "lines": 101,
+     "sha256_10": "dcfc4f4e59",
+     "excerpt": "name: ppt-skill-v4 / description: 中文 PPT 全流程制作：从资料（课件、论文、报告、病例、公众号文章、参考 PPT、电子课本）直出可编辑的 PPTX（原生文字、形状、表格、图表），带点击出答案、过渡动画、逐字稿与教案。覆盖 K12 课件、开题/答辩/组会、工作汇报/述职/路演、医护查房/宣教四类场景；支持在学校、公司、医院"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/animation-examples.md",
+     "lines": 115,
+     "sha256_10": "a07540a349",
+     "excerpt": "# 动画编排与执行示例 / > 何时读：3A 动画或 `/动画` 首次写计划、归组拿不准时，按需读对应示例。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/animation-quiz.md",
+     "lines": 76,
+     "sha256_10": "23763e47ba",
+     "excerpt": "# 题答动画处理规范 / > 何时读：页面含提问、练习、病例讨论等“先思考再揭晓”内容时读。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/animation.md",
+     "lines": 101,
+     "sha256_10": "68166f4a78",
+     "excerpt": "# PPT 动画轻量规范 / > 何时读：`/动画`、`/加动画` 短路由，或阶段 3A 写动画计划前读。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/content-schema.md",
+     "lines": 146,
+     "sha256_10": "e2b00bb828",
+     "excerpt": "# content.json 与版式手册 / > 何时读：阶段 2 分批写 `content.json` 前读。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/feedback-rules.md",
+     "lines": 33,
+     "sha256_10": "6378826e27",
+     "excerpt": "# 规则沉淀 / > 何时读：用户否定某种排法、要把意见固化成规则时读。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/image-sourcing.md",
+     "lines": 65,
+     "sha256_10": "bfff89f544",
+     "excerpt": "# 插图来源与人工分工 / > 何时读：阶段 1 规划配图、阶段 2 备图时读。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/k12-lesson-plan.md",
+     "lines": 272,
+     "sha256_10": "d7efb7c8e7",
+     "excerpt": "# K12 教案设计规范 / > 何时读：课件类项目阶段 3C 写教案时读。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/quality-checklist.md",
+     "lines": 43,
+     "sha256_10": "0670b06d75",
+     "excerpt": "# 去 AI 感验收清单 / > 何时读：阶段 2 试样与全套交付前，对照渲染图逐页过。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/routing.md",
+     "lines": 205,
+     "sha256_10": "44a491666f",
+     "excerpt": "# PPT 路线分流规范 / > 何时读：阶段 1 判断路线、选场景包时读。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/setup.md",
+     "lines": 73,
+     "sha256_10": "e637e3c224",
+     "excerpt": "# 安装与环境配置 / > 何时读：首次使用、换电脑、`doctor` 报 fail / warn，或渲染、生图出错时读。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/stage3-scripts.md",
+     "lines": 59,
+     "sha256_10": "2e2c28a472",
+     "excerpt": "# 阶段 3：动画、逐字稿与教案 / > 何时读：进入阶段 3 时读。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/template-mode.md",
+     "lines": 51,
+     "sha256_10": "b8e8e5714d",
+     "excerpt": "# 模板增量模式（学校 / 公司 / 医院 / 比赛模板） / > 何时读：用户提供单位模板时读。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/themes.md",
+     "lines": 77,
+     "sha256_10": "3f49a0620a",
+     "excerpt": "# 主题与视觉风格 / > 何时读：阶段 1 写风格规范、阶段 2A 选风格、提炼主题时读。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/transitions.md",
+     "lines": 37,
+     "sha256_10": "763cf8ddd3",
+     "excerpt": "# 过渡动画规则与效果库 / > 何时读：默认自动匹配无需阅读；用户点名某种过渡效果时查。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/wechat-articles.md",
+     "lines": 489,
+     "sha256_10": "e75f1641d1",
+     "excerpt": "# 阶段 0：微信公众号资料处理规范 / > 何时读：主资料是公众号文章（链接、截图、长图、PDF）时读。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/workflow.md",
+     "lines": 87,
+     "sha256_10": "e4869b8932",
+     "excerpt": "# 阶段流程 / > 何时读：任何阶段开始或恢复时读。"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/ppt.py",
+     "lines": 479,
+     "sha256_10": "fcb8e9ab0f",
+     "excerpt": "#!/usr/bin/env python3 / \"\"\"PPT Skill v4（直出可编辑版）命令行。所有命令输出 JSON。"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/pptv4/build.py",
+     "lines": 154,
+     "sha256_10": "a7364a1407",
+     "excerpt": "\"\"\"content.json → 可编辑 PPTX。AI 只写 content.json，排版全部由版式组件完成。\"\"\" / from __future__ import annotations"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/pptv4/checks.py",
+     "lines": 270,
+     "sha256_10": "8edcd400e3",
+     "excerpt": "\"\"\"检查体系（成品 lint + 内容审计）： / 1. lint_pptx(pptx, scene, kinds)  —— 看成品：越界、字号低于场景下限、真重叠（排除点击出现的答案层）、孤字、"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/pptv4/compose.py",
+     "lines": 2126,
+     "sha256_10": "90ded7e498",
+     "excerpt": "\"\"\"新版排版系统（layout: \"page\"）：场景字号档 + 24 列网格分区 + 组件自由组合 + 整页统一缩放。 / 设计原则（去 AI 感）："
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/pptv4/docs.py",
+     "lines": 213,
+     "sha256_10": "8c166cc8aa",
+     "excerpt": "\"\"\"阶段3：逐字稿 / 教案 JSON → Markdown + Word + PDF（同源）；逐字稿可写回 PPT 备注。阶段4：整理交付。\"\"\" / from __future__ import annotations"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/pptv4/doctor.py",
+     "lines": 86,
+     "sha256_10": "a4f3321ca1",
+     "excerpt": "\"\"\"环境自检：Python、依赖包、LibreOffice、PDF 工具、中文字体、生图配置、工作区。 / 每项给出 ok / warn / fail 与当前系统对应的修复命令。不读取、不输出任何密钥内容。\"\"\""
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/pptv4/engine.py",
+     "lines": 619,
+     "sha256_10": "cbe841baf0",
+     "excerpt": "\"\"\"绘图基础：1600×900 像素画布 → 原生可编辑 PPT 对象（文本、形状、图片、表格、图表、动画）。\"\"\" / from __future__ import annotations"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/pptv4/imagegen.py",
+     "lines": 255,
+     "sha256_10": "8d7fe77371",
+     "excerpt": "\"\"\"AI 插画（优先级③）与整页生图（优先级④）：调用 OpenAI 兼容的图片生成接口（/v1/images/generations，可接各类中转站）。 / 另含抠图：白底插画 → 透明 PNG（有 rembg 用 rembg，否则用边缘泛洪去白底）。\"\"\""
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/pptv4/json_io.py",
+     "lines": 14,
+     "sha256_10": "7734f9ad6a",
+     "excerpt": "import json, os / from pathlib import Path"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/pptv4/layouts.py",
+     "lines": 821,
+     "sha256_10": "e1fef72b2e",
+     "excerpt": "\"\"\"版式组件库 v2（精致版）。设计语言： / - 大图主导：照片裁切铺满 + 圆角 + 柔和投影；抠图主体完整显示 + 背后柔光。"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/pptv4/lint.py",
+     "lines": 8,
+     "sha256_10": "90b4b0724d",
+     "excerpt": "\"\"\"成品检查入口（兼容旧调用）。实际规则见 checks.py。\"\"\" / from __future__ import annotations"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/pptv4/media.py",
+     "lines": 170,
+     "sha256_10": "4366c7aa7f",
+     "excerpt": "\"\"\"素材提取：参考PPT原图（优先级①）、电子课本页（优先级②）→ 带编号的缩略图总览，供 AI 挑图；再按编号/框选裁图。\"\"\" / from __future__ import annotations"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/pptv4/paths.py",
+     "lines": 70,
+     "sha256_10": "46bd597507",
+     "excerpt": "\"\"\"路径约定：Skill 目录、工作区、用户主题库、本机配置目录。 / Skill 可以装在任意位置（工作区里的 .skill/、~/.claude/skills/、~/.codex/skills/ 等），"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/pptv4/pdftools.py",
+     "lines": 16,
+     "sha256_10": "3bd789b6b6",
+     "excerpt": "\"\"\"PDF 工具兜底：优先 poppler（pdftoppm / pdftotext），没有时用 pymupdf。两者都没有时给出可执行的修复提示。\"\"\" / from __future__ import annotations"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/pptv4/project.py",
+     "lines": 605,
+     "sha256_10": "80811ce2d4",
+     "excerpt": "\"\"\"项目目录、状态与决策、资料登记、规划同步与检查。\"\"\" / from __future__ import annotations"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/pptv4/render.py",
+     "lines": 143,
+     "sha256_10": "75de4f1403",
+     "excerpt": "\"\"\"渲染预览：PPTX → PDF → 每页 PNG → 缩略图总览（给 AI 一次看全套，省 token）。 / 用 LibreOffice 转 PDF；macOS / Linux 上额外挂载 PowerPoint、WPS 自带字体（如微软雅黑），Windows 直接用系统字体。\"\"\""
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/pptv4/scene.py",
+     "lines": 64,
+     "sha256_10": "66327c6e26",
+     "excerpt": "\"\"\"场景包：K12 / 开题答辩 / 工作汇报 / 医护。每个场景定字号档、页眉风格、密度上限、检查阈值与页型骨架。\"\"\" / from __future__ import annotations"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/pptv4/stage3.py",
+     "lines": 191,
+     "sha256_10": "ab1f7d37a6",
+     "excerpt": "\"\"\"阶段3：3A 给锁定稿做动画（复用 /动画 的 inspect/apply/verify）→ 3B 逐字稿（点击标记与动画步数对齐）→ 3C 教案。 / PPT 类型（deck.ppt_type）：courseware 课件 / general 常规 / template 模板，决定 3B/3C 是否需要。\"\"\""
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/pptv4/template.py",
+     "lines": 223,
+     "sha256_10": "a70bea1b35",
+     "excerpt": "\"\"\"模板增量模式：拿用户的学校 / 公司 / 医院模板当底稿，改它自己的文字框和图片位，再插入我们排的新页。 / 成品看起来就是“用他们那份模板做的”。已知的 8 个坑："
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/pptv4/textfit.py",
+     "lines": 125,
+     "sha256_10": "a3e5ef2341",
+     "excerpt": "\"\"\"中文排版测量：按字宽模拟断行（中文逐字、西文整词、避头尾），给排版和检查共用。 / 单位：字号与宽度用同一单位即可（本工程用 1600×900 画布像素）。"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/pptv4/themes.py",
+     "lines": 452,
+     "sha256_10": "e1cdba4b05",
+     "excerpt": "\"\"\"主题库：内置主题（assets/themes）+ 用户主题库（<工作区>/主题库 或 PPT_THEME_DIR，Skill 升级不覆盖）， / 以及「从优秀 PPT 提炼主题」：脚本算配色/字体/圆角/阴影，主控看总览图补插画风格与适用场景。\"\"\""
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/pptv4/time_utils.py",
+     "lines": 5,
+     "sha256_10": "5d51ab777b",
+     "excerpt": "from datetime import datetime / def now_iso():"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/pptv4/transitions.py",
+     "lines": 358,
+     "sha256_10": "e1c9e402a2",
+     "excerpt": "\"\"\"原生 PPT 页面切换过渡动画（Slide Transitions）与智能混搭套餐。 / 支持 ECMA-376 标准切换标签及 Office 现代扩展（Morph 平滑切换、仿真翻书、涟漪、3D 空间等，带 AlternateContent 兼容降级）。"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/pptv4/validation.py",
+     "lines": 2,
+     "sha256_10": "9d92c78596",
+     "excerpt": "class ValidationError(Exception): / \"\"\"可预期的输入或状态错误，CLI 捕获后以 JSON 报告。\"\"\""
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/pptv4/webimg.py",
+     "lines": 115,
+     "sha256_10": "7cf4a20ea6",
+     "excerpt": "\"\"\"网络图片（source: web）：按 URL 下载候选图 → 校验尺寸 → 统一转 PNG/JPG → 登记出处 → 出候选总览图。 / 搜图本身由主控 AI 用所在环境的搜索 / 浏览器能力完成（Google 图片、百度图片、官方网站、维基共享资源等），"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/pptv4/__init__.py",
+     "lines": 0,
+     "sha256_10": "e3b0c44298",
+     "excerpt": ""
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/pptv4/animation/cli.py",
+     "lines": 49,
+     "sha256_10": "6e09a6a3a2",
+     "excerpt": "\"\"\"Animation CLI kept independent of optional dependencies in other PPT stages.\"\"\" / from __future__ import annotations"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/pptv4/animation/compiler.py",
+     "lines": 120,
+     "sha256_10": "cf3dec16d3",
+     "excerpt": "from __future__ import annotations / import io"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/pptv4/animation/plan.py",
+     "lines": 106,
+     "sha256_10": "23ade84614",
+     "excerpt": "from __future__ import annotations / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/pptv4/animation/reader.py",
+     "lines": 133,
+     "sha256_10": "b080b49c5b",
+     "excerpt": "from __future__ import annotations / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/pptv4/animation/task.py",
+     "lines": 162,
+     "sha256_10": "d639b09f29",
+     "excerpt": "from __future__ import annotations / import json"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/pptv4/animation/verify.py",
+     "lines": 106,
+     "sha256_10": "10eeeb64e9",
+     "excerpt": "from __future__ import annotations / import io"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/pptv4/animation/__init__.py",
+     "lines": 3,
+     "sha256_10": "3690044b48",
+     "excerpt": "\"\"\"Content-preserving, standard-library-only PowerPoint animation tools.\"\"\" / PROFILE = \"linear_fade_b_v1\""
+    }
+   ]
+  },
+  {
+   "repo": "secondary-knowledge-base",
+   "head": "b5d7d52f7910091626c95fec8eb3f88937c2724f",
+   "authors": [
+    {
+     "name": "yinxinhe",
+     "email": "yinsheng508@gmail.com",
+     "commits": 3
+    }
+   ],
+   "mcp_notes": [],
+   "asset_count": 18,
+   "by_type": {
+    "SKILL主控": 1,
+    "Agent配置": 1,
+    "规范参考": 11,
+    "工作流源码": 5
+   },
+   "assets": [
+    {
+     "type": "SKILL主控",
+     "path": "SKILL.md",
+     "lines": 126,
+     "sha256_10": "e3a9f1f80f",
+     "excerpt": "name: secondary-knowledge-base / description: \"Build secondary knowledge-base products from user-provided materials. Use when the user wants to create a 二创知识库, 资料知识库, 课程知识库, 虚拟产品资料"
+    },
+    {
+     "type": "Agent配置",
+     "path": "agents/openai.yaml",
+     "lines": 4,
+     "sha256_10": "158b191b72",
+     "excerpt": "interface: / display_name: \"二创知识库生产\""
+    },
+    {
+     "type": "规范参考",
+     "path": "references/PDF排版版规范.md",
+     "lines": 311,
+     "sha256_10": "0d2bdb0b63",
+     "excerpt": "# PDF 排版版规范 / PDF 是二创知识库的正式知识产品载体，不是 Markdown、飞书文档或 Word 文档的简单导出。阶段3必须先把内容整理成稳定的 PDF 排版契约，阶段4再调用 OfficeCLI、PDF、HTML/CSS 或其他排版工具生成并验收。"
+    },
+    {
+     "type": "规范参考",
+     "path": "references/PDF视觉设计系统.md",
+     "lines": 390,
+     "sha256_10": "b00172ec1d",
+     "excerpt": "# PDF 视觉设计系统 / 本文件定义二创知识库 PDF 的固定视觉系统。它服务于阶段3的 PDF 排版版整理，也服务于阶段4的 Word/PDF/HTML 精排生成与验收。目标是让 PDF 像正式的专业知识手册，而不是 Markdown、飞书文档或普通 Word 的直接导出。"
+    },
+    {
+     "type": "规范参考",
+     "path": "references/版权与素材边界.md",
+     "lines": 55,
+     "sha256_10": "6792475297",
+     "excerpt": "# 版权与素材边界 / 二创知识库要卖整理、结构、理解、路径和使用体验，不卖未经授权的原始资料复制品。"
+    },
+    {
+     "type": "规范参考",
+     "path": "references/载体协作规范.md",
+     "lines": 85,
+     "sha256_10": "064851f5e3",
+     "excerpt": "# 载体协作规范 / 本 Skill 做二创知识库生产主控，不重写 ima、飞书、PDF 等载体能力。"
+    },
+    {
+     "type": "规范参考",
+     "path": "references/阶段0_主题与交付确认.md",
+     "lines": 60,
+     "sha256_10": "3cd35a18c5",
+     "excerpt": "# 阶段0：主题与交付确认 / 阶段0只做方向确认，不做重型生产。"
+    },
+    {
+     "type": "规范参考",
+     "path": "references/阶段1_素材接收与补充判断.md",
+     "lines": 53,
+     "sha256_10": "97c29f9aff",
+     "excerpt": "# 阶段1：素材接收与补充判断 / 阶段1负责搞清楚手上有什么，不正式生产成品内容。"
+    },
+    {
+     "type": "规范参考",
+     "path": "references/阶段2_素材整理与内容填充.md",
+     "lines": 77,
+     "sha256_10": "069c60f474",
+     "excerpt": "# 阶段2：素材整理与内容填充 / 阶段2是主生产阶段。它把素材变成知识库主体内容。"
+    },
+    {
+     "type": "规范参考",
+     "path": "references/阶段3_阅读体验升级.md",
+     "lines": 141,
+     "sha256_10": "0f73a46d59",
+     "excerpt": "# 阶段3：阅读体验升级 / 阶段3把内容填充稿变成用户愿意读、容易读、愿意用的成品稿。"
+    },
+    {
+     "type": "规范参考",
+     "path": "references/阶段4_包装交付.md",
+     "lines": 116,
+     "sha256_10": "7de7bfeb9d",
+     "excerpt": "# 阶段4：包装交付 / 阶段4负责把阶段3的成品稿放进最终载体。"
+    },
+    {
+     "type": "规范参考",
+     "path": "references/阶段流程.md",
+     "lines": 61,
+     "sha256_10": "6e9e15a850",
+     "excerpt": "# 阶段流程 / 本 Skill 使用五阶段流程。阶段负责推进逻辑，项目目录负责内容流转。"
+    },
+    {
+     "type": "规范参考",
+     "path": "references/项目目录规范.md",
+     "lines": 112,
+     "sha256_10": "c6ad358fa8",
+     "excerpt": "# 项目目录规范 / 新建单品项目时，默认使用轻量生产目录。"
+    },
+    {
+     "type": "工作流源码",
+     "path": "scripts/init_project.py",
+     "lines": 177,
+     "sha256_10": "f27e0d72b8",
+     "excerpt": "#!/usr/bin/env python3 / \"\"\"Initialize a secondary knowledge-base project workspace.\"\"\""
+    },
+    {
+     "type": "工作流源码",
+     "path": "scripts/prepare_pdf_workspace.py",
+     "lines": 106,
+     "sha256_10": "93d78b884c",
+     "excerpt": "#!/usr/bin/env python3 / \"\"\"Scaffold the PDF layout workspace for a secondary knowledge-base project.\"\"\""
+    },
+    {
+     "type": "工作流源码",
+     "path": "scripts/sanitize_markdown_for_delivery.py",
+     "lines": 130,
+     "sha256_10": "a6da70a041",
+     "excerpt": "#!/usr/bin/env python3 / \"\"\"Scan delivery Markdown for internal production traces.\"\"\""
+    },
+    {
+     "type": "工作流源码",
+     "path": "scripts/validate_pdf_delivery.py",
+     "lines": 486,
+     "sha256_10": "2493f7d5d8",
+     "excerpt": "#!/usr/bin/env python3 / \"\"\"Validate a generated PDF delivery for secondary knowledge-base projects.\"\"\""
+    },
+    {
+     "type": "工作流源码",
+     "path": "scripts/validate_pdf_manifest.py",
+     "lines": 441,
+     "sha256_10": "33695cfa22",
+     "excerpt": "#!/usr/bin/env python3 / \"\"\"Validate a PDF layout manifest before PDF generation.\"\"\""
+    }
+   ]
+  },
+  {
+   "repo": "short-video-skill",
+   "head": "656191d8aa5b49b8016a88135f6c58abcaf83b5d",
+   "authors": [
+    {
+     "name": "yinxinhe",
+     "email": "yinsheng508@gmail.com",
+     "commits": 1
+    }
+   ],
+   "mcp_notes": [],
+   "asset_count": 5,
+   "by_type": {
+    "README": 1,
+    "SKILL主控": 1,
+    "Agent配置": 1,
+    "规范参考": 2
+   },
+   "assets": [
+    {
+     "type": "README",
+     "path": "README.md",
+     "lines": 122,
+     "sha256_10": "d43790cae2",
+     "excerpt": "# 短视频创作 Skill / 这是一个面向 Codex / AI Agent 的短视频创作 Skill，用于帮助创作者生成短视频口播文案和高点击标题。"
+    },
+    {
+     "type": "SKILL主控",
+     "path": "SKILL.md",
+     "lines": 49,
+     "sha256_10": "13bfb0ebf7",
+     "excerpt": "name: short-video / description: 短视频创作全流程助手，支持口播文案创作、润色、改写、对标拆解、素材整合，以及小红书、抖音、快手等平台的爆款标题生成与优化。当用户需要短视频脚本、口播文案、文案润色、改写、仿写、对标拆解、素材整合、标题、起标题、爆款标题，或输入 /短视频、/短视频写作、/短视频标题、/短视频文案 时使用。"
+    },
+    {
+     "type": "Agent配置",
+     "path": "agents/openai.yaml",
+     "lines": 4,
+     "sha256_10": "75c2ee7e56",
+     "excerpt": "interface: / display_name: \"短视频创作\""
+    },
+    {
+     "type": "规范参考",
+     "path": "references/short-video-script.md",
+     "lines": 689,
+     "sha256_10": "b5d555f60c",
+     "excerpt": "# 短视频口播文案创作专家 / ## 触发场景"
+    },
+    {
+     "type": "规范参考",
+     "path": "references/short-video-title.md",
+     "lines": 629,
+     "sha256_10": "50599f98af",
+     "excerpt": "# 短视频爆款标题生成专家 / 你是一个专业的短视频爆款标题创作专家，擅长为小红书、抖音等平台生成高点击率的标题。标题风格犀利、直接、有冲击力，不装不端。"
+    }
+   ]
+  },
+  {
+   "repo": "xhs-notes-skill",
+   "head": "64bc39eda98f25e7e602998156a6cd5071e18d1b",
+   "authors": [
+    {
+     "name": "yinsheng508-byte",
+     "email": "yinsheng508-byte@users.noreply.github.com",
+     "commits": 2
+    }
+   ],
+   "mcp_notes": [],
+   "asset_count": 40,
+   "by_type": {
+    "README": 1,
+    "配置词表": 2,
+    "SKILL主控": 5,
+    "规范参考": 17,
+    "工作流源码": 15
+   },
+   "assets": [
+    {
+     "type": "README",
+     "path": "README.md",
+     "lines": 85,
+     "sha256_10": "2bbd8de6c1",
+     "excerpt": "# 小红书笔记 Skill（xhs-notes） / 把 **PPT**（课件、班会、家长会、幼儿园、医护、答辩、述职、模板）或 **资料包**（教辅、考试、职场资料）做成可以直接发布的小红书商品笔记：封面 + 层图 + 标题 + 正文 + 10 个标签；做完可以上传到**飞书多维表格**或**流量蜂矩阵发布工作台**草稿箱。"
+    },
+    {
+     "type": "配置词表",
+     "path": ".skill/config.example.json",
+     "lines": 10,
+     "sha256_10": "e87fc954d1",
+     "excerpt": "{ / \"feishu\": {"
+    },
+    {
+     "type": "SKILL主控",
+     "path": ".skill/SKILL.md",
+     "lines": 140,
+     "sha256_10": "5f10acc831",
+     "excerpt": "name: xhs-notes / description: 小红书商品笔记生成：把 PPT（课件、班会、家长会、幼儿园、医护、答辩、述职、模板；.pptx/.ppt/.key/PDF）或资料包（教辅、考试、职场资料；PDF/Word/图片/文件夹）做成可直接发布的小红书商品笔记（封面 + 层图 + 标题 + 正文 + 10 个标签），并可上传到飞书多维表格"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/rules-index.md",
+     "lines": 299,
+     "sha256_10": "7ff36ed66a",
+     "excerpt": "# 规则资产清单（小红书笔记 skill · 定稿 v1.0 · 2026-11-30，用户已确认） / > **这份清单是改造的底线。** 规则是核心资产：迁移时原文照搬，不改写、不删减、不合并。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/setup.md",
+     "lines": 105,
+     "sha256_10": "28800bfaee",
+     "excerpt": "# 安装与自检 / 首次使用，或 `run.py doctor` 出现 ❌ 时，按本文处理。用户可以直接说「按 .skill/references/setup.md 帮我把环境配好」。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/material/batch-schema.md",
+     "lines": 71,
+     "sha256_10": "e16ecb3f9b",
+     "excerpt": "# batch.json 配置格式 / `输出项目/<日期>_<资料包名>/batch.json` 描述一份资料包的全部笔记。路径都相对 batch.json 所在目录（也可写绝对路径）。完整示例：[batch-example.json](batch-example.json)。每种图片的参数细节见 [版式规范](layout.md)。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/material/copywriting.md",
+     "lines": 99,
+     "sha256_10": "d10c6f5fb6",
+     "excerpt": "# 文案规范：大字报 / 标题 / 正文 / 标签 / 账号定位：**直接卖资料的商品笔记**。读者是学生和家长（初高中也可以喊老师），账号可以用**老师人设**（“我班学生”“带过的班”）。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/material/layout.md",
+     "lines": 274,
+     "sha256_10": "cc62b4e02d",
+     "excerpt": "# 版式规范：图片类型与 batch.json 写法 / 画布 1242×1656 CSS px（3:4），输出 ×2 = **2484×3312**。例外：资料页 / 目录页直出（`page` 默认）按资料页自己的比例出图，A4 为 2484×3514。下文尺寸都是 CSS px；位置比例都是 0–1。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/material/lessons.md",
+     "lines": 63,
+     "sha256_10": "b78349aecd",
+     "excerpt": "# 经验清单：用户反馈 → 规则 / 每条都是用户看过成品后提的意见，已经落实到脚本默认值或规范里。新反馈按同样格式往后加（要点 · 规则 · 落在哪）。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/material/methodology.md",
+     "lines": 79,
+     "sha256_10": "debc9fa2c3",
+     "excerpt": "# 笔记方法论：为什么这样做（规则背后的逻辑） / > 其它规范都从这里推出来。遇到规范没写到的情况，回到这里判断。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/material/planning.md",
+     "lines": 67,
+     "sha256_10": "225efdbb82",
+     "excerpt": "# 笔记规划：一份资料包怎么拆成 N 篇（默认 10 篇） / 规划写进 `输出项目/<日期>_<资料包名>/规划.md`，**用户确认后才出图**（SKILL 第 4 步）。用户指定的篇数、封面数量、页数、页码、卖点，一律优先于本文的默认值。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/material/workflow.md",
+     "lines": 164,
+     "sha256_10": "065c2c3c3a",
+     "excerpt": "# 小红书资料笔记 / 一份教辅资料包 → N 篇（默认 10 篇）可直接发布的小红书商品笔记 → 按需上传飞书多维表格或流量蜂矩阵发布工作台草稿箱。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/material/profiles/_draft-new-categories.md",
+     "lines": 18,
+     "sha256_10": "cdb9b2b622",
+     "excerpt": "# 新品类规则草稿（⚠️ 未生效，等用户确认） / > 按约定：新品类需要的新规则，先写草稿给用户确认，确认后才进《规则资产清单》、才做 profile.json。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/ppt/batch-schema.md",
+     "lines": 85,
+     "sha256_10": "c938037d4c",
+     "excerpt": "# batch.json 配置格式 / `<项目>/batch.json` 描述一份 PPT 的全部笔记。路径都相对 batch.json 所在目录（也可写绝对路径）。完整示例：[batch-example.json](batch-example.json)。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/ppt/copywriting.md",
+     "lines": 127,
+     "sha256_10": "7d824edd99",
+     "excerpt": "# 小红书文案规范：标题 / 正文 / 标签（通用） / > 只写小红书笔记（标题、正文、标签），适用于所有 PPT 品类。核心：**说清产品、圈对人、不编内容**。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/ppt/layout.md",
+     "lines": 90,
+     "sha256_10": "f83d5ba2be",
+     "excerpt": "# 版式规范 / ## 1. 总原则"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/ppt/scenes.md",
+     "lines": 66,
+     "sha256_10": "9ea438b721",
+     "excerpt": "# 场景化透视 / 把 PPT 页面透视贴进实拍照片里的屏幕（教室一体机、墙面电视、桌面显示器等），营造“现场在用”的真实感。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/ppt/workflow.md",
+     "lines": 123,
+     "sha256_10": "2f8c02e96c",
+     "excerpt": "# 小红书PPT笔记 / 一份 PPT → N 篇（默认 5 篇）可直接发布的小红书笔记 → 按需上传飞书多维表格或流量蜂矩阵发布工作台草稿箱。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/upload/feishu.md",
+     "lines": 99,
+     "sha256_10": "54063c40ea",
+     "excerpt": "# 飞书上传 / 快捷指令：`/上传飞书 <项目>`。资料笔记、PPT 笔记两条路线通用（同一套脚本）。上传到流量蜂矩阵发布工作台时，使用 `/上传工作台` 并阅读 [工作台上传](workbench.md)。"
+    },
+    {
+     "type": "规范参考",
+     "path": ".skill/references/upload/workbench.md",
+     "lines": 71,
+     "sha256_10": "4c84abfc3d",
+     "excerpt": "# 工作台上传 / 快捷指令：`/上传工作台 <项目>`。资料笔记、PPT 笔记两条路线通用，两边不同处在文中分别注明。"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/compat.py",
+     "lines": 260,
+     "sha256_10": "3d312095a6",
+     "excerpt": "\"\"\"跨平台适配：浏览器、PDF 工具、Office 转换、界面字体。只管「怎么跑」，不改任何出图规则。 / - 渲染浏览器：Chrome → Edge → Chromium（Mac / Windows / Linux 常见位置 + PATH）"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/paths.py",
+     "lines": 105,
+     "sha256_10": "80a6bbe0ac",
+     "excerpt": "\"\"\"工作区与项目路径（所有脚本都从这里取路径）。 / 工作区结构："
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/plan.py",
+     "lines": 205,
+     "sha256_10": "5011800c49",
+     "excerpt": "#!/usr/bin/env python3 / \"\"\"规划表.csv → batch.json。AI 只填规划表（每篇一行），这里按路线展开成出图配置；写法见 SKILL.md「③ 规划」末尾。"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/qa.py",
+     "lines": 226,
+     "sha256_10": "c5440f78dc",
+     "excerpt": "#!/usr/bin/env python3 / \"\"\"质检：把两条路线现有的校验和自查清单里能自动查的，统一查一遍，写《质检报告.md》。"
+    },
+    {
+     "type": "配置词表",
+     "path": ".skill/scripts/rules.json",
+     "lines": 33,
+     "sha256_10": "e422fbd907",
+     "excerpt": "{ / \"_说明\": \"规则里的数值和词表（qa.py 读这里；出图脚本里的原值保持不变，两边数值必须一致）。编号见 references/rules-index.md。改这里 = 改规则，必须用户点头并记进清单和 CHANGELOG.md。\","
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/run.py",
+     "lines": 612,
+     "sha256_10": "49f100eb7f",
+     "excerpt": "#!/usr/bin/env python3 / \"\"\"小红书笔记 skill 统一入口（Mac 写 python3，Windows 写 python）。"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/material/build.py",
+     "lines": 1250,
+     "sha256_10": "9055d9d7e5",
+     "excerpt": "#!/usr/bin/env python3 / \"\"\"按 batch.json 出全部笔记：HTML 模板 → 无界面 Chrome 2 倍截图（2484×3312，3:4）→ 校验 → 预览。"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/material/capture_finder.py",
+     "lines": 219,
+     "sha256_10": "203d89ca10",
+     "excerpt": "#!/usr/bin/env python3 / \"\"\"真截屏：在访达里打开资料文件夹（列表视图），截下这个窗口（Retina 原生 2 倍清晰度）。"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/material/prepare.py",
+     "lines": 271,
+     "sha256_10": "ebd4a77bd0",
+     "excerpt": "#!/usr/bin/env python3 / \"\"\"第一步：盘点资料包 → 编号、抽文字、出缩略总览。高清页面在出图时按需渲染（300dpi，≥2480px 宽）。"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/ppt/build_batch.py",
+     "lines": 151,
+     "sha256_10": "6bb8aecc85",
+     "excerpt": "#!/usr/bin/env python3 / \"\"\"PPT 路线的出图入口：按 batch.json 一次生成一份 PPT 的全部笔记（套图 + 标题/正文/标签），并校验。"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/ppt/compose.py",
+     "lines": 917,
+     "sha256_10": "1856a378cc",
+     "excerpt": "#!/usr/bin/env python3 / \"\"\"排版引擎：把 PPT 页面图排成小红书 3:4 笔记图（1242×1660）。通常由 build_batch.py 调用。"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/ppt/ppt_to_slides.py",
+     "lines": 83,
+     "sha256_10": "b59684ee2c",
+     "excerpt": "#!/usr/bin/env python3 / \"\"\"把 PPT / PDF / Word / 图片文件夹统一转成按页编号的 PNG（宽 1920）。ppt_to_slides.py 的跨平台版，规则不变。"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/upload/feishu_config.py",
+     "lines": 35,
+     "sha256_10": "d57e18e3c8",
+     "excerpt": "\"\"\"飞书上传目标配置在哪：按顺序找第一个存在、且填了 base_token 的。skill 本体里只放 config.example.json（空白模板）。 / 1. 环境变量 XHS_FEISHU_CONFIG 指向的文件"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/upload/feishu_setup.py",
+     "lines": 136,
+     "sha256_10": "7d2f8b977b",
+     "excerpt": "\"\"\"首次配置飞书多维表格上传目标：用已有的表（给链接），或新建一张带好四个字段的表，然后写 config.local.json。 / run.py target feishu --url <多维表格链接>        用已有的表：解析链接 → 核对四个字段 → 写配置"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/upload/upload_batch.py",
+     "lines": 191,
+     "sha256_10": "42a4663b69",
+     "excerpt": "#!/usr/bin/env python3 / \"\"\"「/上传飞书」：把一个项目（资料笔记或 PPT 笔记）的全部笔记逐篇上传到飞书多维表格（目标见 feishu_config.py 的查找顺序）。"
+    },
+    {
+     "type": "工作流源码",
+     "path": ".skill/scripts/upload/upload_note.py",
+     "lines": 72,
+     "sha256_10": "389717d585",
+     "excerpt": "#!/usr/bin/env python3 / \"\"\"上传一篇笔记到飞书多维表格，只写 标题 / 正文 / 标签 / 图片 四个字段。upload_note.py 的跨平台版，行为一样。"
+    },
+    {
+     "type": "SKILL主控",
+     "path": ".skill/shortcuts/material-notes/SKILL.md",
+     "lines": 13,
+     "sha256_10": "1ee17a5302",
+     "excerpt": "name: 资料笔记 / description: 「小红书笔记」的资料路线入口。用户输入 /资料笔记 时使用：把资料包（教辅 / 考试 / 职场资料，PDF / Word / 图片 / 文件夹）做成小红书商品笔记（先出规划请用户确认，再一口气出套图 + 标题 + 正文 + 标签），不上传；/资料笔记 补 <项目> 用于品出单后补笔记。"
+    },
+    {
+     "type": "SKILL主控",
+     "path": ".skill/shortcuts/ppt-notes/SKILL.md",
+     "lines": 12,
+     "sha256_10": "4220e1225b",
+     "excerpt": "name: PPT笔记 / description: 「小红书笔记」的 PPT 路线入口。用户输入 /PPT笔记 时使用：把 PPT（课件 / 班会 / 家长会 / 幼儿园 / 医护 / 答辩 / 述职 / 模板，.pptx/.ppt/.key/PDF 或页面图片文件夹，可带教案、逐字稿）做成小红书图文笔记（先出规划请用户确认，再一口气出套图 + 标题 + "
+    },
+    {
+     "type": "SKILL主控",
+     "path": ".skill/shortcuts/upload-feishu/SKILL.md",
+     "lines": 8,
+     "sha256_10": "490290f777",
+     "excerpt": "name: 上传飞书 / description: 「小红书笔记」的上传入口。用户输入 /上传飞书 时使用：把做好的笔记（资料笔记或 PPT 笔记的项目名 / 路径，或几张图 + 文案）上传到飞书多维表格，只写标题、正文、标签、图片四个字段，可续传、可原地替换。"
+    },
+    {
+     "type": "SKILL主控",
+     "path": ".skill/shortcuts/upload-workbench/SKILL.md",
+     "lines": 8,
+     "sha256_10": "34d9701494",
+     "excerpt": "name: 上传工作台 / description: 「小红书笔记」的上传入口。用户输入 /上传工作台 时使用：通过流量蜂 MCP 把做好的笔记（资料笔记或 PPT 笔记）保存到流量蜂矩阵发布工作台的草稿箱（查重 → 建草稿 → 传图 → 排序 → 回读），只存草稿、不发布。"
+    }
+   ]
+  },
+  {
+   "repo": "xhs-selection-platform",
+   "head": "0add3af2e7331d9191b7014f090fed496c9f8914",
+   "authors": [
+    {
+     "name": "yinsheng97613-stack",
+     "email": "yinsheng97613@gmail.com",
+     "commits": 11
+    },
+    {
+     "name": "yinsheng508-byte",
+     "email": "226522152+yinsheng508-byte@users.noreply.github.com",
+     "commits": 6
+    }
+   ],
+   "mcp_notes": [],
+   "asset_count": 320,
+   "by_type": {
+    "README": 3,
+    "站点前端": 1,
+    "工作流源码": 310,
+    "SKILL主控": 1,
+    "规范参考": 5
+   },
+   "assets": [
+    {
+     "type": "README",
+     "path": "README.md",
+     "lines": 141,
+     "sha256_10": "4c14479c25",
+     "excerpt": "# 小红书采集与选品监控平台 / 把「发现商品 → 筛选店铺 → 持续跟踪销量变化」串起来，供个人研究和团队选品使用。"
+    },
+    {
+     "type": "站点前端",
+     "path": "apps/web/index.html",
+     "lines": 2,
+     "sha256_10": "1d9a5edaa1",
+     "excerpt": "<!doctype html> / <html lang=\"zh-CN\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><link rel=\"icon\" type=\"image/png\" href=\"/bran"
+    },
+    {
+     "type": "工作流源码",
+     "path": "apps/web/src/brand.ts",
+     "lines": 3,
+     "sha256_10": "28f177ca37",
+     "excerpt": "/** 站点名称与登录提示，可在 apps/web/.env.local 中通过 VITE_BRAND_NAME / VITE_LOGIN_NOTICE 自定义。 */ / export const BRAND_NAME: string = import.meta.env.VITE_BRAND_NAME || '小红书选品工作台'"
+    },
+    {
+     "type": "工作流源码",
+     "path": "apps/web/src/main.ts",
+     "lines": 7,
+     "sha256_10": "09c9b0f57a",
+     "excerpt": "import { createApp } from 'vue' / import App from './App.vue'"
+    },
+    {
+     "type": "工作流源码",
+     "path": "apps/web/src/router.ts",
+     "lines": 17,
+     "sha256_10": "4585c99f4d",
+     "excerpt": "import { createRouter, createWebHistory } from 'vue-router' / import EmptyPage from './EmptyPage.vue'"
+    },
+    {
+     "type": "工作流源码",
+     "path": "apps/web/src/api/categories.ts",
+     "lines": 19,
+     "sha256_10": "f74cc39624",
+     "excerpt": "import {ApiError} from './request' / // Writes are deliberately limited to this explicitly requested feature."
+    },
+    {
+     "type": "工作流源码",
+     "path": "apps/web/src/api/chartTheme.ts",
+     "lines": 5,
+     "sha256_10": "74dc495390",
+     "excerpt": "/** Local chart palette, aligned with the workbench's text and surface tokens. */ / export const chartColors={goods:'#a43d53',shop:'#438777',bar:'#ba8b98',interval:'#c3cddc',text:'"
+    },
+    {
+     "type": "工作流源码",
+     "path": "apps/web/src/api/edition.ts",
+     "lines": 6,
+     "sha256_10": "a53f5eca5d",
+     "excerpt": "import {ref} from 'vue' / export const pinnedDataset=ref<string|null>(null)"
+    },
+    {
+     "type": "工作流源码",
+     "path": "apps/web/src/api/format.ts",
+     "lines": 60,
+     "sha256_10": "7242ab3c0e",
+     "excerpt": "export function formatDecimal(value: unknown): string { / if (typeof value !== 'string' || !/^-?\\d+(\\.\\d+)?$/.test(value)) return '—'"
+    },
+    {
+     "type": "工作流源码",
+     "path": "apps/web/src/api/monitor.ts",
+     "lines": 54,
+     "sha256_10": "35edcf3892",
+     "excerpt": "import type { MonitorItem } from './types' / export function safeLink(value?: string|null): string|undefined {"
+    },
+    {
+     "type": "工作流源码",
+     "path": "apps/web/src/api/monitorDimensions.ts",
+     "lines": 21,
+     "sha256_10": "2f8bba82c4",
+     "excerpt": "import type {MonitorItem} from './types' / export type Dimension={key:keyof MonitorItem & string;label:string;minWidth:number;align?:'left'|'right';type:'text'|'number'|'category'|"
+    },
+    {
+     "type": "工作流源码",
+     "path": "apps/web/src/api/queryState.ts",
+     "lines": 55,
+     "sha256_10": "862ff31871",
+     "excerpt": "import { computed } from 'vue' / import { useRoute, useRouter } from 'vue-router'"
+    },
+    {
+     "type": "工作流源码",
+     "path": "apps/web/src/api/rankings.ts",
+     "lines": 7,
+     "sha256_10": "f6af7fdf9c",
+     "excerpt": "import { get } from './request' / import type { RankingPage } from './types'"
+    },
+    {
+     "type": "工作流源码",
+     "path": "apps/web/src/api/request.ts",
+     "lines": 41,
+     "sha256_10": "d8dc1ad82e",
+     "excerpt": "import {pinnedDataset,editionPath} from './edition' / import type { Error as ErrorContract } from './types'"
+    },
+    {
+     "type": "工作流源码",
+     "path": "apps/web/src/api/trend.ts",
+     "lines": 29,
+     "sha256_10": "8f77434ee8",
+     "excerpt": "import {pinnedDataset} from './edition' / import { get } from './request'"
+    },
+    {
+     "type": "工作流源码",
+     "path": "apps/web/src/api/trendDisplay.ts",
+     "lines": 30,
+     "sha256_10": "df3c5488fc",
+     "excerpt": "import type {TrendPoint} from './types' / import type {TrendRange} from './trend'"
+    },
+    {
+     "type": "工作流源码",
+     "path": "apps/web/src/api/types.ts",
+     "lines": 591,
+     "sha256_10": "2fcb774958",
+     "excerpt": "// Generated by python -m xhs_platform.web_query.export_types; do not edit. / export interface AgentRuntime {"
+    },
+    {
+     "type": "工作流源码",
+     "path": "apps/web/src/api/useReadonlyQuery.ts",
+     "lines": 59,
+     "sha256_10": "fadec4daa0",
+     "excerpt": "import { computed, nextTick, onScopeDispose, ref, shallowRef, watch } from 'vue' / import {editionRevision,editionPath} from './edition'"
+    },
+    {
+     "type": "工作流源码",
+     "path": "apps/web/src/api/ux.ts",
+     "lines": 26,
+     "sha256_10": "c1dc47eea3",
+     "excerpt": "import {ApiError} from './request' / /** Translate known outcomes without exposing internal codes or response bodies. */"
+    },
+    {
+     "type": "工作流源码",
+     "path": "apps/web/src/api/workbench.ts",
+     "lines": 38,
+     "sha256_10": "6cd85b977c",
+     "excerpt": "import {ref} from 'vue' / import {get,ApiError} from './request'"
+    },
+    {
+     "type": "README",
+     "path": "docs/installation/README.md",
+     "lines": 71,
+     "sha256_10": "3d7062d75d",
+     "excerpt": "# 先选安装路线 / [返回总说明](../../README.md) · [AI 安装提示词](ai-setup.md)"
+    },
+    {
+     "type": "工作流源码",
+     "path": "scripts/doctor.py",
+     "lines": 183,
+     "sha256_10": "7150001e61",
+     "excerpt": "\"\"\"环境自检（Mac / Windows 通用，只读，不修改任何东西）。 / 用法：uv run python scripts/doctor.py"
+    },
+    {
+     "type": "README",
+     "path": "skills/xuan-pin/package/README.md",
+     "lines": 225,
+     "sha256_10": "149e07d5f1",
+     "excerpt": "# 小红书虚拟产品选品 Skill / 这是一个面向小红书虚拟产品的选品 Skill，适合用来研究、筛选和判断资料类商品机会，例如 PPT 模板、Word 文档、Excel 表格、PDF 资料包、K12 课件、考证题库、职场模板等。"
+    },
+    {
+     "type": "SKILL主控",
+     "path": "skills/xuan-pin/package/SKILL.md",
+     "lines": 215,
+     "sha256_10": "37ef09659b",
+     "excerpt": "name: xuan-pin / description: 小红书选品统一入口。/选品菜单；采集商品、笔记、店铺，查询导出、研究调研分析、监控榜单及网络恢复。自然语言同样可用。"
+    },
+    {
+     "type": "规范参考",
+     "path": "skills/xuan-pin/package/references/platform-commands.md",
+     "lines": 71,
+     "sha256_10": "7e596023da",
+     "excerpt": "# 平台操作参考 / ## 调用与上下文"
+    },
+    {
+     "type": "规范参考",
+     "path": "skills/xuan-pin/package/references/scoring-methodology.md",
+     "lines": 146,
+     "sha256_10": "1d7ce40718",
+     "excerpt": "# 选品调研评分规范 / > 本文件是 /选品调研 的评分模型完整定义。"
+    },
+    {
+     "type": "规范参考",
+     "path": "skills/xuan-pin/package/references/xuan-pin-guifan.md",
+     "lines": 294,
+     "sha256_10": "e3e274e4c7",
+     "excerpt": "# 单品分析执行规范 / > 本文件是**单品分析的原子执行单元**。每次分析一个关键词，完整走完 Step 1~5，输出一份报告。"
+    },
+    {
+     "type": "规范参考",
+     "path": "skills/xuan-pin/package/references/xuan-pin-research-sources.md",
+     "lines": 51,
+     "sha256_10": "775dbe7b69",
+     "excerpt": "# 选品研究专业资料站路由 / > `/选品研究` 使用本文件选择专业资料站、官方节点来源和市场验证渠道。这里的站点用于研究资料形态、标题词、目录结构、价格带和节点，不代表可以搬运其内容售卖。"
+    },
+    {
+     "type": "规范参考",
+     "path": "skills/xuan-pin/package/references/xuan-pin-research.md",
+     "lines": 185,
+     "sha256_10": "d61cfbf62b",
+     "excerpt": "# 选品研究执行规范 / > 本文件是 `/选品研究` 的执行规范。它用于「大方向 → 值得落地的赛道/品 → 可搜索关键词包」，是 `/选品调研` 和 `/选品分析` 之前的前置研究漏斗。"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/batch_api.py",
+     "lines": 78,
+     "sha256_10": "05ec57a932",
+     "excerpt": "from uuid import UUID, uuid5, NAMESPACE_URL / from pathlib import PurePosixPath"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/collection.py",
+     "lines": 332,
+     "sha256_10": "3a1d621498",
+     "excerpt": "\"\"\"Transactional observation ingestion; no acquisition/collector behavior.\"\"\" / from datetime import datetime"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/__init__.py",
+     "lines": 1,
+     "sha256_10": "41362a5ea4",
+     "excerpt": "__version__ = \"0.1.0\""
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/catalog/api.py",
+     "lines": 257,
+     "sha256_10": "88f099c160",
+     "excerpt": "import base64 / import json"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/catalog/fans.py",
+     "lines": 16,
+     "sha256_10": "cb417838f3",
+     "excerpt": "\"\"\"Shared fan projection choice after the caller verifies seller identity.\"\"\" / from xhs_platform.contracts.core import utc_time"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/catalog/goods_dedup.py",
+     "lines": 109,
+     "sha256_10": "7442bef113",
+     "excerpt": "\"\"\"Exact ID/title admission for new mobile collection tasks; historical facts stay immutable.\"\"\" / from sqlalchemy import or_, select, text"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/catalog/links.py",
+     "lines": 95,
+     "sha256_10": "cbef0092c8",
+     "excerpt": "\"\"\"Pure, bounded goods/shop identity rules. Constructed URLs are never access proofs.\"\"\" / import re"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/catalog/store.py",
+     "lines": 342,
+     "sha256_10": "d3056a4c07",
+     "excerpt": "from datetime import datetime, timedelta / from decimal import Decimal"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/catalog/__init__.py",
+     "lines": 1,
+     "sha256_10": "a423c915b5",
+     "excerpt": "\"\"\"Entity identities, discoveries and immutable facts.\"\"\""
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/categories/api.py",
+     "lines": 61,
+     "sha256_10": "eb808f7b82",
+     "excerpt": "from typing import Annotated / from uuid import UUID"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/categories/models.py",
+     "lines": 95,
+     "sha256_10": "4e8d2446ac",
+     "excerpt": "from datetime import datetime / from typing import Annotated"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/categories/schema.py",
+     "lines": 22,
+     "sha256_10": "a2b908f463",
+     "excerpt": "\"\"\"Optional product classification metadata, installed by Alembic 0008.\"\"\" / from sqlalchemy import Column, ForeignKey, Index, Table"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/categories/service.py",
+     "lines": 302,
+     "sha256_10": "3f4889f784",
+     "excerpt": "from uuid import uuid4 / from sqlalchemy import Text, and_, cast, delete, func, literal, select, update"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/categories/__init__.py",
+     "lines": 1,
+     "sha256_10": "4d3c27c34c",
+     "excerpt": "\"\"\"Optional user-defined grouping of saved products.\"\"\""
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/contracts/batch.py",
+     "lines": 71,
+     "sha256_10": "7a05dde94e",
+     "excerpt": "from typing import Literal / from uuid import UUID"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/contracts/core.py",
+     "lines": 231,
+     "sha256_10": "d89f86a8b7",
+     "excerpt": "import hashlib / import json"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/contracts/note_comments.py",
+     "lines": 82,
+     "sha256_10": "7cacfe7a05",
+     "excerpt": "\"\"\"Bounded normalized comment pages, independent of device and database runtimes.\"\"\" / from datetime import datetime"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/contracts/note_detail.py",
+     "lines": 95,
+     "sha256_10": "a23342ad5f",
+     "excerpt": "\"\"\"Optional typed note detail inside existing observation JSON; absent means unchanged C1.\"\"\" / from datetime import UTC, datetime"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/contracts/tasks.py",
+     "lines": 75,
+     "sha256_10": "5210cf8e18",
+     "excerpt": "from typing import Literal / from uuid import UUID"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/contracts/__init__.py",
+     "lines": 1,
+     "sha256_10": "85a23009de",
+     "excerpt": "\"\"\"Versioned contracts consumed by CLI, API and executors.\"\"\""
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/core/api.py",
+     "lines": 203,
+     "sha256_10": "88e74aca16",
+     "excerpt": "import argparse / import os"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/core/business_cli.py",
+     "lines": 242,
+     "sha256_10": "c78f317e28",
+     "excerpt": "\"\"\"Thin HTTP CLI; no collection/executor logic.\"\"\" / import json"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/core/cli.py",
+     "lines": 124,
+     "sha256_10": "8cdfa5125a",
+     "excerpt": "import json / from urllib.parse import urlsplit"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/core/config.py",
+     "lines": 140,
+     "sha256_10": "43889534ce",
+     "excerpt": "import os / from pathlib import Path"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/core/filelock.py",
+     "lines": 31,
+     "sha256_10": "bf671aa5f1",
+     "excerpt": "\"\"\"Small exclusive file lock surface shared by POSIX and Windows runtimes.\"\"\" / import os"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/core/health.py",
+     "lines": 24,
+     "sha256_10": "63880fa426",
+     "excerpt": "from typing import Literal, Self / from pydantic import BaseModel, model_validator"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/core/processes.py",
+     "lines": 52,
+     "sha256_10": "16808c23df",
+     "excerpt": "\"\"\"Explicit bootstrap idle only. No devices, network, queues, or business heartbeat.\"\"\" / import argparse"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/core/runtime.py",
+     "lines": 475,
+     "sha256_10": "4bab4043dd",
+     "excerpt": "\"\"\"Single macOS launchd authority for this checkout's bootstrap processes.\"\"\" / import argparse"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/core/__init__.py",
+     "lines": 0,
+     "sha256_10": "e3b0c44298",
+     "excerpt": ""
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/db/catalog_schema.py",
+     "lines": 233,
+     "sha256_10": "67ee973a26",
+     "excerpt": "\"\"\"C1 revision 0001 definitions. Keep historical definitions stable.\"\"\" / from sqlalchemy import ("
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/db/connection.py",
+     "lines": 29,
+     "sha256_10": "f3b9a076ba",
+     "excerpt": "from sqlalchemy import Engine, create_engine, text / from sqlalchemy.exc import SQLAlchemyError"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/db/migrate.py",
+     "lines": 9,
+     "sha256_10": "085b33fcdd",
+     "excerpt": "from pathlib import Path / from alembic import command"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/db/models.py",
+     "lines": 18,
+     "sha256_10": "9183e6da76",
+     "excerpt": "\"\"\"All current Core metadata, for migration tooling and downstream modules.\"\"\" / from xhs_platform.db.catalog_schema import Base, metadata"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/db/receipt_schema.py",
+     "lines": 19,
+     "sha256_10": "a3a0eff215",
+     "excerpt": "\"\"\"Revision 0003 persistent ingest receipts.\"\"\" / from sqlalchemy import Column, ForeignKey, Table"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/db/task_schema.py",
+     "lines": 116,
+     "sha256_10": "6dc7e0cdf0",
+     "excerpt": "\"\"\"Revision 0002 task definitions; leases are embedded in shards.\"\"\" / from sqlalchemy import ("
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/db/__init__.py",
+     "lines": 0,
+     "sha256_10": "e3b0c44298",
+     "excerpt": ""
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/display/maintenance.py",
+     "lines": 63,
+     "sha256_10": "7d342616ce",
+     "excerpt": "\"\"\"Offline work runs even while collection is held, paused, or its Worker exits.\"\"\" / from datetime import UTC, datetime"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/display/schema.py",
+     "lines": 46,
+     "sha256_10": "6756462d96",
+     "excerpt": "from sqlalchemy import BigInteger, Column, DateTime, ForeignKey, Index, String, Table, Text, func / from sqlalchemy.dialects.postgresql import JSONB, UUID"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/display/service.py",
+     "lines": 209,
+     "sha256_10": "de9eb0d9b1",
+     "excerpt": "\"\"\"Freeze actual business inputs in one MVCC transaction, then publish atomically. / No clocks, MAX(id), or live references are used as a substitute for frozen values."
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/display/__init__.py",
+     "lines": 1,
+     "sha256_10": "bb0829da08",
+     "excerpt": "\"\"\"Persisted read editions, built by the existing scheduler without platform HTTP.\"\"\""
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/display/__main__.py",
+     "lines": 11,
+     "sha256_10": "35b44e7bbd",
+     "excerpt": "\"\"\"Explicit release/bootstrap and pointer recovery using the same publisher.\"\"\" / import argparse,json"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/keywords/api.py",
+     "lines": 65,
+     "sha256_10": "3e407d3080",
+     "excerpt": "from typing import Literal / from xhs_platform.keywords import roots"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/keywords/cli.py",
+     "lines": 135,
+     "sha256_10": "35661a4cfa",
+     "excerpt": "import json / from pathlib import Path"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/keywords/models.py",
+     "lines": 40,
+     "sha256_10": "2c1c192fa9",
+     "excerpt": "from typing import Literal / from pydantic import Field, model_validator"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/keywords/roots.py",
+     "lines": 158,
+     "sha256_10": "4e2a62e0ae",
+     "excerpt": "from pydantic import Field / from sqlalchemy import func, select, update"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/keywords/schema.py",
+     "lines": 23,
+     "sha256_10": "1cac77b7b1",
+     "excerpt": "\"\"\"Additive schema proposal; Integration owns the Alembic revision sequence.\"\"\" / from sqlalchemy import BigInteger, CheckConstraint, Column, DateTime, Table, Text, func"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/keywords/service.py",
+     "lines": 187,
+     "sha256_10": "e17ed364f7",
+     "excerpt": "\"\"\"One transaction for all keyword assets, source hits and task declarations.\"\"\" / import json"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/keywords/__init__.py",
+     "lines": 1,
+     "sha256_10": "3c4f8deede",
+     "excerpt": "\"\"\"Keyword assets and bounded expansion. AI generation runs in Codex.\"\"\""
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/output.py",
+     "lines": 41,
+     "sha256_10": "6bfcb5c45c",
+     "excerpt": "\"\"\"Presentation failures do not control the lifetime of a healthy collector.\"\"\" / import copy"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/progress.py",
+     "lines": 124,
+     "sha256_10": "29541e1b71",
+     "excerpt": "\"\"\"Small, local progress evidence; no new scheduler or persistent cursor.\"\"\" / import time"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/__init__.py",
+     "lines": 1,
+     "sha256_10": "0d5ffbeb79",
+     "excerpt": "\"\"\"Single-device atomic tools. No collection business or central database access.\"\"\""
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/actions/targets.py",
+     "lines": 78,
+     "sha256_10": "f01c931e6f",
+     "excerpt": "\"\"\"Resolve a unique visible node from a fresh UI tree.\"\"\" / import re"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/actions/__init__.py",
+     "lines": 292,
+     "sha256_10": "e98891a0f3",
+     "excerpt": "\"\"\"Atomic tool facade with explicit results, no business navigation or retry loop.\"\"\" / import time"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/campaign/collector.py",
+     "lines": 96,
+     "sha256_10": "97331d6caf",
+     "excerpt": "\"\"\"Activity-specific pacing and page yield on the existing goods collector.\"\"\" / from xhs_platform.contracts.core import digest"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/campaign/pacing.py",
+     "lines": 103,
+     "sha256_10": "f790691ced",
+     "excerpt": "\"\"\"Bounded jitter, sampled once after an action; polling never extends a gap.\"\"\" / import random"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/campaign/rules.py",
+     "lines": 17,
+     "sha256_10": "ec29479326",
+     "excerpt": "\"\"\"Small, explicit qualification rules; independent of platform-wide sales>=10.\"\"\" / import re"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/campaign/runtime.py",
+     "lines": 338,
+     "sha256_10": "0c5bd79985",
+     "excerpt": "\"\"\"Serial activity lifecycle; actual UI work stays in the existing bounded runner.\"\"\" / import json"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/campaign/state.py",
+     "lines": 54,
+     "sha256_10": "eabd4c7fbb",
+     "excerpt": "\"\"\"One runtime writer and a separate, durable control intent.\"\"\" / from pathlib import Path"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/campaign/summary.py",
+     "lines": 56,
+     "sha256_10": "910049ff81",
+     "excerpt": "\"\"\"Small, truthful inspection payload. Reading it never controls an executor.\"\"\" / import subprocess"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/campaign/__init__.py",
+     "lines": 1,
+     "sha256_10": "4c55e4a328",
+     "excerpt": "\"\"\"Persistent activity adapters on the existing collector, tasks and receipts.\"\"\""
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/capture/adapter.py",
+     "lines": 174,
+     "sha256_10": "886d574f40",
+     "excerpt": "\"\"\"Small in-process consumer API used by the sidecar and G03.\"\"\" / import threading"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/capture/events.py",
+     "lines": 278,
+     "sha256_10": "6ac1f5bedb",
+     "excerpt": "\"\"\"Bounded event delivery and redacted response evidence. ACK is not a DB receipt.\"\"\" / import copy"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/capture/failure.py",
+     "lines": 44,
+     "sha256_10": "0c7570af52",
+     "excerpt": "\"\"\"Safe transport classification; retain neither response headers nor remote messages.\"\"\" / import math"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/capture/hook.py",
+     "lines": 73,
+     "sha256_10": "2b0ab034dc",
+     "excerpt": "\"\"\"mitmproxy-compatible passive hooks. No flow edits or active platform requests.\"\"\" / from .models import CaptureError, Request"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/capture/ipc.py",
+     "lines": 112,
+     "sha256_10": "dc874f7fa3",
+     "excerpt": "\"\"\"Bounded local control channel with per-run authentication on Windows.\"\"\" / import hmac"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/capture/models.py",
+     "lines": 210,
+     "sha256_10": "b10bb24901",
+     "excerpt": "\"\"\"Local adapter values; shared C1/C2 contracts remain owned by Core.\"\"\" / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/capture/parser.py",
+     "lines": 268,
+     "sha256_10": "c95d73a499",
+     "excerpt": "\"\"\"Bounded products/v5 decoding and parsing, without runtime side effects.\"\"\" / import json"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/capture/processing.py",
+     "lines": 67,
+     "sha256_10": "557036158f",
+     "excerpt": "\"\"\"Bounded serial hook execution, independent of the proxy event loop.\"\"\" / import asyncio"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/capture/proxy.py",
+     "lines": 374,
+     "sha256_10": "2d6a81024f",
+     "excerpt": "\"\"\"Device resource ownership, durable intent journal and exact proxy restoration.\"\"\" / from xhs_platform.core import filelock as fcntl"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/capture/runtime.py",
+     "lines": 231,
+     "sha256_10": "149951ebfc",
+     "excerpt": "\"\"\"Owned passive capture process API. Does not run a商品采集 business loop.\"\"\" / import argparse"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/capture/session.py",
+     "lines": 367,
+     "sha256_10": "be192a177e",
+     "excerpt": "\"\"\"Request-time attribution. No UI actions, task writes or database dependencies.\"\"\" / import threading"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/capture/sidecar.py",
+     "lines": 204,
+     "sha256_10": "9e37b27c60",
+     "excerpt": "\"\"\"Optional mitmproxy child. All runtime inputs live in an owned private run directory.\"\"\" / import asyncio"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/capture/supervisor.py",
+     "lines": 92,
+     "sha256_10": "dfae3d1cf8",
+     "excerpt": "\"\"\"Own a child object, invalidate before restoration, never kill stale PIDs.\"\"\" / import subprocess"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/capture/__init__.py",
+     "lines": 5,
+     "sha256_10": "676c27c040",
+     "excerpt": "\"\"\"Passive capture contracts. Importing this module performs no runtime work.\"\"\" / from .models import CaptureError, Context, Goods, Page, Request"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/comments/api.py",
+     "lines": 66,
+     "sha256_10": "a060de7ba6",
+     "excerpt": "from uuid import UUID / from fastapi import APIRouter, Depends, Query"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/comments/capture.py",
+     "lines": 298,
+     "sha256_10": "93083d653c",
+     "excerpt": "\"\"\"Exact note/cursor attribution over normal App traffic, without search assumptions.\"\"\" / import time"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/comments/cli.py",
+     "lines": 171,
+     "sha256_10": "86712c3fb5",
+     "excerpt": "\"\"\"Thin comment commands; collection always runs through the managed Agent.\"\"\" / import json"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/comments/collector.py",
+     "lines": 355,
+     "sha256_10": "ed6798f241",
+     "excerpt": "\"\"\"One leased device traverses note roots/replies and settles only Core receipts.\"\"\" / import time"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/comments/discovery.py",
+     "lines": 100,
+     "sha256_10": "4419ecb95c",
+     "excerpt": "\"\"\"Reuse N01's search session and light projection, never its detail/complete lifecycle.\"\"\" / import time"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/comments/ingestion.py",
+     "lines": 127,
+     "sha256_10": "4b00c2995c",
+     "excerpt": "\"\"\"Byte-bounded original packets; capture ACK follows durable local enqueue.\"\"\" / from uuid import uuid4"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/comments/models.py",
+     "lines": 5,
+     "sha256_10": "afdc467c5b",
+     "excerpt": "\"\"\"Public comment projections.\"\"\" / from xhs_platform.contracts.note_comments import Comment, CommentPage"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/comments/navigation.py",
+     "lines": 67,
+     "sha256_10": "284d6ca3d3",
+     "excerpt": "\"\"\"Observed native comment controls, with bounded normal App navigation.\"\"\" / import re"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/comments/parser.py",
+     "lines": 130,
+     "sha256_10": "3cd3aa51b1",
+     "excerpt": "\"\"\"Pure projections of observed App comment/preload schemas; no request replay.\"\"\" / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/comments/persistence.py",
+     "lines": 321,
+     "sha256_10": "217b0d2579",
+     "excerpt": "\"\"\"Comment projections and coverage are derived inside the existing receipt transaction.\"\"\" / from collections import defaultdict"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/comments/query.py",
+     "lines": 32,
+     "sha256_10": "d05c848f41",
+     "excerpt": "from sqlalchemy import select / from .persistence import page_history, rows_from_history"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/comments/ranking.py",
+     "lines": 46,
+     "sha256_10": "b9e31375bc",
+     "excerpt": "\"\"\"Likes-first order within the discovered keyword sample, with explicit scope.\"\"\" / from xhs_platform.mobile.notes.ranking import normalized"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/comments/recovery.py",
+     "lines": 33,
+     "sha256_10": "4bab7ad734",
+     "excerpt": "\"\"\"Same task keeps its budget across pause, restart, and explicit retry.\"\"\" / import copy"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/comments/schema.py",
+     "lines": 39,
+     "sha256_10": "2748900179",
+     "excerpt": "\"\"\"Only two projections; immutable page history reuses Core observations.\"\"\" / from sqlalchemy import Column, DateTime, ForeignKey, Index, Integer, Table, Text"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/comments/service.py",
+     "lines": 383,
+     "sha256_10": "119a62ce84",
+     "excerpt": "\"\"\"One Core task, an immutable note plan, and existing fenced lifecycle controls.\"\"\" / from urllib.parse import urlsplit, urlunsplit"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/comments/__init__.py",
+     "lines": 1,
+     "sha256_10": "2734e8bafa",
+     "excerpt": "\"\"\"Explicit note-comment collection and evidence-backed demand research.\"\"\""
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/device/audit.py",
+     "lines": 41,
+     "sha256_10": "16d4daa381",
+     "excerpt": "\"\"\"Opt-in stage metadata. Never logs action parameters or changes execution.\"\"\" / import json"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/device/driver.py",
+     "lines": 236,
+     "sha256_10": "82644b70fd",
+     "excerpt": "\"\"\"SDK primitives executed only by the owned child process.\"\"\" / import base64"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/device/observation.py",
+     "lines": 77,
+     "sha256_10": "02eb37d655",
+     "excerpt": "\"\"\"Validated local observations, no default screen geometry.\"\"\" / import base64"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/device/protocol.py",
+     "lines": 56,
+     "sha256_10": "420261b62c",
+     "excerpt": "\"\"\"Local G01 results; intentionally independent of Core's evolving C1 contracts.\"\"\" / import time"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/device/session.py",
+     "lines": 385,
+     "sha256_10": "aa47e3016b",
+     "excerpt": "\"\"\"A binding owns one physical Android boot and one killable SDK process.\"\"\" / from xhs_platform.core import filelock as fcntl"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/device/worker.py",
+     "lines": 108,
+     "sha256_10": "c475ca1d40",
+     "excerpt": "\"\"\"Private JSON-lines SDK executor. stdout is protocol only; no business state.\"\"\" / import json"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/device/__init__.py",
+     "lines": 4,
+     "sha256_10": "f2afbd29d9",
+     "excerpt": "\"\"\"Explicit device bindings and bounded SDK transport.\"\"\" / from .session import DeviceSession"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/goods/activation.py",
+     "lines": 53,
+     "sha256_10": "219df4e62e",
+     "excerpt": "\"\"\"Wait for an in-flight first page; an explicit refresh gets a new capture binding.\"\"\" / import time"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/goods/budget.py",
+     "lines": 59,
+     "sha256_10": "9cc10dc234",
+     "excerpt": "\"\"\"Persist budgets before dispatch; pause/restart never silently grants new work.\"\"\" / import time"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/goods/client.py",
+     "lines": 151,
+     "sha256_10": "d4f151e1f4",
+     "excerpt": "\"\"\"Thin center client. No platform requests or database connections.\"\"\" / import threading"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/goods/collector.py",
+     "lines": 735,
+     "sha256_10": "65cb146969",
+     "excerpt": "\"\"\"Bounded autonomous goods loop. All device actions use G01, facts use C1/C2.\"\"\" / import copy"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/goods/detail.py",
+     "lines": 394,
+     "sha256_10": "0ef5db833f",
+     "excerpt": "\"\"\"Selective UI detail reads with a fresh, unique list-card navigation binding.\"\"\" / import re"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/goods/ingestion.py",
+     "lines": 229,
+     "sha256_10": "55f3321b0c",
+     "excerpt": "\"\"\"Attributable capture events -> durable outbox -> center receipts.\"\"\" / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/goods/navigation.py",
+     "lines": 191,
+     "sha256_10": "047c115e80",
+     "excerpt": "\"\"\"Normal App navigation from current G01 observations, without stored coordinates.\"\"\" / import xml.etree.ElementTree as ET"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/goods/recovery.py",
+     "lines": 163,
+     "sha256_10": "e1c853f6c9",
+     "excerpt": "\"\"\"Reconcile original pending packets before changing capture context or taking new facts.\"\"\" / import copy"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/goods/rules.py",
+     "lines": 124,
+     "sha256_10": "f64bf67056",
+     "excerpt": "\"\"\"Transparent goods qualification and request-page completion rules.\"\"\" / from xhs_platform.catalog.goods_dedup import POLICY"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/goods/runner.py",
+     "lines": 357,
+     "sha256_10": "92018ec31f",
+     "excerpt": "\"\"\"One device, one active shard across explicitly enabled collection handlers.\"\"\" / import subprocess"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/goods/seller_completion.py",
+     "lines": 292,
+     "sha256_10": "88d8aac0cd",
+     "excerpt": "\"\"\"Bounded post-list seller enrichment; identities require fresh public navigation proof.\"\"\" / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/goods/seller_probe.py",
+     "lines": 155,
+     "sha256_10": "a556ef458d",
+     "excerpt": "\"\"\"Short passive capture of one native goods detail identity response.\"\"\" / import asyncio"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/goods/__init__.py",
+     "lines": 1,
+     "sha256_10": "016d4cd3b4",
+     "excerpt": "\"\"\"Single-device keyword goods collection, using Core/G01/G02 contracts.\"\"\""
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/multidevice/capture.py",
+     "lines": 29,
+     "sha256_10": "7f9c93eebe",
+     "excerpt": "\"\"\"Per-slot capture settings; physical resource journals keep their common lock root.\"\"\" / from xhs_platform.contracts.core import CoreError"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/multidevice/config.py",
+     "lines": 87,
+     "sha256_10": "cc49199d91",
+     "excerpt": "\"\"\"Explicit stable targets; legacy one-device files remain accepted.\"\"\" / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/multidevice/control.py",
+     "lines": 32,
+     "sha256_10": "a806f7e829",
+     "excerpt": "\"\"\"Target-only durable hold; ACK means the slot has released its owned resources.\"\"\" / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/multidevice/identity.py",
+     "lines": 23,
+     "sha256_10": "65ab1193f5",
+     "excerpt": "\"\"\"Reject two configured slots targeting the same Android boot.\"\"\" / import threading"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/multidevice/outbox.py",
+     "lines": 103,
+     "sha256_10": "ba5eea1608",
+     "excerpt": "\"\"\"Shard-routed views of a single process-owned SQLite outbox.\"\"\" / import json"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/multidevice/recovery.py",
+     "lines": 26,
+     "sha256_10": "946f80e725",
+     "excerpt": "\"\"\"Keep device cleanup separate from center lease reclamation.\"\"\" / from xhs_platform.mobile.goods.recovery import load_state as goods_state"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/multidevice/runner.py",
+     "lines": 229,
+     "sha256_10": "fb74eab2c0",
+     "excerpt": "\"\"\"One Agent registration, independent serial slots and bounded shared heartbeat.\"\"\" / import threading"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/multidevice/runtime.py",
+     "lines": 225,
+     "sha256_10": "449c46f6a4",
+     "excerpt": "\"\"\"Production wiring to existing G01/G02 and all four collection handlers.\"\"\" / import json"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/multidevice/__init__.py",
+     "lines": 1,
+     "sha256_10": "d7e6770d5e",
+     "excerpt": "\"\"\"Two local execution slots sharing the existing collector and one outbox.\"\"\""
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/notes/capture.py",
+     "lines": 345,
+     "sha256_10": "b9beddcbca",
+     "excerpt": "\"\"\"Note list transport using G02 attribution, event buffering and ownership.\"\"\" / import copy"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/notes/codec.py",
+     "lines": 34,
+     "sha256_10": "4079b09ea3",
+     "excerpt": "\"\"\"Reuse G02 decoding; bounded Brotli is only imported in the optional sidecar.\"\"\" / from xhs_platform.mobile.capture.models import CaptureError"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/notes/collector.py",
+     "lines": 470,
+     "sha256_10": "11d8ff0c16",
+     "excerpt": "\"\"\"An explicit notes shard runs autonomously under the existing device/center lease.\"\"\" / import copy"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/notes/detail.py",
+     "lines": 87,
+     "sha256_10": "34b5743c12",
+     "excerpt": "\"\"\"Normal note opening, request-bound detail proof and durable center readback.\"\"\" / import time"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/notes/detail_data.py",
+     "lines": 56,
+     "sha256_10": "f61c807c31",
+     "excerpt": "\"\"\"Keep only selected note detail fields from the App's own search cache.\"\"\" / import re"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/notes/ingestion.py",
+     "lines": 35,
+     "sha256_10": "e3d8ba3a18",
+     "excerpt": "\"\"\"Notes use the same durable outbox and fenced center receipts as goods.\"\"\" / from xhs_platform.contracts.core import digest"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/notes/limits.py",
+     "lines": 10,
+     "sha256_10": "b771b0ecc7",
+     "excerpt": "\"\"\"Note defaults reuse the mobile finite budget rather than sales qualification.\"\"\" / from pydantic import Field"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/notes/models.py",
+     "lines": 123,
+     "sha256_10": "f27e50c0a1",
+     "excerpt": "\"\"\"Note-local values; compatible with G02's bounded session and delivery primitives.\"\"\" / from dataclasses import asdict, dataclass, field"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/notes/navigation.py",
+     "lines": 38,
+     "sha256_10": "5c2f5d6848",
+     "excerpt": "\"\"\"Use G01 evidence and existing normal navigation; no note-field OCR.\"\"\" / import xml.etree.ElementTree as ET"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/notes/parser.py",
+     "lines": 113,
+     "sha256_10": "1a3a55381b",
+     "excerpt": "\"\"\"Pure note projections from observed App schemas, without UI/network/DB access.\"\"\" / import re"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/notes/persistence.py",
+     "lines": 112,
+     "sha256_10": "db0c26580f",
+     "excerpt": "\"\"\"Relations share the observation transaction; no discovery/monitoring side effects.\"\"\" / from datetime import datetime"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/notes/query.py",
+     "lines": 96,
+     "sha256_10": "67ac399c02",
+     "excerpt": "\"\"\"Center-only note detail/source readback. Agent pending packets never enter this query.\"\"\" / from fastapi import APIRouter, Depends, Query"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/notes/ranking.py",
+     "lines": 70,
+     "sha256_10": "b378629046",
+     "excerpt": "\"\"\"Transparent task-local detail order. No long-term value score or model calls.\"\"\" / import unicodedata"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/notes/recovery.py",
+     "lines": 34,
+     "sha256_10": "bd17cd1f41",
+     "excerpt": "\"\"\"Original packets and selected-note progress survive restarts and explicit retries.\"\"\" / import copy"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/notes/relations.py",
+     "lines": 59,
+     "sha256_10": "5c1554411f",
+     "excerpt": "\"\"\"Only explicit public goods links or typed product widgets create relations.\"\"\" / import re"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/notes/schema.py",
+     "lines": 41,
+     "sha256_10": "813d32fd78",
+     "excerpt": "\"\"\"Relations metadata and a migration helper; final Alembic revision belongs to Integration.\"\"\" / from sqlalchemy import Column, DateTime, ForeignKey, Index, Table, Text, UniqueCon"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/notes/__init__.py",
+     "lines": 1,
+     "sha256_10": "23cc7116e5",
+     "excerpt": "\"\"\"Explicit, finite note discovery. No scheduled monitoring.\"\"\""
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/page_detection/__init__.py",
+     "lines": 111,
+     "sha256_10": "e596699537",
+     "excerpt": "\"\"\"Pure page classification. UI observations are evidence, coordinates are not identity.\"\"\" / from xhs_platform.mobile.device.observation import parse_ui"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/rankings/capture.py",
+     "lines": 453,
+     "sha256_10": "2adc5da01f",
+     "excerpt": "\"\"\"Finite local MITM child, request-time stamps and safe route projections.\"\"\" / import asyncio"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/rankings/cli.py",
+     "lines": 240,
+     "sha256_10": "3ac8a5aa42",
+     "excerpt": "\"\"\"Local commands; does not load Settings, call the business API or write PG.\"\"\" / import json"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/rankings/device.py",
+     "lines": 404,
+     "sha256_10": "4e88969555",
+     "excerpt": "\"\"\"Single verified emulator writer, native controls only; no screenshots or OCR.\"\"\" / from xhs_platform.core import filelock as fcntl"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/rankings/identity.py",
+     "lines": 55,
+     "sha256_10": "54e9c4a166",
+     "excerpt": "\"\"\"Exact user identity and observed profile-to-shop binding, without DB side effects.\"\"\" / from urllib.parse import urlsplit"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/rankings/models.py",
+     "lines": 99,
+     "sha256_10": "0ebeaa233b",
+     "excerpt": "\"\"\"Small, JSON-compatible workflow contracts.\"\"\" / from datetime import UTC, datetime"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/rankings/process.py",
+     "lines": 68,
+     "sha256_10": "fdf687d504",
+     "excerpt": "\"\"\"Verify a ranking capture child before reclaiming an interrupted run.\"\"\" / import json"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/rankings/qianfan.py",
+     "lines": 118,
+     "sha256_10": "e722e18ad0",
+     "excerpt": "\"\"\"Rank pages and strict coverage, independent of navigation and network.\"\"\" / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/rankings/recovery.py",
+     "lines": 83,
+     "sha256_10": "0f4aa70560",
+     "excerpt": "\"\"\"Event-driven diagnosis, never an LLM call inside an account loop.\"\"\" / from .models import now"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/rankings/redaction.py",
+     "lines": 42,
+     "sha256_10": "cf1fc296dc",
+     "excerpt": "\"\"\"Sanitize before any evidence write, including URLs embedded in strings.\"\"\" / import re"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/rankings/report.py",
+     "lines": 432,
+     "sha256_10": "623134cf26",
+     "excerpt": "\"\"\"Deterministic exports from one frozen result model; no network or LLM calls.\"\"\" / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/rankings/runner.py",
+     "lines": 350,
+     "sha256_10": "6947216f6b",
+     "excerpt": "\"\"\"One serial device workflow with durable checkpoints and bounded UI triggers.\"\"\" / import json"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/rankings/store.py",
+     "lines": 105,
+     "sha256_10": "9ce73425fe",
+     "excerpt": "\"\"\"Private run journal; deliberately never imports the central DB configuration.\"\"\" / from xhs_platform.core import filelock as fcntl"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/rankings/top_goods.py",
+     "lines": 125,
+     "sha256_10": "842f0c9acc",
+     "excerpt": "\"\"\"Select platform-ordered cards, never eligible-new-goods or guessed sort order.\"\"\" / from decimal import Decimal, InvalidOperation"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/rankings/__init__.py",
+     "lines": 3,
+     "sha256_10": "be1388ed08",
+     "excerpt": "\"\"\"Local Qianfan rank-to-shop workflow; no central catalog writes.\"\"\" / VERSION = \"rank-top3-sales-v1\""
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/shops/api.py",
+     "lines": 115,
+     "sha256_10": "564b26fae8",
+     "excerpt": "from typing import Literal / from fastapi import APIRouter, Depends, Query"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/shops/collector.py",
+     "lines": 340,
+     "sha256_10": "c4f75d2377",
+     "excerpt": "\"\"\"A shop handler consumes the same bounded collector, lease and outbox lifecycle.\"\"\" / import time"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/shops/models.py",
+     "lines": 163,
+     "sha256_10": "c05cfd24f7",
+     "excerpt": "import json / from dataclasses import asdict, dataclass, field"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/shops/parser.py",
+     "lines": 133,
+     "sha256_10": "f94e9c30f0",
+     "excerpt": "\"\"\"Pure parser for the observed shop vision cards; no new-arrival semantics.\"\"\" / from dataclasses import dataclass"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/shops/profile.py",
+     "lines": 85,
+     "sha256_10": "9e538da911",
+     "excerpt": "\"\"\"Profile shop cards keyed to a verified seller and one observed user route.\"\"\" / import re"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/shops/query.py",
+     "lines": 61,
+     "sha256_10": "5ce36641e2",
+     "excerpt": "from sqlalchemy import func, select / from xhs_platform.catalog.links import project_links"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/shops/resolver.py",
+     "lines": 110,
+     "sha256_10": "6e2889289c",
+     "excerpt": "\"\"\"Stable seller identities. Names and vendor identifiers are never identities.\"\"\" / from urllib.parse import parse_qs, urlsplit"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/shops/__init__.py",
+     "lines": 1,
+     "sha256_10": "6ba9cdd574",
+     "excerpt": "\"\"\"On-demand shop collection; no monitoring or new-product detection.\"\"\""
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/suggestions/reader.py",
+     "lines": 96,
+     "sha256_10": "ec62bfd681",
+     "excerpt": "import time / import xml.etree.ElementTree as ET"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/mobile/suggestions/__init__.py",
+     "lines": 1,
+     "sha256_10": "5862afab9c",
+     "excerpt": "\"\"\"Bounded platform suggestions from the current seed search input.\"\"\""
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/access_state.py",
+     "lines": 114,
+     "sha256_10": "24827045e9",
+     "excerpt": "\"\"\"Persist only access outcome/cooldown, never cookies or response contents.\"\"\" / import json"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/anomalies.py",
+     "lines": 57,
+     "sha256_10": "1c76ac26c5",
+     "excerpt": "\"\"\"Small replay summaries and evidence holds on the existing operation audit log.\"\"\" / import json"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/api.py",
+     "lines": 107,
+     "sha256_10": "45f5798c2a",
+     "excerpt": "\"\"\"Monitoring API router; integration owns registration on the root app.\"\"\" / from typing import Literal"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/benchmark.py",
+     "lines": 177,
+     "sha256_10": "55e20958a3",
+     "excerpt": "\"\"\"Local isolated PG capacity/protocol check. Never contacts the platform.\"\"\" / import argparse"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/candidates.py",
+     "lines": 62,
+     "sha256_10": "c18b19cc70",
+     "excerpt": "\"\"\"Read-only preview backed by Core facts and independent monitor targets.\"\"\" / from sqlalchemy import select"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/cli.py",
+     "lines": 166,
+     "sha256_10": "362073f988",
+     "excerpt": "\"\"\"Monitoring CLI commands; root registration is owned by integration.\"\"\" / import typer"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/control.py",
+     "lines": 21,
+     "sha256_10": "bbd4824204",
+     "excerpt": "\"\"\"Explicit operational hold; no UI approval flow and no reset of platform risk.\"\"\" / import argparse"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/covers.py",
+     "lines": 160,
+     "sha256_10": "ce5c817a6f",
+     "excerpt": "\"\"\"One bounded cover image for an enrolled product.\"\"\" / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/enrollment.py",
+     "lines": 36,
+     "sha256_10": "01eca5e34e",
+     "excerpt": "\"\"\"One product→independent shop association contract, preserving operator control.\"\"\" / from sqlalchemy import select,update,func"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/fan_rebuild.py",
+     "lines": 50,
+     "sha256_10": "7cd11fc8c7",
+     "excerpt": "\"\"\"Finite offline projection repair from original current product responses; no fetching.\"\"\" / import hashlib,json"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/growth_jobs.py",
+     "lines": 106,
+     "sha256_10": "8ccd3c4801",
+     "excerpt": "\"\"\"Small durable calculation receipts on the existing audit table and Worker.\"\"\" / import json"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/growth_rebuild.py",
+     "lines": 103,
+     "sha256_10": "c459f255d3",
+     "excerpt": "\"\"\"Explicit versioned history rebuild; original samples and old metrics stay intact.\"\"\" / import json"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/identities.py",
+     "lines": 397,
+     "sha256_10": "60c165fad2",
+     "excerpt": "\"\"\"Bounded anonymous browser sessions; credentials never appear in public status.\"\"\" / import asyncio"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/journal.py",
+     "lines": 142,
+     "sha256_10": "fe11fc5721",
+     "excerpt": "\"\"\"Bounded response receipts. PostgreSQL remains the business truth.\"\"\" / import base64"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/links.py",
+     "lines": 54,
+     "sha256_10": "d89bce31f5",
+     "excerpt": "\"\"\"Recognize public product and shop links without guessing platform identities.\"\"\" / from dataclasses import dataclass"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/metrics.py",
+     "lines": 143,
+     "sha256_10": "c8d10e8964",
+     "excerpt": "\"\"\"Immutable estimates from independent, attributable sales samples (>6 hours).\"\"\" / from datetime import timedelta, datetime, UTC"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/models.py",
+     "lines": 127,
+     "sha256_10": "af6b317bcc",
+     "excerpt": "\"\"\"Module results reuse C1 public types; they are not persisted observations.\"\"\" / from dataclasses import dataclass"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/observations.py",
+     "lines": 361,
+     "sha256_10": "b877350d49",
+     "excerpt": "\"\"\"Persist one fenced, attributable monitoring result per task target.\"\"\" / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/policy_v3.py",
+     "lines": 111,
+     "sha256_10": "41facca4cf",
+     "excerpt": "\"\"\"Deterministic display-counter policy: compatible inputs and anomaly segments.\"\"\" / from collections import defaultdict"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/preview.py",
+     "lines": 100,
+     "sha256_10": "e5bc0004fd",
+     "excerpt": "\"\"\"Bounded, read-only monitor candidate selection.\"\"\" / from dataclasses import asdict"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/quality.py",
+     "lines": 19,
+     "sha256_10": "7ce89d95c9",
+     "excerpt": "\"\"\"One quality dictionary over the existing, precision-safe business projection.\"\"\" / from sqlalchemy import case, func, select"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/rankings.py",
+     "lines": 202,
+     "sha256_10": "7e753a9ba3",
+     "excerpt": "\"\"\"Three live rankings backed by the latest successful observation pair.\"\"\" / import base64"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/rankings_api.py",
+     "lines": 21,
+     "sha256_10": "02ad0c4fff",
+     "excerpt": "\"\"\"C3 ranking router; root registration belongs to integration.\"\"\" / from typing import Literal"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/readiness.py",
+     "lines": 19,
+     "sha256_10": "c5c030b769",
+     "excerpt": "\"\"\"Reject mismatched database or package schema before scheduling/fetching.\"\"\" / from pathlib import Path"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/reconciliation.py",
+     "lines": 51,
+     "sha256_10": "728dc57fa4",
+     "excerpt": "\"\"\"Frozen daily cohort accounting; global pauses never invent per-object failures.\"\"\" / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/request_retention.py",
+     "lines": 49,
+     "sha256_10": "00e83612ad",
+     "excerpt": "\"\"\"Keep diagnostic request events seven days; preserve per-batch totals and facts.\"\"\" / import json"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/retention.py",
+     "lines": 76,
+     "sha256_10": "8dff8d0602",
+     "excerpt": "\"\"\"Crash-resumable expiry of confirmed daily bodies; retain facts and all summaries.\"\"\" / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/runs.py",
+     "lines": 188,
+     "sha256_10": "a2c1d76f70",
+     "excerpt": "\"\"\"Build bounded C2 monitor tasks from the two independent target lists.\"\"\" / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/scheduler.py",
+     "lines": 79,
+     "sha256_10": "2555467240",
+     "excerpt": "\"\"\"Independent timer entry using the existing natural-day C2 planner.\"\"\" / import argparse"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/schema.py",
+     "lines": 191,
+     "sha256_10": "2e697698e3",
+     "excerpt": "\"\"\"Monitoring tables on the existing Core metadata; migration owned by integration.\"\"\" / from sqlalchemy import ("
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/source_basis.py",
+     "lines": 32,
+     "sha256_10": "d64d987bcd",
+     "excerpt": "\"\"\"Versioned field contracts for public display counters, never order truth.\"\"\" / BASIS_VERSION = 'display-counter-v1'"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/status.py",
+     "lines": 216,
+     "sha256_10": "b1daa3b9aa",
+     "excerpt": "\"\"\"Read-only operational counters, separate from business growth metrics.\"\"\" / import json"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/targets.py",
+     "lines": 225,
+     "sha256_10": "b8b6d10f84",
+     "excerpt": "\"\"\"Explicit, independent goods and shop monitor enrollment.\"\"\" / import os"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/versions.py",
+     "lines": 39,
+     "sha256_10": "87a7a50b31",
+     "excerpt": "\"\"\"One small atomic pointer, frozen once per HTTP request/report.\"\"\" / import json"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/worker.py",
+     "lines": 757,
+     "sha256_10": "509cac15c5",
+     "excerpt": "\"\"\"Single managed anonymous HTTP monitor worker using C2 leases.\"\"\" / import argparse"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/__init__.py",
+     "lines": 1,
+     "sha256_10": "2fa63f4687",
+     "excerpt": "\"\"\"Anonymous single-target fetch and pure parsing; no task or database execution.\"\"\""
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/fetchers/browser.py",
+     "lines": 146,
+     "sha256_10": "cbf265bbd1",
+     "excerpt": "\"\"\"One isolated, bounded browser visit; never solves challenges or uses user cookies.\"\"\" / import asyncio"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/fetchers/browser_page.py",
+     "lines": 422,
+     "sha256_10": "03a9474d80",
+     "excerpt": "\"\"\"Normal homepage session and bounded page fetches; no signature or identity rotation.\"\"\" / import asyncio"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/fetchers/goods.py",
+     "lines": 7,
+     "sha256_10": "aab98e82b5",
+     "excerpt": "from xhs_platform.monitoring.fetchers.http import fetch_target / async def fetch_goods(client, goods_id, **budgets):"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/fetchers/http.py",
+     "lines": 190,
+     "sha256_10": "ff5ead464a",
+     "excerpt": "import asyncio / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/fetchers/shops.py",
+     "lines": 7,
+     "sha256_10": "a262ef40ab",
+     "excerpt": "from xhs_platform.monitoring.fetchers.http import fetch_target / async def fetch_shop(client, seller_id, **budgets):"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/fetchers/__init__.py",
+     "lines": 1,
+     "sha256_10": "b0811258b1",
+     "excerpt": "\"\"\"Single-target transports; caller owns client and scheduling.\"\"\""
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/parsers/common.py",
+     "lines": 241,
+     "sha256_10": "6891a2eec8",
+     "excerpt": "import hashlib / import json"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/parsers/goods.py",
+     "lines": 202,
+     "sha256_10": "ca8d0e3acb",
+     "excerpt": "from urllib.parse import urlsplit / from xhs_platform.monitoring.models import Issue, MonitorPayload, MonitorResult"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/parsers/normalization.py",
+     "lines": 59,
+     "sha256_10": "aa86830877",
+     "excerpt": "import re / from decimal import Decimal, InvalidOperation"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/parsers/shops.py",
+     "lines": 144,
+     "sha256_10": "d669c3cea6",
+     "excerpt": "import re / from html.parser import HTMLParser"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/monitoring/parsers/__init__.py",
+     "lines": 1,
+     "sha256_10": "7b2de5d359",
+     "excerpt": "\"\"\"Deterministic parsing of caller-supplied response bytes.\"\"\""
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/outbox/store.py",
+     "lines": 328,
+     "sha256_10": "0f1b6227e9",
+     "excerpt": "from xhs_platform.core import filelock as fcntl / import json"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/outbox/__init__.py",
+     "lines": 1,
+     "sha256_10": "cd853fdc85",
+     "excerpt": "\"\"\"Collector-only local buffering; never a business catalog.\"\"\""
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/reports/__init__.py",
+     "lines": 1,
+     "sha256_10": "4e327cd766",
+     "excerpt": "\"\"\"Data adapters and report metadata (report writing belongs to Skills).\"\"\""
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/reports/comments/analysis.py",
+     "lines": 139,
+     "sha256_10": "f05d3202ee",
+     "excerpt": "\"\"\"Validate evidence exactly and count sets rather than model-supplied totals.\"\"\" / from pathlib import Path"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/reports/comments/contracts.py",
+     "lines": 30,
+     "sha256_10": "8be6961bb3",
+     "excerpt": "from uuid import UUID / from pydantic import Field"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/reports/comments/export.py",
+     "lines": 185,
+     "sha256_10": "00495a3cde",
+     "excerpt": "\"\"\"A repeatable-read task-scoped snapshot. Pending/current comment rows are excluded.\"\"\" / from datetime import UTC, datetime"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/reports/comments/report.py",
+     "lines": 132,
+     "sha256_10": "061d73d860",
+     "excerpt": "\"\"\"Evidence-linked Markdown and immutable publication through the existing registry.\"\"\" / import os"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/reports/comments/__init__.py",
+     "lines": 1,
+     "sha256_10": "c6e12917f2",
+     "excerpt": "\"\"\"Frozen comment evidence and Codex-assisted demand research; no model service.\"\"\""
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/reports/datasets/cli.py",
+     "lines": 128,
+     "sha256_10": "74e7a55e15",
+     "excerpt": "import json / from pathlib import Path"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/reports/datasets/file_source.py",
+     "lines": 241,
+     "sha256_10": "198c112e2c",
+     "excerpt": "\"\"\"Read user-supplied Excel candidates without migrating them into platform facts.\"\"\" / from datetime import UTC, datetime, timedelta"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/reports/datasets/models.py",
+     "lines": 71,
+     "sha256_10": "9d74ea7f4f",
+     "excerpt": "from pathlib import Path / from typing import Literal"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/reports/datasets/monitor_source.py",
+     "lines": 175,
+     "sha256_10": "a79702de28",
+     "excerpt": "\"\"\"Consume the real M05 schema and ranking service; never calculate growth here. / Integration supplies the published C3 version/frozen state. Isolated candidate tests can"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/reports/datasets/package.py",
+     "lines": 306,
+     "sha256_10": "f197a5d9bb",
+     "excerpt": "import csv / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/reports/datasets/published.py",
+     "lines": 70,
+     "sha256_10": "3204b8b0bb",
+     "excerpt": "\"\"\"Formal export/AI input reads frozen business values with current revocations.\"\"\" / from sqlalchemy import select"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/reports/datasets/quality.py",
+     "lines": 106,
+     "sha256_10": "e82186dfa7",
+     "excerpt": "\"\"\"Per-field provenance, without scoring, guessing or changing source facts.\"\"\" / from xhs_platform.catalog.links import project_links"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/reports/datasets/reader.py",
+     "lines": 271,
+     "sha256_10": "ed52fcfd01",
+     "excerpt": "\"\"\"Existing Core catalog only. No speculative monitoring schema or platform fetching.\"\"\" / import re"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/reports/datasets/__init__.py",
+     "lines": 4,
+     "sha256_10": "7001909a4f",
+     "excerpt": "\"\"\"A02 standard datasets; C4 draft until C3 integration.\"\"\" / SCHEMA_VERSION = \"1.0-candidate\""
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/reports/datasets/__main__.py",
+     "lines": 4,
+     "sha256_10": "e120460bc7",
+     "excerpt": "from xhs_platform.reports.datasets.cli import main / if __name__ == \"__main__\":"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/reports/registry/api.py",
+     "lines": 63,
+     "sha256_10": "41c4733c6b",
+     "excerpt": "from uuid import UUID / from fastapi import APIRouter, Query, Response"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/reports/registry/schema.py",
+     "lines": 28,
+     "sha256_10": "b05fa913bc",
+     "excerpt": "from sqlalchemy import Column, DateTime, Index, Integer, Table, Text / from sqlalchemy.dialects.postgresql import JSONB, UUID"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/reports/registry/service.py",
+     "lines": 90,
+     "sha256_10": "13fb96744d",
+     "excerpt": "from datetime import UTC, datetime / from pathlib import Path"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/reports/registry/__init__.py",
+     "lines": 1,
+     "sha256_10": "5c21903e5a",
+     "excerpt": "\"\"\"Lightweight PG report index; migration/root wiring belongs to Integration.\"\"\""
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/reports/runs/analysis.py",
+     "lines": 166,
+     "sha256_10": "f3cef49aac",
+     "excerpt": "import hashlib / import html"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/reports/runs/cli.py",
+     "lines": 163,
+     "sha256_10": "60dc4320f6",
+     "excerpt": "from pathlib import Path / import typer"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/reports/runs/contracts.py",
+     "lines": 124,
+     "sha256_10": "d11154aa1d",
+     "excerpt": "import hashlib / import json"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/reports/runs/files.py",
+     "lines": 53,
+     "sha256_10": "4e9abe3588",
+     "excerpt": "import json / import os"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/reports/runs/guide.py",
+     "lines": 36,
+     "sha256_10": "0504a01182",
+     "excerpt": "from pathlib import Path / from xhs_platform.reports.runs.contracts import ROOT"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/reports/runs/lifecycle.py",
+     "lines": 132,
+     "sha256_10": "3908878324",
+     "excerpt": "from xhs_platform.core import filelock as fcntl / import os"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/reports/runs/scoring.py",
+     "lines": 200,
+     "sha256_10": "8a1fc0db85",
+     "excerpt": "\"\"\"Local deterministic Skill arithmetic, never a platform scoring API.\"\"\" / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/reports/runs/snapshot.py",
+     "lines": 150,
+     "sha256_10": "c855630d97",
+     "excerpt": "import shutil / import time"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/reports/runs/__init__.py",
+     "lines": 1,
+     "sha256_10": "8080844fe6",
+     "excerpt": "\"\"\"Local Skill report inputs and recovery; no background AI executor.\"\"\""
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/reports/runs/__main__.py",
+     "lines": 3,
+     "sha256_10": "0cf22fdbff",
+     "excerpt": "from xhs_platform.reports.runs.cli import main / main()"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/selection/campaign.py",
+     "lines": 135,
+     "sha256_10": "06fe0e7485",
+     "excerpt": "\"\"\"Natural-language entry adapter; no long-running loop under a request lock.\"\"\" / import json"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/selection/cli.py",
+     "lines": 33,
+     "sha256_10": "806fc1b182",
+     "excerpt": "import json / from pathlib import Path"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/selection/exports.py",
+     "lines": 119,
+     "sha256_10": "57d1acc7e3",
+     "excerpt": "\"\"\"Small CSV/JSON exports of the exact frozen member set.\"\"\" / import csv"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/selection/monitor.py",
+     "lines": 153,
+     "sha256_10": "3a210fbba7",
+     "excerpt": "\"\"\"Reuse monitor preview/commit, manual task planning and typed rankings.\"\"\" / from urllib.parse import quote"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/selection/network.py",
+     "lines": 325,
+     "sha256_10": "a7c7113bf7",
+     "excerpt": "\"\"\"Target-only direct recovery using original device/capture ownership locks.\"\"\" / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/selection/queries.py",
+     "lines": 387,
+     "sha256_10": "5c5a83e6fb",
+     "excerpt": "\"\"\"Bounded selections over formal PG facts, with task-local observation values.\"\"\" / from contextlib import contextmanager"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/selection/reports.py",
+     "lines": 114,
+     "sha256_10": "16e9a32e78",
+     "excerpt": "\"\"\"Adapt references into the existing A02/A03 workflow; AI still writes the reports.\"\"\" / import os"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/selection/service.py",
+     "lines": 384,
+     "sha256_10": "a3c36fc418",
+     "excerpt": "\"\"\"Deterministic commands; the AI interprets language, existing workers execute.\"\"\" / import os"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/selection/state.py",
+     "lines": 57,
+     "sha256_10": "4e5fb68979",
+     "excerpt": "\"\"\"Private request receipts and references, never a business store.\"\"\" / from xhs_platform.core import filelock as fcntl"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/selection/__init__.py",
+     "lines": 1,
+     "sha256_10": "5550ef7bd0",
+     "excerpt": "\"\"\"Small AI-facing adapters over the existing selection platform.\"\"\""
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/tasks/api.py",
+     "lines": 76,
+     "sha256_10": "d1dcc71ebe",
+     "excerpt": "from typing import Literal / from uuid import UUID"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/tasks/service.py",
+     "lines": 716,
+     "sha256_10": "a0e5350b20",
+     "excerpt": "import secrets / from datetime import timedelta"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/tasks/__init__.py",
+     "lines": 1,
+     "sha256_10": "42602ab81e",
+     "excerpt": "\"\"\"Database task state and execution leases.\"\"\""
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/web_query/api.py",
+     "lines": 37,
+     "sha256_10": "a4a8feefd7",
+     "excerpt": "\"\"\"Small installation hook for the existing Core app. Root registration is Integration-owned.\"\"\" / import os"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/web_query/c3.py",
+     "lines": 122,
+     "sha256_10": "fe496be469",
+     "excerpt": "\"\"\"Thin C3 response adapter. Monitoring owns selection/calculation; Integration installs it.\"\"\" / from datetime import datetime"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/web_query/catalog.py",
+     "lines": 225,
+     "sha256_10": "7db1bfaafe",
+     "excerpt": "\"\"\"Catalog filtering, consistent counts and bidirectional keyset pagination.\"\"\" / import base64"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/web_query/connection.py",
+     "lines": 67,
+     "sha256_10": "c15443e2a7",
+     "excerpt": "import os / from contextlib import ExitStack"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/web_query/cover_read.py",
+     "lines": 68,
+     "sha256_10": "f734ef6c0d",
+     "excerpt": "\"\"\"Serve only a saved monitored cover; never download or mutate it on GET.\"\"\" / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/web_query/detail.py",
+     "lines": 211,
+     "sha256_10": "008ecf94c6",
+     "excerpt": "\"\"\"Bounded detail/source/observation reads for an existing monitor identity.\"\"\" / import base64"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/web_query/models.py",
+     "lines": 51,
+     "sha256_10": "c6eef66a53",
+     "excerpt": "from datetime import datetime / from typing import Any, Literal"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/web_query/monitor_api.py",
+     "lines": 129,
+     "sha256_10": "0ee3847aaf",
+     "excerpt": "\"\"\"Three-page read router; Integration mounts install(app) on the root API.\"\"\" / import os"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/web_query/monitor_list.py",
+     "lines": 475,
+     "sha256_10": "285ae624f6",
+     "excerpt": "\"\"\"Official monitor membership, current facts and M05-authorized rank views.\"\"\" / from datetime import timedelta"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/web_query/monitor_models.py",
+     "lines": 318,
+     "sha256_10": "7fe777e7c8",
+     "excerpt": "\"\"\"Business read models; values retain decimal text across JSON.\"\"\" / from datetime import date, datetime"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/web_query/overview.py",
+     "lines": 136,
+     "sha256_10": "5f4881b890",
+     "excerpt": "\"\"\"Overview reads only existing facts. Missing schedule markers remain NULL.\"\"\" / from datetime import timedelta"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/web_query/pagination.py",
+     "lines": 201,
+     "sha256_10": "df0433f54d",
+     "excerpt": "\"\"\"Bounded multi-column keysets using W01 nullable boundary semantics.\"\"\" / import base64"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/web_query/runtime.py",
+     "lines": 240,
+     "sha256_10": "f056ee1366",
+     "excerpt": "\"\"\"Read-only registered-Agent summaries. Never construct the writable Outbox.\"\"\" / import json"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/web_query/seven_day_sales.py",
+     "lines": 88,
+     "sha256_10": "584c78c38e",
+     "excerpt": "\"\"\"Shanghai seven-day window; last valid sale on day 7 minus day 1.\"\"\" / from datetime import timedelta"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/web_query/trend.py",
+     "lines": 107,
+     "sha256_10": "991c81af79",
+     "excerpt": "\"\"\"Read-only complete daily series and separately paginated original observations.\"\"\" / import base64"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/web_query/__init__.py",
+     "lines": 1,
+     "sha256_10": "8266903984",
+     "excerpt": "\"\"\"Bounded read queries for the desktop dashboard; no business writes.\"\"\""
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/workbench/api.py",
+     "lines": 266,
+     "sha256_10": "5fae4b3707",
+     "excerpt": "from typing import Literal / from uuid import UUID"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/workbench/auth.py",
+     "lines": 262,
+     "sha256_10": "7d76020b22",
+     "excerpt": "\"\"\"Minimal invited accounts, revocable opaque sessions and a public API allowlist.\"\"\" / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/workbench/catalog_access.py",
+     "lines": 31,
+     "sha256_10": "efbd42231e",
+     "excerpt": "\"\"\"Display eligibility is independent of collection and personal membership.\"\"\" / from sqlalchemy import func, select"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/workbench/catalog_enrichment.py",
+     "lines": 349,
+     "sha256_10": "39f598be24",
+     "excerpt": "\"\"\"Fixed known-ID enrollment and optional execution through the original C2 worker. / Source catalog connections are read-only. Old state.json/results are never rewritten."
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/workbench/cli.py",
+     "lines": 91,
+     "sha256_10": "043cba53b2",
+     "excerpt": "\"\"\"Local operator tools. Passwords are prompted, never passed on the command line.\"\"\" / import argparse"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/workbench/distributions.py",
+     "lines": 112,
+     "sha256_10": "7a58a6085e",
+     "excerpt": "\"\"\"Whole visible-goods distributions; zero and unavailable values stay distinct.\"\"\" / from sqlalchemy import case, func, select"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/workbench/enrichment.py",
+     "lines": 114,
+     "sha256_10": "372977b614",
+     "excerpt": "\"\"\"Current-round reuse and attributable shop fields from a real product response.\"\"\" / from datetime import timedelta"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/workbench/history_cli.py",
+     "lines": 79,
+     "sha256_10": "f5a062b0bf",
+     "excerpt": "\"\"\"Explicit operator history commands, independent of collection workers.\"\"\" / import json"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/workbench/history_import.py",
+     "lines": 350,
+     "sha256_10": "69da8a80c8",
+     "excerpt": "\"\"\"Bounded append-only history import into the existing business tables.\"\"\" / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/workbench/history_package.py",
+     "lines": 138,
+     "sha256_10": "ac31d48bf9",
+     "excerpt": "\"\"\"Read-only, lossless selected-history packages; no collection or task creation.\"\"\" / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/workbench/history_uploads.py",
+     "lines": 49,
+     "sha256_10": "0118d978a9",
+     "excerpt": "\"\"\"Validated private package storage; PG chunk receipts are the progress authority.\"\"\" / import json"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/workbench/imports.py",
+     "lines": 429,
+     "sha256_10": "61907bf9eb",
+     "excerpt": "\"\"\"Operator file imports. Catalog data and file provenance, never monitor runs.\"\"\" / import csv"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/workbench/import_jobs.py",
+     "lines": 110,
+     "sha256_10": "86b4004734",
+     "excerpt": "\"\"\"Durable bounded file imports using existing audit receipts and scheduler.\"\"\" / import json"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/workbench/link_resolver.py",
+     "lines": 75,
+     "sha256_10": "036ee15078",
+     "excerpt": "\"\"\"Resolve one pasted public share link before quota, target or task writes.\"\"\" / import re"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/workbench/management.py",
+     "lines": 194,
+     "sha256_10": "273e9d273d",
+     "excerpt": "\"\"\"Operator enrollment over the existing independent targets and C2 queue.\"\"\" / import hashlib"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/workbench/manage_api.py",
+     "lines": 189,
+     "sha256_10": "f30bfb0db4",
+     "excerpt": "\"\"\"Existing operator sessions manage catalog imports; students have no access.\"\"\" / from typing import Literal"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/workbench/operations.py",
+     "lines": 50,
+     "sha256_10": "50ac3425e4",
+     "excerpt": "\"\"\"Operator-only counts and bounded attribution; never expose credentials or file bodies.\"\"\" / from datetime import UTC,datetime"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/workbench/overview.py",
+     "lines": 73,
+     "sha256_10": "48335ab658",
+     "excerpt": "\"\"\"Student-safe, read-only dashboard derived from actual observations.\"\"\" / from datetime import timedelta"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/workbench/schema.py",
+     "lines": 94,
+     "sha256_10": "2c7a6e39bd",
+     "excerpt": "from sqlalchemy import Boolean, CheckConstraint, Column, Date, ForeignKey, Index, Integer, Table / from sqlalchemy.dialects.postgresql import UUID"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/workbench/service.py",
+     "lines": 377,
+     "sha256_10": "c84ca5b5ae",
+     "excerpt": "\"\"\"Transactional quota and receipts over the existing monitoring task chain.\"\"\" / from datetime import datetime, timedelta"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/workbench/visibility.py",
+     "lines": 510,
+     "sha256_10": "4ead85ec2c",
+     "excerpt": "\"\"\"Shared catalog and monitoring, with personal views applied before SQL pagination. / The catalog connection remains read-only. Personal facts live in the primary"
+    },
+    {
+     "type": "工作流源码",
+     "path": "src/xhs_platform/workbench/__init__.py",
+     "lines": 1,
+     "sha256_10": "51336e0bfb",
+     "excerpt": "\"\"\"Student workbench; reuses Core tasks and monitoring facts.\"\"\""
+    }
+   ]
+  },
+  {
+   "repo": "xiaohongshu-xuanpin-skill",
+   "head": "840934b56be2ab21c2cb48481a341541ef1167dd",
+   "authors": [
+    {
+     "name": "yinxinhe",
+     "email": "yinsheng508@gmail.com",
+     "commits": 2
+    }
+   ],
+   "mcp_notes": [],
+   "asset_count": 6,
+   "by_type": {
+    "README": 1,
+    "SKILL主控": 1,
+    "规范参考": 4
+   },
+   "assets": [
+    {
+     "type": "README",
+     "path": "README.md",
+     "lines": 225,
+     "sha256_10": "e8b4fd6e99",
+     "excerpt": "# 小红书虚拟产品选品 Skill / 这是一个面向小红书虚拟产品的选品 Skill，适合用来研究、筛选和判断资料类商品机会，例如 PPT 模板、Word 文档、Excel 表格、PDF 资料包、K12 课件、考证题库、职场模板等。"
+    },
+    {
+     "type": "SKILL主控",
+     "path": "SKILL.md",
+     "lines": 198,
+     "sha256_10": "0ea61d473c",
+     "excerpt": "name: 选品分析 / description: 小红书虚拟产品选品助手，包含三个子技能。当用户输入 /选品研究 或给出大方向要求做选品机会研究时，执行深度网络调研、专业资料站调研、发散整理值得落地的赛道/品与可搜索关键词包。当用户输入 /选品调研 或提供商品数据表时，执行数据清洗、五维评分、输出候选清单。当用户输入 /选品分析 或提供产品关键词并要求选品"
+    },
+    {
+     "type": "规范参考",
+     "path": "references/scoring-methodology.md",
+     "lines": 146,
+     "sha256_10": "0790e88a36",
+     "excerpt": "# 选品调研评分规范 / > 本文件是 /选品调研 的评分模型完整定义。"
+    },
+    {
+     "type": "规范参考",
+     "path": "references/xuan-pin-guifan.md",
+     "lines": 294,
+     "sha256_10": "fab53ffc53",
+     "excerpt": "# 单品分析执行规范 / > 本文件是**单品分析的原子执行单元**。每次分析一个关键词，完整走完 Step 1~5，输出一份报告。"
+    },
+    {
+     "type": "规范参考",
+     "path": "references/xuan-pin-research-sources.md",
+     "lines": 51,
+     "sha256_10": "f8c92ad23a",
+     "excerpt": "# 选品研究专业资料站路由 / > `/选品研究` 使用本文件选择专业资料站、官方节点来源和市场验证渠道。这里的站点用于研究资料形态、标题词、目录结构、价格带和节点，不代表可以搬运其内容售卖。"
+    },
+    {
+     "type": "规范参考",
+     "path": "references/xuan-pin-research.md",
+     "lines": 185,
+     "sha256_10": "c264edde9d",
+     "excerpt": "# 选品研究执行规范 / > 本文件是 `/选品研究` 的执行规范。它用于「大方向 → 值得落地的赛道/品 → 可搜索关键词包」，是 `/选品调研` 和 `/选品分析` 之前的前置研究漏斗。"
+    }
+   ]
+  }
+ ]
+}

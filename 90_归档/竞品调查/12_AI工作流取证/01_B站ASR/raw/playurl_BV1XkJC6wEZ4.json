@@ -1,0 +1,75 @@
+{
+ "code": 0,
+ "message": "OK",
+ "ttl": 1,
+ "data": {
+  "from": "local",
+  "result": "suee",
+  "message": "",
+  "quality": 16,
+  "format": "mp4",
+  "timelength": 408439,
+  "accept_format": "mp4720,mp4",
+  "accept_description": [
+   "高清 720P",
+   "流畅 360P"
+  ],
+  "accept_quality": [
+   64,
+   16
+  ],
+  "video_codecid": 7,
+  "seek_param": "start",
+  "seek_type": "second",
+  "durl": [
+   {
+    "order": 1,
+    "length": 408439,
+    "size": 9872463,
+    "ahead": "",
+    "vhead": "",
+    "url": "https://upos-sz-mirrorbd.bilivideo.com/upgcxcode/77/12/42755031277/42755031277-1-16.mp4?e=ig8euxZM2rNcNbRVhwdVhwdlhWdVhwdVhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&uipk=5&deadline=1798022914&platform=pc&trid=ae4a4dde31244a04864aa7b4009e2a6u&oi=0x240e034c5a10fb414c1792cf9491ae21&mid=0&nbs=1&gen=playurlv3&os=bdbv&og=hw&upsig=855553fbb6a7b7606031fd51b3e7e8f7&uparams=e,uipk,deadline,platform,trid,oi,mid,nbs,gen,os,og&bvc=vod&nettype=0&bw=193577&lrs=-1&V=v3.1.7&dl=0&f=u_0_0&qn_dyeid=ea6cdd211c28921900604a856b2b8ae2&agrr=1&buvid=98080698-5DC9-F52C-D638-818FB472F3A913418infoc&build=0&orderid=0,3",
+    "backup_url": [
+     "https://upos-sz-mirrorbd.bilivideo.com/upgcxcode/77/12/42755031277/42755031277-1-16.mp4?e=ig8euxZM2rNcNbRVhwdVhwdlhWdVhwdVhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&uipk=5&gen=playurlv3&og=hw&oi=0x240e034c5a10fb414c1792cf9491ae21&nbs=1&os=bdbv&platform=pc&trid=ae4a4dde31244a04864aa7b4009e2a6u&mid=0&deadline=1798022914&upsig=7f9f7e9edb78e319cc349f0147212707&uparams=e,uipk,gen,og,oi,nbs,os,platform,trid,mid,deadline&bvc=vod&nettype=0&bw=193577&lrs=-1&V=v3.1.7&agrr=1&buvid=98080698-5DC9-F52C-D638-818FB472F3A913418infoc&build=0&dl=0&f=u_0_0&qn_dyeid=ea6cdd211c28921900604a856b2b8ae2&orderid=1,3",
+     "https://upos-sz-mirrorbdb.bilivideo.com/upgcxcode/77/12/42755031277/42755031277-1-16.mp4?e=ig8euxZM2rNcNbRVhwdVhwdlhWdVhwdVhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&oi=0x240e034c5a10fb414c1792cf9491ae21&gen=playurlv3&og=hw&platform=pc&trid=ae4a4dde31244a04864aa7b4009e2a6u&os=bdbbv&mid=0&deadline=1798022914&nbs=1&uipk=5&upsig=c659fcd3518864e8f25edab72f49bbdb&uparams=e,oi,gen,og,platform,trid,os,mid,deadline,nbs,uipk&bvc=vod&nettype=0&bw=193577&lrs=-1&V=v3.1.7&f=u_0_0&qn_dyeid=ea6cdd211c28921900604a856b2b8ae2&agrr=1&buvid=98080698-5DC9-F52C-D638-818FB472F3A913418infoc&build=0&dl=0&orderid=2,3"
+    ]
+   }
+  ],
+  "support_formats": [
+   {
+    "quality": 64,
+    "format": "mp4720",
+    "new_description": "720P 准高清",
+    "display_desc": "720P",
+    "superscript": "",
+    "codecs": null,
+    "can_watch_qn_reason": 0,
+    "limit_watch_reason": 0,
+    "report": {}
+   },
+   {
+    "quality": 16,
+    "format": "mp4",
+    "new_description": "360P 流畅",
+    "display_desc": "360P",
+    "superscript": "",
+    "codecs": null,
+    "can_watch_qn_reason": 0,
+    "limit_watch_reason": 0,
+    "report": {}
+   }
+  ],
+  "high_format": null,
+  "last_play_time": 0,
+  "last_play_cid": 0,
+  "view_info": null,
+  "play_conf": {
+   "is_new_description": false
+  },
+  "cur_language": "",
+  "cur_production_type": 0,
+  "auto_qn_resp": {
+   "dyeid": "ea6cdd211c28921900604a856b2b8ae2"
+  }
+ }
+}
