@@ -1,0 +1,214 @@
+{
+  "meta": {
+    "target": "成都流量蜂文化传媒有限公司（统一社会信用代码 91510100MAED2K3K2D），官网 https://www.liuliangfeng.com，公众号「裴同学玩AI」（__biz=Mzg3MDU3MDU3Mg==）",
+    "scope": "只读公开源：四件工具落地页/入口、Chrome 应用店、data 子站、GitHub 发布仓、BOSS 直聘及其余招聘平台、公众号与官网自述。未登录、未加微信、未注册、未记录 cookie/token；相邻请求 ≥5 秒；未查泄露库。",
+    "surveyed_at": "2026-12-23 (UTC+8)",
+    "evidence_rule": "desc_quote 与 claim 为页面/原文逐字摘录；取不到的字段记 NOT_FOUND，不估算、不补造版本与下载量。",
+    "prior_round_ref": "01_原始证据 A/B/C/D/E 五组底稿；03_公众号抓取 articles.json 与正文 001–004；05_客户面 外部痕迹/_叙事/_矩阵数据/_官网数据；06_站点快照/2026-12-23.json"
+  },
+  "tools": [
+    {
+      "name": "小红书采集助手",
+      "desc_quote": "一键拉取爆款笔记并沉淀结构化数据：标题、正文、标签、互动数据、素材。支持单篇、博主页、关键词入口。",
+      "link": "https://caiji.liuliangfeng.com",
+      "trial": "需登录",
+      "price": "未公开；落地页标注「完全免费使用」，无定价档位。AI 改写需用户在插件内自备模型 API Key。",
+      "verdict": "免费 + 扫码/关注公众号取验证码解锁，无公开定价；落地页流程：下载插件压缩包 → 开发者模式加载 → 扫码登录（关注公众号获取验证码，输入即可免费使用全部功能）；页面标注 v2.6.1，联系微信 teaxh613。",
+      "url": "https://caiji.liuliangfeng.com | 商店页 https://chromewebstore.google.com/detail/anglfaefjceecjicpddeidjdfdmpgeac",
+      "fetched_at": "2026-12-23"
+    },
+    {
+      "name": "小红书发布助手",
+      "desc_quote": "把飞书字段捷径与浏览器插件打通发布动作，支持团队协作下的批量发布。",
+      "link": "无公开 web 链接；官网按钮「扫码咨询发布方案」弹出微信二维码（微信号 gengxu04，备注「发布方案咨询」）",
+      "trial": "需加微信",
+      "price": "未公开",
+      "verdict": "私域承接，公开页不可直接使用；无公开试用入口、无公开定价。注意：公众号 004 赠送清单里另有「小红书商品笔记发布插件（永久免费赠送）」，与本助手不是同一公开入口，插件本体未在公开网页挂出。",
+      "url": "https://www.liuliangfeng.com（按钮弹窗，无外链 URL）",
+      "fetched_at": "2026-12-23"
+    },
+    {
+      "name": "小红书 AI 工作站",
+      "desc_quote": "从采集、改写、出稿到发布的 AI内容生产工作流。连接图片、文案和发布出口，让内容从单篇手工到批量生产更可控。",
+      "link": "https://ai.liuliangfeng.com；子页 /video-transcript（视频文案提取）、/product-collection（商品采集）",
+      "trial": "有",
+      "price": "积分制：商品采集「100 商品 · 预计最多 100 积分」，记录保留 30 天，积分档位 20/100/300；积分与人民币兑换关系未公开。",
+      "verdict": "公开网页可打开，静态公开页未见登录墙；变现走积分 + 私域，无公开定价。首页含 AI 改写、视频文案提取、商品采集三块功能。",
+      "url": "https://ai.liuliangfeng.com",
+      "fetched_at": "2026-12-23"
+    },
+    {
+      "name": "流量蜂虚拟笔记工具",
+      "desc_quote": "将 Word/PPT/PDF 一键转为高清晰度笔记素材，用于虚拟资料、教辅、知识产品的快速起号与发布。",
+      "link": "无公开 web 链接；官网按钮「扫码领取工具」弹出微信二维码（微信号 gengxu04，备注「虚拟笔记工具咨询」）",
+      "trial": "需加微信",
+      "price": "未公开；公众号 004 称陪跑套餐赠送 1 年。",
+      "verdict": "私域承接；旁证为 GitHub 发布仓 Mac 安装包 liuliangfeng-virtual-note-tool-2.1.0.202609201250-arm64.dmg（版本 2.1.0，2026-09-20 构建）。",
+      "url": "https://www.liuliangfeng.com（按钮弹窗，无外链 URL）| GitHub https://github.com/yinsheng508-byte/liuliangfeng-app-releases",
+      "fetched_at": "2026-12-23"
+    }
+  ],
+  "chrome_store": {
+    "extension_id": "anglfaefjceecjicpddeidjdfdmpgeac",
+    "title": "流量蜂小红书采集助手",
+    "users": "222",
+    "rating": "0 星（5 星制）；无评分、无评价",
+    "version": "2.1.0",
+    "last_updated": "2026-02-14",
+    "provider": "yinsheng508",
+    "size": "790KiB",
+    "language": "中文（中国）",
+    "contact_email": "yinsheng508@gmail.com",
+    "trader_identification": "开发者未标识交易者",
+    "data_handling": "处理「网络记录、网站内容」；隐私政策 https://caiji.liuliangfeng.com/privacy/ （最后更新 2026-02-08）",
+    "privacy_policy_summary": "本地存储小红书登录 Cookie、飞书 Personal Base Token、AI 模型 API 密钥、用户偏好，不上传服务器；政策页联系微信 xhtea613（与 teaxh613 是否同号未核实）",
+    "host_permissions": [
+      "*.xiaohongshu.com",
+      "*.xhscdn.com",
+      "*.xhscdn.net",
+      "base-api.feishu.cn",
+      "base-api.larksuite.com",
+      "key.liuliangfeng.com",
+      "prenote.limyai.com"
+    ],
+    "third_party_snapshots": [
+      "chrome-stats：217 用户 / 9 评分（截至 2026-12-17，旧第三方口径，勿与商店页合并）",
+      "crxsoso：222 用户、0 评价",
+      "E 分区底稿记录：198 用户（2026-11-21）/ 222 用户（2026-12-22）"
+    ],
+    "fetched_at": "2026-12-23"
+  },
+  "data_site": {
+    "host": "data.liuliangfeng.com",
+    "paths_probed": ["/", "/login", "/goods", "/shops", "/manage", "/monitor"],
+    "path_result": "均返回 200 text/html，1064 字节 SPA fallback（标题「流量蜂虚拟选品中心」），正文为前端骨架，无公开数据",
+    "api_health": "GET /api/v1/health → 200 JSON：{\"service\":\"xhs-selection-platform\",\"version\":\"0.1.0\",\"status\":\"ok\",\"api\":\"ok\",\"database\":{\"status\":\"ok\",\"database\":\"xhs_workbench\",\"role\":\"xhs_app\",\"code\":null},\"release\":\"yesterday-fallback-20261209-a9cdb23\"}",
+    "api_401": [
+      "/api/v1/workbench/me → 401",
+      "/api/v1/product-categories → 401"
+    ],
+    "body_401": "{\"error\":{\"code\":\"LOGIN_REQUIRED\",\"message\":\"请先登录\"}}",
+    "note": "登录后内容公开侧不可见；接口鉴权未绕过，未记录任何登录态。",
+    "fetched_at": "2026-12-23"
+  },
+  "github_release": {
+    "repo": "yinsheng508-byte/liuliangfeng-app-releases",
+    "description": "流量蜂矩阵发布工作台与虚拟笔记工具的 Mac 安装包、安装说明",
+    "release_tag": "macos-tools-2026.09.11",
+    "assets": [
+      "Liuliangfeng-1.7.0-Mac-Apple-Silicon.dmg（矩阵发布工作台 1.7.0）",
+      "liuliangfeng-virtual-note-tool-2.1.0.202609201250-arm64.dmg（虚拟笔记工具 2.1.0）"
+    ],
+    "forks": 1,
+    "stars": 0,
+    "created_at": "2026-09-10T16:15:01Z",
+    "pushed_at": "2026-11-07T03:37:56Z",
+    "download_counts": "NOT_FOUND：GitHub API 匿名 403 限流，HTML releases 页被合规拦截，release 资产下载量未取得；版本与资产信息沿用早前 API 窗口取得的底稿",
+    "fetched_at": "2026-12-23"
+  },
+  "jd": [
+    {
+      "title": "小红书电商运营",
+      "keywords": "店铺整体规划与营销；小红书店铺商品管理与持续运营；选品、上品、测品；主要制作图片笔记，负责笔记制作（正文截断）",
+      "salary": "NOT_FOUND（详情页未显示薪资，未估算）",
+      "published": "2026-11-22（页面更新时间；当前状态：职位已关闭）",
+      "location": "成都新都区新城市购物广场",
+      "source": "BOSS直聘（发布人：杨先生·创始人）",
+      "url": "https://m.zhipin.com/job_detail/387ff546b5ee35af03F62du_FFtT.html",
+      "fetched_at": "2026-12-23"
+    }
+  ],
+  "jd_trend": "公开渠道仅见 1 条自营电商运营岗（已关闭），未见设计、剪辑、开发、客服、实习生类在招，也未见「从电商运营转向 AI 产品/工具开发」的招聘信号；工具产出挂在股东尹胜的 GitHub 名下，未通过对外招聘体现。",
+  "jd_sources_checked": [
+    {
+      "platform": "BOSS直聘 公司页",
+      "url": "https://m.zhipin.com/companys/c36810554711cddd0nR529q1GVU~.html",
+      "result": "0-20 人 · 互联网 · 未融资；公司地址成都新都区新城市购物广场；页面 2026-12-22 更新；热招职位 0",
+      "fetched_at": "2026-12-23"
+    },
+    {
+      "platform": "BOSS直聘 品牌页",
+      "url": "https://m.zhipin.com/gongsi/858382378885236903Z63dq9FlY~.html",
+      "result": "热招职位(0)；页脚「2025-06-22 热招职位页第一个职位更新时间」；工商信息与公司页一致",
+      "fetched_at": "2026-12-23"
+    },
+    {
+      "platform": "拉勾",
+      "url": "https://www.lagou.com/wn/jobs?kw=%E6%B5%81%E9%87%8F%E8%9C%82",
+      "result": "搜索页 200（SPA 壳），页面内未命中公司名；通用检索无该主体岗位",
+      "fetched_at": "2026-12-23"
+    },
+    {
+      "platform": "猎聘",
+      "url": "https://www.liepin.com/zhaopin/?key=%E6%B5%81%E9%87%8F%E8%9C%82",
+      "result": "搜索页 200（SPA 壳），页面内未命中公司名；通用检索无该主体岗位",
+      "fetched_at": "2026-12-23"
+    },
+    {
+      "platform": "智联招聘",
+      "url": "https://sou.zhaopin.com/?jl=812&kw=%E6%B5%81%E9%87%8F%E8%9C%82",
+      "result": "搜索页 200，内嵌 __INITIAL_STATE__：positionList=[]，positionCount=0，无公司记录；公司名仅作为搜索词回显",
+      "fetched_at": "2026-12-23"
+    },
+    {
+      "platform": "实习僧",
+      "url": "https://www.shixiseng.com/interns?keyword=%E6%B5%81%E9%87%8F%E8%9C%82",
+      "result": "NOT_FOUND：搜索页请求超时（SPA/反爬），页面未完成回读与比对；通用检索亦无该主体实习岗位",
+      "fetched_at": "2026-12-23"
+    }
+  ],
+  "stores": [
+    {
+      "claim": "现在自己运营了 20 多家店",
+      "source": "公众号 004《AI原创虚拟产品+小红书店铺运营陪跑5.0》（2026-11-10）第 84 行，逐字：「从最开始的淘宝搬品、手动铺笔记，到后面的店群、搜索流量、投流、导私域，再到现在的精细化运营、AI原创虚拟产品，小红书虚拟相关的玩法，我们基本都实际跑过，现在自己运营了 20 多家店，也陪 1000+ 多位学员跑过。」",
+      "verdict": "主体自述，无第三方佐证",
+      "note": "公开网页检索不到可回读的店铺清单；002 自述今年 5 家店被封、一个员工运营三家店，与「20 多家」口径无法对账；工商参保 0 人，BOSS 标注 0-20 人。"
+    },
+    {
+      "claim": "陪 1000+ 多位学员跑过；官网口径「1000+ 商家合作」",
+      "source": "公众号 004 第 84 行；官网首屏数据条「1000+ 商家合作 / 团队运营 100+ 账号经验 / 7*24 小时顾问支持」；OG「帮助 1000+ 商家打造日增 100 客户的增长系统」",
+      "verdict": "主体自述，无第三方佐证",
+      "note": "小红书、知乎、B站、微博、贴吧、豆瓣、黑猫投诉等公开渠道未检索到可核实的学员晒单、复盘、避雷或投诉（0 条可回读痕迹）；学员名单与社群规模未公开。"
+    },
+    {
+      "claim": "团队运营 100+ 账号经验",
+      "source": "官网首屏数据条；企查查公司简介「团队核心成员均为批量运营过100+账号的操盘手」",
+      "verdict": "主体自述，无账号清单或第三方榜单佐证",
+      "note": "已确认的公众号仅 1 个（裴同学玩AI）；其余账号足迹未归因到主体。"
+    },
+    {
+      "claim": "三家店近 30 天合计 3100 多单，GMV 约 3.7 万元；投流花了销售额三成多，扣掉广告费还剩两万多元",
+      "source": "公众号 002《一份只卖了几单的资料，让我们收到了法院传票》（2026-12-22）第 60 行，附公司后台照片",
+      "verdict": "主体自述 + 截图级证据，未独立核验",
+      "note": "截图为其自贴后台照片；退款、人工等成本尚未扣除；该数据只覆盖三家店，无法据此反推总店铺数。"
+    },
+    {
+      "claim": "教辅新店 10 月底开店、11 月整月 GMV 1.6 万；还有几家老店铺在卖原创教辅资料",
+      "source": "公众号 001《用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？》（2026-12-15）第 16、136、138 行",
+      "verdict": "主体自述 + 截图级证据，未独立核验",
+      "note": "「几家老店」未给数量与店名；新店为单一店铺首月数据。"
+    },
+    {
+      "claim": "自营店铺业务真实存在（岗位职责含选品、上品、测品、图片笔记制作）",
+      "source": "BOSS直聘「小红书电商运营」岗位详情",
+      "verdict": "第三方平台可回读的旁证",
+      "note": "仅证明自营店铺业务存在，不佐证店群规模；岗位已关闭，薪资未公示。"
+    },
+    {
+      "claim": "千帆榜单或第三方榜单收录其店铺/账号",
+      "source": "001 正文提到「刷千帆成交榜」作为自身选品动作；公开检索与案例聚合站",
+      "verdict": "不支持",
+      "note": "榜单与公开检索均未回读到以该主体名义收录的店铺或账号；案例聚合站为二手转述，不能作为规模佐证。"
+    }
+  ],
+  "not_found": [
+    "BOSS 岗位薪资：详情页未显示，记 NOT_FOUND，未估算",
+    "拉勾、猎聘、智联、实习僧站内同主体岗位：公开检索与搜索页均未命中；智联 positionCount=0；实习僧搜索页超时未完成比对",
+    "GitHub release 资产下载量：API 匿名 403 限流、HTML 页合规拦截，未取得",
+    "data.liuliangfeng.com 登录后页面与商品/店铺数据：接口 401（LOGIN_REQUIRED），公开侧不可见",
+    "学员名单、社群规模、知识星球付费墙后内容：未公开",
+    "公众号 005–007 及更早文章正文：仅有主页卡片信息（mid/sn 未取到）",
+    "扩展联系微信 xhtea613 与采集站微信 teaxh613 是否同号：未核实",
+    "「19800/3个月」获客陪跑与「4580/半年」陪跑之间的销售话术、分期与成交流程：公开侧无记录"
+  ]
+}

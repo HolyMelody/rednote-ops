@@ -1,0 +1,212 @@
+{
+  "email": "yinsheng508@gmail.com",
+  "target_context": "关联线索：成都流量蜂文化传媒有限公司股东尹胜（30%）；Chrome 应用店开发者名 yinsheng508；已知同人 GitHub 身份 yinxinhe 与 yinsheng508-byte。本轮为邮箱维度增量，只记提交级与平台公开面证据，不重复列仓库清单。",
+  "scope_discipline": "仅平台公开页面与公开 API、搜索引擎结果页；未登录、未注册、未提交、未 fork；未记录 cookie/token；未使用泄露库、社工库、手机号/身份证类反查服务；相邻请求间隔 ≥5 秒。",
+  "entries": [
+    {
+      "channel": "github_commit",
+      "query": "author-email:yinsheng508@gmail.com",
+      "url": "https://api.github.com/search/commits?q=author-email%3Ayinsheng508@gmail.com",
+      "fetched_at": "2026-12-23 14:34",
+      "result": "hit",
+      "quote": "{\"total_count\":51,\"incomplete_results\":false}；作者名-邮箱对：`yinsheng508-byte <yinsheng508@gmail.com>`、`yinxinhe <yinsheng508@gmail.com>`；第 1 页 30 条分布于 yinsheng508-byte/ai-content-image、ai-project-template、content-creator、feishu-xhs-field-shortcu、jiaofu-ziliaobao-skill、liuliangfeng-app-releases、my-site、secondary-knowledge-base、short-video-skill、xiaohongshu-xuanpin-skill；跨所有者条目 0；日期跨度 2025-09-01T22:54:35+08:00 .. 2026-11-25T19:58:57+08:00。",
+      "verdict": "已证实",
+      "note": "邮箱锚定提交共 51 条（API 每页 30，已读第 1、2 页）；第 2 页 21 条（14:39 抓取，https://api.github.com/search/commits?q=author-email%3Ayinsheng508@gmail.com&page=2）全部位于 yinsheng508-byte 自有仓，未见他人仓库提交。唯一出现的 PR 为仓内分支 `codex/k12-stage4-lesson-plan` 的 #1：2026-09-02 00:20:17+08:00 \"Merge pull request #1 from yinsheng508-byte/codex/k12-stage4-lesson-plan\"（https://github.com/yinsheng508-byte/ppt-skill-v3-codex-editable/commit/09ff908737a942d2cf3024617df92a9886d8efee 同仓线），非外部仓库 PR。"
+    },
+    {
+      "channel": "github_commit",
+      "query": "author:yinsheng508-byte",
+      "url": "https://api.github.com/search/commits?q=author%3Ayinsheng508-byte",
+      "fetched_at": "2026-12-23 14:35",
+      "result": "hit",
+      "quote": "{\"total_count\":60,\"incomplete_results\":false}；作者邮箱含 `yinsheng508@gmail.com` 与 `yinsheng508-byte@users.noreply.github.com`；日期跨度 2025-09-01T22:54:35+08:00 .. 2026-12-03T15:33:09+08:00；返回条目仓库均为 yinsheng508-byte/*。",
+      "verdict": "已证实",
+      "note": "按 GitHub 登录名检索；返回条目全部为自有仓，未检出向第三方仓库的提交。"
+    },
+    {
+      "channel": "github_commit",
+      "query": "author:yinxinhe",
+      "url": "https://api.github.com/search/commits?q=author%3Ayinxinhe",
+      "fetched_at": "2026-12-23 14:35",
+      "result": "not_found",
+      "quote": "{\"total_count\":0,\"incomplete_results\":false,\"items\":[]}",
+      "verdict": "待核",
+      "note": "author: 限定符按 GitHub 登录名匹配；登录名为 Yinxinhe（见 github_user 条目）。作者名 yinxinhe 的提交在邮箱检索中命中，记录在 yinsheng508-byte 仓内。"
+    },
+    {
+      "channel": "github_user",
+      "query": "yinxinhe（用户资料页）",
+      "url": "https://api.github.com/users/yinxinhe",
+      "fetched_at": "2026-12-23 14:35",
+      "result": "hit",
+      "quote": "{\"login\":\"Yinxinhe\",\"id\":71923379,\"name\":null,\"company\":null,\"blog\":\"\",\"location\":null,\"email\":null,\"bio\":null,\"twitter_username\":null,\"public_repos\":0,\"public_gists\":0,\"followers\":0,\"following\":0,\"created_at\":\"2020-09-26T08:54:40Z\",\"updated_at\":\"2022-02-08T15:57:49Z\"}",
+      "verdict": "待核",
+      "note": "公开主页无实名、公司、地点、公开邮箱、简介；0 公开仓库、0 关注者、0 关注，2022-02-08 后未更新，属沉寂空号。与 yinsheng508-byte 的同人关系仅由提交作者邮箱字段成立，主页无互链证据。"
+    },
+    {
+      "channel": "github_user",
+      "query": "yinsheng508-byte（用户资料页）",
+      "url": "https://api.github.com/users/yinsheng508-byte",
+      "fetched_at": "2026-12-23 14:35",
+      "result": "hit",
+      "quote": "{\"login\":\"yinsheng508-byte\",\"id\":226522152,\"name\":null,\"company\":null,\"blog\":\"\",\"location\":null,\"email\":null,\"bio\":null,\"twitter_username\":null,\"public_repos\":15,\"public_gists\":0,\"followers\":4,\"following\":0,\"created_at\":\"2025-08-14T12:53:25Z\",\"updated_at\":\"2026-11-22T12:07:29Z\"}",
+      "verdict": "已证实",
+      "note": "账号事实可回读；主页不展示公开邮箱、实名、公司、地点与简介。15 个公开仓库清单见底稿 E 分区，本条不重复。"
+    },
+    {
+      "channel": "github_user",
+      "query": "search/users?q=yinxinhe",
+      "url": "https://api.github.com/search/users?q=yinxinhe",
+      "fetched_at": "2026-12-23 14:44",
+      "result": "hit",
+      "quote": "{\"total_count\":2,\"items\":[{\"login\":\"Yinxinhe\",\"id\":71923379},{\"login\":\"yinxinhe-intel\",\"id\":227851939}]}",
+      "verdict": "待核",
+      "note": "检索到两个近似账号；yinxinhe-intel 资料见下一条目，两者与 yinsheng508-byte 的同人绑定均无同页互证。"
+    },
+    {
+      "channel": "github_user",
+      "query": "search/users?q=yinsheng508",
+      "url": "https://api.github.com/search/users?q=yinsheng508",
+      "fetched_at": "2026-12-23 14:44",
+      "result": "hit",
+      "quote": "{\"total_count\":1,\"items\":[{\"login\":\"yinsheng508-byte\",\"id\":226522152}]}",
+      "verdict": "已证实",
+      "note": "按 yinsheng508 前缀检索 GitHub 用户，仅此一个账号命中。"
+    },
+    {
+      "channel": "github_user",
+      "query": "yinxinhe-intel（用户资料页与仓库列表）",
+      "url": "https://api.github.com/users/yinxinhe-intel",
+      "fetched_at": "2026-12-23 14:45",
+      "result": "hit",
+      "quote": "{\"login\":\"yinxinhe-intel\",\"id\":227851939,\"name\":\"Yinxin He\",\"company\":null,\"blog\":\"\",\"location\":null,\"email\":null,\"bio\":null,\"public_repos\":0,\"public_gists\":0,\"followers\":0,\"following\":1,\"created_at\":\"2025-08-21T15:35:57Z\",\"updated_at\":\"2026-12-07T15:13:36Z\"}；仓库接口 https://api.github.com/users/yinxinhe-intel/repos?per_page=100&sort=pushed 返回 `[]`。",
+      "verdict": "待核",
+      "note": "署名 \"Yinxin He\"，注册时间比 yinsheng508-byte（2025-08-14）晚 7 天；无公开仓库、无公开邮箱、无简介，账号同人关系不能仅凭 handle 与注册时间邻近判定为同一人。"
+    },
+    {
+      "channel": "gravatar",
+      "query": "md5(yinsheng508@gmail.com).json（md5=4deb1390e3711c2bad56ce46822a39c3）",
+      "url": "https://gravatar.com/4deb1390e3711c2bad56ce46822a39c3.json",
+      "fetched_at": "2026-12-23 14:35",
+      "result": "blocked",
+      "quote": null,
+      "verdict": "待核",
+      "note": "连接失败 HTTP 000；www.gravatar.com 同路径于 14:39 重试仍 000，云主机侧返回 503 upstream connect error。本环境不可达，无法核验是否绑定头像、个人站点或外链。"
+    },
+    {
+      "channel": "gravatar",
+      "query": "avatar md5 d=404",
+      "url": "https://gravatar.com/avatar/4deb1390e3711c2bad56ce46822a39c3?d=404",
+      "fetched_at": "2026-12-23 14:35",
+      "result": "blocked",
+      "quote": null,
+      "verdict": "待核",
+      "note": "连接失败 HTTP 000；www 主机 14:40 重试仍 000。d=404 语义为无头像时返回 404，但本环境连请求都未到达服务端，不能据此判断有无头像。"
+    },
+    {
+      "channel": "npm",
+      "query": "registry org.couchdb.user:yinsheng508",
+      "url": "https://registry.npmjs.org/-/user/org.couchdb.user:yinsheng508",
+      "fetched_at": "2026-12-23 14:36",
+      "result": "not_found",
+      "quote": "{\"ok\":false}",
+      "verdict": "待核",
+      "note": "HTTP 401；对照探针 zqx9k2nonexist123（https://registry.npmjs.org/-/user/org.couchdb.user:zqx9k2nonexist123，14:46）同样返回 401 {\"ok\":false}，判定该 401 在 npm registry 语义中等同无此用户，而非访问鉴权墙。未记录任何凭证。"
+    },
+    {
+      "channel": "npm",
+      "query": "maintainer:yinsheng508（registry v1 search）",
+      "url": "https://registry.npmjs.org/-/v1/search?text=maintainer%3Ayinsheng508",
+      "fetched_at": "2026-12-23 14:36",
+      "result": "not_found",
+      "quote": "{\"objects\":[],\"total\":0,\"time\":\"2026-12-23T06:36:23.832Z\"}",
+      "verdict": "已证实",
+      "note": "公开 registry 检索不到该维护者名下任何 npm 包。"
+    },
+    {
+      "channel": "npm",
+      "query": "npmjs.com 站内搜索 q=yinsheng508",
+      "url": "https://www.npmjs.com/search?q=yinsheng508",
+      "fetched_at": "2026-12-23 14:36",
+      "result": "blocked",
+      "quote": "<title>Just a moment...</title>；Cloudflare 挑战页（challenges.cloudflare.com），noindex,nofollow。",
+      "verdict": "待核",
+      "note": "网页搜索被 Cloudflare 拦截，未取到索引结果；registry 接口已返回 0 包，两侧口径不合并。"
+    },
+    {
+      "channel": "pypi",
+      "query": "pypi.org/user/yinsheng508/",
+      "url": "https://pypi.org/user/yinsheng508/",
+      "fetched_at": "2026-12-23 14:36",
+      "result": "blocked",
+      "quote": "<title>Client Challenge</title>；JS 挑战脚本 /_fs-ch-1T1wmsGaOgGaSxcX/script.js，noscript 提示 JavaScript is disabled。",
+      "verdict": "待核",
+      "note": "用户页被反爬 JS 挑战墙拦截，未能读取；无法确认该账号是否发布过 PyPI 包。"
+    },
+    {
+      "channel": "pypi",
+      "query": "pypi.org/search/?q=liuliangfeng",
+      "url": "https://pypi.org/search/?q=liuliangfeng",
+      "fetched_at": "2026-12-23 14:36",
+      "result": "blocked",
+      "quote": "<title>Client Challenge</title>；与用户页同一 JS 挑战墙，页面字节数 3038 一致。",
+      "verdict": "待核",
+      "note": "品牌词 liuliangfeng 在 PyPI 的检索结果未取得；挑战墙拦截不等于无命中。"
+    },
+    {
+      "channel": "docker",
+      "query": "hub.docker.com/u/yinsheng508",
+      "url": "https://hub.docker.com/u/yinsheng508",
+      "fetched_at": "2026-12-23 14:36",
+      "result": "blocked",
+      "quote": null,
+      "verdict": "待核",
+      "note": "连接失败 HTTP 000；对照探针 https://hub.docker.com/v2/repositories/library/hello-world/ 同 000（14:46），hub.docker.com 在本环境整体不可达，既不能证实也不能排除该 Docker Hub 账号存在。"
+    },
+    {
+      "channel": "gitee",
+      "query": "search.gitee.com 仓库检索 yinsheng508（API v5 复核）",
+      "url": "https://gitee.com/api/v5/search/repositories?q=yinsheng508",
+      "fetched_at": "2026-12-23 14:39",
+      "result": "not_found",
+      "quote": "[]",
+      "verdict": "已证实",
+      "note": "Gitee 开放 API 仓库检索返回空数组；前端页 https://search.gitee.com/?q=yinsheng508&type=repository 为 JS SPA 外壳（301 后 200），服务端无结果文本。"
+    },
+    {
+      "channel": "gitee",
+      "query": "gitee.com/yinsheng508 用户页与 API v5 用户检索",
+      "url": "https://gitee.com/yinsheng508",
+      "fetched_at": "2026-12-23 14:37",
+      "result": "not_found",
+      "quote": "用户页 404：{\"status\":404,\"data\":null,\"message\":\"404 Not Found\"}；API https://gitee.com/api/v5/users/yinsheng508 404；API https://gitee.com/api/v5/search/users?q=yinsheng508（14:45）返回 `[]`。",
+      "verdict": "已证实",
+      "note": "Gitee 侧无 yinsheng508 同名用户与同名仓库命中。"
+    },
+    {
+      "channel": "web",
+      "query": "精确串 \"yinsheng508\"",
+      "url": "https://www.google.com/search?q=%22yinsheng508%22",
+      "fetched_at": "2026-12-23 14:42",
+      "result": "hit",
+      "quote": "仅两条 Chrome 扩展第三方索引页：https://chrome-stats.com/d/anglfaefjceecjicpddeidjdfdmpgeac?hl=zh-CN （作者：yinsheng508，用户数 222，版本 2.1.0，2026-02-15）；https://www.crxsoso.com/webstore/detail/anglfaefjceecjicpddeidjdfdmpgeac （署名 yinsheng508，流量蜂采集助手）。",
+      "verdict": "高度可能",
+      "note": "命中内容已见底稿 E 分区，本轮无新增代码仓、博客、论坛或文档足迹；引擎为通用检索，结果集受索引覆盖限制。"
+    },
+    {
+      "channel": "web",
+      "query": "精确串 \"yinsheng508@gmail.com\"",
+      "url": "https://www.google.com/search?q=%22yinsheng508@gmail.com%22",
+      "fetched_at": "2026-12-23 14:42",
+      "result": "not_found",
+      "quote": null,
+      "verdict": "已证实",
+      "note": "搜索引擎对完整邮箱串无结果返回；该邮箱在公开可见处仅出现于 GitHub 提交作者元数据，未被网页索引。"
+    }
+  ],
+  "findings": [
+    "目标邮箱 yinsheng508@gmail.com 在 GitHub 提交元数据中同时挂在两个作者名（yinxinhe、yinsheng508-byte）名下；51 条邮箱锚定提交全部位于 yinsheng508-byte 自有仓，未检出他人仓库提交或外部 PR，唯一 PR 为仓内分支 #1。",
+    "三个 GitHub 近似账号主页均不展示公开邮箱、实名、公司、地点与简介：Yinxinhe（2020-09-26 注册，0 公开仓、0 关注者，沉寂空号）、yinxinhe-intel（2025-08-21 注册，署名 Yinxin He，0 公开仓）、yinsheng508-byte（2025-08-14 注册，15 公开仓、4 关注者）；后两者注册时间邻近，同人关系待核，无同页互证。",
+    "代码/包管理面：npm 维护者名下 0 包；Gitee 仓库与用户检索均无命中；PyPI 用户页与搜索、npm 网页搜索、Docker Hub、Gravatar 因 JS 挑战墙或网络不可达未能核验（blocked 待核）；通用搜索引擎未索引该邮箱字符串。"
+  ]
+}

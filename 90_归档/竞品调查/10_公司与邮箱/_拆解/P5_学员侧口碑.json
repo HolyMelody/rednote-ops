@@ -1,0 +1,213 @@
+{
+  "meta": {
+    "target": "成都流量蜂文化传媒有限公司 / 公众号「裴同学玩AI」（署名「山醒时分」，四川成都）/ 品牌「流量蜂」/ 课程「AI 原创虚拟产品 + 小红书店铺运营陪跑」（公众号价 4580/半年，官网 3880/年、19800/3个月）",
+    "scope": "仅查公开源：学员侧与买家侧公开口碑。只读公开页面，未登录、未注册、未私信、未加好友；未记录 cookie/token/登录态；相邻请求间隔 ≥5 秒；未触碰任何泄露库/社工库/手机号身份证查询。",
+    "surveyed_at": "2026-12-23 14:15–14:23 (UTC+8)",
+    "evidence_rule": "一条 hit 同时具备可点 URL 与页面原文片段方判「已证实」；上一轮浏览器回读留档、本轮未能独立复核者判「高度可能」；被拦/需登录/无入口者判「待核」。被拦不等于没有记录。",
+    "prior_round_ref": "05_客户面/外部痕迹.md 与 .json（2026-12-23 13:41–13:48 首轮探测）；04_小红书/笔记与评论实测.md（营销笔记评论区浏览器只读留档）"
+  },
+  "entries": [
+    {
+      "channel": "heimao",
+      "query": "流量蜂",
+      "url": "https://tousu.sina.com.cn/search/?keywords=%E6%B5%81%E9%87%8F%E8%9C%82",
+      "fetched_at": "2026-12-23 14:15:30 (UTC+8)",
+      "result": "blocked",
+      "quote": "页面回读仅余反爬壳「众奚」二字；无投诉列表、无投诉单号、无投诉正文片段。",
+      "verdict": "待核",
+      "note": "黑猫投诉搜索接口返回反爬空壳，游客态不可读。不能据此判定平台上无投诉记录。"
+    },
+    {
+      "channel": "heimao",
+      "query": "裴同学",
+      "url": "https://tousu.sina.com.cn/search/?keywords=%E8%A3%B4%E5%90%8C%E5%AD%A6",
+      "fetched_at": "2026-12-23 14:15:54 (UTC+8)",
+      "result": "blocked",
+      "quote": "页面回读仅余反爬壳「众奚」二字；无投诉列表、无投诉单号、无投诉正文片段。",
+      "verdict": "待核",
+      "note": "同壳拦截；未取得可核实投诉记录。"
+    },
+    {
+      "channel": "heimao",
+      "query": "liuliangfeng",
+      "url": "https://tousu.sina.com.cn/search/?keywords=liuliangfeng",
+      "fetched_at": "2026-12-23 14:16:07 (UTC+8)",
+      "result": "blocked",
+      "quote": "页面回读仅余反爬壳「众奚」二字；无投诉列表、无投诉单号、无投诉正文片段。",
+      "verdict": "待核",
+      "note": "同壳拦截；拼音关键词亦不可读。"
+    },
+    {
+      "channel": "heimao",
+      "query": "成都流量蜂文化传媒有限公司",
+      "url": "https://tousu.sina.com.cn/search/?keywords=%E6%88%90%E9%83%BD%E6%B5%81%E9%87%8F%E8%9C%82%E6%96%87%E5%8C%96%E4%BC%A0%E5%AA%92%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
+      "fetched_at": "2026-12-23 14:16:12 (UTC+8)",
+      "result": "blocked",
+      "quote": "页面回读仅余反爬壳「众奚」二字；无投诉列表、无投诉单号、无投诉正文片段。",
+      "verdict": "待核",
+      "note": "公司全名检索同壳拦截；缺投诉单号与原文，不计为「无投诉」。"
+    },
+    {
+      "channel": "tieba",
+      "query": "流量蜂（吧主页）",
+      "url": "https://tieba.baidu.com/f?kw=%E6%B5%81%E9%87%8F%E8%9C%82",
+      "fetched_at": "2026-12-23 14:16:39 (UTC+8)",
+      "result": "blocked",
+      "quote": "链接因合规限制不可达（fetch 层拦截），未回读吧内任何帖子。",
+      "verdict": "待核",
+      "note": "首轮记录为「百度安全验证」；本轮 fetch 层直接拦截。缺帖子 URL 与原文片段，不能判定吧内无相关帖。"
+    },
+    {
+      "channel": "tieba",
+      "query": "小红书虚拟产品（吧主页/吧内搜）",
+      "url": "https://tieba.baidu.com/f?kw=%E5%B0%8F%E7%BA%A2%E4%B9%A6%E8%99%9A%E6%8B%9F%E4%BA%A7%E5%93%81",
+      "fetched_at": "2026-12-23 14:16:45 (UTC+8)",
+      "result": "blocked",
+      "quote": "链接因合规限制不可达（fetch 层拦截），未回读吧内任何帖子。",
+      "verdict": "待核",
+      "note": "未在「小红书虚拟产品」相关吧内检索到任何可打开的提及帖。"
+    },
+    {
+      "channel": "zhihu",
+      "query": "流量蜂 陪跑",
+      "url": "https://www.zhihu.com/search?type=content&q=%E6%B5%81%E9%87%8F%E8%9C%82%20%E9%99%AA%E8%B7%91",
+      "fetched_at": "2026-12-23 14:17:06 (UTC+8)",
+      "result": "blocked",
+      "quote": "链接因合规限制不可达（fetch 层拦截），未回读任何问题或回答。",
+      "verdict": "待核",
+      "note": "知乎搜索游客态不可达；缺问题/回答 URL 与片段。"
+    },
+    {
+      "channel": "zhihu",
+      "query": "裴同学玩AI",
+      "url": "https://www.zhihu.com/search?type=content&q=%E8%A3%B4%E5%90%8C%E5%AD%A6%E7%8E%A9AI",
+      "fetched_at": "2026-12-23 14:17:21 (UTC+8)",
+      "result": "blocked",
+      "quote": "链接因合规限制不可达（fetch 层拦截），未回读任何问题或回答。",
+      "verdict": "待核",
+      "note": "笔名关键词同被拦；未取得第三方知乎评价。"
+    },
+    {
+      "channel": "xiaohongshu",
+      "query": "裴同学玩AI",
+      "url": "https://www.xiaohongshu.com/search_result?keyword=%E8%A3%B4%E5%90%8C%E5%AD%A6%E7%8E%A9AI",
+      "fetched_at": "2026-12-23 14:17:35 (UTC+8)",
+      "result": "blocked",
+      "quote": "你访问的页面不见了，你还可以 返回上一页。",
+      "verdict": "待核",
+      "note": "站内搜索页游客态返回页面缺失，未取得笔记列表。通用网页检索「裴同学玩AI 课程 靠谱吗」亦无相关可打开笔记。"
+    },
+    {
+      "channel": "xiaohongshu",
+      "query": "流量蜂 / 4580 陪跑 / 小红书虚拟产品 陪跑 避雷",
+      "url": "https://www.xiaohongshu.com/search_result?keyword=%E6%B5%81%E9%87%8F%E8%9C%82",
+      "fetched_at": "2026-12-23 14:17:35 (UTC+8)",
+      "result": "not_found",
+      "quote": "通用检索未返回可打开的、点名「流量蜂/裴同学玩AI」的买家复盘、晒单或避雷笔记；站内搜索入口被拦。",
+      "verdict": "待核",
+      "note": "仅在自有矩阵号营销笔记下存在潜在买家评论（见 findings F2），评论对象是引流内容，不是付费陪跑课程。缺可核实的课程口碑笔记页，无法判定站内是否存在未被索引的笔记。"
+    },
+    {
+      "channel": "weibo",
+      "query": "流量蜂",
+      "url": "https://s.weibo.com/weibo?q=%E6%B5%81%E9%87%8F%E8%9C%82",
+      "fetched_at": "2026-12-23 14:17:56 (UTC+8)",
+      "result": "blocked",
+      "quote": "落地为「登录 - 微博」页：短信验证登录 / 账号密码登录 / 微信登录 / 扫码登录；公开搜索未返回任何博文列表。",
+      "verdict": "待核",
+      "note": "公开搜索需登录态；缺博文 URL 与原文片段。"
+    },
+    {
+      "channel": "bilibili",
+      "query": "流量蜂 / 裴同学",
+      "url": "https://search.bilibili.com/all?keyword=%E6%B5%81%E9%87%8F%E8%9C%82",
+      "fetched_at": "2026-12-23 14:18:11 (UTC+8)",
+      "result": "blocked",
+      "quote": "链接因合规限制不可达（fetch 层拦截），未回读任何视频标题、简介或评论。",
+      "verdict": "待核",
+      "note": "首轮搜索接口即风控/验证码；本轮 fetch 层拦截。未取得第三方测评、搬运或吐槽视频。"
+    },
+    {
+      "channel": "12315",
+      "query": "成都流量蜂文化传媒有限公司（全国12315平台公开入口）",
+      "url": "https://www.12315.cn/",
+      "fetched_at": "2026-12-23 14:18:29 (UTC+8)",
+      "result": "not_found",
+      "quote": "公开首页可达，可见「投诉公示 / 企业服务 / 我要投诉 / 我要举报 / 我要咨询」入口；页面未提供匿名按企业名称检索投诉记录的公开查询框。",
+      "verdict": "待核",
+      "note": "12315 投诉记录不向匿名公众按主体开放检索；无法在公开侧核有无针对该公司的投诉。不计为「无投诉」。"
+    },
+    {
+      "channel": "court",
+      "query": "成都流量蜂文化传媒有限公司（裁判文书网）",
+      "url": "https://wenshu.court.gov.cn/",
+      "fetched_at": "2026-12-23 14:18:45 (UTC+8)",
+      "result": "blocked",
+      "quote": "首页可达，文书总量/民事/刑事等计数为 JS 渲染占位；检索需登录与实名核验，未取得任何与该公司相关的文书。",
+      "verdict": "待核",
+      "note": "公开检索被登录/核验门拦住；未取得案号、当事人或裁判文书片段。公众号文章「收到了法院传票」为主角自述，不构成第三方司法记录。"
+    },
+    {
+      "channel": "tousu_agg",
+      "query": "流量蜂（聚投诉等第三方投诉聚合站）",
+      "url": "https://www.tousu.cn/",
+      "fetched_at": "2026-12-23 14:19:04 (UTC+8)",
+      "result": "blocked",
+      "quote": "链接抓取失败（crawl failed），未回读任何投诉条目。",
+      "verdict": "待核",
+      "note": "聚投诉公开入口不可达；其他聚合站未检索到可打开的点名投诉页。"
+    },
+    {
+      "channel": "wechat_comment",
+      "query": "「裴同学玩AI」公众号已建档文章公开留言",
+      "url": "https://mp.weixin.qq.com/s/sSxh83irXAIffTexN4QIgQ",
+      "fetched_at": "2026-12-23 14:19:50 (UTC+8)",
+      "result": "blocked",
+      "quote": "匿名文章页正文可回读，页尾未渲染任何留言列表；已建档 4 篇文章客户端指标 comment_count=0 或留言数组为空。",
+      "verdict": "待核",
+      "note": "微信公开网页不暴露留言原文，留言需登录/客户端会话；本轮未翻任何私聊。未取得一条公开可见的学员留言原文。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "title": "未发现可核实的付费学员/买家课程口碑",
+      "summary": "本轮公开源（黑猫、贴吧、知乎、小红书、微博、B站、12315、裁判文书网、聚投诉、微信公开留言）+ 上一轮本地采集口径合并，未发现任何一条可核实的、买过 4580/3880/19800 陪跑课程的学员留下的晒单、复盘、避雷、求带后续或退款投诉记录。",
+      "evidence": "entries 1–16；05_客户面/外部痕迹.md 首轮结论；04_小红书/笔记与评论实测.md。",
+      "verdict": "已证实（针对「本轮公开侧未取得课程口碑记录」这一事实）；课程口碑整体仍属证据不足，不能反推「口碑良好」。",
+      "caveat": "多个平台为登录墙/风控拦截，站内可能存在未被公开索引的评价，本次无法读取。"
+    },
+    {
+      "id": "F2",
+      "title": "矩阵号营销笔记评论区存在潜在买家反应（非付费课程评价）",
+      "summary": "上一轮浏览器只读回读的三条自有矩阵号笔记评论区，存在三类反应：① 质疑——「你还真的相信他这个话」；② 资质门槛讨论——「现在做虚拟产品要资质，开100万资产的公司才行」；③ 需求/求带类——「求带」「求分享」「怎么学习」等；另有一条学员口径收益自述「我白天摸鱼时在小红书个人售卖，一天二三十」（8 赞）。置顶评论为群/资料导流钩子（「领取🆓虚拟资料或 skill」「进群伶取🆓ai教程资料」），作者在评论中确认「网盘发货」。",
+      "evidence": "裴同学聊AI 1229 赞笔记 https://www.xiaohongshu.com/explore/6ad052510000000015016670 ；尹星河 1644 赞笔记 https://www.xiaohongshu.com/explore/6ae9cf5f0000000015005620 ；尹星河 1484 赞笔记 https://www.xiaohongshu.com/explore/6af88cc00000000018039243 ；摘录原文存于 04_小红书/笔记与评论实测.md 第 6、11 节。",
+      "verdict": "高度可能",
+      "caveat": "note URL 可点，但评论摘录来自上一轮浏览器只读留档；本轮 SSR 评论负载为空、登录墙后无法逐条独立复核。评论对象是引流营销内容，不是付费陪跑课程，不能等同于课程满意度或投诉。"
+    },
+    {
+      "id": "F3",
+      "title": "工商聚合快照风险指标：司法/被执行/经营异常/行政处罚均为 0",
+      "summary": "企查查移动页（更新于 2026-11-23）公开快照显示：司法案件 0、被执行人 0、经营异常 0、行政处罚 0；融资信息 0；参保人数 0；实缴资本 1.8005 万元；股东杨豪 51%、尹胜 30%、裴明亮 19%。",
+      "evidence": "https://m.qcc.com/firm/5d0380461e39488dbcc3387bf7045c7e.html ；回读时间 2026-12-23 14:20:47 (UTC+8)。",
+      "verdict": "已证实（针对该聚合页展示的计数）",
+      "caveat": "计数来自第三方聚合快照，未在裁判文书网、12315 独立复核；参保 0、实缴极低是经营侧观察，与课程口碑无直接因果。"
+    },
+    {
+      "id": "F4",
+      "title": "被拦/无入口清单（不得记为「没有」）",
+      "summary": "被拦：黑猫投诉（4 个关键词均反爬壳）、贴吧（2 个吧）、知乎（2 个关键词）、微博（登录墙）、B站（合规拦截）、裁判文书网（实名/登录门）、聚投诉（抓取失败）、微信公众号留言（匿名页不渲染）。无公开匿名检索入口：12315。",
+      "evidence": "entries 1–16。",
+      "verdict": "待核",
+      "caveat": "以上平台均未取得可点的第三方口碑页与原文片段；「打不开」不等于「不存在」。"
+    },
+    {
+      "id": "F5",
+      "title": "通用网页检索无第三方评价类结果",
+      "summary": "通用检索「流量蜂 陪跑 投诉 避雷 复盘」仅返回企查查、BOSS直聘、爱企查等登记/招聘页，无买家或学员评价；「裴同学玩AI 小红书 课程 靠谱吗」返回结果均为无关噪音，无相关口碑页。",
+      "evidence": "general_search 2026-12-23 14:15（UTC+8）；BOSS直聘 https://m.zhipin.com/job_detail/387ff546b5ee35af03F62du_FFtT.html ；爱企查人物页 https://www.aiqicha.com/person?personId=e7fc08c02bc5e6b66f4bbea4d20328e5 。",
+      "verdict": "高度可能",
+      "caveat": "搜索引擎索引覆盖有限，未被索引的站外内容不可见。"
+    }
+  ]
+}
