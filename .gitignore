@@ -126,3 +126,22 @@ __pycache__/
 # —— 站点凭据：密码只存本地，绝不入库（2026-12-23）——
 10_规范/站点密码.txt
 10_规范/*密码*.txt
+
+# —— 例外：总站入库（加密单页 + 构建脚本 + 手册源文）；明文调试件、截图、部署暂存不入库 ——
+!40_成品/总站/
+40_成品/总站/**
+!40_成品/总站/index.html
+!40_成品/总站/online_url.txt
+!40_成品/总站/release_id.txt
+!40_成品/总站/_build/
+!40_成品/总站/_build/site_build.py
+!40_成品/总站/_build/svglib.py
+!40_成品/总站/_build/md2html.py
+!40_成品/总站/_build/shot.js
+!40_成品/总站/_build/_harness.html
+!40_成品/总站/_src/
+!40_成品/总站/_src/manuals/
+!40_成品/总站/_src/manuals/*.md
+40_成品/总站/_build/site.plain.html
+40_成品/总站/_shots/
+40_成品/总站/_deploy/
