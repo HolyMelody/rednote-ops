@@ -1,1291 +1,1412 @@
 {
- "meta": {
-  "title": "公司与邮箱 · 公开源深挖（第二轮）",
-  "as_of": "2026-12-23",
-  "subject": "成都流量蜂文化传媒有限公司 91510100MAED2K3K2D / 杨豪 51% · 尹胜 30% · 裴明亮 19%",
-  "anchor_email": "yinsheng508@gmail.com",
-  "inputs": [
-   "P1 邮箱代码面",
-   "P2 邮箱站点论坛（含域名 whois/DNS）",
-   "P3 三人关联企业",
-   "P4 四工具/JD/店群",
-   "P5 学员侧口碑",
-   "既有底稿 01_原始证据/A~E"
+  "meta": {
+    "title": "公司与邮箱 · 公开源深挖（第二轮）",
+    "as_of": "2026-12-23",
+    "subject": "成都流量蜂文化传媒有限公司 91510100MAED2K3K2D / 杨豪 51% · 尹胜 30% · 裴明亮 19%",
+    "anchor_email": "yinsheng508@gmail.com",
+    "inputs": [
+      "P1 邮箱代码面",
+      "P2 邮箱站点论坛（含域名 whois/DNS）",
+      "P3 三人关联企业",
+      "P4 四工具/JD/店群",
+      "P5 学员侧口碑",
+      "既有底稿 01_原始证据/A~E",
+      "P6 企查查登录态补取（2026-12-23）"
+    ],
+    "discipline": "只读公开页面；未登录/未注册/未加好友；请求间隔>=5 秒；未使用泄露库/社工库/付费反查接口；产物不含 cookie/token/webhook/登录态",
+    "tiers": "已证实=公开页面可直接回读；高度可能=链条成立但缺一环交叉（如工商字段）；待核=仅线索或入口被拦",
+    "boundary": [
+      "淄博同名「裴明亮」（11 家房产经纪，2015 起）已排除，未计入",
+      "哲宇258 与主体关系仍 unverified，未并入",
+      "尹胜 7 家中有 6 家属同名档案，不并入画像",
+      "被拦入口一律记 blocked，不记为「没有」"
+    ],
+    "counts": {
+      "entries_total": 73,
+      "已证实": 22,
+      "高度可能": 4,
+      "待核": 47
+    }
+  },
+  "key_findings": [
+    "邮箱在公开互联网上仅存在于 git 元数据：GitHub commit 搜索 51 条（author-email），作者名只有 yinsheng508-byte 与 yinxinhe 两个；网页、论坛、npm、Gitee、whois 均无该邮箱字符串",
+    "未检出「在别人项目里的提交」：51 条邮箱锚定提交集中在自有仓，跨账号协作痕迹为 0",
+    "邮箱→人最后一环仍是高度可能：邮箱 → Chrome 开发者名 yinsheng508 → 扩展「流量蜂小红书采集助手」（222 用户/v2.1.0）→ 主体产品 → 股东尹胜；缺工商字段交叉",
+    "域名 liuliangfeng.com 2025-11-19 由 DNSPod 注册、隐私保护；子站 data=华为云 1.117.60.101、ai=腾讯云 124.222.245.65；三站都不留邮箱，只留微信 gengxu04 / teaxh613",
+    "三人除主体外无可确认的同类在业公司，无交叉持股；主体零司法、零经营异常、2025 年报已公示",
+    "四件工具只 2 件公开可达：采集助手免费但需关注公众号取验证码、AI 工作站可直接打开；发布助手与虚拟笔记工具只能加微信",
+    "招聘公开只剩 1 条已关闭的小红书电商运营，无转向 AI 产品开发的招聘信号",
+    "「20 多家店 / 1000+ 学员 / 100+ 账号」全部自述，第三方佐证 0；「20 多家」与「5 家被封 + 一人管三家」自相矛盾",
+    "学员侧口碑：公开可索引范围 0 条，16 个入口全部 blocked / not_found，已逐条登记",
+    "【登录态补取·缺口①】裴明亮「关联 3 家」的另 2 家已落名：台州市椒江扉竣电子商务商行（个体工商户，92331002MAENWP0P0K）、浦江扉竣电子商务商行（个体工商户，92330726MAENWY8T93），均 2025-06-23 成立、存续、裴明亮为经营者；两家页面的 Oper KeyNo 与流量蜂股东页裴明亮完全一致（pr324f42ad50befe8c8f32e7bda5fa7d），是同一自然人实体，判高度可能（企查查对个体户按姓名归并，无身份证校验公示）。",
+    "【登录态补取·缺口②】尹胜 30% 的一手股东页：持股 30.00%、认缴出资日期 2030-03-09、实缴空 —— 都读到了；但认缴额在企查查标为「非公示项」并以 * 显示，三名股东一致，故此前的「杨豪 51 万 / 尹胜 30 万 / 裴明亮 19 万」须降级为按注册资本 100 万 × 比例推算，不是披露数字。",
+    "【登录态补取·缺口③】企查查知识产权聚合口径：商标 0、商标文书 0、专利 0、国际专利 0、软件著作权 0、作品著作权 0、标准 0、APP 0、微信/微博/抖音号 0；知识产权合计 2 = 网络服务备案 2（网站 liuliangfeng.com 1 条确有 ICP + 小程序 1 条）。明细页 /assets/ 返回 404，只有计数无明细。"
   ],
-  "discipline": "只读公开页面；未登录/未注册/未加好友；请求间隔>=5 秒；未使用泄露库/社工库/付费反查接口；产物不含 cookie/token/webhook/登录态",
-  "tiers": "已证实=公开页面可直接回读；高度可能=链条成立但缺一环交叉（如工商字段）；待核=仅线索或入口被拦",
-  "boundary": [
-   "淄博同名「裴明亮」（11 家房产经纪，2015 起）已排除，未计入",
-   "哲宇258 与主体关系仍 unverified，未并入",
-   "尹胜 7 家中有 6 家属同名档案，不并入画像",
-   "被拦入口一律记 blocked，不记为「没有」"
-  ],
-  "counts": {
-   "entries_total": 62,
-   "已证实": 16,
-   "高度可能": 3,
-   "待核": 45
+  "tiers": {
+    "已证实": [
+      {
+        "partition": "P1",
+        "channel": "github_commit",
+        "query": "author-email:yinsheng508@gmail.com",
+        "url": "https://api.github.com/search/commits?q=author-email%3Ayinsheng508@gmail.com",
+        "fetched_at": "2026-12-23 14:34",
+        "result": "hit",
+        "quote": "{\"total_count\":51,\"incomplete_results\":false}；作者名-邮箱对：`yinsheng508-byte <yinsheng508@gmail.com>`、`yinxinhe <yinsheng508@gmail.com>`；第 1 页 30 条分布于 yinsheng508-byte/ai-content-image、ai-project-template、content-creator、feishu-xhs-field-shortcu、jiaofu-ziliaobao-skill、liuliangfeng-app-releases、my-site、secondary-knowledge-base、short-video-skill、xiaohongshu-xuanpin-skill；跨所有者条目 0；日期跨度 2025-09-01T22:54:35+08:00 .. 2026-11-25T19:58:57+08:00。",
+        "note": "邮箱锚定提交共 51 条（API 每页 30，已读第 1、2 页）；第 2 页 21 条（14:39 抓取，https://api.github.com/search/commits?q=author-email%3Ayinsheng508@gmail.com&page=2）全部位于 yinsheng508-byte 自有仓，未见他人仓库提交。唯一出现的 PR 为仓内分支 `codex/k12-stage4-lesson-plan` 的 #1：2026-09-02 00:20:17+08:00 \"Merge pull request #1 from yinsheng508-byte/codex/k12-stage4-lesson-plan\"（https://github.com/yinsheng508-byte/ppt-skill-v3-codex-editable/commit/09ff908737a942d2cf3024617df92a9886d8efee 同仓线），非外部仓库 PR。",
+        "verdict": "已证实"
+      },
+      {
+        "partition": "P1",
+        "channel": "github_commit",
+        "query": "author:yinsheng508-byte",
+        "url": "https://api.github.com/search/commits?q=author%3Ayinsheng508-byte",
+        "fetched_at": "2026-12-23 14:35",
+        "result": "hit",
+        "quote": "{\"total_count\":60,\"incomplete_results\":false}；作者邮箱含 `yinsheng508@gmail.com` 与 `yinsheng508-byte@users.noreply.github.com`；日期跨度 2025-09-01T22:54:35+08:00 .. 2026-12-03T15:33:09+08:00；返回条目仓库均为 yinsheng508-byte/*。",
+        "note": "按 GitHub 登录名检索；返回条目全部为自有仓，未检出向第三方仓库的提交。",
+        "verdict": "已证实"
+      },
+      {
+        "partition": "P1",
+        "channel": "github_user",
+        "query": "yinsheng508-byte（用户资料页）",
+        "url": "https://api.github.com/users/yinsheng508-byte",
+        "fetched_at": "2026-12-23 14:35",
+        "result": "hit",
+        "quote": "{\"login\":\"yinsheng508-byte\",\"id\":226522152,\"name\":null,\"company\":null,\"blog\":\"\",\"location\":null,\"email\":null,\"bio\":null,\"twitter_username\":null,\"public_repos\":15,\"public_gists\":0,\"followers\":4,\"following\":0,\"created_at\":\"2025-08-14T12:53:25Z\",\"updated_at\":\"2026-11-22T12:07:29Z\"}",
+        "note": "账号事实可回读；主页不展示公开邮箱、实名、公司、地点与简介。15 个公开仓库清单见底稿 E 分区，本条不重复。",
+        "verdict": "已证实"
+      },
+      {
+        "partition": "P1",
+        "channel": "github_user",
+        "query": "search/users?q=yinsheng508",
+        "url": "https://api.github.com/search/users?q=yinsheng508",
+        "fetched_at": "2026-12-23 14:44",
+        "result": "hit",
+        "quote": "{\"total_count\":1,\"items\":[{\"login\":\"yinsheng508-byte\",\"id\":226522152}]}",
+        "note": "按 yinsheng508 前缀检索 GitHub 用户，仅此一个账号命中。",
+        "verdict": "已证实"
+      },
+      {
+        "partition": "P1",
+        "channel": "npm",
+        "query": "maintainer:yinsheng508（registry v1 search）",
+        "url": "https://registry.npmjs.org/-/v1/search?text=maintainer%3Ayinsheng508",
+        "fetched_at": "2026-12-23 14:36",
+        "result": "not_found",
+        "quote": "{\"objects\":[],\"total\":0,\"time\":\"2026-12-23T06:36:23.832Z\"}",
+        "note": "公开 registry 检索不到该维护者名下任何 npm 包。",
+        "verdict": "已证实"
+      },
+      {
+        "partition": "P1",
+        "channel": "gitee",
+        "query": "search.gitee.com 仓库检索 yinsheng508（API v5 复核）",
+        "url": "https://gitee.com/api/v5/search/repositories?q=yinsheng508",
+        "fetched_at": "2026-12-23 14:39",
+        "result": "not_found",
+        "quote": "[]",
+        "note": "Gitee 开放 API 仓库检索返回空数组；前端页 https://search.gitee.com/?q=yinsheng508&type=repository 为 JS SPA 外壳（301 后 200），服务端无结果文本。",
+        "verdict": "已证实"
+      },
+      {
+        "partition": "P1",
+        "channel": "gitee",
+        "query": "gitee.com/yinsheng508 用户页与 API v5 用户检索",
+        "url": "https://gitee.com/yinsheng508",
+        "fetched_at": "2026-12-23 14:37",
+        "result": "not_found",
+        "quote": "用户页 404：{\"status\":404,\"data\":null,\"message\":\"404 Not Found\"}；API https://gitee.com/api/v5/users/yinsheng508 404；API https://gitee.com/api/v5/search/users?q=yinsheng508（14:45）返回 `[]`。",
+        "note": "Gitee 侧无 yinsheng508 同名用户与同名仓库命中。",
+        "verdict": "已证实"
+      },
+      {
+        "partition": "P1",
+        "channel": "web",
+        "query": "精确串 \"yinsheng508@gmail.com\"",
+        "url": "https://www.google.com/search?q=%22yinsheng508@gmail.com%22",
+        "fetched_at": "2026-12-23 14:42",
+        "result": "not_found",
+        "quote": null,
+        "note": "搜索引擎对完整邮箱串无结果返回；该邮箱在公开可见处仅出现于 GitHub 提交作者元数据，未被网页索引。",
+        "verdict": "已证实"
+      },
+      {
+        "partition": "P2",
+        "channel": "whois",
+        "query": "RDAP/Verisign 公开查询 liuliangfeng.com",
+        "url": "https://rdap.verisign.com/com/v1/domain/liuliangfeng.com",
+        "fetched_at": "2026-12-23T14:13:51+08:00",
+        "result": "hit",
+        "quote": "registrar: DNSPod, Inc. (IANA 1697)；registration 2025-11-19T09:07:02Z；expiration 2027-11-19T09:07:02Z；last changed 2026-11-19T03:12:18Z；NS: CHINCHILLA.DNSPOD.NET / STRIKE.DNSPOD.NET；status: client transfer prohibited, client update prohibited；secureDNS: false；RDAP 响应中无 registrant 实体、无 registrant email",
+        "note": "注册人信息处于隐私保护/隐藏状态，公开 whois/RDAP 不暴露注册人邮箱、组织或国家；abuse 联系邮箱 dnsabuse@tencent.com 为注册商公共 abuse 邮箱，非目标邮箱。",
+        "verdict": "已证实"
+      },
+      {
+        "partition": "P2",
+        "channel": "whois",
+        "query": "data.liuliangfeng.com 子域 DNS/RDAP",
+        "url": "https://dns.alidns.com/resolve?name=data.liuliangfeng.com&type=A",
+        "fetched_at": "2026-12-23T14:15:30+08:00",
+        "result": "hit",
+        "quote": "A 记录 1.117.60.101（华为云）；子域无独立 RDAP/whois 注册记录",
+        "note": "子域站点公开页 200，标题「流量蜂虚拟选品中心」，公开联系渠道仅微信 teaxh613，页面未出现邮箱字符串。",
+        "verdict": "已证实"
+      },
+      {
+        "partition": "P2",
+        "channel": "whois",
+        "query": "ai.liuliangfeng.com 子域 DNS/RDAP",
+        "url": "https://dns.alidns.com/resolve?name=ai.liuliangfeng.com&type=A",
+        "fetched_at": "2026-12-23T14:15:55+08:00",
+        "result": "hit",
+        "quote": "A 记录 124.222.245.65（腾讯云）；子域无独立 RDAP/whois 注册记录",
+        "note": "子域站点公开页 200，标题「流量蜂AI工作站-小红书AI改写」，落地页未出现联系邮箱或微信。",
+        "verdict": "已证实"
+      },
+      {
+        "partition": "P2",
+        "channel": "web",
+        "query": "官网首页 www.liuliangfeng.com 公开联系方式核查",
+        "url": "https://www.liuliangfeng.com",
+        "fetched_at": "2026-12-23T14:14:20+08:00",
+        "result": "hit",
+        "quote": "「流量蜂传媒 · 小红书获客系统化咨询」；「微信号：gengxu04」；页脚「微信：gengxu04」；首页、/privacy、/terms 均未出现邮箱字符串",
+        "note": "官网公开引流渠道为微信 gengxu04，未在页面公开任何邮箱。",
+        "verdict": "已证实"
+      },
+      {
+        "partition": "P2",
+        "channel": "web",
+        "query": "子站 data.liuliangfeng.com 公开联系方式核查",
+        "url": "https://data.liuliangfeng.com",
+        "fetched_at": "2026-12-23T14:15:00+08:00",
+        "result": "hit",
+        "quote": "「流量蜂虚拟选品中心」；「若需免费体验网站，请添加微信：teaxh613」；页面无邮箱",
+        "note": "子站公开引流渠道为微信 teaxh613。",
+        "verdict": "已证实"
+      },
+      {
+        "partition": "P2",
+        "channel": "web",
+        "query": "子站 ai.liuliangfeng.com 公开联系方式核查",
+        "url": "https://ai.liuliangfeng.com",
+        "fetched_at": "2026-12-23T14:15:20+08:00",
+        "result": "hit",
+        "quote": "「流量蜂AI工作站-小红书AI改写」；落地页为链接采集/改写/商品采集功能入口，未出现联系邮箱或微信",
+        "note": "落地页无公开联系方式。",
+        "verdict": "已证实"
+      },
+      {
+        "partition": "P2",
+        "channel": "web",
+        "query": "GitHub 公开仓库提交作者邮箱复核（git clone 公开仓库 ai-project-template）",
+        "url": "https://github.com/yinsheng508-byte/ai-project-template",
+        "fetched_at": "2026-12-23T14:25:40+08:00",
+        "result": "hit",
+        "quote": "git log --format='%an <%ae>' 实测输出：yinsheng508-byte <yinsheng508@gmail.com>；yinxinhe <yinsheng508@gmail.com>",
+        "note": "公开可克隆仓库的提交元数据直接暴露作者邮箱，yinsheng508@gmail.com 同时绑定 yinxinhe 与 yinsheng508-byte 两个身份。补充：plain 账号 yinsheng508 返回 404；yinxinhe 主页 200 但公开仓库列表为空；仓库 README 未留邮箱、外部业务站或微信；仓库列表含 ai-project-template、juguang-keyword-topic-planner、ppt-skill-v3-codex-editable、short-video-skill、xhs-selection-platform、xiaohongshu-xuanpin-skill 等。",
+        "verdict": "已证实"
+      },
+      {
+        "partition": "P2",
+        "channel": "csdn",
+        "query": "CSDN 站内检索 yinsheng508 / liuliangfeng / yinxinhe / 流量蜂",
+        "url": "https://so.csdn.net/api/v3/search?q=yinsheng508&t=blog&p=1&s=0",
+        "fetched_at": "2026-12-23T14:20:10+08:00",
+        "result": "not_found",
+        "quote": "API 返回 total=0（yinsheng508）、total=0（liuliangfeng）、total=0（yinxinhe）；「流量蜂」命中均为便利蜂/蜂花等泛化无关文章，无品牌相关博文",
+        "note": "CSDN 公开博文站内无目标账号/品牌相关结果。",
+        "verdict": "已证实"
+      },
+      {
+        "partition": "P6",
+        "channel": "qcc_logged_in",
+        "query": "成都流量蜂文化传媒有限公司（登录态详情页）",
+        "url": "https://www.qcc.com/firm/5d0380461e39488dbcc3387bf7045c7e.html",
+        "fetched_at": "2026-12-23 16:25",
+        "result": "hit",
+        "quote": "{\"KeyNo\":\"5d0380461e39488dbcc3387bf7045c7e\",\"Name\":\"成都流量蜂文化传媒有限公司\",\"CreditCode\":\"91510100MAED2K3K2D\",\"OperName\":\"杨豪\",\"Status\":\"存续（在营、开业、在册）\"}；RecCap「1.8005万元」，RealCapiSource{\"SourceDesc\":\"最新年报实缴之和\",\"Year\":\"2025\"}；AnnualReportCount 1；TelSourceDesc「2025年报」；Tags「小微企业」；Scale「微型企业」。",
+        "note": "登录态下详情页完整可读，返回 200 / 72568 字节 / 标题「成都流量蜂文化传媒有限公司 - 企查查」。本条目只用于固定 firm KeyNo（5d0380461e39488dbcc3387bf7045c7e），后续所有子页都以它为主键。实缴总额 1.8005 万元与年报来源在页面 JSON 直接可回读，属公司口径（全部股东实缴之和），不是单人数字。",
+        "verdict": "已证实"
+      },
+      {
+        "partition": "P6",
+        "channel": "qcc_logged_in",
+        "query": "股东信息三行原始字段（尹胜 30%）",
+        "url": "https://www.qcc.com/firm/5d0380461e39488dbcc3387bf7045c7e.html",
+        "fetched_at": "2026-12-23 16:25",
+        "result": "hit_masked",
+        "quote": "杨豪：{\"StockPercent\":\"51.00%\",\"IdentifyType\":\"非公示项\",\"ShouldCapi\":\"*\",\"ShoudDate\":\"2030-03-09\",\"RealCapi\":\"*\",\"CapiDate\":\"2025-07-31\",\"Job\":\"董事\"}；尹胜：{\"KeyNo\":\"pr22d375346f72cd837b9749d6c8503a\",\"StockPercent\":\"30.00%\",\"IdentifyType\":\"非公示项\",\"ShouldCapi\":\"*\",\"ShoudDate\":\"2030-03-09\",\"RealCapi\":null,\"Job\":\"\"}；裴明亮：{\"KeyNo\":\"pr324f42ad50befe8c8f32e7bda5fa7d\",\"StockPercent\":\"19.00%\",\"ShouldCapi\":\"*\",\"ShoudDate\":\"2030-03-09\"}。",
+        "note": "尹胜一手页复核结果：持股 30.00%、认缴出资日期 2030-03-09、实缴未公示（RealCapi 为 null）——都读到了；**认缴额读不到**，页面把三名股东的 ShouldCapi 全部标成 \"*\"，并列 IdentifyType「非公示项」，即企查查自身没有这个数（不是会员墙、不是打码遮罩）。故此前记的「尹胜认缴 30 万 / 杨豪 51 万 / 裴明亮 19 万」应降级为**按注册资本 100 万 × 持股比例推算**，不是披露值。",
+        "verdict": "已证实"
+      },
+      {
+        "partition": "P6",
+        "channel": "qcc_logged_in",
+        "query": "裴明亮自然人实体 pr324f42… 关联企业名单",
+        "url": "https://www.qcc.com/pl/pr324f42ad50befe8c8f32e7bda5fa7d.html",
+        "fetched_at": "2026-12-23 16:25",
+        "result": "hit",
+        "quote": "人物页 peopleNav：「相关企业」count 3（全部关联企业 3 / 担任法定代表人 2 / 对外投资 1 / 在外任职 0 / 作为最终受益人 2 / 控制企业 0）；搜索页该人物卡 ProvinceInfo：{\"P\":\"ZJ\",\"C\":2,\"N\":\"台州市椒江扉竣电子商务商行（个体工商户）\",\"NS\":[...]}、{\"P\":\"SC\",\"C\":1,\"N\":\"成都流量蜂文化传媒有限公司\"}，MainCompany 为流量蜂，RoleDesc「股东」，Partners 列出杨豪（pr25e1855…）与尹胜（pr22d3753…）。",
+        "note": "「关联企业 3 家」= 流量蜂（股东 19%）+ 台州椒江扉竣（经营者=法定代表人）+ 浦江扉竣（经营者=法定代表人），结构上正是「法定代表人 2 + 对外投资 1」。人物页的逐行明细表 limits=vip（payImage qbglqy）打不开，名单是从搜索页人物卡的 ProvinceInfo 与两家个体户页的 Oper 字段反查出来的，两处都能回读。",
+        "verdict": "已证实"
+      },
+      {
+        "partition": "P6",
+        "channel": "qcc_logged_in",
+        "query": "台州市椒江扉竣电子商务商行（个体工商户）",
+        "url": "https://www.qcc.com/firm/c3de43e4dd50f91a56a83db6f96b1322.html",
+        "fetched_at": "2026-12-23 16:27",
+        "result": "hit",
+        "quote": "{\"CreditCode\":\"92331002MAENWP0P0K\",\"Name\":\"台州市椒江扉竣电子商务商行（个体工商户）\",\"EconKind\":\"个体工商户\",\"Status\":\"存续\",\"StartDate\":1750608000,\"RegistCapi\":\"1万元\",\"Province\":\"ZJ\",\"Address\":\"浙江省台州市椒江区葭沚街道万科心海上城江苑13幢1单元103室（自主申报）\"}；Oper{\"KeyNo\":\"pr324f42ad50befe8c8f32e7bda5fa7d\",\"Name\":\"裴明亮\",\"OperType\":4,\"CompanyCount\":3}。",
+        "note": "成立日期 1750608000 = 2025-06-23（UTC+8）。Oper 的 KeyNo 与流量蜂股东页裴明亮的 KeyNo **完全相同**，这是「同一自然人」的唯一硬交叉点。经营范围属互联网销售/日用百货一类（页面 Scope 字段可回读）。",
+        "verdict": "已证实"
+      },
+      {
+        "partition": "P6",
+        "channel": "qcc_logged_in",
+        "query": "浦江扉竣电子商务商行（个体工商户）",
+        "url": "https://www.qcc.com/firm/b795512f06e038c1cd2ea352c2ac20c1.html",
+        "fetched_at": "2026-12-23 16:27",
+        "result": "hit",
+        "quote": "{\"CreditCode\":\"92330726MAENWY8T93\",\"Name\":\"浦江扉竣电子商务商行（个体工商户）\",\"EconKind\":\"个体工商户\",\"Status\":\"存续\",\"StartDate\":1750608000,\"RegistCapi\":\"\",\"Province\":\"ZJ\",\"Address\":\"浙江省金华市浦江县郑家坞镇上吴店村75号一楼（自主申报）\",\"Scope\":\"一般项目：互联网销售（除销售需要许可的商品）；日用百货销…\"}；Oper{\"KeyNo\":\"pr324f42ad50befe8c8f32e7bda5fa7d\",\"Name\":\"裴明亮\",\"OperType\":4,\"CompanyCount\":3}。",
+        "note": "同样成立 2025-06-23，Oper KeyNo 同样是 pr324f42…。资金数额 RegistCapi 为空串 = 个体工商户未公示出资额，这一点按原样记「未公示」，不填数字。",
+        "verdict": "已证实"
+      },
+      {
+        "partition": "P6",
+        "channel": "qcc_logged_in",
+        "query": "知识产权聚合计数（商标/专利/软著/作品著作权）",
+        "url": "https://www.qcc.com/firm/5d0380461e39488dbcc3387bf7045c7e.html",
+        "fetched_at": "2026-12-23 16:25",
+        "result": "hit_zero",
+        "quote": "页内 tab 树：「知识产权」count 2 = 网络服务备案 2（WebSiteCount 1 + MiniAppRecordCount 1）；TmTotalCount 0（商标信息）、TMCDSCount 0（商标文书）、PatentCountV2 0（专利）、WIPOCount 0（国际专利）、WorkCRCount 0（作品著作权）、SoftCRCount 0（软件著作权）、StandardCount 0（标准）、APPALLCount 0、WPCount 0（小程序信息）、WechatCount 0（微信公众号）、WeiBoCount 0、TikTokCount/KuaiShouCount 0、PatentPledgeCount 0（知产出质）。",
+        "note": "这是企查查**聚合口径**的计数，不是官方库直查：商标 0、专利 0、软著 0、作品著作权 0 全部为 0，按验收要求写 0 而不是「未见」。明细列表页 https://www.qcc.com/assets/5d0380461e39488dbcc3387bf7045c7e.html 返回 404（标题「404错误页面」，4616 字节），所以只有计数、没有逐条明细；0 条本来也没有明细可缺。",
+        "verdict": "已证实"
+      }
+    ],
+    "高度可能": [
+      {
+        "partition": "P1",
+        "channel": "web",
+        "query": "精确串 \"yinsheng508\"",
+        "url": "https://www.google.com/search?q=%22yinsheng508%22",
+        "fetched_at": "2026-12-23 14:42",
+        "result": "hit",
+        "quote": "仅两条 Chrome 扩展第三方索引页：https://chrome-stats.com/d/anglfaefjceecjicpddeidjdfdmpgeac?hl=zh-CN （作者：yinsheng508，用户数 222，版本 2.1.0，2026-02-15）；https://www.crxsoso.com/webstore/detail/anglfaefjceecjicpddeidjdfdmpgeac （署名 yinsheng508，流量蜂采集助手）。",
+        "note": "命中内容已见底稿 E 分区，本轮无新增代码仓、博客、论坛或文档足迹；引擎为通用检索，结果集受索引覆盖限制。",
+        "verdict": "高度可能"
+      },
+      {
+        "partition": "P1+P4",
+        "channel": "cross",
+        "query": "邮箱属主 = 主体股东尹胜？",
+        "url": "https://chrome-stats.com/d/anglfaefjceecjicpddeidjdfdmpgeac",
+        "fetched_at": "2026-12-23",
+        "quote": "作者：yinsheng508；用户数 222；版本 2.1.",
+        "verdict": "高度可能",
+        "note": "链条：邮箱 → Chrome 应用店开发者 yinsheng508 → 扩展「流量蜂小红书采集助手」→ 官网第一件工具 → 主体产品。缺工商字段（手机/邮箱）与账号实名的显式交叉，故不升已证实"
+      },
+      {
+        "partition": "P1",
+        "channel": "github_user",
+        "query": "yinxinhe-intel 与邮箱持有者是否同一人",
+        "url": "https://github.com/yinxinhe-intel",
+        "fetched_at": "2026-12-23",
+        "quote": "{\"login\":\"yinxinhe-intel\",\"id\":227851939,\"name\":\"Yinxin He\"}；注册 2025-08-21",
+        "verdict": "高度可能",
+        "note": "邮箱在同词根登录名 yinxinhe 的提交中出现过，账号同源；但 name 字段「Yinxin He」与「尹胜 Yin Sheng」拼写不同，不得据此认定实名"
+      },
+      {
+        "partition": "P6",
+        "channel": "qcc_logged_in",
+        "query": "两家浙江个体户与成都主体是否同一自然人（交叉判定）",
+        "url": "https://www.qcc.com/firm/c3de43e4dd50f91a56a83db6f96b1322.html | https://www.qcc.com/firm/b795512f06e038c1cd2ea352c2ac20c1.html | https://www.qcc.com/firm/5d0380461e39488dbcc3387bf7045c7e.html",
+        "fetched_at": "2026-12-23 16:27",
+        "result": "cross_check",
+        "quote": "三页 Oper / KeyNo 三处一致：流量蜂股东「裴明亮 KeyNo pr324f42ad50befe8c8f32e7bda5fa7d」= 台州椒江扉竣 Oper KeyNo = 浦江扉竣 Oper KeyNo；两台州/浦江个体户均 2025-06-23 成立、名号同一「扉竣」、业态均为互联网销售。",
+        "note": "判「高度可能」而非「已证实」：企查查对个体工商户经营者是按姓名做实体归并，页面不公示身份证校验；同日注册 + 同一字号「扉竣」+ 同一业态 + 同一 person KeyNo 四条合起来指向同一人，但没有一条是身份证明级的硬证据。跨省同名黑名单（辽宁凌源货运户 pr1d9b4…、南通中纤 p6f617… 等）在本轮搜索结果里是**不同 person Id**，已按铁律排除，未并入。",
+        "verdict": "高度可能"
+      }
+    ],
+    "待核": [
+      {
+        "partition": "P1",
+        "channel": "github_commit",
+        "query": "author:yinxinhe",
+        "url": "https://api.github.com/search/commits?q=author%3Ayinxinhe",
+        "fetched_at": "2026-12-23 14:35",
+        "result": "not_found",
+        "quote": "{\"total_count\":0,\"incomplete_results\":false,\"items\":[]}",
+        "note": "author: 限定符按 GitHub 登录名匹配；登录名为 Yinxinhe（见 github_user 条目）。作者名 yinxinhe 的提交在邮箱检索中命中，记录在 yinsheng508-byte 仓内。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P1",
+        "channel": "github_user",
+        "query": "yinxinhe（用户资料页）",
+        "url": "https://api.github.com/users/yinxinhe",
+        "fetched_at": "2026-12-23 14:35",
+        "result": "hit",
+        "quote": "{\"login\":\"Yinxinhe\",\"id\":71923379,\"name\":null,\"company\":null,\"blog\":\"\",\"location\":null,\"email\":null,\"bio\":null,\"twitter_username\":null,\"public_repos\":0,\"public_gists\":0,\"followers\":0,\"following\":0,\"created_at\":\"2020-09-26T08:54:40Z\",\"updated_at\":\"2022-02-08T15:57:49Z\"}",
+        "note": "公开主页无实名、公司、地点、公开邮箱、简介；0 公开仓库、0 关注者、0 关注，2022-02-08 后未更新，属沉寂空号。与 yinsheng508-byte 的同人关系仅由提交作者邮箱字段成立，主页无互链证据。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P1",
+        "channel": "github_user",
+        "query": "search/users?q=yinxinhe",
+        "url": "https://api.github.com/search/users?q=yinxinhe",
+        "fetched_at": "2026-12-23 14:44",
+        "result": "hit",
+        "quote": "{\"total_count\":2,\"items\":[{\"login\":\"Yinxinhe\",\"id\":71923379},{\"login\":\"yinxinhe-intel\",\"id\":227851939}]}",
+        "note": "检索到两个近似账号；yinxinhe-intel 资料见下一条目，两者与 yinsheng508-byte 的同人绑定均无同页互证。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P1",
+        "channel": "github_user",
+        "query": "yinxinhe-intel（用户资料页与仓库列表）",
+        "url": "https://api.github.com/users/yinxinhe-intel",
+        "fetched_at": "2026-12-23 14:45",
+        "result": "hit",
+        "quote": "{\"login\":\"yinxinhe-intel\",\"id\":227851939,\"name\":\"Yinxin He\",\"company\":null,\"blog\":\"\",\"location\":null,\"email\":null,\"bio\":null,\"public_repos\":0,\"public_gists\":0,\"followers\":0,\"following\":1,\"created_at\":\"2025-08-21T15:35:57Z\",\"updated_at\":\"2026-12-07T15:13:36Z\"}；仓库接口 https://api.github.com/users/yinxinhe-intel/repos?per_page=100&sort=pushed 返回 `[]`。",
+        "note": "署名 \"Yinxin He\"，注册时间比 yinsheng508-byte（2025-08-14）晚 7 天；无公开仓库、无公开邮箱、无简介，账号同人关系不能仅凭 handle 与注册时间邻近判定为同一人。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P1",
+        "channel": "gravatar",
+        "query": "md5(yinsheng508@gmail.com).json（md5=4deb1390e3711c2bad56ce46822a39c3）",
+        "url": "https://gravatar.com/4deb1390e3711c2bad56ce46822a39c3.json",
+        "fetched_at": "2026-12-23 14:35",
+        "result": "blocked",
+        "quote": null,
+        "note": "连接失败 HTTP 000；www.gravatar.com 同路径于 14:39 重试仍 000，云主机侧返回 503 upstream connect error。本环境不可达，无法核验是否绑定头像、个人站点或外链。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P1",
+        "channel": "gravatar",
+        "query": "avatar md5 d=404",
+        "url": "https://gravatar.com/avatar/4deb1390e3711c2bad56ce46822a39c3?d=404",
+        "fetched_at": "2026-12-23 14:35",
+        "result": "blocked",
+        "quote": null,
+        "note": "连接失败 HTTP 000；www 主机 14:40 重试仍 000。d=404 语义为无头像时返回 404，但本环境连请求都未到达服务端，不能据此判断有无头像。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P1",
+        "channel": "npm",
+        "query": "registry org.couchdb.user:yinsheng508",
+        "url": "https://registry.npmjs.org/-/user/org.couchdb.user:yinsheng508",
+        "fetched_at": "2026-12-23 14:36",
+        "result": "not_found",
+        "quote": "{\"ok\":false}",
+        "note": "HTTP 401；对照探针 zqx9k2nonexist123（https://registry.npmjs.org/-/user/org.couchdb.user:zqx9k2nonexist123，14:46）同样返回 401 {\"ok\":false}，判定该 401 在 npm registry 语义中等同无此用户，而非访问鉴权墙。未记录任何凭证。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P1",
+        "channel": "npm",
+        "query": "npmjs.com 站内搜索 q=yinsheng508",
+        "url": "https://www.npmjs.com/search?q=yinsheng508",
+        "fetched_at": "2026-12-23 14:36",
+        "result": "blocked",
+        "quote": "<title>Just a moment...</title>；Cloudflare 挑战页（challenges.cloudflare.com），noindex,nofollow。",
+        "note": "网页搜索被 Cloudflare 拦截，未取到索引结果；registry 接口已返回 0 包，两侧口径不合并。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P1",
+        "channel": "pypi",
+        "query": "pypi.org/user/yinsheng508/",
+        "url": "https://pypi.org/user/yinsheng508/",
+        "fetched_at": "2026-12-23 14:36",
+        "result": "blocked",
+        "quote": "<title>Client Challenge</title>；JS 挑战脚本 /_fs-ch-1T1wmsGaOgGaSxcX/script.js，noscript 提示 JavaScript is disabled。",
+        "note": "用户页被反爬 JS 挑战墙拦截，未能读取；无法确认该账号是否发布过 PyPI 包。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P1",
+        "channel": "pypi",
+        "query": "pypi.org/search/?q=liuliangfeng",
+        "url": "https://pypi.org/search/?q=liuliangfeng",
+        "fetched_at": "2026-12-23 14:36",
+        "result": "blocked",
+        "quote": "<title>Client Challenge</title>；与用户页同一 JS 挑战墙，页面字节数 3038 一致。",
+        "note": "品牌词 liuliangfeng 在 PyPI 的检索结果未取得；挑战墙拦截不等于无命中。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P1",
+        "channel": "docker",
+        "query": "hub.docker.com/u/yinsheng508",
+        "url": "https://hub.docker.com/u/yinsheng508",
+        "fetched_at": "2026-12-23 14:36",
+        "result": "blocked",
+        "quote": null,
+        "note": "连接失败 HTTP 000；对照探针 https://hub.docker.com/v2/repositories/library/hello-world/ 同 000（14:46），hub.docker.com 在本环境整体不可达，既不能证实也不能排除该 Docker Hub 账号存在。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P2",
+        "channel": "icp",
+        "query": "liuliangfeng.com 官方 ICP 备案查询（beian.miit.gov.cn）",
+        "url": "https://beian.miit.gov.cn/",
+        "fetched_at": "2026-12-23T14:24:10+08:00",
+        "result": "blocked",
+        "quote": "HTTP 521（源站拦截/反爬），备案查询页从本环境不可达，需图形验证码，未能取得主体名与备案号",
+        "note": "备案号与主体名未在公开可访问页面核到；未使用任何第三方备案反查付费接口。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P2",
+        "channel": "icp",
+        "query": "站长之家 ICP 镜像 icp.chinaz.com/liuliangfeng.com",
+        "url": "https://icp.chinaz.com/liuliangfeng.com",
+        "fetched_at": "2026-12-23T14:17:40+08:00",
+        "result": "blocked",
+        "quote": "页面提示「更新维护中」，未返回备案数据",
+        "note": "公开镜像维护中，无法读取备案主体与备案号。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P2",
+        "channel": "icp",
+        "query": "beianx.cn 镜像查询 liuliangfeng.com",
+        "url": "https://www.beianx.cn/search/liuliangfeng.com",
+        "fetched_at": "2026-12-23T14:18:05+08:00",
+        "result": "blocked",
+        "quote": "链接不可达（dead resource）",
+        "note": "备用公开镜像同样不可用。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P2",
+        "channel": "icp",
+        "query": "Bing 检索「成都流量蜂文化传媒有限公司」公开备案/企业页",
+        "url": "https://www.bing.com/search?q=%E6%88%90%E9%83%BD%E6%B5%81%E9%87%8F%E8%9C%82%E6%96%87%E5%8C%96%E4%BC%A0%E5%AA%92%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
+        "fetched_at": "2026-12-23T14:18:30+08:00",
+        "result": "not_found",
+        "quote": "结果均为成都市百科、市政府、旅游攻略等无关页面，未出现企业主体页、备案号或邮箱",
+        "note": "搜索引擎未收录不等于无备案；企业工商信息与备案号留待可访问工商/备案渠道复核。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P2",
+        "channel": "web",
+        "query": "精确串 \"yinsheng508@gmail.com\"（Bing）",
+        "url": "https://www.bing.com/search?q=%22yinsheng508%40gmail.com%22",
+        "fetched_at": "2026-12-23T14:14:05+08:00",
+        "result": "not_found",
+        "quote": "结果为「中国企业家」类无关页面，结果页未出现该邮箱字符串",
+        "note": "Bing 对精确引号匹配在本环境质量较差，未命中不排除索引不全；仅搜索引擎标题命中按口径记待核。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P2",
+        "channel": "web",
+        "query": "精确串 \"yinsheng508\"（Bing）",
+        "url": "https://www.bing.com/search?q=%22yinsheng508%22",
+        "fetched_at": "2026-12-23T14:14:40+08:00",
+        "result": "not_found",
+        "quote": "结果为向日葵远程控制/贝锐等无关页面，无包含该 token 的页面",
+        "note": "通用网页检索未见该账号串被公开页面引用。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P2",
+        "channel": "web",
+        "query": "精确串 \"yinxinhe\"（Bing）",
+        "url": "https://www.bing.com/search?q=%22yinxinhe%22",
+        "fetched_at": "2026-12-23T14:15:10+08:00",
+        "result": "not_found",
+        "quote": "结果为 QQ 邮箱帮助/登录页等无关页面，无包含该 token 的页面",
+        "note": "通用网页检索未见该 GitHub 名被公开网页引用。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P2",
+        "channel": "web",
+        "query": "品牌+域名 流量蜂 liuliangfeng（Bing）",
+        "url": "https://www.bing.com/search?q=%E6%B5%81%E9%87%8F%E8%9C%82+liuliangfeng",
+        "fetched_at": "2026-12-23T14:21:20+08:00",
+        "result": "not_found",
+        "quote": "结果为无关游戏/百科类页面，未见第三方公开页面提及品牌或域名",
+        "note": "品牌在通用搜索引擎的公开外链收录情况偏弱。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P2",
+        "channel": "web",
+        "query": "组合检索 yinsheng508 微信 / 小红书 / 公众号；liuliangfeng 公众号（Bing ×4）",
+        "url": "https://www.bing.com/search?q=yinsheng508+%E5%BE%AE%E4%BF%A1",
+        "fetched_at": "2026-12-23T14:22:00+08:00",
+        "result": "not_found",
+        "quote": "四条组合检索结果标题/摘要均未出现 yinsheng508、liuliangfeng 目标 token",
+        "note": "公众号内容在公开网页搜索引擎内本就收录有限，未命中不代表无公众号矩阵。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P2",
+        "channel": "gist",
+        "query": "公开 gist 检索 site:gist.github.com yinsheng508",
+        "url": "https://gist.github.com/search?q=yinsheng508",
+        "fetched_at": "2026-12-23T14:20:30+08:00",
+        "result": "blocked",
+        "quote": "搜索页要求登录（Sign in 墙），未返回公开结果列表",
+        "note": "GitHub gist 搜索需登录，本环境未登录，无法检索全站公开 gist。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P2",
+        "channel": "gist",
+        "query": "已知身份公开 gist 列表：yinxinhe / yinsheng508-byte",
+        "url": "https://gist.github.com/yinsheng508-byte",
+        "fetched_at": "2026-12-23T14:20:50+08:00",
+        "result": "not_found",
+        "quote": "两个账号的 gist 主页 HTML 中 gist-item 条目数为 0，无公开 gist",
+        "note": "已核查身份主页可见范围内无公开片段；全站 gist 检索受登录墙限制。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P2",
+        "channel": "v2ex",
+        "query": "V2EX 站内检索 yinsheng508 / 流量蜂 / liuliangfeng",
+        "url": "https://www.v2ex.com/search?q=yinsheng508",
+        "fetched_at": "2026-12-23T14:18:50+08:00",
+        "result": "blocked",
+        "quote": "三个关键词均返回 HTTP 503（反爬拦截），检索结果不可读",
+        "note": "V2EX 公开检索接口从本环境被拦截，未取得站内帖子痕迹。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P2",
+        "channel": "52pojie",
+        "query": "吾爱破解站内检索 yinsheng508 / liuliangfeng",
+        "url": "https://www.52pojie.cn/search.php?mod=forum&srchtxt=yinsheng508",
+        "fetched_at": "2026-12-23T14:19:10+08:00",
+        "result": "blocked",
+        "quote": "两个关键词均返回 HTTP 403（访问拒绝/反爬）",
+        "note": "站内检索需登录或被反爬拦截，未取得帖子/账号痕迹。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P2",
+        "channel": "juejin",
+        "query": "掘金站内检索 yinsheng508 / liuliangfeng",
+        "url": "https://juejin.cn/search?query=yinsheng508",
+        "fetched_at": "2026-12-23T14:19:40+08:00",
+        "result": "blocked",
+        "quote": "前端为 SPA 外壳（200，2397B），检索后端 API 返回 404，公开检索结果不可读",
+        "note": "掘金公开网页检索在本环境不可用。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P2",
+        "channel": "zhihu",
+        "query": "知乎站内检索 yinsheng508",
+        "url": "https://www.zhihu.com/search?type=content&q=yinsheng508",
+        "fetched_at": "2026-12-23T14:20:00+08:00",
+        "result": "blocked",
+        "quote": "HTTP 403（访问拒绝），检索页不可读",
+        "note": "知乎反爬拦截，未取得回答/文章/账号痕迹。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P2",
+        "channel": "bilibili",
+        "query": "B站站内检索 yinsheng508 / liuliangfeng",
+        "url": "https://search.bilibili.com/all?keyword=yinsheng508",
+        "fetched_at": "2026-12-23T14:20:25+08:00",
+        "result": "blocked",
+        "quote": "302 跳转至「验证码_哔哩哔哩」页面，检索结果不可读",
+        "note": "B站触发人机验证，未取得视频/账号痕迹。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P2",
+        "channel": "xiaohongshu",
+        "query": "小红书站内检索 yinsheng508",
+        "url": "https://www.xiaohongshu.com/search_result?keyword=yinsheng508",
+        "fetched_at": "2026-12-23T14:20:45+08:00",
+        "result": "blocked",
+        "quote": "页面 200（标题「yinsheng508 - 小红书搜索」），但结果位于登录墙后，内嵌状态中无笔记列表",
+        "note": "小红书网页检索需登录，未登录状态下无法读取笔记/账号痕迹。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P2",
+        "channel": "web",
+        "query": "Chrome Web Store 公开检索开发者名 yinsheng508（补充项）",
+        "url": "https://chromewebstore.google.com/search?q=yinsheng508",
+        "fetched_at": "2026-12-23T14:24:40+08:00",
+        "result": "blocked",
+        "quote": "HTTP 503（商店反爬/不可达），未取得开发者条目",
+        "note": "背景线索称 Chrome 开发者名 yinsheng508；应用商店条目留待可访问环境复核。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P5",
+        "channel": "heimao",
+        "query": "流量蜂",
+        "url": "https://tousu.sina.com.cn/search/?keywords=%E6%B5%81%E9%87%8F%E8%9C%82",
+        "fetched_at": "2026-12-23 14:15:30 (UTC+8)",
+        "result": "blocked",
+        "quote": "页面回读仅余反爬壳「众奚」二字；无投诉列表、无投诉单号、无投诉正文片段。",
+        "note": "黑猫投诉搜索接口返回反爬空壳，游客态不可读。不能据此判定平台上无投诉记录。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P5",
+        "channel": "heimao",
+        "query": "裴同学",
+        "url": "https://tousu.sina.com.cn/search/?keywords=%E8%A3%B4%E5%90%8C%E5%AD%A6",
+        "fetched_at": "2026-12-23 14:15:54 (UTC+8)",
+        "result": "blocked",
+        "quote": "页面回读仅余反爬壳「众奚」二字；无投诉列表、无投诉单号、无投诉正文片段。",
+        "note": "同壳拦截；未取得可核实投诉记录。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P5",
+        "channel": "heimao",
+        "query": "liuliangfeng",
+        "url": "https://tousu.sina.com.cn/search/?keywords=liuliangfeng",
+        "fetched_at": "2026-12-23 14:16:07 (UTC+8)",
+        "result": "blocked",
+        "quote": "页面回读仅余反爬壳「众奚」二字；无投诉列表、无投诉单号、无投诉正文片段。",
+        "note": "同壳拦截；拼音关键词亦不可读。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P5",
+        "channel": "heimao",
+        "query": "成都流量蜂文化传媒有限公司",
+        "url": "https://tousu.sina.com.cn/search/?keywords=%E6%88%90%E9%83%BD%E6%B5%81%E9%87%8F%E8%9C%82%E6%96%87%E5%8C%96%E4%BC%A0%E5%AA%92%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
+        "fetched_at": "2026-12-23 14:16:12 (UTC+8)",
+        "result": "blocked",
+        "quote": "页面回读仅余反爬壳「众奚」二字；无投诉列表、无投诉单号、无投诉正文片段。",
+        "note": "公司全名检索同壳拦截；缺投诉单号与原文，不计为「无投诉」。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P5",
+        "channel": "tieba",
+        "query": "流量蜂（吧主页）",
+        "url": "https://tieba.baidu.com/f?kw=%E6%B5%81%E9%87%8F%E8%9C%82",
+        "fetched_at": "2026-12-23 14:16:39 (UTC+8)",
+        "result": "blocked",
+        "quote": "链接因合规限制不可达（fetch 层拦截），未回读吧内任何帖子。",
+        "note": "首轮记录为「百度安全验证」；本轮 fetch 层直接拦截。缺帖子 URL 与原文片段，不能判定吧内无相关帖。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P5",
+        "channel": "tieba",
+        "query": "小红书虚拟产品（吧主页/吧内搜）",
+        "url": "https://tieba.baidu.com/f?kw=%E5%B0%8F%E7%BA%A2%E4%B9%A6%E8%99%9A%E6%8B%9F%E4%BA%A7%E5%93%81",
+        "fetched_at": "2026-12-23 14:16:45 (UTC+8)",
+        "result": "blocked",
+        "quote": "链接因合规限制不可达（fetch 层拦截），未回读吧内任何帖子。",
+        "note": "未在「小红书虚拟产品」相关吧内检索到任何可打开的提及帖。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P5",
+        "channel": "zhihu",
+        "query": "流量蜂 陪跑",
+        "url": "https://www.zhihu.com/search?type=content&q=%E6%B5%81%E9%87%8F%E8%9C%82%20%E9%99%AA%E8%B7%91",
+        "fetched_at": "2026-12-23 14:17:06 (UTC+8)",
+        "result": "blocked",
+        "quote": "链接因合规限制不可达（fetch 层拦截），未回读任何问题或回答。",
+        "note": "知乎搜索游客态不可达；缺问题/回答 URL 与片段。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P5",
+        "channel": "zhihu",
+        "query": "裴同学玩AI",
+        "url": "https://www.zhihu.com/search?type=content&q=%E8%A3%B4%E5%90%8C%E5%AD%A6%E7%8E%A9AI",
+        "fetched_at": "2026-12-23 14:17:21 (UTC+8)",
+        "result": "blocked",
+        "quote": "链接因合规限制不可达（fetch 层拦截），未回读任何问题或回答。",
+        "note": "笔名关键词同被拦；未取得第三方知乎评价。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P5",
+        "channel": "xiaohongshu",
+        "query": "裴同学玩AI",
+        "url": "https://www.xiaohongshu.com/search_result?keyword=%E8%A3%B4%E5%90%8C%E5%AD%A6%E7%8E%A9AI",
+        "fetched_at": "2026-12-23 14:17:35 (UTC+8)",
+        "result": "blocked",
+        "quote": "你访问的页面不见了，你还可以 返回上一页。",
+        "note": "站内搜索页游客态返回页面缺失，未取得笔记列表。通用网页检索「裴同学玩AI 课程 靠谱吗」亦无相关可打开笔记。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P5",
+        "channel": "xiaohongshu",
+        "query": "流量蜂 / 4580 陪跑 / 小红书虚拟产品 陪跑 避雷",
+        "url": "https://www.xiaohongshu.com/search_result?keyword=%E6%B5%81%E9%87%8F%E8%9C%82",
+        "fetched_at": "2026-12-23 14:17:35 (UTC+8)",
+        "result": "not_found",
+        "quote": "通用检索未返回可打开的、点名「流量蜂/裴同学玩AI」的买家复盘、晒单或避雷笔记；站内搜索入口被拦。",
+        "note": "仅在自有矩阵号营销笔记下存在潜在买家评论（见 findings F2），评论对象是引流内容，不是付费陪跑课程。缺可核实的课程口碑笔记页，无法判定站内是否存在未被索引的笔记。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P5",
+        "channel": "weibo",
+        "query": "流量蜂",
+        "url": "https://s.weibo.com/weibo?q=%E6%B5%81%E9%87%8F%E8%9C%82",
+        "fetched_at": "2026-12-23 14:17:56 (UTC+8)",
+        "result": "blocked",
+        "quote": "落地为「登录 - 微博」页：短信验证登录 / 账号密码登录 / 微信登录 / 扫码登录；公开搜索未返回任何博文列表。",
+        "note": "公开搜索需登录态；缺博文 URL 与原文片段。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P5",
+        "channel": "bilibili",
+        "query": "流量蜂 / 裴同学",
+        "url": "https://search.bilibili.com/all?keyword=%E6%B5%81%E9%87%8F%E8%9C%82",
+        "fetched_at": "2026-12-23 14:18:11 (UTC+8)",
+        "result": "blocked",
+        "quote": "链接因合规限制不可达（fetch 层拦截），未回读任何视频标题、简介或评论。",
+        "note": "首轮搜索接口即风控/验证码；本轮 fetch 层拦截。未取得第三方测评、搬运或吐槽视频。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P5",
+        "channel": "12315",
+        "query": "成都流量蜂文化传媒有限公司（全国12315平台公开入口）",
+        "url": "https://www.12315.cn/",
+        "fetched_at": "2026-12-23 14:18:29 (UTC+8)",
+        "result": "not_found",
+        "quote": "公开首页可达，可见「投诉公示 / 企业服务 / 我要投诉 / 我要举报 / 我要咨询」入口；页面未提供匿名按企业名称检索投诉记录的公开查询框。",
+        "note": "12315 投诉记录不向匿名公众按主体开放检索；无法在公开侧核有无针对该公司的投诉。不计为「无投诉」。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P5",
+        "channel": "court",
+        "query": "成都流量蜂文化传媒有限公司（裁判文书网）",
+        "url": "https://wenshu.court.gov.cn/",
+        "fetched_at": "2026-12-23 14:18:45 (UTC+8)",
+        "result": "blocked",
+        "quote": "首页可达，文书总量/民事/刑事等计数为 JS 渲染占位；检索需登录与实名核验，未取得任何与该公司相关的文书。",
+        "note": "公开检索被登录/核验门拦住；未取得案号、当事人或裁判文书片段。公众号文章「收到了法院传票」为主角自述，不构成第三方司法记录。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P5",
+        "channel": "tousu_agg",
+        "query": "流量蜂（聚投诉等第三方投诉聚合站）",
+        "url": "https://www.tousu.cn/",
+        "fetched_at": "2026-12-23 14:19:04 (UTC+8)",
+        "result": "blocked",
+        "quote": "链接抓取失败（crawl failed），未回读任何投诉条目。",
+        "note": "聚投诉公开入口不可达；其他聚合站未检索到可打开的点名投诉页。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P5",
+        "channel": "wechat_comment",
+        "query": "「裴同学玩AI」公众号已建档文章公开留言",
+        "url": "https://mp.weixin.qq.com/s/sSxh83irXAIffTexN4QIgQ",
+        "fetched_at": "2026-12-23 14:19:50 (UTC+8)",
+        "result": "blocked",
+        "quote": "匿名文章页正文可回读，页尾未渲染任何留言列表；已建档 4 篇文章客户端指标 comment_count=0 或留言数组为空。",
+        "note": "微信公开网页不暴露留言原文，留言需登录/客户端会话；本轮未翻任何私聊。未取得一条公开可见的学员留言原文。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P6",
+        "channel": "qcc_logged_in",
+        "query": "年报与备案：AnnualReportCount / WebSiteCount",
+        "url": "https://www.qcc.com/firm/5d0380461e39488dbcc3387bf7045c7e.html",
+        "fetched_at": "2026-12-23 16:25",
+        "result": "partial",
+        "quote": "reportyear.data：[{\"Id\":\"b2329466c3e3b314c8308ee960b11a74\",\"No\":1,\"Year\":\"2025年度报告\",\"Remarks\":\"已公布\",\"HasDetailInfo\":true,\"PublishDate\":1780934400}]；备案聚合：「网站」liuliangfeng.com，\"IsIcp\":true，\"SourceDesc\":\"ICP\"；年报来源电话 TelSourceDesc「2025年报」。",
+        "note": "年报共 1 份（2025 年度，已公布），但年报详情页试了 4 种 URL 形态（/report/{firmKeyNo}.html、/report/{年报Id}.html、/annualreport/{Id}.html、/firm/report/{Id}.html）全部 404，年报内的股东出资明细（若有）本轮**没取到**。备案聚合显示网站 1 条（liuliangfeng.com，确有 ICP 备案）+ 小程序 1 条，但企查查未在页内给出备案号本身，明细页 404，备案号仍记「未取得」。",
+        "verdict": "待核"
+      },
+      {
+        "partition": "P6",
+        "channel": "qcc_logged_in",
+        "query": "尹胜自然人实体 pr22d3753… 关联企业数",
+        "url": "https://www.qcc.com/pl/pr22d375346f72cd837b9749d6c8503a.html",
+        "fetched_at": "2026-12-23 16:25",
+        "result": "hit_count_only",
+        "quote": "人物页 peopleNav：「相关企业」count 4（担任法定代表人 ? / 对外投资 ? 均 limits=vip）；流量蜂股东页该股东 CompanyCount 4。搜索页 https://www.qcc.com/web/search?key=尹胜（125383 字节）首页未出现 pr 人物卡（\"pr 卡片数: 0\"），人物卡在第 2 页之后。",
+        "note": "企查查把流量蜂这位尹胜聚合成 **4 家**企业，而此前公开可核的却是 7 家、其中 6 家属同名档案——两种口径的差额来自聚合器把哪些同名主体算进同一自然人。本轮只拿到「4 家」这个数，名单明细 limits=vip 打不开，故旧结论「6 家同名待核」不撤、也不改写成 4 家名单，只把「企查查口径 4 家」登记进待核实清单。",
+        "verdict": "待核"
+      }
+    ]
+  },
+  "partitions": {
+    "P1": {
+      "label": "邮箱·代码平台足迹",
+      "entry_count": 20,
+      "extra": {
+        "findings": [
+          "目标邮箱 yinsheng508@gmail.com 在 GitHub 提交元数据中同时挂在两个作者名（yinxinhe、yinsheng508-byte）名下；51 条邮箱锚定提交全部位于 yinsheng508-byte 自有仓，未检出他人仓库提交或外部 PR，唯一 PR 为仓内分支 #1。",
+          "三个 GitHub 近似账号主页均不展示公开邮箱、实名、公司、地点与简介：Yinxinhe（2020-09-26 注册，0 公开仓、0 关注者，沉寂空号）、yinxinhe-intel（2025-08-21 注册，署名 Yinxin He，0 公开仓）、yinsheng508-byte（2025-08-14 注册，15 公开仓、4 关注者）；后两者注册时间邻近，同人关系待核，无同页互证。",
+          "代码/包管理面：npm 维护者名下 0 包；Gitee 仓库与用户检索均无命中；PyPI 用户页与搜索、npm 网页搜索、Docker Hub、Gravatar 因 JS 挑战墙或网络不可达未能核验（blocked 待核）；通用搜索引擎未索引该邮箱字符串。"
+        ]
+      }
+    },
+    "P2": {
+      "label": "邮箱·站点与论坛",
+      "entry_count": 26,
+      "extra": {
+        "findings": [
+          {
+            "level": "已证实",
+            "item": "域名注册轮廓",
+            "detail": "liuliangfeng.com 经 DNSPod 注册（2025-11-19 注册，2027-11-19 到期），NS 为 DNSPod 两台 DNS，注册人信息隐私保护，公开 whois/RDAP 无注册人邮箱/组织/国家；data.（1.117.60.101）、ai.（124.222.245.65）子域均在线，无独立注册记录。"
+          },
+          {
+            "level": "已证实",
+            "item": "官网与子站公开联系渠道",
+            "detail": "主站公开引流微信 gengxu04，data 子站微信 teaxh613；三站公开页面均未出现 yinsheng508@gmail.com 或任何其他邮箱。"
+          },
+          {
+            "level": "已证实",
+            "item": "邮箱—GitHub 身份绑定",
+            "detail": "对公开仓库 ai-project-template 执行 git clone 复核，提交作者元数据为 yinsheng508-byte <yinsheng508@gmail.com> 与 yinxinhe <yinsheng508@gmail.com>，即目标邮箱与两个已知同人身份在公开仓库提交记录中同邮箱出现；这是本次调查中唯一在公开页面/仓库元数据直接看到邮箱串与域名/账号同页出现的证据。"
+          },
+          {
+            "level": "已证实未命中",
+            "item": "CSDN 站内",
+            "detail": "yinsheng508、liuliangfeng、yinxinhe 在 CSDN 公开博文检索 total=0；品牌词「流量蜂」无相关文章。"
+          },
+          {
+            "level": "未命中/待核",
+            "item": "通用搜索引擎",
+            "detail": "Bing 上邮箱串、账号串、品牌+域名组合检索均未见直接命中的公开网页；受限于该引擎精确匹配质量，统一记待核，需在 Google/百度等其他引擎可访问环境复检。"
+          },
+          {
+            "level": "被墙/受限入口",
+            "item": "未取得结论的渠道",
+            "detail": "V2EX（503）、吾爱破解（403）、掘金（检索 API 404）、知乎（403）、B站（验证码）、小红书（登录墙）、ICP 官方站（521）、站长之家备案镜像（维护中）、Chrome 应用商店（503）；以上受限不等于无痕迹，需在可登录/可访问环境补查。"
+          },
+          {
+            "level": "合规边界",
+            "item": "方法与未做事项",
+            "detail": "未登录、未注册、未发帖；未使用任何泄露库/社工库/「查手机号身份证」类服务；未使用 whois 反查邮箱的付费接口；未记录 cookie/token；仅使用域名 whois/RDAP、搜索引擎结果页与平台公开页面。"
+          }
+        ]
+      }
+    },
+    "P3": {
+      "label": "三人关联企业全谱",
+      "entry_count": 0,
+      "extra": {
+        "persons": [
+          {
+            "name": "杨豪",
+            "relation": "51% 法定代表人、董事、大股东、疑似实控人/最终受益人",
+            "companies": [
+              {
+                "name": "成都流量蜂文化传媒有限公司",
+                "credit_code": "91510100MAED2K3K2D",
+                "founded": "2025-03-11",
+                "status": "存续（开业）",
+                "region": "四川省成都高新区",
+                "role": "法定代表人、董事",
+                "equity": "51%（认缴 51 万，实缴 1.8005 万，实缴时间 2025-07-31）",
+                "industry": "文化艺术业。经营范围：文艺创作；技术服务/开发/咨询/交流/转让/推广；信息系统集成与运维；数字内容制作服务（不含出版发行）；专业设计；广告设计/代理/制作/发布；摄影扩印；摄像及视频制作；互联网销售（除许可商品）；教育咨询服务（不含涉许可审批的教育培训活动）；家用电器/电子产品/五金/家居/日用百货/建材/纸制品/皮革/针纺织品/玩具/包装材料销售等。",
+                "same_business": "是",
+                "url": "https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html?from=doubao ；https://m.qcc.com/firm/5d0380461e39488dbcc3387bf7045c7e.html ；https://www.aiqicha.com/person?personId=e7fc08c02bc5e6b66f4bbea4d20328e5",
+                "fetched_at": "2026-12-23 14:12 CST",
+                "verdict": "已证实"
+              },
+              {
+                "name": "金牛区瑾佰雅书店",
+                "credit_code": "待核（爱企查详情页百度安全验证，blocked）",
+                "founded": "2022-03-23",
+                "status": "开业（存续）",
+                "region": "四川省成都市金牛区",
+                "role": "法定代表人",
+                "equity": "公开页未显示持股",
+                "industry": "零售业（书店；同类个体书店经营范围一般含出版物零售、日用百货/文具零售，明细 blocked 未回读）",
+                "same_business": "否",
+                "url": "https://www.aiqicha.com/person?personId=e7fc08c02bc5e6b66f4bbea4d20328e5",
+                "fetched_at": "2026-12-23 14:12 CST",
+                "verdict": "高度可能"
+              },
+              {
+                "name": "海口美兰乐束百货店",
+                "credit_code": "待核（爱企查详情页百度安全验证，blocked）",
+                "founded": "2022-11-23",
+                "status": "开业（存续）",
+                "region": "海南省海口市美兰区",
+                "role": "法定代表人",
+                "equity": "最终收益股份 0%（爱企查）；未显示直接持股",
+                "industry": "零售业（百货店；明细 blocked 未回读）",
+                "same_business": "否",
+                "url": "https://www.aiqicha.com/person?personId=e7fc08c02bc5e6b66f4bbea4d20328e5",
+                "fetched_at": "2026-12-23 14:12 CST",
+                "verdict": "高度可能"
+              },
+              {
+                "name": "阳江市阳东区膀莱雄信息咨询服务部（个体工商户）",
+                "credit_code": "待核（名录集未给信用代码；企业报告付费墙，blocked）",
+                "founded": "2025-02-28",
+                "status": "开业（存续）",
+                "region": "广东省阳江市阳东区",
+                "role": "法定代表人（经营者）",
+                "equity": "个体工商户，未显示持股；注册资金 1 万元人民币",
+                "industry": "信息咨询/技术服务混合。经营范围（名录集回读）：一般项目：信息咨询服务（不含许可类信息咨询服务）；个人互联网直播服务；互联网数据服务；网络技术服务；技术服务/开发/咨询/交流/转让/推广；网络与信息安全软件开发；软件开发；动漫游戏开发；人工智能基础软件开发；文艺创作；数字文化创意内容……（尾部截断）",
+                "same_business": "疑",
+                "url": "https://gongshang.mingluji.com/guangdong/zhuanti/24/%E9%98%B3%E6%B1%9F ；https://www.aiqicha.com/person?personId=e7fc08c02bc5e6b66f4bbea4d20328e5",
+                "fetched_at": "2026-12-23 14:15 CST",
+                "verdict": "高度可能"
+              },
+              {
+                "name": "连城县建盛百货店",
+                "credit_code": "待核（爱企查详情页百度安全验证，blocked）",
+                "founded": "2021-07-07",
+                "status": "注销",
+                "region": "福建省龙岩市连城县",
+                "role": "法定代表人",
+                "equity": "公开页未显示持股",
+                "industry": "零售业（百货；同集群同类百货店经营范围一般为互联网销售、日用百货、服装鞋帽箱包、化妆品、家居、电子产品、家电、五金，明细 blocked 未回读）",
+                "same_business": "否",
+                "url": "https://www.aiqicha.com/person?personId=e7fc08c02bc5e6b66f4bbea4d20328e5",
+                "fetched_at": "2026-12-23 14:12 CST",
+                "verdict": "高度可能"
+              }
+            ]
+          },
+          {
+            "name": "尹胜",
+            "relation": "30% 股东、受益所有人（认缴 30 万，实缴未公示）",
+            "companies": [
+              {
+                "name": "成都流量蜂文化传媒有限公司",
+                "credit_code": "91510100MAED2K3K2D",
+                "founded": "2025-03-11",
+                "status": "存续（开业）",
+                "region": "四川省成都高新区",
+                "role": "股东、受益所有人",
+                "equity": "30%（认缴 30 万，认缴出资日期 2030-03-09；实缴未公示）",
+                "industry": "文化艺术业；经营范围同主体条目（文艺创作/技术服务/数字内容制作/广告/视频制作/互联网销售/教育咨询等）",
+                "same_business": "是",
+                "url": "https://m.qixin.com/shareholders/a9fab263-1f65-4904-9af3-2cad554b1e77 ；https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html?from=doubao",
+                "fetched_at": "2026-12-23 14:16 CST",
+                "verdict": "已证实"
+              },
+              {
+                "name": "成都库测占勇电子商务有限公司",
+                "credit_code": "91510104MA7LJ90G80",
+                "founded": "2022-04-14",
+                "status": "存续（在营、开业、在册）",
+                "region": "四川省成都市锦江区东大路芷泉段68号2栋1单元909号",
+                "role": "法定代表人、执行董事、经理",
+                "equity": "60%（最终收益股份 60%；爱企查合作伙伴张彪，任监事）",
+                "industry": "零售业。经营范围：一般项目：互联网销售（除销售需要许可的商品）；国内贸易代理；服装服饰批发；电子产品销售；汽车零配件零售；箱包销售；建筑材料销售；日用品销售。",
+                "same_business": "疑",
+                "url": "https://shuidi.cn/company-110bef36e561ae05bed0fac47718d301.html?from=doubao ；https://www.aiqicha.com/person?personId=d4ba827767b8655335177d86da92428f&subtab=personal-allenterprises",
+                "fetched_at": "2026-12-23 14:16 CST",
+                "verdict": "待核"
+              },
+              {
+                "name": "成都博达万顺商贸有限公司",
+                "credit_code": "91510100327451858K",
+                "founded": "2015-02-02",
+                "status": "存续（在营、开业、在册）",
+                "region": "四川省成都高新区世纪城南路599号天府软件园D区6栋505号",
+                "role": "法定代表人、执行董事兼总经理",
+                "equity": "80%（实缴 100 万；参保 2 人；税务评级 A 级 2021、2024；历史股东廖云，2021-08-27 股权变更为马伟 20%）",
+                "industry": "批发业。经营范围：家用电器销售；日用电器修理；家用电器零配件销售；办公设备耗材；塑料制品；家具；建筑材料；五金批发/零售；厨具卫具；电子元器件与机电组件；门窗；箱包；包装服务；货物进出口；贸易代理；普通机械设备安装；家具安装维修；互联网销售（除许可商品）。2016-2021 年间有股权、注册资本、经营范围、地址多次变更记录。",
+                "same_business": "否",
+                "url": "https://shuidi.cn/company-156f58c9c69c520e56f928b490bb344a.html?from=doubao ；https://www.aiqicha.com/person?entry=2115&personId=395e5c590aef5fca1bb305aeb64212ea",
+                "fetched_at": "2026-12-23 14:17 CST",
+                "verdict": "待核"
+              },
+              {
+                "name": "成都远睿商业管理有限公司",
+                "credit_code": "91510107MA7LHLT97C",
+                "founded": "2022-03-31",
+                "status": "存续（在营、开业、在册）",
+                "region": "四川省成都市武侯区科华北路65号世外桃源广场26楼2869号",
+                "role": "法定代表人、执行董事、经理",
+                "equity": "51%（杨黎 49%，任监事）",
+                "industry": "商务服务业。经营范围：商业综合体管理服务；信息咨询服务（不含许可类信息咨询服务）；国内贸易代理；计算机系统服务；企业管理咨询；企业形象策划；市场营销策划。参保 0 人。",
+                "same_business": "疑",
+                "url": "https://shuidi.cn/company-324633d8198f3a7fd176e5242869c101.html?from=doubao",
+                "fetched_at": "2026-12-23 14:18 CST",
+                "verdict": "待核"
+              },
+              {
+                "name": "四川泰讯拓商贸有限公司",
+                "credit_code": "91510106MADDKCEG4G",
+                "founded": "2024-03-15",
+                "status": "存续（在营、开业、在册）",
+                "region": "四川省成都市金牛区一环路北一段88号2栋24层1号",
+                "role": "法定代表人、执行董事、经理",
+                "equity": "未持股（受益自然人表无权益；实控人罗康国 67%、任华良 33%，任监事）",
+                "industry": "零售业（建材）。经营范围：建筑材料销售；轻质建筑材料；建筑装饰材料；金属材料；建筑砌块；建筑用金属配件；建筑工程用机械；建筑防水卷材；建筑陶瓷；建筑用钢筋；机械设备；建筑物清洁服务。参保 0 人。",
+                "same_business": "否",
+                "url": "https://shuidi.cn/company-8cf0de63e541db8a46e958d5f7ff5001.html?from=doubao",
+                "fetched_at": "2026-12-23 14:17 CST",
+                "verdict": "待核"
+              },
+              {
+                "name": "成都洪柏荣商贸有限公司",
+                "credit_code": "91510107MAEB17MR8X",
+                "founded": "2025-02-12",
+                "status": "存续（在营、开业、在册）",
+                "region": "四川省成都市武侯区洗面桥街20号1栋3层3号附6号",
+                "role": "法定代表人、董事",
+                "equity": "100%（自然人独资；实控人/最终受益人）",
+                "industry": "零售业（百货）。经营范围：日用百货、汽车零配件、五金、模具、塑料制品、建材、橡胶制品、玩具、新鲜果蔬/水产、办公用品、机械设备、汽车装饰用品、广播影视设备、仪器仪表、通讯设备、互联网销售、化妆品、服装鞋帽、劳保用品、家居、箱包、文具、体育用品、珠宝首饰、旧货、家用电器、电子产品、计算机软硬件、金属制品、农副产品、耐火材料等。",
+                "same_business": "否",
+                "url": "https://shuidi.cn/company-0e37f9f9560f4f5c1225cb0a5085fa01.html?from=doubao",
+                "fetched_at": "2026-12-23 14:17 CST",
+                "verdict": "待核"
+              },
+              {
+                "name": "成都市来旺达商贸有限公司",
+                "credit_code": "91510100MAEN52L85F",
+                "founded": "2025-07-02",
+                "status": "存续（在营、开业、在册）",
+                "region": "四川省成都高新区天府一街369号1栋2单元18楼1816号",
+                "role": "法定代表人、董事",
+                "equity": "100%（自然人独资；实控人/最终受益人）",
+                "industry": "零售业。经营范围：计算机软硬件及辅助设备零售、办公设备维修、网络技术服务、软件开发、电子产品/办公/通讯/照相器材/监控/家电销售、信息系统集成、建材、土石方工程、对外承包工程、市政设施管理、园林绿化、劳务服务、机械安装、企业管理咨询、信息咨询、机械设备/工程机械租赁、咨询策划、五金、金属材料、水泥制品、煤炭及制品、石油制品、安防设备、劳保用品、日用品、汽车销售；许可项目：建设工程施工。",
+                "same_business": "否",
+                "url": "https://shuidi.cn/company-27a0ea22e14bd28960ee98c0fa1bac01.html?from=doubao",
+                "fetched_at": "2026-12-23 14:18 CST",
+                "verdict": "待核"
+              }
+            ]
+          },
+          {
+            "name": "裴明亮",
+            "relation": "19% 自然人股东（认缴 19 万，实缴未公示）",
+            "companies": [
+              {
+                "name": "成都流量蜂文化传媒有限公司",
+                "credit_code": "91510100MAED2K3K2D",
+                "founded": "2025-03-11",
+                "status": "存续（开业）",
+                "region": "四川省成都高新区",
+                "role": "自然人股东",
+                "equity": "19%（认缴 19 万，认缴出资日期 2030-03-09；实缴未公示）",
+                "industry": "文化艺术业；经营范围同主体条目（文艺创作/技术服务/数字内容制作/广告/视频制作/互联网销售/教育咨询等）",
+                "same_business": "是",
+                "url": "https://m.qixin.com/shareholders/a9fab263-1f65-4904-9af3-2cad554b1e77 ；https://www.aiqicha.com/person?personId=adb9709da1bd38a622f576705791f4bc",
+                "fetched_at": "2026-12-23 14:16 CST",
+                "verdict": "已证实"
+              },
+              {
+                "name": "企查查口径「关联 3 家」中除本公司外的另外 2 家（明细 blocked）",
+                "credit_code": "blocked",
+                "founded": "blocked",
+                "status": "blocked",
+                "region": "blocked",
+                "role": "blocked",
+                "equity": "blocked",
+                "industry": "blocked：企查查自然人页需手机号+短信登录；爱企查/水滴/启信宝公开页均仅显示本公司 1 家；通用检索未在成都命中其他文化传媒/培训/内容电商/自媒体主体。未越权取数，不编造名称。",
+                "same_business": "否",
+                "url": "https://m.qcc.com/pl/pr324f42ad50befe8c8f32e7bda5fa7d.html （登录墙）",
+                "fetched_at": "2026-12-23 14:17 CST",
+                "verdict": "待核"
+              }
+            ]
+          }
+        ],
+        "questions": {
+          "同业内其他在业公司": "除成都流量蜂外，公开可核主体中无确认的培训/内容电商/自媒体/文化传媒第二家在业公司。杨豪名下阳江膀莱雄信息咨询服务部经营范围含个人互联网直播、文艺创作、数字文化创意内容（疑，相邻）；尹胜同名名下库测占勇为互联网销售电商（疑，边缘）、远睿商业管理含营销策划/企业形象策划（疑）；其余为书店、百货、建材/家电批发、百货零售，判否。裴明亮公开页仅本公司 1 家。尹胜名下 6 家同名公司归属均待核，未证实为其本人名下资产。",
+          "个体户归属": "判据：①聚合器是否同一自然人页（同一 personId）列名；②是否持股/列为最终受益人；③有无品牌、域名、地址、联系人交叉；④注册形态（集群注册/虚拟产业园）。结论：杨豪 4 家个体/小微在同一爱企查自然人页（personId e7fc08…）列名，聚合器归为同一人；但 3 家未显示持股、乐束最终收益 0%，跨省分布川/琼/粤/闽，注册地多为集群/虚拟注册，公开页无品牌/域名/地址交叉。倾向「同一人跨省挂名布点」（probable 观察项），但无身份证号或同页显式交叉证据，不能排除同名他人被聚合归并，记待核。尹胜名下 6 家同名公司分属不同爱企查 personId（395e…/d4ba…/3fe9… 等），聚合器即按不同自然人分组，同名他人风险更高，记待核，不并入股东版图。淄博裴明亮为明确不同人，已排除。",
+          "交叉持股": "未发现三人共同持股的第二家公司。爱企查三人互为合作伙伴均「合作 1 次」，共同任职企业仅流量蜂；启信宝显示流量蜂对外投资 0；各人名下其他公司的股东/合伙人均未出现另外两名股东姓名。结论：无交叉持股第二家公司（待核，明细受登录墙限制）。",
+          "主体变更与涉诉": "变更：水滴/企查查公开页「曾用名—」，未见法定代表人、股东、注册地址、经营范围变更记录；行政许可仅一条设立登记（2025-03-11，成都高新区市场监督管理局）；变更明细在登录墙后，未越权核对。年报异常：2025 年度报告已公示（企查查 2026-06-09；水滴 2026-06-08）；经营异常名录 0（企查查/爱企查/水滴）。司法涉诉：企查查 司法案件 0、被执行人 0、行政处罚 0；爱企查 裁判文书 0、开庭公告 0、立案信息 0、法院公告 0、失信 0、限高 0、股权出质 0、股权冻结 0、税务违法 0。公开可读记录中未见裁判文书/开庭公告/被执行/处罚。注：同名待核的尹胜名下洪柏荣、来旺达各有经营异常记录，与主体本身无关，不计入流量蜂。"
+        },
+        "blocked_log": [
+          {
+            "target": "杨豪 4 家个体/小微主体详情（信用代码/经营范围/地址）",
+            "blocked_by": "爱企查详情页百度安全验证；名录集仅回读阳江一家经营范围",
+            "tried": [
+              "爱企查自然人页",
+              "名录集",
+              "通用检索近名对照"
+            ]
+          },
+          {
+            "target": "尹胜关联企业明细（企查查口径 4 家名单）",
+            "blocked_by": "企查查自然人页手机号+短信登录墙；启信宝自然人页登录墙",
+            "tried": [
+              "水滴公司页",
+              "爱企查自然人页",
+              "通用检索"
+            ]
+          },
+          {
+            "target": "裴明亮企查查口径另外 2 家关联企业",
+            "blocked_by": "企查查自然人登录墙；爱企查/水滴/启信宝公开页仅 1 家",
+            "tried": [
+              "通用检索",
+              "多聚合页交叉"
+            ]
+          }
+        ]
+      }
+    },
+    "P4": {
+      "label": "四工具·JD·店群",
+      "entry_count": 0,
+      "extra": {
+        "tools": [
+          {
+            "name": "小红书采集助手",
+            "desc_quote": "一键拉取爆款笔记并沉淀结构化数据：标题、正文、标签、互动数据、素材。支持单篇、博主页、关键词入口。",
+            "link": "https://caiji.liuliangfeng.com",
+            "trial": "需登录",
+            "price": "未公开；落地页标注「完全免费使用」，无定价档位。AI 改写需用户在插件内自备模型 API Key。",
+            "verdict": "免费 + 扫码/关注公众号取验证码解锁，无公开定价；落地页流程：下载插件压缩包 → 开发者模式加载 → 扫码登录（关注公众号获取验证码，输入即可免费使用全部功能）；页面标注 v2.6.1，联系微信 teaxh613。",
+            "url": "https://caiji.liuliangfeng.com | 商店页 https://chromewebstore.google.com/detail/anglfaefjceecjicpddeidjdfdmpgeac",
+            "fetched_at": "2026-12-23"
+          },
+          {
+            "name": "小红书发布助手",
+            "desc_quote": "把飞书字段捷径与浏览器插件打通发布动作，支持团队协作下的批量发布。",
+            "link": "无公开 web 链接；官网按钮「扫码咨询发布方案」弹出微信二维码（微信号 gengxu04，备注「发布方案咨询」）",
+            "trial": "需加微信",
+            "price": "未公开",
+            "verdict": "私域承接，公开页不可直接使用；无公开试用入口、无公开定价。注意：公众号 004 赠送清单里另有「小红书商品笔记发布插件（永久免费赠送）」，与本助手不是同一公开入口，插件本体未在公开网页挂出。",
+            "url": "https://www.liuliangfeng.com（按钮弹窗，无外链 URL）",
+            "fetched_at": "2026-12-23"
+          },
+          {
+            "name": "小红书 AI 工作站",
+            "desc_quote": "从采集、改写、出稿到发布的 AI内容生产工作流。连接图片、文案和发布出口，让内容从单篇手工到批量生产更可控。",
+            "link": "https://ai.liuliangfeng.com；子页 /video-transcript（视频文案提取）、/product-collection（商品采集）",
+            "trial": "有",
+            "price": "积分制：商品采集「100 商品 · 预计最多 100 积分」，记录保留 30 天，积分档位 20/100/300；积分与人民币兑换关系未公开。",
+            "verdict": "公开网页可打开，静态公开页未见登录墙；变现走积分 + 私域，无公开定价。首页含 AI 改写、视频文案提取、商品采集三块功能。",
+            "url": "https://ai.liuliangfeng.com",
+            "fetched_at": "2026-12-23"
+          },
+          {
+            "name": "流量蜂虚拟笔记工具",
+            "desc_quote": "将 Word/PPT/PDF 一键转为高清晰度笔记素材，用于虚拟资料、教辅、知识产品的快速起号与发布。",
+            "link": "无公开 web 链接；官网按钮「扫码领取工具」弹出微信二维码（微信号 gengxu04，备注「虚拟笔记工具咨询」）",
+            "trial": "需加微信",
+            "price": "未公开；公众号 004 称陪跑套餐赠送 1 年。",
+            "verdict": "私域承接；旁证为 GitHub 发布仓 Mac 安装包 liuliangfeng-virtual-note-tool-2.1.0.202609201250-arm64.dmg（版本 2.1.0，2026-09-20 构建）。",
+            "url": "https://www.liuliangfeng.com（按钮弹窗，无外链 URL）| GitHub https://github.com/yinsheng508-byte/liuliangfeng-app-releases",
+            "fetched_at": "2026-12-23"
+          }
+        ],
+        "chrome_store": {
+          "extension_id": "anglfaefjceecjicpddeidjdfdmpgeac",
+          "title": "流量蜂小红书采集助手",
+          "users": "222",
+          "rating": "0 星（5 星制）；无评分、无评价",
+          "version": "2.1.0",
+          "last_updated": "2026-02-14",
+          "provider": "yinsheng508",
+          "size": "790KiB",
+          "language": "中文（中国）",
+          "contact_email": "yinsheng508@gmail.com",
+          "trader_identification": "开发者未标识交易者",
+          "data_handling": "处理「网络记录、网站内容」；隐私政策 https://caiji.liuliangfeng.com/privacy/ （最后更新 2026-02-08）",
+          "privacy_policy_summary": "本地存储小红书登录 Cookie、飞书 Personal Base Token、AI 模型 API 密钥、用户偏好，不上传服务器；政策页联系微信 xhtea613（与 teaxh613 是否同号未核实）",
+          "host_permissions": [
+            "*.xiaohongshu.com",
+            "*.xhscdn.com",
+            "*.xhscdn.net",
+            "base-api.feishu.cn",
+            "base-api.larksuite.com",
+            "key.liuliangfeng.com",
+            "prenote.limyai.com"
+          ],
+          "third_party_snapshots": [
+            "chrome-stats：217 用户 / 9 评分（截至 2026-12-17，旧第三方口径，勿与商店页合并）",
+            "crxsoso：222 用户、0 评价",
+            "E 分区底稿记录：198 用户（2026-11-21）/ 222 用户（2026-12-22）"
+          ],
+          "fetched_at": "2026-12-23"
+        },
+        "data_site": {
+          "host": "data.liuliangfeng.com",
+          "paths_probed": [
+            "/",
+            "/login",
+            "/goods",
+            "/shops",
+            "/manage",
+            "/monitor"
+          ],
+          "path_result": "均返回 200 text/html，1064 字节 SPA fallback（标题「流量蜂虚拟选品中心」），正文为前端骨架，无公开数据",
+          "api_health": "GET /api/v1/health → 200 JSON：{\"service\":\"xhs-selection-platform\",\"version\":\"0.1.0\",\"status\":\"ok\",\"api\":\"ok\",\"database\":{\"status\":\"ok\",\"database\":\"xhs_workbench\",\"role\":\"xhs_app\",\"code\":null},\"release\":\"yesterday-fallback-20261209-a9cdb23\"}",
+          "api_401": [
+            "/api/v1/workbench/me → 401",
+            "/api/v1/product-categories → 401"
+          ],
+          "body_401": "{\"error\":{\"code\":\"LOGIN_REQUIRED\",\"message\":\"请先登录\"}}",
+          "note": "登录后内容公开侧不可见；接口鉴权未绕过，未记录任何登录态。",
+          "fetched_at": "2026-12-23"
+        },
+        "github_release": {
+          "repo": "yinsheng508-byte/liuliangfeng-app-releases",
+          "description": "流量蜂矩阵发布工作台与虚拟笔记工具的 Mac 安装包、安装说明",
+          "release_tag": "macos-tools-2026.09.11",
+          "assets": [
+            "Liuliangfeng-1.7.0-Mac-Apple-Silicon.dmg（矩阵发布工作台 1.7.0）",
+            "liuliangfeng-virtual-note-tool-2.1.0.202609201250-arm64.dmg（虚拟笔记工具 2.1.0）"
+          ],
+          "forks": 1,
+          "stars": 0,
+          "created_at": "2026-09-10T16:15:01Z",
+          "pushed_at": "2026-11-07T03:37:56Z",
+          "download_counts": "NOT_FOUND：GitHub API 匿名 403 限流，HTML releases 页被合规拦截，release 资产下载量未取得；版本与资产信息沿用早前 API 窗口取得的底稿",
+          "fetched_at": "2026-12-23"
+        },
+        "jd": [
+          {
+            "title": "小红书电商运营",
+            "keywords": "店铺整体规划与营销；小红书店铺商品管理与持续运营；选品、上品、测品；主要制作图片笔记，负责笔记制作（正文截断）",
+            "salary": "NOT_FOUND（详情页未显示薪资，未估算）",
+            "published": "2026-11-22（页面更新时间；当前状态：职位已关闭）",
+            "location": "成都新都区新城市购物广场",
+            "source": "BOSS直聘（发布人：杨先生·创始人）",
+            "url": "https://m.zhipin.com/job_detail/387ff546b5ee35af03F62du_FFtT.html",
+            "fetched_at": "2026-12-23"
+          }
+        ],
+        "jd_trend": "公开渠道仅见 1 条自营电商运营岗（已关闭），未见设计、剪辑、开发、客服、实习生类在招，也未见「从电商运营转向 AI 产品/工具开发」的招聘信号；工具产出挂在股东尹胜的 GitHub 名下，未通过对外招聘体现。",
+        "stores": [
+          {
+            "claim": "现在自己运营了 20 多家店",
+            "source": "公众号 004《AI原创虚拟产品+小红书店铺运营陪跑5.0》（2026-11-10）第 84 行，逐字：「从最开始的淘宝搬品、手动铺笔记，到后面的店群、搜索流量、投流、导私域，再到现在的精细化运营、AI原创虚拟产品，小红书虚拟相关的玩法，我们基本都实际跑过，现在自己运营了 20 多家店，也陪 1000+ 多位学员跑过。」",
+            "verdict": "主体自述，无第三方佐证",
+            "note": "公开网页检索不到可回读的店铺清单；002 自述今年 5 家店被封、一个员工运营三家店，与「20 多家」口径无法对账；工商参保 0 人，BOSS 标注 0-20 人。"
+          },
+          {
+            "claim": "陪 1000+ 多位学员跑过；官网口径「1000+ 商家合作」",
+            "source": "公众号 004 第 84 行；官网首屏数据条「1000+ 商家合作 / 团队运营 100+ 账号经验 / 7*24 小时顾问支持」；OG「帮助 1000+ 商家打造日增 100 客户的增长系统」",
+            "verdict": "主体自述，无第三方佐证",
+            "note": "小红书、知乎、B站、微博、贴吧、豆瓣、黑猫投诉等公开渠道未检索到可核实的学员晒单、复盘、避雷或投诉（0 条可回读痕迹）；学员名单与社群规模未公开。"
+          },
+          {
+            "claim": "团队运营 100+ 账号经验",
+            "source": "官网首屏数据条；企查查公司简介「团队核心成员均为批量运营过100+账号的操盘手」",
+            "verdict": "主体自述，无账号清单或第三方榜单佐证",
+            "note": "已确认的公众号仅 1 个（裴同学玩AI）；其余账号足迹未归因到主体。"
+          },
+          {
+            "claim": "三家店近 30 天合计 3100 多单，GMV 约 3.7 万元；投流花了销售额三成多，扣掉广告费还剩两万多元",
+            "source": "公众号 002《一份只卖了几单的资料，让我们收到了法院传票》（2026-12-22）第 60 行，附公司后台照片",
+            "verdict": "主体自述 + 截图级证据，未独立核验",
+            "note": "截图为其自贴后台照片；退款、人工等成本尚未扣除；该数据只覆盖三家店，无法据此反推总店铺数。"
+          },
+          {
+            "claim": "教辅新店 10 月底开店、11 月整月 GMV 1.6 万；还有几家老店铺在卖原创教辅资料",
+            "source": "公众号 001《用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？》（2026-12-15）第 16、136、138 行",
+            "verdict": "主体自述 + 截图级证据，未独立核验",
+            "note": "「几家老店」未给数量与店名；新店为单一店铺首月数据。"
+          },
+          {
+            "claim": "自营店铺业务真实存在（岗位职责含选品、上品、测品、图片笔记制作）",
+            "source": "BOSS直聘「小红书电商运营」岗位详情",
+            "verdict": "第三方平台可回读的旁证",
+            "note": "仅证明自营店铺业务存在，不佐证店群规模；岗位已关闭，薪资未公示。"
+          },
+          {
+            "claim": "千帆榜单或第三方榜单收录其店铺/账号",
+            "source": "001 正文提到「刷千帆成交榜」作为自身选品动作；公开检索与案例聚合站",
+            "verdict": "不支持",
+            "note": "榜单与公开检索均未回读到以该主体名义收录的店铺或账号；案例聚合站为二手转述，不能作为规模佐证。"
+          }
+        ],
+        "not_found": [
+          "BOSS 岗位薪资：详情页未显示，记 NOT_FOUND，未估算",
+          "拉勾、猎聘、智联、实习僧站内同主体岗位：公开检索与搜索页均未命中；智联 positionCount=0；实习僧搜索页超时未完成比对",
+          "GitHub release 资产下载量：API 匿名 403 限流、HTML 页合规拦截，未取得",
+          "data.liuliangfeng.com 登录后页面与商品/店铺数据：接口 401（LOGIN_REQUIRED），公开侧不可见",
+          "学员名单、社群规模、知识星球付费墙后内容：未公开",
+          "公众号 005–007 及更早文章正文：仅有主页卡片信息（mid/sn 未取到）",
+          "扩展联系微信 xhtea613 与采集站微信 teaxh613 是否同号：未核实",
+          "「19800/3个月」获客陪跑与「4580/半年」陪跑之间的销售话术、分期与成交流程：公开侧无记录"
+        ]
+      }
+    },
+    "P5": {
+      "label": "学员侧公开口碑",
+      "entry_count": 16,
+      "extra": {
+        "findings": [
+          {
+            "id": "F1",
+            "title": "未发现可核实的付费学员/买家课程口碑",
+            "summary": "本轮公开源（黑猫、贴吧、知乎、小红书、微博、B站、12315、裁判文书网、聚投诉、微信公开留言）+ 上一轮本地采集口径合并，未发现任何一条可核实的、买过 4580/3880/19800 陪跑课程的学员留下的晒单、复盘、避雷、求带后续或退款投诉记录。",
+            "evidence": "entries 1–16；05_客户面/外部痕迹.md 首轮结论；04_小红书/笔记与评论实测.md。",
+            "verdict": "已证实（针对「本轮公开侧未取得课程口碑记录」这一事实）；课程口碑整体仍属证据不足，不能反推「口碑良好」。",
+            "caveat": "多个平台为登录墙/风控拦截，站内可能存在未被公开索引的评价，本次无法读取。"
+          },
+          {
+            "id": "F2",
+            "title": "矩阵号营销笔记评论区存在潜在买家反应（非付费课程评价）",
+            "summary": "上一轮浏览器只读回读的三条自有矩阵号笔记评论区，存在三类反应：① 质疑——「你还真的相信他这个话」；② 资质门槛讨论——「现在做虚拟产品要资质，开100万资产的公司才行」；③ 需求/求带类——「求带」「求分享」「怎么学习」等；另有一条学员口径收益自述「我白天摸鱼时在小红书个人售卖，一天二三十」（8 赞）。置顶评论为群/资料导流钩子（「领取🆓虚拟资料或 skill」「进群伶取🆓ai教程资料」），作者在评论中确认「网盘发货」。",
+            "evidence": "裴同学聊AI 1229 赞笔记 https://www.xiaohongshu.com/explore/6ad052510000000015016670 ；尹星河 1644 赞笔记 https://www.xiaohongshu.com/explore/6ae9cf5f0000000015005620 ；尹星河 1484 赞笔记 https://www.xiaohongshu.com/explore/6af88cc00000000018039243 ；摘录原文存于 04_小红书/笔记与评论实测.md 第 6、11 节。",
+            "verdict": "高度可能",
+            "caveat": "note URL 可点，但评论摘录来自上一轮浏览器只读留档；本轮 SSR 评论负载为空、登录墙后无法逐条独立复核。评论对象是引流营销内容，不是付费陪跑课程，不能等同于课程满意度或投诉。"
+          },
+          {
+            "id": "F3",
+            "title": "工商聚合快照风险指标：司法/被执行/经营异常/行政处罚均为 0",
+            "summary": "企查查移动页（更新于 2026-11-23）公开快照显示：司法案件 0、被执行人 0、经营异常 0、行政处罚 0；融资信息 0；参保人数 0；实缴资本 1.8005 万元；股东杨豪 51%、尹胜 30%、裴明亮 19%。",
+            "evidence": "https://m.qcc.com/firm/5d0380461e39488dbcc3387bf7045c7e.html ；回读时间 2026-12-23 14:20:47 (UTC+8)。",
+            "verdict": "已证实（针对该聚合页展示的计数）",
+            "caveat": "计数来自第三方聚合快照，未在裁判文书网、12315 独立复核；参保 0、实缴极低是经营侧观察，与课程口碑无直接因果。"
+          },
+          {
+            "id": "F4",
+            "title": "被拦/无入口清单（不得记为「没有」）",
+            "summary": "被拦：黑猫投诉（4 个关键词均反爬壳）、贴吧（2 个吧）、知乎（2 个关键词）、微博（登录墙）、B站（合规拦截）、裁判文书网（实名/登录门）、聚投诉（抓取失败）、微信公众号留言（匿名页不渲染）。无公开匿名检索入口：12315。",
+            "evidence": "entries 1–16。",
+            "verdict": "待核",
+            "caveat": "以上平台均未取得可点的第三方口碑页与原文片段；「打不开」不等于「不存在」。"
+          },
+          {
+            "id": "F5",
+            "title": "通用网页检索无第三方评价类结果",
+            "summary": "通用检索「流量蜂 陪跑 投诉 避雷 复盘」仅返回企查查、BOSS直聘、爱企查等登记/招聘页，无买家或学员评价；「裴同学玩AI 小红书 课程 靠谱吗」返回结果均为无关噪音，无相关口碑页。",
+            "evidence": "general_search 2026-12-23 14:15（UTC+8）；BOSS直聘 https://m.zhipin.com/job_detail/387ff546b5ee35af03F62du_FFtT.html ；爱企查人物页 https://www.aiqicha.com/person?personId=e7fc08c02bc5e6b66f4bbea4d20328e5 。",
+            "verdict": "高度可能",
+            "caveat": "搜索引擎索引覆盖有限，未被索引的站外内容不可见。"
+          }
+        ]
+      }
+    },
+    "P6": {
+      "label": "企查查登录态补取",
+      "entry_count": 9,
+      "extra": {
+        "cookie_note": "本机 qcc 登录态 cookie（Netscape 格式）仅用于本次抓取，未写入任何产物、未提交仓库；脚本只读 cookie 文件拼 Cookie 头，不落盘会话信息。",
+        "gaps_closed": [
+          "缺口①裴明亮另 2 家：台州市椒江扉竣电子商务商行（92331002MAENWP0P0K）、浦江扉竣电子商务商行（92330726MAENWY8T93），均为个体户、裴明亮为经营者，成立均 2025-06-23，存续。",
+          "缺口②尹胜 30% 一手页：持股 30.00% 与认缴出资日期 2030-03-09 已读到；认缴额企查查标「非公示项」为 *，未披露 → 此前「30 万」降级为推算值。",
+          "缺口③商标/软著/专利：聚合计数全为 0（商标 0、专利 0、软著 0、作品著作权 0），已按 0 写入并标「聚合口径」。"
+        ],
+        "still_blocked": [
+          "企查查人物页「全部关联企业/对外投资/在外任职」明细表 limits=vip（payImage qbglqy），未开通会员，名单靠搜索页人物卡与个体户页反向取得。",
+          "2025 年度报告详情页 4 种 URL 形态均 404，年报内股东出资明细未取到。",
+          "知识产权明细页 /assets/{KeyNo}.html 404，只有聚合计数、无逐条明细。",
+          "尹胜企查查聚合 4 家的具体名单未取到（vip）；搜索页第 1 页无其人物卡。"
+        ]
+      }
+    }
   }
- },
- "key_findings": [
-  "邮箱在公开互联网上仅存在于 git 元数据：GitHub commit 搜索 51 条（author-email），作者名只有 yinsheng508-byte 与 yinxinhe 两个；网页、论坛、npm、Gitee、whois 均无该邮箱字符串",
-  "未检出「在别人项目里的提交」：51 条邮箱锚定提交集中在自有仓，跨账号协作痕迹为 0",
-  "邮箱→人最后一环仍是高度可能：邮箱 → Chrome 开发者名 yinsheng508 → 扩展「流量蜂小红书采集助手」（222 用户/v2.1.0）→ 主体产品 → 股东尹胜；缺工商字段交叉",
-  "域名 liuliangfeng.com 2025-11-19 由 DNSPod 注册、隐私保护；子站 data=华为云 1.117.60.101、ai=腾讯云 124.222.245.65；三站都不留邮箱，只留微信 gengxu04 / teaxh613",
-  "三人除主体外无可确认的同类在业公司，无交叉持股；主体零司法、零经营异常、2025 年报已公示",
-  "四件工具只 2 件公开可达：采集助手免费但需关注公众号取验证码、AI 工作站可直接打开；发布助手与虚拟笔记工具只能加微信",
-  "招聘公开只剩 1 条已关闭的小红书电商运营，无转向 AI 产品开发的招聘信号",
-  "「20 多家店 / 1000+ 学员 / 100+ 账号」全部自述，第三方佐证 0；「20 多家」与「5 家被封 + 一人管三家」自相矛盾",
-  "学员侧口碑：公开可索引范围 0 条，16 个入口全部 blocked / not_found，已逐条登记"
- ],
- "tiers": {
-  "已证实": [
-   {
-    "partition": "P1",
-    "channel": "github_commit",
-    "query": "author-email:yinsheng508@gmail.com",
-    "url": "https://api.github.com/search/commits?q=author-email%3Ayinsheng508@gmail.com",
-    "fetched_at": "2026-12-23 14:34",
-    "result": "hit",
-    "quote": "{\"total_count\":51,\"incomplete_results\":false}；作者名-邮箱对：`yinsheng508-byte <yinsheng508@gmail.com>`、`yinxinhe <yinsheng508@gmail.com>`；第 1 页 30 条分布于 yinsheng508-byte/ai-content-image、ai-project-template、content-creator、feishu-xhs-field-shortcu、jiaofu-ziliaobao-skill、liuliangfeng-app-releases、my-site、secondary-knowledge-base、short-video-skill、xiaohongshu-xuanpin-skill；跨所有者条目 0；日期跨度 2025-09-01T22:54:35+08:00 .. 2026-11-25T19:58:57+08:00。",
-    "note": "邮箱锚定提交共 51 条（API 每页 30，已读第 1、2 页）；第 2 页 21 条（14:39 抓取，https://api.github.com/search/commits?q=author-email%3Ayinsheng508@gmail.com&page=2）全部位于 yinsheng508-byte 自有仓，未见他人仓库提交。唯一出现的 PR 为仓内分支 `codex/k12-stage4-lesson-plan` 的 #1：2026-09-02 00:20:17+08:00 \"Merge pull request #1 from yinsheng508-byte/codex/k12-stage4-lesson-plan\"（https://github.com/yinsheng508-byte/ppt-skill-v3-codex-editable/commit/09ff908737a942d2cf3024617df92a9886d8efee 同仓线），非外部仓库 PR。",
-    "verdict": "已证实"
-   },
-   {
-    "partition": "P1",
-    "channel": "github_commit",
-    "query": "author:yinsheng508-byte",
-    "url": "https://api.github.com/search/commits?q=author%3Ayinsheng508-byte",
-    "fetched_at": "2026-12-23 14:35",
-    "result": "hit",
-    "quote": "{\"total_count\":60,\"incomplete_results\":false}；作者邮箱含 `yinsheng508@gmail.com` 与 `yinsheng508-byte@users.noreply.github.com`；日期跨度 2025-09-01T22:54:35+08:00 .. 2026-12-03T15:33:09+08:00；返回条目仓库均为 yinsheng508-byte/*。",
-    "note": "按 GitHub 登录名检索；返回条目全部为自有仓，未检出向第三方仓库的提交。",
-    "verdict": "已证实"
-   },
-   {
-    "partition": "P1",
-    "channel": "github_user",
-    "query": "yinsheng508-byte（用户资料页）",
-    "url": "https://api.github.com/users/yinsheng508-byte",
-    "fetched_at": "2026-12-23 14:35",
-    "result": "hit",
-    "quote": "{\"login\":\"yinsheng508-byte\",\"id\":226522152,\"name\":null,\"company\":null,\"blog\":\"\",\"location\":null,\"email\":null,\"bio\":null,\"twitter_username\":null,\"public_repos\":15,\"public_gists\":0,\"followers\":4,\"following\":0,\"created_at\":\"2025-08-14T12:53:25Z\",\"updated_at\":\"2026-11-22T12:07:29Z\"}",
-    "note": "账号事实可回读；主页不展示公开邮箱、实名、公司、地点与简介。15 个公开仓库清单见底稿 E 分区，本条不重复。",
-    "verdict": "已证实"
-   },
-   {
-    "partition": "P1",
-    "channel": "github_user",
-    "query": "search/users?q=yinsheng508",
-    "url": "https://api.github.com/search/users?q=yinsheng508",
-    "fetched_at": "2026-12-23 14:44",
-    "result": "hit",
-    "quote": "{\"total_count\":1,\"items\":[{\"login\":\"yinsheng508-byte\",\"id\":226522152}]}",
-    "note": "按 yinsheng508 前缀检索 GitHub 用户，仅此一个账号命中。",
-    "verdict": "已证实"
-   },
-   {
-    "partition": "P1",
-    "channel": "npm",
-    "query": "maintainer:yinsheng508（registry v1 search）",
-    "url": "https://registry.npmjs.org/-/v1/search?text=maintainer%3Ayinsheng508",
-    "fetched_at": "2026-12-23 14:36",
-    "result": "not_found",
-    "quote": "{\"objects\":[],\"total\":0,\"time\":\"2026-12-23T06:36:23.832Z\"}",
-    "note": "公开 registry 检索不到该维护者名下任何 npm 包。",
-    "verdict": "已证实"
-   },
-   {
-    "partition": "P1",
-    "channel": "gitee",
-    "query": "search.gitee.com 仓库检索 yinsheng508（API v5 复核）",
-    "url": "https://gitee.com/api/v5/search/repositories?q=yinsheng508",
-    "fetched_at": "2026-12-23 14:39",
-    "result": "not_found",
-    "quote": "[]",
-    "note": "Gitee 开放 API 仓库检索返回空数组；前端页 https://search.gitee.com/?q=yinsheng508&type=repository 为 JS SPA 外壳（301 后 200），服务端无结果文本。",
-    "verdict": "已证实"
-   },
-   {
-    "partition": "P1",
-    "channel": "gitee",
-    "query": "gitee.com/yinsheng508 用户页与 API v5 用户检索",
-    "url": "https://gitee.com/yinsheng508",
-    "fetched_at": "2026-12-23 14:37",
-    "result": "not_found",
-    "quote": "用户页 404：{\"status\":404,\"data\":null,\"message\":\"404 Not Found\"}；API https://gitee.com/api/v5/users/yinsheng508 404；API https://gitee.com/api/v5/search/users?q=yinsheng508（14:45）返回 `[]`。",
-    "note": "Gitee 侧无 yinsheng508 同名用户与同名仓库命中。",
-    "verdict": "已证实"
-   },
-   {
-    "partition": "P1",
-    "channel": "web",
-    "query": "精确串 \"yinsheng508@gmail.com\"",
-    "url": "https://www.google.com/search?q=%22yinsheng508@gmail.com%22",
-    "fetched_at": "2026-12-23 14:42",
-    "result": "not_found",
-    "quote": null,
-    "note": "搜索引擎对完整邮箱串无结果返回；该邮箱在公开可见处仅出现于 GitHub 提交作者元数据，未被网页索引。",
-    "verdict": "已证实"
-   },
-   {
-    "partition": "P2",
-    "channel": "whois",
-    "query": "RDAP/Verisign 公开查询 liuliangfeng.com",
-    "url": "https://rdap.verisign.com/com/v1/domain/liuliangfeng.com",
-    "fetched_at": "2026-12-23T14:13:51+08:00",
-    "result": "hit",
-    "quote": "registrar: DNSPod, Inc. (IANA 1697)；registration 2025-11-19T09:07:02Z；expiration 2027-11-19T09:07:02Z；last changed 2026-11-19T03:12:18Z；NS: CHINCHILLA.DNSPOD.NET / STRIKE.DNSPOD.NET；status: client transfer prohibited, client update prohibited；secureDNS: false；RDAP 响应中无 registrant 实体、无 registrant email",
-    "note": "注册人信息处于隐私保护/隐藏状态，公开 whois/RDAP 不暴露注册人邮箱、组织或国家；abuse 联系邮箱 dnsabuse@tencent.com 为注册商公共 abuse 邮箱，非目标邮箱。",
-    "verdict": "已证实"
-   },
-   {
-    "partition": "P2",
-    "channel": "whois",
-    "query": "data.liuliangfeng.com 子域 DNS/RDAP",
-    "url": "https://dns.alidns.com/resolve?name=data.liuliangfeng.com&type=A",
-    "fetched_at": "2026-12-23T14:15:30+08:00",
-    "result": "hit",
-    "quote": "A 记录 1.117.60.101（华为云）；子域无独立 RDAP/whois 注册记录",
-    "note": "子域站点公开页 200，标题「流量蜂虚拟选品中心」，公开联系渠道仅微信 teaxh613，页面未出现邮箱字符串。",
-    "verdict": "已证实"
-   },
-   {
-    "partition": "P2",
-    "channel": "whois",
-    "query": "ai.liuliangfeng.com 子域 DNS/RDAP",
-    "url": "https://dns.alidns.com/resolve?name=ai.liuliangfeng.com&type=A",
-    "fetched_at": "2026-12-23T14:15:55+08:00",
-    "result": "hit",
-    "quote": "A 记录 124.222.245.65（腾讯云）；子域无独立 RDAP/whois 注册记录",
-    "note": "子域站点公开页 200，标题「流量蜂AI工作站-小红书AI改写」，落地页未出现联系邮箱或微信。",
-    "verdict": "已证实"
-   },
-   {
-    "partition": "P2",
-    "channel": "web",
-    "query": "官网首页 www.liuliangfeng.com 公开联系方式核查",
-    "url": "https://www.liuliangfeng.com",
-    "fetched_at": "2026-12-23T14:14:20+08:00",
-    "result": "hit",
-    "quote": "「流量蜂传媒 · 小红书获客系统化咨询」；「微信号：gengxu04」；页脚「微信：gengxu04」；首页、/privacy、/terms 均未出现邮箱字符串",
-    "note": "官网公开引流渠道为微信 gengxu04，未在页面公开任何邮箱。",
-    "verdict": "已证实"
-   },
-   {
-    "partition": "P2",
-    "channel": "web",
-    "query": "子站 data.liuliangfeng.com 公开联系方式核查",
-    "url": "https://data.liuliangfeng.com",
-    "fetched_at": "2026-12-23T14:15:00+08:00",
-    "result": "hit",
-    "quote": "「流量蜂虚拟选品中心」；「若需免费体验网站，请添加微信：teaxh613」；页面无邮箱",
-    "note": "子站公开引流渠道为微信 teaxh613。",
-    "verdict": "已证实"
-   },
-   {
-    "partition": "P2",
-    "channel": "web",
-    "query": "子站 ai.liuliangfeng.com 公开联系方式核查",
-    "url": "https://ai.liuliangfeng.com",
-    "fetched_at": "2026-12-23T14:15:20+08:00",
-    "result": "hit",
-    "quote": "「流量蜂AI工作站-小红书AI改写」；落地页为链接采集/改写/商品采集功能入口，未出现联系邮箱或微信",
-    "note": "落地页无公开联系方式。",
-    "verdict": "已证实"
-   },
-   {
-    "partition": "P2",
-    "channel": "web",
-    "query": "GitHub 公开仓库提交作者邮箱复核（git clone 公开仓库 ai-project-template）",
-    "url": "https://github.com/yinsheng508-byte/ai-project-template",
-    "fetched_at": "2026-12-23T14:25:40+08:00",
-    "result": "hit",
-    "quote": "git log --format='%an <%ae>' 实测输出：yinsheng508-byte <yinsheng508@gmail.com>；yinxinhe <yinsheng508@gmail.com>",
-    "note": "公开可克隆仓库的提交元数据直接暴露作者邮箱，yinsheng508@gmail.com 同时绑定 yinxinhe 与 yinsheng508-byte 两个身份。补充：plain 账号 yinsheng508 返回 404；yinxinhe 主页 200 但公开仓库列表为空；仓库 README 未留邮箱、外部业务站或微信；仓库列表含 ai-project-template、juguang-keyword-topic-planner、ppt-skill-v3-codex-editable、short-video-skill、xhs-selection-platform、xiaohongshu-xuanpin-skill 等。",
-    "verdict": "已证实"
-   },
-   {
-    "partition": "P2",
-    "channel": "csdn",
-    "query": "CSDN 站内检索 yinsheng508 / liuliangfeng / yinxinhe / 流量蜂",
-    "url": "https://so.csdn.net/api/v3/search?q=yinsheng508&t=blog&p=1&s=0",
-    "fetched_at": "2026-12-23T14:20:10+08:00",
-    "result": "not_found",
-    "quote": "API 返回 total=0（yinsheng508）、total=0（liuliangfeng）、total=0（yinxinhe）；「流量蜂」命中均为便利蜂/蜂花等泛化无关文章，无品牌相关博文",
-    "note": "CSDN 公开博文站内无目标账号/品牌相关结果。",
-    "verdict": "已证实"
-   }
-  ],
-  "高度可能": [
-   {
-    "partition": "P1",
-    "channel": "web",
-    "query": "精确串 \"yinsheng508\"",
-    "url": "https://www.google.com/search?q=%22yinsheng508%22",
-    "fetched_at": "2026-12-23 14:42",
-    "result": "hit",
-    "quote": "仅两条 Chrome 扩展第三方索引页：https://chrome-stats.com/d/anglfaefjceecjicpddeidjdfdmpgeac?hl=zh-CN （作者：yinsheng508，用户数 222，版本 2.1.0，2026-02-15）；https://www.crxsoso.com/webstore/detail/anglfaefjceecjicpddeidjdfdmpgeac （署名 yinsheng508，流量蜂采集助手）。",
-    "note": "命中内容已见底稿 E 分区，本轮无新增代码仓、博客、论坛或文档足迹；引擎为通用检索，结果集受索引覆盖限制。",
-    "verdict": "高度可能"
-   },
-   {
-    "partition": "P1+P4",
-    "channel": "cross",
-    "query": "邮箱属主 = 主体股东尹胜？",
-    "url": "https://chrome-stats.com/d/anglfaefjceecjicpddeidjdfdmpgeac",
-    "fetched_at": "2026-12-23",
-    "quote": "作者：yinsheng508；用户数 222；版本 2.1.",
-    "verdict": "高度可能",
-    "note": "链条：邮箱 → Chrome 应用店开发者 yinsheng508 → 扩展「流量蜂小红书采集助手」→ 官网第一件工具 → 主体产品。缺工商字段（手机/邮箱）与账号实名的显式交叉，故不升已证实"
-   },
-   {
-    "partition": "P1",
-    "channel": "github_user",
-    "query": "yinxinhe-intel 与邮箱持有者是否同一人",
-    "url": "https://github.com/yinxinhe-intel",
-    "fetched_at": "2026-12-23",
-    "quote": "{\"login\":\"yinxinhe-intel\",\"id\":227851939,\"name\":\"Yinxin He\"}；注册 2025-08-21",
-    "verdict": "高度可能",
-    "note": "邮箱在同词根登录名 yinxinhe 的提交中出现过，账号同源；但 name 字段「Yinxin He」与「尹胜 Yin Sheng」拼写不同，不得据此认定实名"
-   }
-  ],
-  "待核": [
-   {
-    "partition": "P1",
-    "channel": "github_commit",
-    "query": "author:yinxinhe",
-    "url": "https://api.github.com/search/commits?q=author%3Ayinxinhe",
-    "fetched_at": "2026-12-23 14:35",
-    "result": "not_found",
-    "quote": "{\"total_count\":0,\"incomplete_results\":false,\"items\":[]}",
-    "note": "author: 限定符按 GitHub 登录名匹配；登录名为 Yinxinhe（见 github_user 条目）。作者名 yinxinhe 的提交在邮箱检索中命中，记录在 yinsheng508-byte 仓内。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P1",
-    "channel": "github_user",
-    "query": "yinxinhe（用户资料页）",
-    "url": "https://api.github.com/users/yinxinhe",
-    "fetched_at": "2026-12-23 14:35",
-    "result": "hit",
-    "quote": "{\"login\":\"Yinxinhe\",\"id\":71923379,\"name\":null,\"company\":null,\"blog\":\"\",\"location\":null,\"email\":null,\"bio\":null,\"twitter_username\":null,\"public_repos\":0,\"public_gists\":0,\"followers\":0,\"following\":0,\"created_at\":\"2020-09-26T08:54:40Z\",\"updated_at\":\"2022-02-08T15:57:49Z\"}",
-    "note": "公开主页无实名、公司、地点、公开邮箱、简介；0 公开仓库、0 关注者、0 关注，2022-02-08 后未更新，属沉寂空号。与 yinsheng508-byte 的同人关系仅由提交作者邮箱字段成立，主页无互链证据。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P1",
-    "channel": "github_user",
-    "query": "search/users?q=yinxinhe",
-    "url": "https://api.github.com/search/users?q=yinxinhe",
-    "fetched_at": "2026-12-23 14:44",
-    "result": "hit",
-    "quote": "{\"total_count\":2,\"items\":[{\"login\":\"Yinxinhe\",\"id\":71923379},{\"login\":\"yinxinhe-intel\",\"id\":227851939}]}",
-    "note": "检索到两个近似账号；yinxinhe-intel 资料见下一条目，两者与 yinsheng508-byte 的同人绑定均无同页互证。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P1",
-    "channel": "github_user",
-    "query": "yinxinhe-intel（用户资料页与仓库列表）",
-    "url": "https://api.github.com/users/yinxinhe-intel",
-    "fetched_at": "2026-12-23 14:45",
-    "result": "hit",
-    "quote": "{\"login\":\"yinxinhe-intel\",\"id\":227851939,\"name\":\"Yinxin He\",\"company\":null,\"blog\":\"\",\"location\":null,\"email\":null,\"bio\":null,\"public_repos\":0,\"public_gists\":0,\"followers\":0,\"following\":1,\"created_at\":\"2025-08-21T15:35:57Z\",\"updated_at\":\"2026-12-07T15:13:36Z\"}；仓库接口 https://api.github.com/users/yinxinhe-intel/repos?per_page=100&sort=pushed 返回 `[]`。",
-    "note": "署名 \"Yinxin He\"，注册时间比 yinsheng508-byte（2025-08-14）晚 7 天；无公开仓库、无公开邮箱、无简介，账号同人关系不能仅凭 handle 与注册时间邻近判定为同一人。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P1",
-    "channel": "gravatar",
-    "query": "md5(yinsheng508@gmail.com).json（md5=4deb1390e3711c2bad56ce46822a39c3）",
-    "url": "https://gravatar.com/4deb1390e3711c2bad56ce46822a39c3.json",
-    "fetched_at": "2026-12-23 14:35",
-    "result": "blocked",
-    "quote": null,
-    "note": "连接失败 HTTP 000；www.gravatar.com 同路径于 14:39 重试仍 000，云主机侧返回 503 upstream connect error。本环境不可达，无法核验是否绑定头像、个人站点或外链。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P1",
-    "channel": "gravatar",
-    "query": "avatar md5 d=404",
-    "url": "https://gravatar.com/avatar/4deb1390e3711c2bad56ce46822a39c3?d=404",
-    "fetched_at": "2026-12-23 14:35",
-    "result": "blocked",
-    "quote": null,
-    "note": "连接失败 HTTP 000；www 主机 14:40 重试仍 000。d=404 语义为无头像时返回 404，但本环境连请求都未到达服务端，不能据此判断有无头像。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P1",
-    "channel": "npm",
-    "query": "registry org.couchdb.user:yinsheng508",
-    "url": "https://registry.npmjs.org/-/user/org.couchdb.user:yinsheng508",
-    "fetched_at": "2026-12-23 14:36",
-    "result": "not_found",
-    "quote": "{\"ok\":false}",
-    "note": "HTTP 401；对照探针 zqx9k2nonexist123（https://registry.npmjs.org/-/user/org.couchdb.user:zqx9k2nonexist123，14:46）同样返回 401 {\"ok\":false}，判定该 401 在 npm registry 语义中等同无此用户，而非访问鉴权墙。未记录任何凭证。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P1",
-    "channel": "npm",
-    "query": "npmjs.com 站内搜索 q=yinsheng508",
-    "url": "https://www.npmjs.com/search?q=yinsheng508",
-    "fetched_at": "2026-12-23 14:36",
-    "result": "blocked",
-    "quote": "<title>Just a moment...</title>；Cloudflare 挑战页（challenges.cloudflare.com），noindex,nofollow。",
-    "note": "网页搜索被 Cloudflare 拦截，未取到索引结果；registry 接口已返回 0 包，两侧口径不合并。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P1",
-    "channel": "pypi",
-    "query": "pypi.org/user/yinsheng508/",
-    "url": "https://pypi.org/user/yinsheng508/",
-    "fetched_at": "2026-12-23 14:36",
-    "result": "blocked",
-    "quote": "<title>Client Challenge</title>；JS 挑战脚本 /_fs-ch-1T1wmsGaOgGaSxcX/script.js，noscript 提示 JavaScript is disabled。",
-    "note": "用户页被反爬 JS 挑战墙拦截，未能读取；无法确认该账号是否发布过 PyPI 包。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P1",
-    "channel": "pypi",
-    "query": "pypi.org/search/?q=liuliangfeng",
-    "url": "https://pypi.org/search/?q=liuliangfeng",
-    "fetched_at": "2026-12-23 14:36",
-    "result": "blocked",
-    "quote": "<title>Client Challenge</title>；与用户页同一 JS 挑战墙，页面字节数 3038 一致。",
-    "note": "品牌词 liuliangfeng 在 PyPI 的检索结果未取得；挑战墙拦截不等于无命中。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P1",
-    "channel": "docker",
-    "query": "hub.docker.com/u/yinsheng508",
-    "url": "https://hub.docker.com/u/yinsheng508",
-    "fetched_at": "2026-12-23 14:36",
-    "result": "blocked",
-    "quote": null,
-    "note": "连接失败 HTTP 000；对照探针 https://hub.docker.com/v2/repositories/library/hello-world/ 同 000（14:46），hub.docker.com 在本环境整体不可达，既不能证实也不能排除该 Docker Hub 账号存在。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P2",
-    "channel": "icp",
-    "query": "liuliangfeng.com 官方 ICP 备案查询（beian.miit.gov.cn）",
-    "url": "https://beian.miit.gov.cn/",
-    "fetched_at": "2026-12-23T14:24:10+08:00",
-    "result": "blocked",
-    "quote": "HTTP 521（源站拦截/反爬），备案查询页从本环境不可达，需图形验证码，未能取得主体名与备案号",
-    "note": "备案号与主体名未在公开可访问页面核到；未使用任何第三方备案反查付费接口。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P2",
-    "channel": "icp",
-    "query": "站长之家 ICP 镜像 icp.chinaz.com/liuliangfeng.com",
-    "url": "https://icp.chinaz.com/liuliangfeng.com",
-    "fetched_at": "2026-12-23T14:17:40+08:00",
-    "result": "blocked",
-    "quote": "页面提示「更新维护中」，未返回备案数据",
-    "note": "公开镜像维护中，无法读取备案主体与备案号。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P2",
-    "channel": "icp",
-    "query": "beianx.cn 镜像查询 liuliangfeng.com",
-    "url": "https://www.beianx.cn/search/liuliangfeng.com",
-    "fetched_at": "2026-12-23T14:18:05+08:00",
-    "result": "blocked",
-    "quote": "链接不可达（dead resource）",
-    "note": "备用公开镜像同样不可用。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P2",
-    "channel": "icp",
-    "query": "Bing 检索「成都流量蜂文化传媒有限公司」公开备案/企业页",
-    "url": "https://www.bing.com/search?q=%E6%88%90%E9%83%BD%E6%B5%81%E9%87%8F%E8%9C%82%E6%96%87%E5%8C%96%E4%BC%A0%E5%AA%92%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
-    "fetched_at": "2026-12-23T14:18:30+08:00",
-    "result": "not_found",
-    "quote": "结果均为成都市百科、市政府、旅游攻略等无关页面，未出现企业主体页、备案号或邮箱",
-    "note": "搜索引擎未收录不等于无备案；企业工商信息与备案号留待可访问工商/备案渠道复核。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P2",
-    "channel": "web",
-    "query": "精确串 \"yinsheng508@gmail.com\"（Bing）",
-    "url": "https://www.bing.com/search?q=%22yinsheng508%40gmail.com%22",
-    "fetched_at": "2026-12-23T14:14:05+08:00",
-    "result": "not_found",
-    "quote": "结果为「中国企业家」类无关页面，结果页未出现该邮箱字符串",
-    "note": "Bing 对精确引号匹配在本环境质量较差，未命中不排除索引不全；仅搜索引擎标题命中按口径记待核。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P2",
-    "channel": "web",
-    "query": "精确串 \"yinsheng508\"（Bing）",
-    "url": "https://www.bing.com/search?q=%22yinsheng508%22",
-    "fetched_at": "2026-12-23T14:14:40+08:00",
-    "result": "not_found",
-    "quote": "结果为向日葵远程控制/贝锐等无关页面，无包含该 token 的页面",
-    "note": "通用网页检索未见该账号串被公开页面引用。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P2",
-    "channel": "web",
-    "query": "精确串 \"yinxinhe\"（Bing）",
-    "url": "https://www.bing.com/search?q=%22yinxinhe%22",
-    "fetched_at": "2026-12-23T14:15:10+08:00",
-    "result": "not_found",
-    "quote": "结果为 QQ 邮箱帮助/登录页等无关页面，无包含该 token 的页面",
-    "note": "通用网页检索未见该 GitHub 名被公开网页引用。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P2",
-    "channel": "web",
-    "query": "品牌+域名 流量蜂 liuliangfeng（Bing）",
-    "url": "https://www.bing.com/search?q=%E6%B5%81%E9%87%8F%E8%9C%82+liuliangfeng",
-    "fetched_at": "2026-12-23T14:21:20+08:00",
-    "result": "not_found",
-    "quote": "结果为无关游戏/百科类页面，未见第三方公开页面提及品牌或域名",
-    "note": "品牌在通用搜索引擎的公开外链收录情况偏弱。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P2",
-    "channel": "web",
-    "query": "组合检索 yinsheng508 微信 / 小红书 / 公众号；liuliangfeng 公众号（Bing ×4）",
-    "url": "https://www.bing.com/search?q=yinsheng508+%E5%BE%AE%E4%BF%A1",
-    "fetched_at": "2026-12-23T14:22:00+08:00",
-    "result": "not_found",
-    "quote": "四条组合检索结果标题/摘要均未出现 yinsheng508、liuliangfeng 目标 token",
-    "note": "公众号内容在公开网页搜索引擎内本就收录有限，未命中不代表无公众号矩阵。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P2",
-    "channel": "gist",
-    "query": "公开 gist 检索 site:gist.github.com yinsheng508",
-    "url": "https://gist.github.com/search?q=yinsheng508",
-    "fetched_at": "2026-12-23T14:20:30+08:00",
-    "result": "blocked",
-    "quote": "搜索页要求登录（Sign in 墙），未返回公开结果列表",
-    "note": "GitHub gist 搜索需登录，本环境未登录，无法检索全站公开 gist。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P2",
-    "channel": "gist",
-    "query": "已知身份公开 gist 列表：yinxinhe / yinsheng508-byte",
-    "url": "https://gist.github.com/yinsheng508-byte",
-    "fetched_at": "2026-12-23T14:20:50+08:00",
-    "result": "not_found",
-    "quote": "两个账号的 gist 主页 HTML 中 gist-item 条目数为 0，无公开 gist",
-    "note": "已核查身份主页可见范围内无公开片段；全站 gist 检索受登录墙限制。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P2",
-    "channel": "v2ex",
-    "query": "V2EX 站内检索 yinsheng508 / 流量蜂 / liuliangfeng",
-    "url": "https://www.v2ex.com/search?q=yinsheng508",
-    "fetched_at": "2026-12-23T14:18:50+08:00",
-    "result": "blocked",
-    "quote": "三个关键词均返回 HTTP 503（反爬拦截），检索结果不可读",
-    "note": "V2EX 公开检索接口从本环境被拦截，未取得站内帖子痕迹。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P2",
-    "channel": "52pojie",
-    "query": "吾爱破解站内检索 yinsheng508 / liuliangfeng",
-    "url": "https://www.52pojie.cn/search.php?mod=forum&srchtxt=yinsheng508",
-    "fetched_at": "2026-12-23T14:19:10+08:00",
-    "result": "blocked",
-    "quote": "两个关键词均返回 HTTP 403（访问拒绝/反爬）",
-    "note": "站内检索需登录或被反爬拦截，未取得帖子/账号痕迹。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P2",
-    "channel": "juejin",
-    "query": "掘金站内检索 yinsheng508 / liuliangfeng",
-    "url": "https://juejin.cn/search?query=yinsheng508",
-    "fetched_at": "2026-12-23T14:19:40+08:00",
-    "result": "blocked",
-    "quote": "前端为 SPA 外壳（200，2397B），检索后端 API 返回 404，公开检索结果不可读",
-    "note": "掘金公开网页检索在本环境不可用。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P2",
-    "channel": "zhihu",
-    "query": "知乎站内检索 yinsheng508",
-    "url": "https://www.zhihu.com/search?type=content&q=yinsheng508",
-    "fetched_at": "2026-12-23T14:20:00+08:00",
-    "result": "blocked",
-    "quote": "HTTP 403（访问拒绝），检索页不可读",
-    "note": "知乎反爬拦截，未取得回答/文章/账号痕迹。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P2",
-    "channel": "bilibili",
-    "query": "B站站内检索 yinsheng508 / liuliangfeng",
-    "url": "https://search.bilibili.com/all?keyword=yinsheng508",
-    "fetched_at": "2026-12-23T14:20:25+08:00",
-    "result": "blocked",
-    "quote": "302 跳转至「验证码_哔哩哔哩」页面，检索结果不可读",
-    "note": "B站触发人机验证，未取得视频/账号痕迹。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P2",
-    "channel": "xiaohongshu",
-    "query": "小红书站内检索 yinsheng508",
-    "url": "https://www.xiaohongshu.com/search_result?keyword=yinsheng508",
-    "fetched_at": "2026-12-23T14:20:45+08:00",
-    "result": "blocked",
-    "quote": "页面 200（标题「yinsheng508 - 小红书搜索」），但结果位于登录墙后，内嵌状态中无笔记列表",
-    "note": "小红书网页检索需登录，未登录状态下无法读取笔记/账号痕迹。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P2",
-    "channel": "web",
-    "query": "Chrome Web Store 公开检索开发者名 yinsheng508（补充项）",
-    "url": "https://chromewebstore.google.com/search?q=yinsheng508",
-    "fetched_at": "2026-12-23T14:24:40+08:00",
-    "result": "blocked",
-    "quote": "HTTP 503（商店反爬/不可达），未取得开发者条目",
-    "note": "背景线索称 Chrome 开发者名 yinsheng508；应用商店条目留待可访问环境复核。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P5",
-    "channel": "heimao",
-    "query": "流量蜂",
-    "url": "https://tousu.sina.com.cn/search/?keywords=%E6%B5%81%E9%87%8F%E8%9C%82",
-    "fetched_at": "2026-12-23 14:15:30 (UTC+8)",
-    "result": "blocked",
-    "quote": "页面回读仅余反爬壳「众奚」二字；无投诉列表、无投诉单号、无投诉正文片段。",
-    "note": "黑猫投诉搜索接口返回反爬空壳，游客态不可读。不能据此判定平台上无投诉记录。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P5",
-    "channel": "heimao",
-    "query": "裴同学",
-    "url": "https://tousu.sina.com.cn/search/?keywords=%E8%A3%B4%E5%90%8C%E5%AD%A6",
-    "fetched_at": "2026-12-23 14:15:54 (UTC+8)",
-    "result": "blocked",
-    "quote": "页面回读仅余反爬壳「众奚」二字；无投诉列表、无投诉单号、无投诉正文片段。",
-    "note": "同壳拦截；未取得可核实投诉记录。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P5",
-    "channel": "heimao",
-    "query": "liuliangfeng",
-    "url": "https://tousu.sina.com.cn/search/?keywords=liuliangfeng",
-    "fetched_at": "2026-12-23 14:16:07 (UTC+8)",
-    "result": "blocked",
-    "quote": "页面回读仅余反爬壳「众奚」二字；无投诉列表、无投诉单号、无投诉正文片段。",
-    "note": "同壳拦截；拼音关键词亦不可读。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P5",
-    "channel": "heimao",
-    "query": "成都流量蜂文化传媒有限公司",
-    "url": "https://tousu.sina.com.cn/search/?keywords=%E6%88%90%E9%83%BD%E6%B5%81%E9%87%8F%E8%9C%82%E6%96%87%E5%8C%96%E4%BC%A0%E5%AA%92%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
-    "fetched_at": "2026-12-23 14:16:12 (UTC+8)",
-    "result": "blocked",
-    "quote": "页面回读仅余反爬壳「众奚」二字；无投诉列表、无投诉单号、无投诉正文片段。",
-    "note": "公司全名检索同壳拦截；缺投诉单号与原文，不计为「无投诉」。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P5",
-    "channel": "tieba",
-    "query": "流量蜂（吧主页）",
-    "url": "https://tieba.baidu.com/f?kw=%E6%B5%81%E9%87%8F%E8%9C%82",
-    "fetched_at": "2026-12-23 14:16:39 (UTC+8)",
-    "result": "blocked",
-    "quote": "链接因合规限制不可达（fetch 层拦截），未回读吧内任何帖子。",
-    "note": "首轮记录为「百度安全验证」；本轮 fetch 层直接拦截。缺帖子 URL 与原文片段，不能判定吧内无相关帖。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P5",
-    "channel": "tieba",
-    "query": "小红书虚拟产品（吧主页/吧内搜）",
-    "url": "https://tieba.baidu.com/f?kw=%E5%B0%8F%E7%BA%A2%E4%B9%A6%E8%99%9A%E6%8B%9F%E4%BA%A7%E5%93%81",
-    "fetched_at": "2026-12-23 14:16:45 (UTC+8)",
-    "result": "blocked",
-    "quote": "链接因合规限制不可达（fetch 层拦截），未回读吧内任何帖子。",
-    "note": "未在「小红书虚拟产品」相关吧内检索到任何可打开的提及帖。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P5",
-    "channel": "zhihu",
-    "query": "流量蜂 陪跑",
-    "url": "https://www.zhihu.com/search?type=content&q=%E6%B5%81%E9%87%8F%E8%9C%82%20%E9%99%AA%E8%B7%91",
-    "fetched_at": "2026-12-23 14:17:06 (UTC+8)",
-    "result": "blocked",
-    "quote": "链接因合规限制不可达（fetch 层拦截），未回读任何问题或回答。",
-    "note": "知乎搜索游客态不可达；缺问题/回答 URL 与片段。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P5",
-    "channel": "zhihu",
-    "query": "裴同学玩AI",
-    "url": "https://www.zhihu.com/search?type=content&q=%E8%A3%B4%E5%90%8C%E5%AD%A6%E7%8E%A9AI",
-    "fetched_at": "2026-12-23 14:17:21 (UTC+8)",
-    "result": "blocked",
-    "quote": "链接因合规限制不可达（fetch 层拦截），未回读任何问题或回答。",
-    "note": "笔名关键词同被拦；未取得第三方知乎评价。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P5",
-    "channel": "xiaohongshu",
-    "query": "裴同学玩AI",
-    "url": "https://www.xiaohongshu.com/search_result?keyword=%E8%A3%B4%E5%90%8C%E5%AD%A6%E7%8E%A9AI",
-    "fetched_at": "2026-12-23 14:17:35 (UTC+8)",
-    "result": "blocked",
-    "quote": "你访问的页面不见了，你还可以 返回上一页。",
-    "note": "站内搜索页游客态返回页面缺失，未取得笔记列表。通用网页检索「裴同学玩AI 课程 靠谱吗」亦无相关可打开笔记。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P5",
-    "channel": "xiaohongshu",
-    "query": "流量蜂 / 4580 陪跑 / 小红书虚拟产品 陪跑 避雷",
-    "url": "https://www.xiaohongshu.com/search_result?keyword=%E6%B5%81%E9%87%8F%E8%9C%82",
-    "fetched_at": "2026-12-23 14:17:35 (UTC+8)",
-    "result": "not_found",
-    "quote": "通用检索未返回可打开的、点名「流量蜂/裴同学玩AI」的买家复盘、晒单或避雷笔记；站内搜索入口被拦。",
-    "note": "仅在自有矩阵号营销笔记下存在潜在买家评论（见 findings F2），评论对象是引流内容，不是付费陪跑课程。缺可核实的课程口碑笔记页，无法判定站内是否存在未被索引的笔记。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P5",
-    "channel": "weibo",
-    "query": "流量蜂",
-    "url": "https://s.weibo.com/weibo?q=%E6%B5%81%E9%87%8F%E8%9C%82",
-    "fetched_at": "2026-12-23 14:17:56 (UTC+8)",
-    "result": "blocked",
-    "quote": "落地为「登录 - 微博」页：短信验证登录 / 账号密码登录 / 微信登录 / 扫码登录；公开搜索未返回任何博文列表。",
-    "note": "公开搜索需登录态；缺博文 URL 与原文片段。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P5",
-    "channel": "bilibili",
-    "query": "流量蜂 / 裴同学",
-    "url": "https://search.bilibili.com/all?keyword=%E6%B5%81%E9%87%8F%E8%9C%82",
-    "fetched_at": "2026-12-23 14:18:11 (UTC+8)",
-    "result": "blocked",
-    "quote": "链接因合规限制不可达（fetch 层拦截），未回读任何视频标题、简介或评论。",
-    "note": "首轮搜索接口即风控/验证码；本轮 fetch 层拦截。未取得第三方测评、搬运或吐槽视频。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P5",
-    "channel": "12315",
-    "query": "成都流量蜂文化传媒有限公司（全国12315平台公开入口）",
-    "url": "https://www.12315.cn/",
-    "fetched_at": "2026-12-23 14:18:29 (UTC+8)",
-    "result": "not_found",
-    "quote": "公开首页可达，可见「投诉公示 / 企业服务 / 我要投诉 / 我要举报 / 我要咨询」入口；页面未提供匿名按企业名称检索投诉记录的公开查询框。",
-    "note": "12315 投诉记录不向匿名公众按主体开放检索；无法在公开侧核有无针对该公司的投诉。不计为「无投诉」。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P5",
-    "channel": "court",
-    "query": "成都流量蜂文化传媒有限公司（裁判文书网）",
-    "url": "https://wenshu.court.gov.cn/",
-    "fetched_at": "2026-12-23 14:18:45 (UTC+8)",
-    "result": "blocked",
-    "quote": "首页可达，文书总量/民事/刑事等计数为 JS 渲染占位；检索需登录与实名核验，未取得任何与该公司相关的文书。",
-    "note": "公开检索被登录/核验门拦住；未取得案号、当事人或裁判文书片段。公众号文章「收到了法院传票」为主角自述，不构成第三方司法记录。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P5",
-    "channel": "tousu_agg",
-    "query": "流量蜂（聚投诉等第三方投诉聚合站）",
-    "url": "https://www.tousu.cn/",
-    "fetched_at": "2026-12-23 14:19:04 (UTC+8)",
-    "result": "blocked",
-    "quote": "链接抓取失败（crawl failed），未回读任何投诉条目。",
-    "note": "聚投诉公开入口不可达；其他聚合站未检索到可打开的点名投诉页。",
-    "verdict": "待核"
-   },
-   {
-    "partition": "P5",
-    "channel": "wechat_comment",
-    "query": "「裴同学玩AI」公众号已建档文章公开留言",
-    "url": "https://mp.weixin.qq.com/s/sSxh83irXAIffTexN4QIgQ",
-    "fetched_at": "2026-12-23 14:19:50 (UTC+8)",
-    "result": "blocked",
-    "quote": "匿名文章页正文可回读，页尾未渲染任何留言列表；已建档 4 篇文章客户端指标 comment_count=0 或留言数组为空。",
-    "note": "微信公开网页不暴露留言原文，留言需登录/客户端会话；本轮未翻任何私聊。未取得一条公开可见的学员留言原文。",
-    "verdict": "待核"
-   }
-  ]
- },
- "partitions": {
-  "P1": {
-   "label": "邮箱·代码平台足迹",
-   "entry_count": 20,
-   "extra": {
-    "findings": [
-     "目标邮箱 yinsheng508@gmail.com 在 GitHub 提交元数据中同时挂在两个作者名（yinxinhe、yinsheng508-byte）名下；51 条邮箱锚定提交全部位于 yinsheng508-byte 自有仓，未检出他人仓库提交或外部 PR，唯一 PR 为仓内分支 #1。",
-     "三个 GitHub 近似账号主页均不展示公开邮箱、实名、公司、地点与简介：Yinxinhe（2020-09-26 注册，0 公开仓、0 关注者，沉寂空号）、yinxinhe-intel（2025-08-21 注册，署名 Yinxin He，0 公开仓）、yinsheng508-byte（2025-08-14 注册，15 公开仓、4 关注者）；后两者注册时间邻近，同人关系待核，无同页互证。",
-     "代码/包管理面：npm 维护者名下 0 包；Gitee 仓库与用户检索均无命中；PyPI 用户页与搜索、npm 网页搜索、Docker Hub、Gravatar 因 JS 挑战墙或网络不可达未能核验（blocked 待核）；通用搜索引擎未索引该邮箱字符串。"
-    ]
-   }
-  },
-  "P2": {
-   "label": "邮箱·站点与论坛",
-   "entry_count": 26,
-   "extra": {
-    "findings": [
-     {
-      "level": "已证实",
-      "item": "域名注册轮廓",
-      "detail": "liuliangfeng.com 经 DNSPod 注册（2025-11-19 注册，2027-11-19 到期），NS 为 DNSPod 两台 DNS，注册人信息隐私保护，公开 whois/RDAP 无注册人邮箱/组织/国家；data.（1.117.60.101）、ai.（124.222.245.65）子域均在线，无独立注册记录。"
-     },
-     {
-      "level": "已证实",
-      "item": "官网与子站公开联系渠道",
-      "detail": "主站公开引流微信 gengxu04，data 子站微信 teaxh613；三站公开页面均未出现 yinsheng508@gmail.com 或任何其他邮箱。"
-     },
-     {
-      "level": "已证实",
-      "item": "邮箱—GitHub 身份绑定",
-      "detail": "对公开仓库 ai-project-template 执行 git clone 复核，提交作者元数据为 yinsheng508-byte <yinsheng508@gmail.com> 与 yinxinhe <yinsheng508@gmail.com>，即目标邮箱与两个已知同人身份在公开仓库提交记录中同邮箱出现；这是本次调查中唯一在公开页面/仓库元数据直接看到邮箱串与域名/账号同页出现的证据。"
-     },
-     {
-      "level": "已证实未命中",
-      "item": "CSDN 站内",
-      "detail": "yinsheng508、liuliangfeng、yinxinhe 在 CSDN 公开博文检索 total=0；品牌词「流量蜂」无相关文章。"
-     },
-     {
-      "level": "未命中/待核",
-      "item": "通用搜索引擎",
-      "detail": "Bing 上邮箱串、账号串、品牌+域名组合检索均未见直接命中的公开网页；受限于该引擎精确匹配质量，统一记待核，需在 Google/百度等其他引擎可访问环境复检。"
-     },
-     {
-      "level": "被墙/受限入口",
-      "item": "未取得结论的渠道",
-      "detail": "V2EX（503）、吾爱破解（403）、掘金（检索 API 404）、知乎（403）、B站（验证码）、小红书（登录墙）、ICP 官方站（521）、站长之家备案镜像（维护中）、Chrome 应用商店（503）；以上受限不等于无痕迹，需在可登录/可访问环境补查。"
-     },
-     {
-      "level": "合规边界",
-      "item": "方法与未做事项",
-      "detail": "未登录、未注册、未发帖；未使用任何泄露库/社工库/「查手机号身份证」类服务；未使用 whois 反查邮箱的付费接口；未记录 cookie/token；仅使用域名 whois/RDAP、搜索引擎结果页与平台公开页面。"
-     }
-    ]
-   }
-  },
-  "P3": {
-   "label": "三人关联企业全谱",
-   "entry_count": 0,
-   "extra": {
-    "persons": [
-     {
-      "name": "杨豪",
-      "relation": "51% 法定代表人、董事、大股东、疑似实控人/最终受益人",
-      "companies": [
-       {
-        "name": "成都流量蜂文化传媒有限公司",
-        "credit_code": "91510100MAED2K3K2D",
-        "founded": "2025-03-11",
-        "status": "存续（开业）",
-        "region": "四川省成都高新区",
-        "role": "法定代表人、董事",
-        "equity": "51%（认缴 51 万，实缴 1.8005 万，实缴时间 2025-07-31）",
-        "industry": "文化艺术业。经营范围：文艺创作；技术服务/开发/咨询/交流/转让/推广；信息系统集成与运维；数字内容制作服务（不含出版发行）；专业设计；广告设计/代理/制作/发布；摄影扩印；摄像及视频制作；互联网销售（除许可商品）；教育咨询服务（不含涉许可审批的教育培训活动）；家用电器/电子产品/五金/家居/日用百货/建材/纸制品/皮革/针纺织品/玩具/包装材料销售等。",
-        "same_business": "是",
-        "url": "https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html?from=doubao ；https://m.qcc.com/firm/5d0380461e39488dbcc3387bf7045c7e.html ；https://www.aiqicha.com/person?personId=e7fc08c02bc5e6b66f4bbea4d20328e5",
-        "fetched_at": "2026-12-23 14:12 CST",
-        "verdict": "已证实"
-       },
-       {
-        "name": "金牛区瑾佰雅书店",
-        "credit_code": "待核（爱企查详情页百度安全验证，blocked）",
-        "founded": "2022-03-23",
-        "status": "开业（存续）",
-        "region": "四川省成都市金牛区",
-        "role": "法定代表人",
-        "equity": "公开页未显示持股",
-        "industry": "零售业（书店；同类个体书店经营范围一般含出版物零售、日用百货/文具零售，明细 blocked 未回读）",
-        "same_business": "否",
-        "url": "https://www.aiqicha.com/person?personId=e7fc08c02bc5e6b66f4bbea4d20328e5",
-        "fetched_at": "2026-12-23 14:12 CST",
-        "verdict": "高度可能"
-       },
-       {
-        "name": "海口美兰乐束百货店",
-        "credit_code": "待核（爱企查详情页百度安全验证，blocked）",
-        "founded": "2022-11-23",
-        "status": "开业（存续）",
-        "region": "海南省海口市美兰区",
-        "role": "法定代表人",
-        "equity": "最终收益股份 0%（爱企查）；未显示直接持股",
-        "industry": "零售业（百货店；明细 blocked 未回读）",
-        "same_business": "否",
-        "url": "https://www.aiqicha.com/person?personId=e7fc08c02bc5e6b66f4bbea4d20328e5",
-        "fetched_at": "2026-12-23 14:12 CST",
-        "verdict": "高度可能"
-       },
-       {
-        "name": "阳江市阳东区膀莱雄信息咨询服务部（个体工商户）",
-        "credit_code": "待核（名录集未给信用代码；企业报告付费墙，blocked）",
-        "founded": "2025-02-28",
-        "status": "开业（存续）",
-        "region": "广东省阳江市阳东区",
-        "role": "法定代表人（经营者）",
-        "equity": "个体工商户，未显示持股；注册资金 1 万元人民币",
-        "industry": "信息咨询/技术服务混合。经营范围（名录集回读）：一般项目：信息咨询服务（不含许可类信息咨询服务）；个人互联网直播服务；互联网数据服务；网络技术服务；技术服务/开发/咨询/交流/转让/推广；网络与信息安全软件开发；软件开发；动漫游戏开发；人工智能基础软件开发；文艺创作；数字文化创意内容……（尾部截断）",
-        "same_business": "疑",
-        "url": "https://gongshang.mingluji.com/guangdong/zhuanti/24/%E9%98%B3%E6%B1%9F ；https://www.aiqicha.com/person?personId=e7fc08c02bc5e6b66f4bbea4d20328e5",
-        "fetched_at": "2026-12-23 14:15 CST",
-        "verdict": "高度可能"
-       },
-       {
-        "name": "连城县建盛百货店",
-        "credit_code": "待核（爱企查详情页百度安全验证，blocked）",
-        "founded": "2021-07-07",
-        "status": "注销",
-        "region": "福建省龙岩市连城县",
-        "role": "法定代表人",
-        "equity": "公开页未显示持股",
-        "industry": "零售业（百货；同集群同类百货店经营范围一般为互联网销售、日用百货、服装鞋帽箱包、化妆品、家居、电子产品、家电、五金，明细 blocked 未回读）",
-        "same_business": "否",
-        "url": "https://www.aiqicha.com/person?personId=e7fc08c02bc5e6b66f4bbea4d20328e5",
-        "fetched_at": "2026-12-23 14:12 CST",
-        "verdict": "高度可能"
-       }
-      ]
-     },
-     {
-      "name": "尹胜",
-      "relation": "30% 股东、受益所有人（认缴 30 万，实缴未公示）",
-      "companies": [
-       {
-        "name": "成都流量蜂文化传媒有限公司",
-        "credit_code": "91510100MAED2K3K2D",
-        "founded": "2025-03-11",
-        "status": "存续（开业）",
-        "region": "四川省成都高新区",
-        "role": "股东、受益所有人",
-        "equity": "30%（认缴 30 万，认缴出资日期 2030-03-09；实缴未公示）",
-        "industry": "文化艺术业；经营范围同主体条目（文艺创作/技术服务/数字内容制作/广告/视频制作/互联网销售/教育咨询等）",
-        "same_business": "是",
-        "url": "https://m.qixin.com/shareholders/a9fab263-1f65-4904-9af3-2cad554b1e77 ；https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html?from=doubao",
-        "fetched_at": "2026-12-23 14:16 CST",
-        "verdict": "已证实"
-       },
-       {
-        "name": "成都库测占勇电子商务有限公司",
-        "credit_code": "91510104MA7LJ90G80",
-        "founded": "2022-04-14",
-        "status": "存续（在营、开业、在册）",
-        "region": "四川省成都市锦江区东大路芷泉段68号2栋1单元909号",
-        "role": "法定代表人、执行董事、经理",
-        "equity": "60%（最终收益股份 60%；爱企查合作伙伴张彪，任监事）",
-        "industry": "零售业。经营范围：一般项目：互联网销售（除销售需要许可的商品）；国内贸易代理；服装服饰批发；电子产品销售；汽车零配件零售；箱包销售；建筑材料销售；日用品销售。",
-        "same_business": "疑",
-        "url": "https://shuidi.cn/company-110bef36e561ae05bed0fac47718d301.html?from=doubao ；https://www.aiqicha.com/person?personId=d4ba827767b8655335177d86da92428f&subtab=personal-allenterprises",
-        "fetched_at": "2026-12-23 14:16 CST",
-        "verdict": "待核"
-       },
-       {
-        "name": "成都博达万顺商贸有限公司",
-        "credit_code": "91510100327451858K",
-        "founded": "2015-02-02",
-        "status": "存续（在营、开业、在册）",
-        "region": "四川省成都高新区世纪城南路599号天府软件园D区6栋505号",
-        "role": "法定代表人、执行董事兼总经理",
-        "equity": "80%（实缴 100 万；参保 2 人；税务评级 A 级 2021、2024；历史股东廖云，2021-08-27 股权变更为马伟 20%）",
-        "industry": "批发业。经营范围：家用电器销售；日用电器修理；家用电器零配件销售；办公设备耗材；塑料制品；家具；建筑材料；五金批发/零售；厨具卫具；电子元器件与机电组件；门窗；箱包；包装服务；货物进出口；贸易代理；普通机械设备安装；家具安装维修；互联网销售（除许可商品）。2016-2021 年间有股权、注册资本、经营范围、地址多次变更记录。",
-        "same_business": "否",
-        "url": "https://shuidi.cn/company-156f58c9c69c520e56f928b490bb344a.html?from=doubao ；https://www.aiqicha.com/person?entry=2115&personId=395e5c590aef5fca1bb305aeb64212ea",
-        "fetched_at": "2026-12-23 14:17 CST",
-        "verdict": "待核"
-       },
-       {
-        "name": "成都远睿商业管理有限公司",
-        "credit_code": "91510107MA7LHLT97C",
-        "founded": "2022-03-31",
-        "status": "存续（在营、开业、在册）",
-        "region": "四川省成都市武侯区科华北路65号世外桃源广场26楼2869号",
-        "role": "法定代表人、执行董事、经理",
-        "equity": "51%（杨黎 49%，任监事）",
-        "industry": "商务服务业。经营范围：商业综合体管理服务；信息咨询服务（不含许可类信息咨询服务）；国内贸易代理；计算机系统服务；企业管理咨询；企业形象策划；市场营销策划。参保 0 人。",
-        "same_business": "疑",
-        "url": "https://shuidi.cn/company-324633d8198f3a7fd176e5242869c101.html?from=doubao",
-        "fetched_at": "2026-12-23 14:18 CST",
-        "verdict": "待核"
-       },
-       {
-        "name": "四川泰讯拓商贸有限公司",
-        "credit_code": "91510106MADDKCEG4G",
-        "founded": "2024-03-15",
-        "status": "存续（在营、开业、在册）",
-        "region": "四川省成都市金牛区一环路北一段88号2栋24层1号",
-        "role": "法定代表人、执行董事、经理",
-        "equity": "未持股（受益自然人表无权益；实控人罗康国 67%、任华良 33%，任监事）",
-        "industry": "零售业（建材）。经营范围：建筑材料销售；轻质建筑材料；建筑装饰材料；金属材料；建筑砌块；建筑用金属配件；建筑工程用机械；建筑防水卷材；建筑陶瓷；建筑用钢筋；机械设备；建筑物清洁服务。参保 0 人。",
-        "same_business": "否",
-        "url": "https://shuidi.cn/company-8cf0de63e541db8a46e958d5f7ff5001.html?from=doubao",
-        "fetched_at": "2026-12-23 14:17 CST",
-        "verdict": "待核"
-       },
-       {
-        "name": "成都洪柏荣商贸有限公司",
-        "credit_code": "91510107MAEB17MR8X",
-        "founded": "2025-02-12",
-        "status": "存续（在营、开业、在册）",
-        "region": "四川省成都市武侯区洗面桥街20号1栋3层3号附6号",
-        "role": "法定代表人、董事",
-        "equity": "100%（自然人独资；实控人/最终受益人）",
-        "industry": "零售业（百货）。经营范围：日用百货、汽车零配件、五金、模具、塑料制品、建材、橡胶制品、玩具、新鲜果蔬/水产、办公用品、机械设备、汽车装饰用品、广播影视设备、仪器仪表、通讯设备、互联网销售、化妆品、服装鞋帽、劳保用品、家居、箱包、文具、体育用品、珠宝首饰、旧货、家用电器、电子产品、计算机软硬件、金属制品、农副产品、耐火材料等。",
-        "same_business": "否",
-        "url": "https://shuidi.cn/company-0e37f9f9560f4f5c1225cb0a5085fa01.html?from=doubao",
-        "fetched_at": "2026-12-23 14:17 CST",
-        "verdict": "待核"
-       },
-       {
-        "name": "成都市来旺达商贸有限公司",
-        "credit_code": "91510100MAEN52L85F",
-        "founded": "2025-07-02",
-        "status": "存续（在营、开业、在册）",
-        "region": "四川省成都高新区天府一街369号1栋2单元18楼1816号",
-        "role": "法定代表人、董事",
-        "equity": "100%（自然人独资；实控人/最终受益人）",
-        "industry": "零售业。经营范围：计算机软硬件及辅助设备零售、办公设备维修、网络技术服务、软件开发、电子产品/办公/通讯/照相器材/监控/家电销售、信息系统集成、建材、土石方工程、对外承包工程、市政设施管理、园林绿化、劳务服务、机械安装、企业管理咨询、信息咨询、机械设备/工程机械租赁、咨询策划、五金、金属材料、水泥制品、煤炭及制品、石油制品、安防设备、劳保用品、日用品、汽车销售；许可项目：建设工程施工。",
-        "same_business": "否",
-        "url": "https://shuidi.cn/company-27a0ea22e14bd28960ee98c0fa1bac01.html?from=doubao",
-        "fetched_at": "2026-12-23 14:18 CST",
-        "verdict": "待核"
-       }
-      ]
-     },
-     {
-      "name": "裴明亮",
-      "relation": "19% 自然人股东（认缴 19 万，实缴未公示）",
-      "companies": [
-       {
-        "name": "成都流量蜂文化传媒有限公司",
-        "credit_code": "91510100MAED2K3K2D",
-        "founded": "2025-03-11",
-        "status": "存续（开业）",
-        "region": "四川省成都高新区",
-        "role": "自然人股东",
-        "equity": "19%（认缴 19 万，认缴出资日期 2030-03-09；实缴未公示）",
-        "industry": "文化艺术业；经营范围同主体条目（文艺创作/技术服务/数字内容制作/广告/视频制作/互联网销售/教育咨询等）",
-        "same_business": "是",
-        "url": "https://m.qixin.com/shareholders/a9fab263-1f65-4904-9af3-2cad554b1e77 ；https://www.aiqicha.com/person?personId=adb9709da1bd38a622f576705791f4bc",
-        "fetched_at": "2026-12-23 14:16 CST",
-        "verdict": "已证实"
-       },
-       {
-        "name": "企查查口径「关联 3 家」中除本公司外的另外 2 家（明细 blocked）",
-        "credit_code": "blocked",
-        "founded": "blocked",
-        "status": "blocked",
-        "region": "blocked",
-        "role": "blocked",
-        "equity": "blocked",
-        "industry": "blocked：企查查自然人页需手机号+短信登录；爱企查/水滴/启信宝公开页均仅显示本公司 1 家；通用检索未在成都命中其他文化传媒/培训/内容电商/自媒体主体。未越权取数，不编造名称。",
-        "same_business": "否",
-        "url": "https://m.qcc.com/pl/pr324f42ad50befe8c8f32e7bda5fa7d.html （登录墙）",
-        "fetched_at": "2026-12-23 14:17 CST",
-        "verdict": "待核"
-       }
-      ]
-     }
-    ],
-    "questions": {
-     "同业内其他在业公司": "除成都流量蜂外，公开可核主体中无确认的培训/内容电商/自媒体/文化传媒第二家在业公司。杨豪名下阳江膀莱雄信息咨询服务部经营范围含个人互联网直播、文艺创作、数字文化创意内容（疑，相邻）；尹胜同名名下库测占勇为互联网销售电商（疑，边缘）、远睿商业管理含营销策划/企业形象策划（疑）；其余为书店、百货、建材/家电批发、百货零售，判否。裴明亮公开页仅本公司 1 家。尹胜名下 6 家同名公司归属均待核，未证实为其本人名下资产。",
-     "个体户归属": "判据：①聚合器是否同一自然人页（同一 personId）列名；②是否持股/列为最终受益人；③有无品牌、域名、地址、联系人交叉；④注册形态（集群注册/虚拟产业园）。结论：杨豪 4 家个体/小微在同一爱企查自然人页（personId e7fc08…）列名，聚合器归为同一人；但 3 家未显示持股、乐束最终收益 0%，跨省分布川/琼/粤/闽，注册地多为集群/虚拟注册，公开页无品牌/域名/地址交叉。倾向「同一人跨省挂名布点」（probable 观察项），但无身份证号或同页显式交叉证据，不能排除同名他人被聚合归并，记待核。尹胜名下 6 家同名公司分属不同爱企查 personId（395e…/d4ba…/3fe9… 等），聚合器即按不同自然人分组，同名他人风险更高，记待核，不并入股东版图。淄博裴明亮为明确不同人，已排除。",
-     "交叉持股": "未发现三人共同持股的第二家公司。爱企查三人互为合作伙伴均「合作 1 次」，共同任职企业仅流量蜂；启信宝显示流量蜂对外投资 0；各人名下其他公司的股东/合伙人均未出现另外两名股东姓名。结论：无交叉持股第二家公司（待核，明细受登录墙限制）。",
-     "主体变更与涉诉": "变更：水滴/企查查公开页「曾用名—」，未见法定代表人、股东、注册地址、经营范围变更记录；行政许可仅一条设立登记（2025-03-11，成都高新区市场监督管理局）；变更明细在登录墙后，未越权核对。年报异常：2025 年度报告已公示（企查查 2026-06-09；水滴 2026-06-08）；经营异常名录 0（企查查/爱企查/水滴）。司法涉诉：企查查 司法案件 0、被执行人 0、行政处罚 0；爱企查 裁判文书 0、开庭公告 0、立案信息 0、法院公告 0、失信 0、限高 0、股权出质 0、股权冻结 0、税务违法 0。公开可读记录中未见裁判文书/开庭公告/被执行/处罚。注：同名待核的尹胜名下洪柏荣、来旺达各有经营异常记录，与主体本身无关，不计入流量蜂。"
-    },
-    "blocked_log": [
-     {
-      "target": "杨豪 4 家个体/小微主体详情（信用代码/经营范围/地址）",
-      "blocked_by": "爱企查详情页百度安全验证；名录集仅回读阳江一家经营范围",
-      "tried": [
-       "爱企查自然人页",
-       "名录集",
-       "通用检索近名对照"
-      ]
-     },
-     {
-      "target": "尹胜关联企业明细（企查查口径 4 家名单）",
-      "blocked_by": "企查查自然人页手机号+短信登录墙；启信宝自然人页登录墙",
-      "tried": [
-       "水滴公司页",
-       "爱企查自然人页",
-       "通用检索"
-      ]
-     },
-     {
-      "target": "裴明亮企查查口径另外 2 家关联企业",
-      "blocked_by": "企查查自然人登录墙；爱企查/水滴/启信宝公开页仅 1 家",
-      "tried": [
-       "通用检索",
-       "多聚合页交叉"
-      ]
-     }
-    ]
-   }
-  },
-  "P4": {
-   "label": "四工具·JD·店群",
-   "entry_count": 0,
-   "extra": {
-    "tools": [
-     {
-      "name": "小红书采集助手",
-      "desc_quote": "一键拉取爆款笔记并沉淀结构化数据：标题、正文、标签、互动数据、素材。支持单篇、博主页、关键词入口。",
-      "link": "https://caiji.liuliangfeng.com",
-      "trial": "需登录",
-      "price": "未公开；落地页标注「完全免费使用」，无定价档位。AI 改写需用户在插件内自备模型 API Key。",
-      "verdict": "免费 + 扫码/关注公众号取验证码解锁，无公开定价；落地页流程：下载插件压缩包 → 开发者模式加载 → 扫码登录（关注公众号获取验证码，输入即可免费使用全部功能）；页面标注 v2.6.1，联系微信 teaxh613。",
-      "url": "https://caiji.liuliangfeng.com | 商店页 https://chromewebstore.google.com/detail/anglfaefjceecjicpddeidjdfdmpgeac",
-      "fetched_at": "2026-12-23"
-     },
-     {
-      "name": "小红书发布助手",
-      "desc_quote": "把飞书字段捷径与浏览器插件打通发布动作，支持团队协作下的批量发布。",
-      "link": "无公开 web 链接；官网按钮「扫码咨询发布方案」弹出微信二维码（微信号 gengxu04，备注「发布方案咨询」）",
-      "trial": "需加微信",
-      "price": "未公开",
-      "verdict": "私域承接，公开页不可直接使用；无公开试用入口、无公开定价。注意：公众号 004 赠送清单里另有「小红书商品笔记发布插件（永久免费赠送）」，与本助手不是同一公开入口，插件本体未在公开网页挂出。",
-      "url": "https://www.liuliangfeng.com（按钮弹窗，无外链 URL）",
-      "fetched_at": "2026-12-23"
-     },
-     {
-      "name": "小红书 AI 工作站",
-      "desc_quote": "从采集、改写、出稿到发布的 AI内容生产工作流。连接图片、文案和发布出口，让内容从单篇手工到批量生产更可控。",
-      "link": "https://ai.liuliangfeng.com；子页 /video-transcript（视频文案提取）、/product-collection（商品采集）",
-      "trial": "有",
-      "price": "积分制：商品采集「100 商品 · 预计最多 100 积分」，记录保留 30 天，积分档位 20/100/300；积分与人民币兑换关系未公开。",
-      "verdict": "公开网页可打开，静态公开页未见登录墙；变现走积分 + 私域，无公开定价。首页含 AI 改写、视频文案提取、商品采集三块功能。",
-      "url": "https://ai.liuliangfeng.com",
-      "fetched_at": "2026-12-23"
-     },
-     {
-      "name": "流量蜂虚拟笔记工具",
-      "desc_quote": "将 Word/PPT/PDF 一键转为高清晰度笔记素材，用于虚拟资料、教辅、知识产品的快速起号与发布。",
-      "link": "无公开 web 链接；官网按钮「扫码领取工具」弹出微信二维码（微信号 gengxu04，备注「虚拟笔记工具咨询」）",
-      "trial": "需加微信",
-      "price": "未公开；公众号 004 称陪跑套餐赠送 1 年。",
-      "verdict": "私域承接；旁证为 GitHub 发布仓 Mac 安装包 liuliangfeng-virtual-note-tool-2.1.0.202609201250-arm64.dmg（版本 2.1.0，2026-09-20 构建）。",
-      "url": "https://www.liuliangfeng.com（按钮弹窗，无外链 URL）| GitHub https://github.com/yinsheng508-byte/liuliangfeng-app-releases",
-      "fetched_at": "2026-12-23"
-     }
-    ],
-    "chrome_store": {
-     "extension_id": "anglfaefjceecjicpddeidjdfdmpgeac",
-     "title": "流量蜂小红书采集助手",
-     "users": "222",
-     "rating": "0 星（5 星制）；无评分、无评价",
-     "version": "2.1.0",
-     "last_updated": "2026-02-14",
-     "provider": "yinsheng508",
-     "size": "790KiB",
-     "language": "中文（中国）",
-     "contact_email": "yinsheng508@gmail.com",
-     "trader_identification": "开发者未标识交易者",
-     "data_handling": "处理「网络记录、网站内容」；隐私政策 https://caiji.liuliangfeng.com/privacy/ （最后更新 2026-02-08）",
-     "privacy_policy_summary": "本地存储小红书登录 Cookie、飞书 Personal Base Token、AI 模型 API 密钥、用户偏好，不上传服务器；政策页联系微信 xhtea613（与 teaxh613 是否同号未核实）",
-     "host_permissions": [
-      "*.xiaohongshu.com",
-      "*.xhscdn.com",
-      "*.xhscdn.net",
-      "base-api.feishu.cn",
-      "base-api.larksuite.com",
-      "key.liuliangfeng.com",
-      "prenote.limyai.com"
-     ],
-     "third_party_snapshots": [
-      "chrome-stats：217 用户 / 9 评分（截至 2026-12-17，旧第三方口径，勿与商店页合并）",
-      "crxsoso：222 用户、0 评价",
-      "E 分区底稿记录：198 用户（2026-11-21）/ 222 用户（2026-12-22）"
-     ],
-     "fetched_at": "2026-12-23"
-    },
-    "data_site": {
-     "host": "data.liuliangfeng.com",
-     "paths_probed": [
-      "/",
-      "/login",
-      "/goods",
-      "/shops",
-      "/manage",
-      "/monitor"
-     ],
-     "path_result": "均返回 200 text/html，1064 字节 SPA fallback（标题「流量蜂虚拟选品中心」），正文为前端骨架，无公开数据",
-     "api_health": "GET /api/v1/health → 200 JSON：{\"service\":\"xhs-selection-platform\",\"version\":\"0.1.0\",\"status\":\"ok\",\"api\":\"ok\",\"database\":{\"status\":\"ok\",\"database\":\"xhs_workbench\",\"role\":\"xhs_app\",\"code\":null},\"release\":\"yesterday-fallback-20261209-a9cdb23\"}",
-     "api_401": [
-      "/api/v1/workbench/me → 401",
-      "/api/v1/product-categories → 401"
-     ],
-     "body_401": "{\"error\":{\"code\":\"LOGIN_REQUIRED\",\"message\":\"请先登录\"}}",
-     "note": "登录后内容公开侧不可见；接口鉴权未绕过，未记录任何登录态。",
-     "fetched_at": "2026-12-23"
-    },
-    "github_release": {
-     "repo": "yinsheng508-byte/liuliangfeng-app-releases",
-     "description": "流量蜂矩阵发布工作台与虚拟笔记工具的 Mac 安装包、安装说明",
-     "release_tag": "macos-tools-2026.09.11",
-     "assets": [
-      "Liuliangfeng-1.7.0-Mac-Apple-Silicon.dmg（矩阵发布工作台 1.7.0）",
-      "liuliangfeng-virtual-note-tool-2.1.0.202609201250-arm64.dmg（虚拟笔记工具 2.1.0）"
-     ],
-     "forks": 1,
-     "stars": 0,
-     "created_at": "2026-09-10T16:15:01Z",
-     "pushed_at": "2026-11-07T03:37:56Z",
-     "download_counts": "NOT_FOUND：GitHub API 匿名 403 限流，HTML releases 页被合规拦截，release 资产下载量未取得；版本与资产信息沿用早前 API 窗口取得的底稿",
-     "fetched_at": "2026-12-23"
-    },
-    "jd": [
-     {
-      "title": "小红书电商运营",
-      "keywords": "店铺整体规划与营销；小红书店铺商品管理与持续运营；选品、上品、测品；主要制作图片笔记，负责笔记制作（正文截断）",
-      "salary": "NOT_FOUND（详情页未显示薪资，未估算）",
-      "published": "2026-11-22（页面更新时间；当前状态：职位已关闭）",
-      "location": "成都新都区新城市购物广场",
-      "source": "BOSS直聘（发布人：杨先生·创始人）",
-      "url": "https://m.zhipin.com/job_detail/387ff546b5ee35af03F62du_FFtT.html",
-      "fetched_at": "2026-12-23"
-     }
-    ],
-    "jd_trend": "公开渠道仅见 1 条自营电商运营岗（已关闭），未见设计、剪辑、开发、客服、实习生类在招，也未见「从电商运营转向 AI 产品/工具开发」的招聘信号；工具产出挂在股东尹胜的 GitHub 名下，未通过对外招聘体现。",
-    "stores": [
-     {
-      "claim": "现在自己运营了 20 多家店",
-      "source": "公众号 004《AI原创虚拟产品+小红书店铺运营陪跑5.0》（2026-11-10）第 84 行，逐字：「从最开始的淘宝搬品、手动铺笔记，到后面的店群、搜索流量、投流、导私域，再到现在的精细化运营、AI原创虚拟产品，小红书虚拟相关的玩法，我们基本都实际跑过，现在自己运营了 20 多家店，也陪 1000+ 多位学员跑过。」",
-      "verdict": "主体自述，无第三方佐证",
-      "note": "公开网页检索不到可回读的店铺清单；002 自述今年 5 家店被封、一个员工运营三家店，与「20 多家」口径无法对账；工商参保 0 人，BOSS 标注 0-20 人。"
-     },
-     {
-      "claim": "陪 1000+ 多位学员跑过；官网口径「1000+ 商家合作」",
-      "source": "公众号 004 第 84 行；官网首屏数据条「1000+ 商家合作 / 团队运营 100+ 账号经验 / 7*24 小时顾问支持」；OG「帮助 1000+ 商家打造日增 100 客户的增长系统」",
-      "verdict": "主体自述，无第三方佐证",
-      "note": "小红书、知乎、B站、微博、贴吧、豆瓣、黑猫投诉等公开渠道未检索到可核实的学员晒单、复盘、避雷或投诉（0 条可回读痕迹）；学员名单与社群规模未公开。"
-     },
-     {
-      "claim": "团队运营 100+ 账号经验",
-      "source": "官网首屏数据条；企查查公司简介「团队核心成员均为批量运营过100+账号的操盘手」",
-      "verdict": "主体自述，无账号清单或第三方榜单佐证",
-      "note": "已确认的公众号仅 1 个（裴同学玩AI）；其余账号足迹未归因到主体。"
-     },
-     {
-      "claim": "三家店近 30 天合计 3100 多单，GMV 约 3.7 万元；投流花了销售额三成多，扣掉广告费还剩两万多元",
-      "source": "公众号 002《一份只卖了几单的资料，让我们收到了法院传票》（2026-12-22）第 60 行，附公司后台照片",
-      "verdict": "主体自述 + 截图级证据，未独立核验",
-      "note": "截图为其自贴后台照片；退款、人工等成本尚未扣除；该数据只覆盖三家店，无法据此反推总店铺数。"
-     },
-     {
-      "claim": "教辅新店 10 月底开店、11 月整月 GMV 1.6 万；还有几家老店铺在卖原创教辅资料",
-      "source": "公众号 001《用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？》（2026-12-15）第 16、136、138 行",
-      "verdict": "主体自述 + 截图级证据，未独立核验",
-      "note": "「几家老店」未给数量与店名；新店为单一店铺首月数据。"
-     },
-     {
-      "claim": "自营店铺业务真实存在（岗位职责含选品、上品、测品、图片笔记制作）",
-      "source": "BOSS直聘「小红书电商运营」岗位详情",
-      "verdict": "第三方平台可回读的旁证",
-      "note": "仅证明自营店铺业务存在，不佐证店群规模；岗位已关闭，薪资未公示。"
-     },
-     {
-      "claim": "千帆榜单或第三方榜单收录其店铺/账号",
-      "source": "001 正文提到「刷千帆成交榜」作为自身选品动作；公开检索与案例聚合站",
-      "verdict": "不支持",
-      "note": "榜单与公开检索均未回读到以该主体名义收录的店铺或账号；案例聚合站为二手转述，不能作为规模佐证。"
-     }
-    ],
-    "not_found": [
-     "BOSS 岗位薪资：详情页未显示，记 NOT_FOUND，未估算",
-     "拉勾、猎聘、智联、实习僧站内同主体岗位：公开检索与搜索页均未命中；智联 positionCount=0；实习僧搜索页超时未完成比对",
-     "GitHub release 资产下载量：API 匿名 403 限流、HTML 页合规拦截，未取得",
-     "data.liuliangfeng.com 登录后页面与商品/店铺数据：接口 401（LOGIN_REQUIRED），公开侧不可见",
-     "学员名单、社群规模、知识星球付费墙后内容：未公开",
-     "公众号 005–007 及更早文章正文：仅有主页卡片信息（mid/sn 未取到）",
-     "扩展联系微信 xhtea613 与采集站微信 teaxh613 是否同号：未核实",
-     "「19800/3个月」获客陪跑与「4580/半年」陪跑之间的销售话术、分期与成交流程：公开侧无记录"
-    ]
-   }
-  },
-  "P5": {
-   "label": "学员侧公开口碑",
-   "entry_count": 16,
-   "extra": {
-    "findings": [
-     {
-      "id": "F1",
-      "title": "未发现可核实的付费学员/买家课程口碑",
-      "summary": "本轮公开源（黑猫、贴吧、知乎、小红书、微博、B站、12315、裁判文书网、聚投诉、微信公开留言）+ 上一轮本地采集口径合并，未发现任何一条可核实的、买过 4580/3880/19800 陪跑课程的学员留下的晒单、复盘、避雷、求带后续或退款投诉记录。",
-      "evidence": "entries 1–16；05_客户面/外部痕迹.md 首轮结论；04_小红书/笔记与评论实测.md。",
-      "verdict": "已证实（针对「本轮公开侧未取得课程口碑记录」这一事实）；课程口碑整体仍属证据不足，不能反推「口碑良好」。",
-      "caveat": "多个平台为登录墙/风控拦截，站内可能存在未被公开索引的评价，本次无法读取。"
-     },
-     {
-      "id": "F2",
-      "title": "矩阵号营销笔记评论区存在潜在买家反应（非付费课程评价）",
-      "summary": "上一轮浏览器只读回读的三条自有矩阵号笔记评论区，存在三类反应：① 质疑——「你还真的相信他这个话」；② 资质门槛讨论——「现在做虚拟产品要资质，开100万资产的公司才行」；③ 需求/求带类——「求带」「求分享」「怎么学习」等；另有一条学员口径收益自述「我白天摸鱼时在小红书个人售卖，一天二三十」（8 赞）。置顶评论为群/资料导流钩子（「领取🆓虚拟资料或 skill」「进群伶取🆓ai教程资料」），作者在评论中确认「网盘发货」。",
-      "evidence": "裴同学聊AI 1229 赞笔记 https://www.xiaohongshu.com/explore/6ad052510000000015016670 ；尹星河 1644 赞笔记 https://www.xiaohongshu.com/explore/6ae9cf5f0000000015005620 ；尹星河 1484 赞笔记 https://www.xiaohongshu.com/explore/6af88cc00000000018039243 ；摘录原文存于 04_小红书/笔记与评论实测.md 第 6、11 节。",
-      "verdict": "高度可能",
-      "caveat": "note URL 可点，但评论摘录来自上一轮浏览器只读留档；本轮 SSR 评论负载为空、登录墙后无法逐条独立复核。评论对象是引流营销内容，不是付费陪跑课程，不能等同于课程满意度或投诉。"
-     },
-     {
-      "id": "F3",
-      "title": "工商聚合快照风险指标：司法/被执行/经营异常/行政处罚均为 0",
-      "summary": "企查查移动页（更新于 2026-11-23）公开快照显示：司法案件 0、被执行人 0、经营异常 0、行政处罚 0；融资信息 0；参保人数 0；实缴资本 1.8005 万元；股东杨豪 51%、尹胜 30%、裴明亮 19%。",
-      "evidence": "https://m.qcc.com/firm/5d0380461e39488dbcc3387bf7045c7e.html ；回读时间 2026-12-23 14:20:47 (UTC+8)。",
-      "verdict": "已证实（针对该聚合页展示的计数）",
-      "caveat": "计数来自第三方聚合快照，未在裁判文书网、12315 独立复核；参保 0、实缴极低是经营侧观察，与课程口碑无直接因果。"
-     },
-     {
-      "id": "F4",
-      "title": "被拦/无入口清单（不得记为「没有」）",
-      "summary": "被拦：黑猫投诉（4 个关键词均反爬壳）、贴吧（2 个吧）、知乎（2 个关键词）、微博（登录墙）、B站（合规拦截）、裁判文书网（实名/登录门）、聚投诉（抓取失败）、微信公众号留言（匿名页不渲染）。无公开匿名检索入口：12315。",
-      "evidence": "entries 1–16。",
-      "verdict": "待核",
-      "caveat": "以上平台均未取得可点的第三方口碑页与原文片段；「打不开」不等于「不存在」。"
-     },
-     {
-      "id": "F5",
-      "title": "通用网页检索无第三方评价类结果",
-      "summary": "通用检索「流量蜂 陪跑 投诉 避雷 复盘」仅返回企查查、BOSS直聘、爱企查等登记/招聘页，无买家或学员评价；「裴同学玩AI 小红书 课程 靠谱吗」返回结果均为无关噪音，无相关口碑页。",
-      "evidence": "general_search 2026-12-23 14:15（UTC+8）；BOSS直聘 https://m.zhipin.com/job_detail/387ff546b5ee35af03F62du_FFtT.html ；爱企查人物页 https://www.aiqicha.com/person?personId=e7fc08c02bc5e6b66f4bbea4d20328e5 。",
-      "verdict": "高度可能",
-      "caveat": "搜索引擎索引覆盖有限，未被索引的站外内容不可见。"
-     }
-    ]
-   }
-  }
- }
 }
