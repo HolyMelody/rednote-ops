@@ -1,0 +1,26 @@
+[
+ {
+  "id": "6accf960000000001103dc06",
+  "user": "幼儿园喵喵老师",
+  "uid": "572f522784edcd530df8a6af",
+  "isAuthor": false,
+  "pinned": false,
+  "text": "老师好可爱",
+  "date": "10-12",
+  "ip": "江苏",
+  "likes": "赞",
+  "replies": "回复"
+ },
+ {
+  "id": "6ac87a650000000012002bd2",
+  "user": "裴同学聊AI",
+  "uid": "67bc2285000000000e02f907",
+  "isAuthor": true,
+  "pinned": false,
+  "text": "AI自动生成PPT",
+  "date": "10-09",
+  "ip": "四川",
+  "likes": "赞",
+  "replies": "回复"
+ }
+]

@@ -1,0 +1,38 @@
+[
+ {
+  "id": "69e03052000000003501dc14",
+  "user": "Ann老师~",
+  "uid": "5d9159fd000000000100aaf2",
+  "isAuthor": false,
+  "pinned": false,
+  "text": "请问测品店用次号做还是主号，哪个号挂链接？",
+  "date": "04-16",
+  "ip": "湖南",
+  "likes": "赞",
+  "replies": "1"
+ },
+ {
+  "id": "69e07d22000000001401bc1e",
+  "user": "裴同学聊AI",
+  "uid": "67bc2285000000000e02f907",
+  "isAuthor": true,
+  "pinned": false,
+  "text": "次号测品，主号挂",
+  "date": "04-16",
+  "ip": "四川",
+  "likes": "赞",
+  "replies": "回复"
+ },
+ {
+  "id": "69e23a57000000001401d82d",
+  "user": "攒钱的小透明",
+  "uid": "63f4ce65000000001001f57c",
+  "isAuthor": false,
+  "pinned": false,
+  "text": "次号指的是啥，也必须开通店铺的号，还是店铺挂的普通账号",
+  "date": "04-17",
+  "ip": "北京",
+  "likes": "赞",
+  "replies": "回复"
+ }
+]

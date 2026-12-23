@@ -1,0 +1,26 @@
+[
+ {
+  "id": "6a3d32200000000015010596",
+  "user": "小红薯678E72A0",
+  "uid": "678e6a24000000000e011bdd",
+  "isAuthor": false,
+  "pinned": false,
+  "text": "[doge][doge][doge]",
+  "date": "06-25",
+  "ip": "山东",
+  "likes": "赞",
+  "replies": "回复"
+ },
+ {
+  "id": "6a3cdeb8000000000802d37c",
+  "user": "裴同学聊AI",
+  "uid": "67bc2285000000000e02f907",
+  "isAuthor": true,
+  "pinned": false,
+  "text": "资料在这儿呢",
+  "date": "06-25",
+  "ip": "四川",
+  "likes": "赞",
+  "replies": "回复"
+ }
+]
