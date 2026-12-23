@@ -48,6 +48,9 @@ webhook*.json
 40_成品/选品站/data/goods.js
 40_成品/选品站/data/shops.js
 
+# 竞品调查：筛查阶段误挂到无关账号名下的原始数据，只留本机备查，绝不入库
+90_归档/竞品调查/07_知乎/_false_positive_*
+
 # 系统噪音
 Thumbs.db
 desktop.ini

@@ -1,0 +1,547 @@
+{
+  "conclusion": "NO_MATCH",
+  "conclusion_note": "四个关键词均未找到可认定为其本人的知乎账号；API 候选经公开资料逐条筛查后全部排除。",
+  "verdict_counts": {
+    "RISK_BLOCKED": 8,
+    "HIT": 8
+  },
+  "hits_by_keyword": {
+    "裴明亮": [
+      {
+        "entry": "api_people",
+        "http_status": 200,
+        "candidate_count": 7,
+        "url_tokens": [
+          "63-92-79-93",
+          "pei-li-zhong",
+          "pei-ming-liang-24",
+          "pei-ming-liang-41",
+          "pei-ming-liang-66",
+          "pei-ming-liang-74",
+          "pei-ming-liang-84"
+        ]
+      },
+      {
+        "entry": "api_content",
+        "http_status": 200,
+        "candidate_count": 9,
+        "url_tokens": [
+          "17-38-60-33-46",
+          "98-49-64-55-71",
+          "ace-98-92-3",
+          "feisan",
+          "samscott",
+          "shen-wu-chang-wu",
+          "tu-fang-jun-sui-san",
+          "wang-xiang-yu-59-47",
+          "zhbohan"
+        ]
+      }
+    ],
+    "杰尼": [
+      {
+        "entry": "api_people",
+        "http_status": 200,
+        "candidate_count": 20,
+        "url_tokens": [
+          "10-43-54-43-23",
+          "25-23-21-33",
+          "chen-jie-ni-0",
+          "dai-yan-ren-41",
+          "dang-dai-zui-you-xiu-da-xue-sheng",
+          "gui-gui-23-38-78",
+          "jie-ni-40-79",
+          "jie-ni-77-20",
+          "jrnny",
+          "lewx",
+          "mu-yi-san-shui",
+          "sa-bo-58-66",
+          "sun-kai-wen-28",
+          "sxfxj",
+          "te-bie-ming-xie-te-bie-de-ni",
+          "wang-jun-tian_inHRB",
+          "xi-huan-zhe-yang-76",
+          "zhang-ban-dong",
+          "zhang-jia-zhu-91",
+          "zheng-han-wen-58-73"
+        ]
+      },
+      {
+        "entry": "api_content",
+        "http_status": 200,
+        "candidate_count": 9,
+        "url_tokens": [
+          "62-78-68-40",
+          "bo-cai-maplestorysui-sui-nian",
+          "han-da-ma-yi",
+          "mo-chou-62-10",
+          "pansking-96",
+          "sun-kai-wen-28",
+          "ukuk520",
+          "xu-yang-0907",
+          "you-xi-dong-li-34"
+        ]
+      }
+    ],
+    "流量蜂": [
+      {
+        "entry": "api_people",
+        "http_status": 200,
+        "candidate_count": 13,
+        "url_tokens": [
+          "77-32-4-49",
+          "85-98-82-83-57",
+          "97-96-47-43-6",
+          "a-jie-31-68",
+          "bei-wei-feng-chao-hu-lian",
+          "feng-niao-su-jia",
+          "feng-xiang-liu-liang",
+          "jiang-bao-dan",
+          "mzy-10-87",
+          "qi-le-wu-qiong-43-82",
+          "wxiao-mi-72",
+          "yang-hao-85-24",
+          "zhang-yan-juan-86"
+        ]
+      },
+      {
+        "entry": "api_content",
+        "http_status": 200,
+        "candidate_count": 17,
+        "url_tokens": [
+          "123-94-34-71-31",
+          "78-82-15-36",
+          "bai-shan-hei-shui-feng-gu",
+          "ccc-65-17-53",
+          "chuang-ye-zui-qian-xian-81",
+          "heihuijing",
+          "ma-fei-yang-20",
+          "pwx8so",
+          "qing-zi-wa-wa",
+          "shi-zhi-feng-yun-app",
+          "sprachel",
+          "wang-hong-tou-tiao-44",
+          "xk0saa",
+          "zhan-yun-2020",
+          "zhang-zi-zhen-2",
+          "zhi-dao-liao-15-21",
+          "zhi-zhi-wei-zhi-zhi-85-30-43"
+        ]
+      }
+    ],
+    "裴同学": [
+      {
+        "entry": "api_people",
+        "http_status": 200,
+        "candidate_count": 20,
+        "url_tokens": [
+          "29-31-18-96",
+          "80-67-19-28-58",
+          "89-3-52-76-1",
+          "pei-shi-kuo",
+          "pei-tong-xue",
+          "pei-tong-xue-20",
+          "pei-tong-xue-26",
+          "pei-tong-xue-27",
+          "pei-tong-xue-30",
+          "pei-tong-xue-38",
+          "pei-tong-xue-60",
+          "pei-tong-xue-68-32",
+          "pei-tong-xue-7",
+          "pei-tong-xue-89",
+          "pei-tong-xue-97",
+          "pei-yong-40-51",
+          "tian-kong-zhi-cheng-16-29",
+          "xia-xue-tian-80",
+          "xiao-pp-43-61",
+          "xuelongpei"
+        ]
+      },
+      {
+        "entry": "api_content",
+        "http_status": 200,
+        "candidate_count": 16,
+        "url_tokens": [
+          "0zwsapxy",
+          "19-6-21-40",
+          "4-5-31-22-52",
+          "43-98-37-90",
+          "ai-shi-tou-31",
+          "draracle",
+          "gaopgp",
+          "hkai2010",
+          "piao-piao-30-33-7",
+          "psychestorm",
+          "qi-dian-ren-wen",
+          "tie-ma-bing-he-81-53",
+          "wayo-98",
+          "xin-sui-feng-dong-42-89",
+          "xue-shu-qi-kan-mi-bian-ji",
+          "zhang-xiao-qin-15-85"
+        ]
+      }
+    ]
+  },
+  "rejected_candidates": [
+    {
+      "url_token": "pei-ming-liang-24",
+      "name": "裴明亮",
+      "keyword": "裴明亮",
+      "reason": "同名空号：回答数=0、文章数=0、粉丝 0–20，无公开表达，也无任何别名/品牌交叉线索。"
+    },
+    {
+      "url_token": "63-92-79-93",
+      "name": "裴明亮",
+      "keyword": "裴明亮",
+      "reason": "同名空号：回答数=0、文章数=0、粉丝 0–20，无公开表达，也无任何别名/品牌交叉线索。"
+    },
+    {
+      "url_token": "pei-ming-liang-84",
+      "name": "裴明亮",
+      "keyword": "裴明亮",
+      "reason": "同名空号：回答数=0、文章数=0、粉丝 0–20，无公开表达，也无任何别名/品牌交叉线索。"
+    },
+    {
+      "url_token": "pei-ming-liang-41",
+      "name": "裴明亮",
+      "keyword": "裴明亮",
+      "reason": "同名空号：回答数=0、文章数=0、粉丝 0–20，无公开表达，也无任何别名/品牌交叉线索。"
+    },
+    {
+      "url_token": "pei-ming-liang-66",
+      "name": "裴明亮",
+      "keyword": "裴明亮",
+      "reason": "同名空号：回答数=0、文章数=0、粉丝 0–20，无公开表达，也无任何别名/品牌交叉线索。"
+    },
+    {
+      "url_token": "pei-ming-liang-74",
+      "name": "裴明亮",
+      "keyword": "裴明亮",
+      "reason": "同名空号：回答数=0、文章数=0、粉丝 0–20，无公开表达，也无任何别名/品牌交叉线索。"
+    },
+    {
+      "url_token": "pei-li-zhong",
+      "name": "裴立中",
+      "keyword": "裴明亮",
+      "reason": "同名空号：回答数=0、文章数=0、粉丝 0–20，无公开表达，也无任何别名/品牌交叉线索。"
+    },
+    {
+      "url_token": "sun-kai-wen-28",
+      "name": "杰尼",
+      "keyword": "杰尼",
+      "reason": "简介为东京传统艺术画廊从业者，职业方向与目标业务不符；无真名或品牌交叉自述。"
+    },
+    {
+      "url_token": "zhang-ban-dong",
+      "name": "杰尼龟",
+      "keyword": "杰尼",
+      "reason": "昵称「杰尼龟」，宝可梦梗号；公开回答为王嘉尔/综艺娱乐话题，与 AI 虚拟产品、小红书陪跑业务无关。"
+    },
+    {
+      "url_token": "mu-yi-san-shui",
+      "name": "杰尼龟仙人",
+      "keyword": "杰尼",
+      "reason": "昵称号：学生/其他职业身份，简介与正文均未出现「裴明亮/流量蜂/裴同学」等交叉自述，证据不足排除。"
+    },
+    {
+      "url_token": "sxfxj",
+      "name": "杰尼",
+      "keyword": "杰尼",
+      "reason": "昵称号：学生/其他职业身份，简介与正文均未出现「裴明亮/流量蜂/裴同学」等交叉自述，证据不足排除。"
+    },
+    {
+      "url_token": "10-43-54-43-23",
+      "name": "常杰尼的家",
+      "keyword": "杰尼",
+      "reason": "昵称号：学生/其他职业身份，简介与正文均未出现「裴明亮/流量蜂/裴同学」等交叉自述，证据不足排除。"
+    },
+    {
+      "url_token": "wang-jun-tian_inHRB",
+      "name": "杰尼杰尼",
+      "keyword": "杰尼",
+      "reason": "昵称号：学生/其他职业身份，简介与正文均未出现「裴明亮/流量蜂/裴同学」等交叉自述，证据不足排除。"
+    },
+    {
+      "url_token": "gui-gui-23-38-78",
+      "name": "杰尼杰尼",
+      "keyword": "杰尼",
+      "reason": "昵称号：学生/其他职业身份，简介与正文均未出现「裴明亮/流量蜂/裴同学」等交叉自述，证据不足排除。"
+    },
+    {
+      "url_token": "jrnny",
+      "name": "杰尼",
+      "keyword": "杰尼",
+      "reason": "昵称号：学生/其他职业身份，简介与正文均未出现「裴明亮/流量蜂/裴同学」等交叉自述，证据不足排除。"
+    },
+    {
+      "url_token": "dai-yan-ren-41",
+      "name": "杰尼",
+      "keyword": "杰尼",
+      "reason": "昵称号：学生/其他职业身份，简介与正文均未出现「裴明亮/流量蜂/裴同学」等交叉自述，证据不足排除。"
+    },
+    {
+      "url_token": "sa-bo-58-66",
+      "name": "杰尼杰尼",
+      "keyword": "杰尼",
+      "reason": "昵称号：学生/其他职业身份，简介与正文均未出现「裴明亮/流量蜂/裴同学」等交叉自述，证据不足排除。"
+    },
+    {
+      "url_token": "25-23-21-33",
+      "name": "杰尼",
+      "keyword": "杰尼",
+      "reason": "昵称号：学生/其他职业身份，简介与正文均未出现「裴明亮/流量蜂/裴同学」等交叉自述，证据不足排除。"
+    },
+    {
+      "url_token": "xi-huan-zhe-yang-76",
+      "name": "杰尼",
+      "keyword": "杰尼",
+      "reason": "昵称号：学生/其他职业身份，简介与正文均未出现「裴明亮/流量蜂/裴同学」等交叉自述，证据不足排除。"
+    },
+    {
+      "url_token": "lewx",
+      "name": "赛博杰尼",
+      "keyword": "杰尼",
+      "reason": "昵称号：学生/其他职业身份，简介与正文均未出现「裴明亮/流量蜂/裴同学」等交叉自述，证据不足排除。"
+    },
+    {
+      "url_token": "te-bie-ming-xie-te-bie-de-ni",
+      "name": "杰尼杰尼",
+      "keyword": "杰尼",
+      "reason": "昵称号：学生/其他职业身份，简介与正文均未出现「裴明亮/流量蜂/裴同学」等交叉自述，证据不足排除。"
+    },
+    {
+      "url_token": "dang-dai-zui-you-xiu-da-xue-sheng",
+      "name": "杰尼",
+      "keyword": "杰尼",
+      "reason": "昵称号：学生/其他职业身份，简介与正文均未出现「裴明亮/流量蜂/裴同学」等交叉自述，证据不足排除。"
+    },
+    {
+      "url_token": "chen-jie-ni-0",
+      "name": "杰尼",
+      "keyword": "杰尼",
+      "reason": "昵称号：学生/其他职业身份，简介与正文均未出现「裴明亮/流量蜂/裴同学」等交叉自述，证据不足排除。"
+    },
+    {
+      "url_token": "zhang-jia-zhu-91",
+      "name": "杰尼",
+      "keyword": "杰尼",
+      "reason": "昵称号：学生/其他职业身份，简介与正文均未出现「裴明亮/流量蜂/裴同学」等交叉自述，证据不足排除。"
+    },
+    {
+      "url_token": "zheng-han-wen-58-73",
+      "name": "杰尼",
+      "keyword": "杰尼",
+      "reason": "昵称号：学生/其他职业身份，简介与正文均未出现「裴明亮/流量蜂/裴同学」等交叉自述，证据不足排除。"
+    },
+    {
+      "url_token": "jie-ni-77-20",
+      "name": "杰尼",
+      "keyword": "杰尼",
+      "reason": "昵称号：学生/其他职业身份，简介与正文均未出现「裴明亮/流量蜂/裴同学」等交叉自述，证据不足排除。"
+    },
+    {
+      "url_token": "jie-ni-40-79",
+      "name": "杰尼",
+      "keyword": "杰尼",
+      "reason": "昵称号：学生/其他职业身份，简介与正文均未出现「裴明亮/流量蜂/裴同学」等交叉自述，证据不足排除。"
+    },
+    {
+      "url_token": "a-jie-31-68",
+      "name": "流量蜂暴-董先生",
+      "keyword": "流量蜂",
+      "reason": "昵称「流量蜂暴-董先生」，简介自称董姓 COO、前阿里新零售/抖音服务商运营总监；姓氏与业务画像均对不上。"
+    },
+    {
+      "url_token": "97-96-47-43-6",
+      "name": "流量蜂巢铺",
+      "keyword": "流量蜂",
+      "reason": "昵称「流量蜂巢铺」，招商教学号；简介仅「授人以鱼不如授人以渔」，无真名、无其他别名交叉证据。"
+    },
+    {
+      "url_token": "feng-xiang-liu-liang",
+      "name": "蜂享流量",
+      "keyword": "流量蜂",
+      "reason": "蜂系业务号：通信套餐、物联网卡、私域加盟或其他引流业务，与目标 AI 虚拟产品/小红书陪跑画像不符。"
+    },
+    {
+      "url_token": "85-98-82-83-57",
+      "name": "蜂窝流量关闭",
+      "keyword": "流量蜂",
+      "reason": "蜂系业务号：通信套餐、物联网卡、私域加盟或其他引流业务，与目标 AI 虚拟产品/小红书陪跑画像不符。"
+    },
+    {
+      "url_token": "77-32-4-49",
+      "name": "通信蜂",
+      "keyword": "流量蜂",
+      "reason": "蜂系业务号：通信套餐、物联网卡、私域加盟或其他引流业务，与目标 AI 虚拟产品/小红书陪跑画像不符。"
+    },
+    {
+      "url_token": "yang-hao-85-24",
+      "name": "更绪日更一绪",
+      "keyword": "流量蜂",
+      "reason": "蜂系业务号：通信套餐、物联网卡、私域加盟或其他引流业务，与目标 AI 虚拟产品/小红书陪跑画像不符。"
+    },
+    {
+      "url_token": "bei-wei-feng-chao-hu-lian",
+      "name": "北纬蜂巢互联",
+      "keyword": "流量蜂",
+      "reason": "蜂系业务号：通信套餐、物联网卡、私域加盟或其他引流业务，与目标 AI 虚拟产品/小红书陪跑画像不符。"
+    },
+    {
+      "url_token": "wxiao-mi-72",
+      "name": "蜂巢跨境私域流",
+      "keyword": "流量蜂",
+      "reason": "昵称「蜂巢跨境私域流」，跨境私域引流号，留联系方式；无真名交叉证据，业务对不上。"
+    },
+    {
+      "url_token": "jiang-bao-dan",
+      "name": "快闪蜂",
+      "keyword": "流量蜂",
+      "reason": "蜂系业务号：通信套餐、物联网卡、私域加盟或其他引流业务，与目标 AI 虚拟产品/小红书陪跑画像不符。"
+    },
+    {
+      "url_token": "mzy-10-87",
+      "name": "美蜂圈",
+      "keyword": "流量蜂",
+      "reason": "昵称「美蜂圈」，实体商家会员加盟平台招商号；业务模式不符。"
+    },
+    {
+      "url_token": "zhang-yan-juan-86",
+      "name": "蜂享家",
+      "keyword": "流量蜂",
+      "reason": "蜂系业务号：通信套餐、物联网卡、私域加盟或其他引流业务，与目标 AI 虚拟产品/小红书陪跑画像不符。"
+    },
+    {
+      "url_token": "feng-niao-su-jia",
+      "name": "蜂鸟速驾",
+      "keyword": "流量蜂",
+      "reason": "蜂系业务号：通信套餐、物联网卡、私域加盟或其他引流业务，与目标 AI 虚拟产品/小红书陪跑画像不符。"
+    },
+    {
+      "url_token": "qi-le-wu-qiong-43-82",
+      "name": "其乐无穷",
+      "keyword": "流量蜂",
+      "reason": "蜂系业务号：通信套餐、物联网卡、私域加盟或其他引流业务，与目标 AI 虚拟产品/小红书陪跑画像不符。"
+    },
+    {
+      "url_token": "tian-kong-zhi-cheng-16-29",
+      "name": "裴同学在职场",
+      "keyword": "裴同学",
+      "reason": "昵称「裴同学在职场」，简介为多年 HR、上市公司职场干货公众号；非 AI 原创虚拟产品/小红书陪跑方向。"
+    },
+    {
+      "url_token": "pei-tong-xue-27",
+      "name": "裴同学",
+      "keyword": "裴同学",
+      "reason": "昵称小号：学生/打工人/产品经理等身份，无真名或品牌交叉自述，证据不足排除。"
+    },
+    {
+      "url_token": "pei-shi-kuo",
+      "name": "裴同学",
+      "keyword": "裴同学",
+      "reason": "昵称小号：学生/打工人/产品经理等身份，无真名或品牌交叉自述，证据不足排除。"
+    },
+    {
+      "url_token": "xiao-pp-43-61",
+      "name": "裴同学",
+      "keyword": "裴同学",
+      "reason": "昵称小号：学生/打工人/产品经理等身份，无真名或品牌交叉自述，证据不足排除。"
+    },
+    {
+      "url_token": "pei-tong-xue-68-32",
+      "name": "裴同学",
+      "keyword": "裴同学",
+      "reason": "昵称小号：学生/打工人/产品经理等身份，无真名或品牌交叉自述，证据不足排除。"
+    },
+    {
+      "url_token": "pei-tong-xue-38",
+      "name": "裴同学",
+      "keyword": "裴同学",
+      "reason": "昵称小号：学生/打工人/产品经理等身份，无真名或品牌交叉自述，证据不足排除。"
+    },
+    {
+      "url_token": "xuelongpei",
+      "name": "裴同学",
+      "keyword": "裴同学",
+      "reason": "昵称小号：学生/打工人/产品经理等身份，无真名或品牌交叉自述，证据不足排除。"
+    },
+    {
+      "url_token": "xia-xue-tian-80",
+      "name": "裴同学",
+      "keyword": "裴同学",
+      "reason": "昵称小号：学生/打工人/产品经理等身份，无真名或品牌交叉自述，证据不足排除。"
+    },
+    {
+      "url_token": "pei-tong-xue",
+      "name": "裴同学",
+      "keyword": "裴同学",
+      "reason": "昵称小号：学生/打工人/产品经理等身份，无真名或品牌交叉自述，证据不足排除。"
+    },
+    {
+      "url_token": "pei-tong-xue-97",
+      "name": "裴同学",
+      "keyword": "裴同学",
+      "reason": "昵称小号：学生/打工人/产品经理等身份，无真名或品牌交叉自述，证据不足排除。"
+    },
+    {
+      "url_token": "pei-tong-xue-60",
+      "name": "裴同学",
+      "keyword": "裴同学",
+      "reason": "昵称小号：学生/打工人/产品经理等身份，无真名或品牌交叉自述，证据不足排除。"
+    },
+    {
+      "url_token": "pei-tong-xue-89",
+      "name": "裴同学",
+      "keyword": "裴同学",
+      "reason": "昵称小号：学生/打工人/产品经理等身份，无真名或品牌交叉自述，证据不足排除。"
+    },
+    {
+      "url_token": "pei-tong-xue-7",
+      "name": "裴同学",
+      "keyword": "裴同学",
+      "reason": "昵称小号：学生/打工人/产品经理等身份，无真名或品牌交叉自述，证据不足排除。"
+    },
+    {
+      "url_token": "pei-tong-xue-30",
+      "name": "裴同学",
+      "keyword": "裴同学",
+      "reason": "昵称小号：学生/打工人/产品经理等身份，无真名或品牌交叉自述，证据不足排除。"
+    },
+    {
+      "url_token": "80-67-19-28-58",
+      "name": "裴同学",
+      "keyword": "裴同学",
+      "reason": "昵称小号：学生/打工人/产品经理等身份，无真名或品牌交叉自述，证据不足排除。"
+    },
+    {
+      "url_token": "pei-tong-xue-20",
+      "name": "裴同学",
+      "keyword": "裴同学",
+      "reason": "昵称小号：学生/打工人/产品经理等身份，无真名或品牌交叉自述，证据不足排除。"
+    },
+    {
+      "url_token": "pei-tong-xue-26",
+      "name": "裴同学",
+      "keyword": "裴同学",
+      "reason": "昵称小号：学生/打工人/产品经理等身份，无真名或品牌交叉自述，证据不足排除。"
+    },
+    {
+      "url_token": "29-31-18-96",
+      "name": "裴同学",
+      "keyword": "裴同学",
+      "reason": "昵称小号：学生/打工人/产品经理等身份，无真名或品牌交叉自述，证据不足排除。"
+    },
+    {
+      "url_token": "pei-yong-40-51",
+      "name": "裴同学",
+      "keyword": "裴同学",
+      "reason": "昵称小号：学生/打工人/产品经理等身份，无真名或品牌交叉自述，证据不足排除。"
+    },
+    {
+      "url_token": "89-3-52-76-1",
+      "name": "裴同学",
+      "keyword": "裴同学",
+      "reason": "昵称小号：学生/打工人/产品经理等身份，无真名或品牌交叉自述，证据不足排除。"
+    }
+  ]
+}

@@ -77,10 +77,13 @@ PRIVACY_PAT = re.compile(
     r"下一站|机场|高铁票|出发前|行程|住哪|我家楼下|楼下|租房|房子|"
     # 健康/身体
     r"减肥|体重|抑郁|焦虑|康复训练|掉了.{0,6}斤|减到|200斤|175|210斤|又高又胖|太胖|"
-    r"胖死了|胖麻了|胖了|体质|长多少斤|三斤|六斤|五斤|斤了|看牙|补牙|拔牙|颗牙|牙齿|"
+    r"胖死了|胖麻了|胖了|体质|长多少斤|三斤|六斤|五斤|斤了|看牙|补牙|拔牙|颗牙|牙齿|长个子|脚码|"
     # 情感/婚恋/私人感慨
     r"脱单|找对象|谈恋爱|想谈|孤独是常态|身心俱疲|心累|熬不住|分手|想你|"
-    r"生活就丢失了目标|生活就失去了目标|25了|30岁|一人吃饱|全家不愁|马上要25|"
+    r"生活就丢失了目标|生活就失去了目标|25了|30岁|一人吃饱|全家不愁|马上要25|回到起点|"
+    r"累了|好累|很累|疲惫|累成|累坏|累麻|累死|觉得累|累的程度|我废了|废了|发癫|一句话都说不出来|想说很多话|"
+    r"生活苦涩|人生无味|一坨答辩|负反馈|时间过的好快|时间过得好快|时间过得越来越快|抓不住|"
+    r"不想上班|不想干|不想学|不想去上班|居住|自闭症|小孩|"
     # 其他私人生活
     r"小时候|家里的冰箱|照顾.{0,4}奶奶|爷爷|奶奶")
 
@@ -89,9 +92,12 @@ PRIVACY_CLAUSE = re.compile(
     r"爷爷奶奶|外公|外婆|孙子|孙女|带娃|这么小的孩子|孩子们真可怜|侄女|侄子|"
     r"下一站|机场|高铁票|出发前|行程|住哪|我家楼下|楼下|租房|房子|"
     r"减肥|体重|抑郁|焦虑|康复训练|掉了.{0,6}斤|减到|200斤|175|210斤|又高又胖|太胖|"
-    r"胖死了|胖麻了|胖了|体质|长多少斤|三斤|六斤|五斤|斤了|看牙|补牙|拔牙|颗牙|牙齿|"
+    r"胖死了|胖麻了|胖了|体质|长多少斤|三斤|六斤|五斤|斤了|看牙|补牙|拔牙|颗牙|牙齿|长个子|脚码|"
     r"脱单|找对象|谈恋爱|想谈|孤独是常态|身心俱疲|心累|熬不住|分手|想你|"
-    r"生活就丢失了目标|生活就失去了目标|25了|30岁|一人吃饱|全家不愁|马上要25|"
+    r"生活就丢失了目标|生活就失去了目标|25了|30岁|一人吃饱|全家不愁|马上要25|回到起点|"
+    r"累了|好累|很累|疲惫|累成|累坏|累麻|累死|觉得累|累的程度|我废了|废了|发癫|一句话都说不出来|想说很多话|"
+    r"生活苦涩|人生无味|一坨答辩|负反馈|时间过的好快|时间过得好快|时间过得越来越快|抓不住|"
+    r"不想上班|不想干|不想学|不想去上班|居住|自闭症|小孩|"
     r"小时候|家里的冰箱|照顾.{0,4}奶奶|爷爷|奶奶")
 
 def clean_privacy(text):
@@ -112,15 +118,15 @@ VIDEO_PAT = re.compile(r"\.mp4|video|mp4", re.I)
 def classify_topic(text):
     if re.search(r"招聘|招个|全职|岗位|底薪|社保|招人|小队长|团队|代理|兼职", text): return "招聘/代理招募"
     if re.search(r"租号|快手号|租一批|账号实名|借账号", text): return "账号租赁"
-    if re.search(r"陪练|陪玩|代练|接单|上分|单子|咸鱼|闲鱼", text): return "游戏接单/陪玩"
-    if re.search(r"牦牛|牛肉|茶|岩茶|咖啡豆|批发", text): return "农产品/货源"
+    if re.search(r"陪练|陪玩|代练|接单|上分", text): return "游戏接单/陪玩"
+    if re.search(r"牦牛|牛肉|茶叶|岩茶|咖啡豆|批发", text): return "农产品/货源"
     if re.search(r"运营账号|代运营|小红书运营|营销策划|店铺", text): return "代运营/店铺投放"
-    if re.search(r"电脑|数码|平板|手机|显卡|主机|内存条|拯救者|尼康|相机|耳机|马歇尔|现货|出一台|出个|板子|台式|matepad|pad", text): return "二手数码出售"
+    if re.search(r"电脑|数码|平板|手机|显卡|主机|内存条|拯救者|尼康|相机|耳机|马歇尔|现货|出一台|出个|板子|台式|matepad|pad|游戏本|机型|笔记本", text): return "二手数码出售"
+    if re.search(r"项目|利润|GMV|佣金|分成|垫资|挂件|卖", text): return "项目/生意投放"
     if re.search(r"课件|Skill|PPT|脚本|软件|codex|AI|技术", text): return "技术/AI分享"
     if re.search(r"自媒体|口播|搬运|剪辑|视频|账号|内容输出", text): return "自媒体/内容"
     if re.search(r"动漫|番|战力|剧情", text): return "动漫/娱乐评论"
-    if re.search(r"固排|组队|外挂|绝航|局|排位|单护|上分", text): return "游戏娱乐"
-    if re.search(r"项目|利润|GMV|佣金|分成|垫资|挂件|卖", text): return "项目/生意投放"
+    if re.search(r"固排|组队|外挂|绝航|局|排位|单护", text): return "游戏娱乐"
     if re.search(r"面试|入职|上班|离职|销售|职业", text): return "职业/求职感悟"
     return "其他"
 
@@ -131,11 +137,11 @@ def detect_hooks(text, comments_text):
         hooks.append("报价/金额:" + "、".join(sorted(set(money))))
     if re.search(r"限时|名额|截止|仅剩|最后\d", text):
         hooks.append("限时/名额")
-    if re.search(r"微信|vx|VX|公众号|加群|私信|滴滴|私我", text + comments_text):
-        hooks.append("联系方式引导:" + "、".join(
-            sorted(set(re.findall(r"微信|vx|公众号|加群|私信|滴滴", text + comments_text)))))
-    if re.search(r"垫资|分成|佣金|收益", text):
-        hooks.append("合作条件:" + "、".join(sorted(set(re.findall(r"垫资|分成|佣金|收益", text)))))
+    contact_pat = r"微信|vx|VX|加群|进群|私信|私聊|滴滴|私我"
+    if re.search(contact_pat, text):
+        hooks.append("联系方式引导:" + "、".join(sorted(set(re.findall(contact_pat, text)))))
+    if re.search(r"垫资|分成|佣金", text):
+        hooks.append("合作条件:" + "、".join(sorted(set(re.findall(r"垫资|分成|佣金", text)))))
     return "；".join(hooks) if hooks else "未体现"
 
 def extract_videos(m):
@@ -182,29 +188,47 @@ def main():
     headers = build_headers(jar)
     g_tk = gtk(jar["p_skey"])
 
-    # 1. homepage visibility
-    home_status, home_html = http_get(f"https://user.qzone.qq.com/{TARGET}", headers)
-    home_markers = {}
-    for marker in ["仅好友", "没有权限", "需要登录", "no_permission", "权限受限", "抱歉"]:
-        idx = home_html.find(marker)
-        if idx >= 0:
-            home_markers[marker] = re.sub(r"\s+", " ", home_html[max(0, idx-50):idx+100])
-    # nickname / desc from embedded profile（仅取公开自述，不写入年龄/生日/地址等私人字段）
-    nick = re.search(r'"nickname"\s*:\s*"([^"]*)"', home_html)
-    desc = re.search(r'"desc"\s*:\s*"([^"]*)"', home_html)
-    profile = {
-        "nickname": nick.group(1) if nick else "",
-        "desc": desc.group(1) if desc else "",
-    }
+    # 1. homepage visibility（缓存命中时复用本地记录，不再请求主页）
+    cache_path = os.path.join(OUT_DIR, "_raw_dump.json")
+    cached = None
+    if os.path.exists(cache_path):
+        try:
+            cached = json.load(open(cache_path, encoding="utf-8"))
+        except Exception:
+            cached = None
+    if cached:
+        home_status = cached["home_status"]
+        home_markers = cached["home_markers"]
+        profile = cached["profile"]
+    else:
+        home_status, home_html = http_get(f"https://user.qzone.qq.com/{TARGET}", headers)
+        home_markers = {}
+        for marker in ["仅好友", "没有权限", "需要登录", "no_permission", "权限受限", "抱歉"]:
+            idx = home_html.find(marker)
+            if idx >= 0:
+                home_markers[marker] = re.sub(r"\s+", " ", home_html[max(0, idx-50):idx+100])
+        # nickname / desc（仅取公开自述，不写入年龄/生日/地址等私人字段）
+        nick = re.search(r'"nickname"\s*:\s*"([^"]*)"', home_html)
+        desc = re.search(r'"desc"\s*:\s*"([^"]*)"', home_html)
+        profile = {
+            "nickname": nick.group(1) if nick else "",
+            "desc": desc.group(1) if desc else "",
+        }
 
-    # 2. paginate
+    # 2. paginate（缓存命中时直接复用本地 _raw_dump.json）
     raw_msgs = []
     page = 0
     api_errors = []
     last_code, last_msg, last_subcode = None, None, None
     total = None
     empty_streak = 0
-    while page < MAX_PAGES:
+    if cached:
+        raw_msgs = cached["msgs"]
+        last_code, last_msg, last_subcode = cached["api_last_code"], cached["api_last_msg"], cached["api_last_subcode"]
+        total = cached["total_reported"]
+        api_errors = cached["api_errors"]
+        print(f"cache hit: {len(raw_msgs)} msgs from _raw_dump.json")
+    while not cached and page < MAX_PAGES:
         pos = page * PAGE_SIZE
         body = None
         msgs = []
