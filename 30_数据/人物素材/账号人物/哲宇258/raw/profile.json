@@ -1,0 +1,64 @@
+{
+ "result": {
+  "success": true,
+  "code": 0,
+  "message": "success"
+ },
+ "basicInfo": {
+  "images": "https://sns-avatar-qc.xhscdn.com/avatar/1040g2jo31q56rnbvg0605p6bmg4ioid0mv8e138?imageView2/2/w/360/format/webp",
+  "redId": "9762439033",
+  "gender": 2,
+  "ipLocation": "",
+  "desc": "电商丨干货丨起号\n💪一个不断成长的博主\n👉分享项目干货丨创业经验",
+  "imageb": "https://sns-avatar-qc.xhscdn.com/avatar/1040g2jo31q56rnbvg0605p6bmg4ioid0mv8e138?imageView2/2/w/540/format/webp",
+  "nickname": "哲宇258"
+ },
+ "tags": [],
+ "extraInfo": {
+  "fstatus": "none",
+  "blockType": "DEFAULT"
+ },
+ "posted": 3,
+ "liked": 127,
+ "interactions": [
+  {
+   "type": "follows",
+   "name": "关注",
+   "count": "0",
+   "i18nCount": "0",
+   "show": true
+  },
+  {
+   "i18nCount": "59",
+   "show": true,
+   "type": "fans",
+   "name": "粉丝",
+   "count": "59"
+  },
+  {
+   "type": "interaction",
+   "name": "获赞与收藏",
+   "count": "251",
+   "i18nCount": "251"
+  }
+ ],
+ "tabPublic": {
+  "collection": true,
+  "collectionNote": {
+   "display": true,
+   "lock": false,
+   "count": 0
+  },
+  "collectionBoard": {
+   "display": true,
+   "lock": false,
+   "count": 0
+  },
+  "collectionFile": {
+   "display": true,
+   "lock": false,
+   "count": 0
+  }
+ },
+ "collected": 124
+}

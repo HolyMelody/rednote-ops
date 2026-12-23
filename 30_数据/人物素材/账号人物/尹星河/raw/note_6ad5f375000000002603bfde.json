@@ -1,0 +1,195 @@
+{
+ "user": {
+  "userId": "67cc1aec000000000601e2b9",
+  "nickname": "尹星河 Ai 虚拟版",
+  "avatar": "https://sns-avatar-qc.xhscdn.com/avatar/1040g2jo326e9ictu506g5puc3bm1jolp743arn8",
+  "xsecToken": "ABQ907o0uKAL_2NhTvNDCJFTLhblLUZ3ZfzoDDIyLsZ4Y="
+ },
+ "tagList": [
+  {
+   "type": "topic",
+   "id": "6484677e000000001d012e0b",
+   "name": "AI做PPT"
+  },
+  {
+   "id": "5e7f8d870000000001004e1c",
+   "name": "PPT教程",
+   "type": "topic"
+  },
+  {
+   "type": "topic",
+   "id": "639ec0fa0000000001003ca1",
+   "name": "可编辑PPT"
+  },
+  {
+   "id": "63de891c000000000101d7ee",
+   "name": "AI课件",
+   "type": "topic"
+  },
+  {
+   "id": "65b515c6000000000301595a",
+   "name": "GPT生图",
+   "type": "topic"
+  },
+  {
+   "id": "60909a870000000001007f71",
+   "name": "Codex",
+   "type": "topic"
+  },
+  {
+   "id": "5cd271f5000000000f02879a",
+   "name": "教师必备",
+   "type": "topic"
+  }
+ ],
+ "atUserList": [],
+ "time": 1792406389000,
+ "lastUpdateTime": 1792406390000,
+ "noteId": "6ad5f375000000002603bfde",
+ "interactInfo": {
+  "followed": true,
+  "likedCount": "12",
+  "shareCount": "9",
+  "relation": "follows",
+  "niceCount": "",
+  "liked": false,
+  "collected": false,
+  "collectedCount": "26",
+  "commentCount": ""
+ },
+ "imageList": [
+  {
+   "fileId": "notes_pre_post/1040g3k0326gf5uk3lg205puc3bm1jolpe77j8g8",
+   "url": "",
+   "traceId": "",
+   "urlPre": "http://sns-webpic-qc.xhscdn.com/202612231713/5b2e0d6c49e3873dff4acc98988afc1d/notes_pre_post/1040g3k0326gf5uk3lg205puc3bm1jolpe77j8g8!nd_prv_wlteh_webp_3",
+   "stream": {},
+   "height": 1920,
+   "width": 1440,
+   "infoList": [
+    {
+     "imageScene": "WB_PRV",
+     "url": "http://sns-webpic-qc.xhscdn.com/202612231713/5b2e0d6c49e3873dff4acc98988afc1d/notes_pre_post/1040g3k0326gf5uk3lg205puc3bm1jolpe77j8g8!nd_prv_wlteh_webp_3"
+    },
+    {
+     "imageScene": "WB_DFT",
+     "url": "http://sns-webpic-qc.xhscdn.com/202612231713/c43d7b2769ea0fc9f5224125b9700320/notes_pre_post/1040g3k0326gf5uk3lg205puc3bm1jolpe77j8g8!nd_dft_wlteh_webp_3"
+    }
+   ],
+   "urlDefault": "http://sns-webpic-qc.xhscdn.com/202612231713/c43d7b2769ea0fc9f5224125b9700320/notes_pre_post/1040g3k0326gf5uk3lg205puc3bm1jolpe77j8g8!nd_dft_wlteh_webp_3",
+   "livePhoto": false
+  },
+  {
+   "url": "",
+   "traceId": "",
+   "infoList": [
+    {
+     "url": "http://sns-webpic-qc.xhscdn.com/202612231713/a022a68f4fa46f5ec54c0121c103c71b/notes_pre_post/1040g3k0326gf5uk3lg105puc3bm1jolpq557jo8!nd_prv_wlteh_webp_3",
+     "imageScene": "WB_PRV"
+    },
+    {
+     "imageScene": "WB_DFT",
+     "url": "http://sns-webpic-qc.xhscdn.com/202612231713/a6913b9435bd8e5b9fa44c1a2f4b7375/notes_pre_post/1040g3k0326gf5uk3lg105puc3bm1jolpq557jo8!nd_dft_wlteh_webp_3"
+    }
+   ],
+   "urlPre": "http://sns-webpic-qc.xhscdn.com/202612231713/a022a68f4fa46f5ec54c0121c103c71b/notes_pre_post/1040g3k0326gf5uk3lg105puc3bm1jolpq557jo8!nd_prv_wlteh_webp_3",
+   "urlDefault": "http://sns-webpic-qc.xhscdn.com/202612231713/a6913b9435bd8e5b9fa44c1a2f4b7375/notes_pre_post/1040g3k0326gf5uk3lg105puc3bm1jolpq557jo8!nd_dft_wlteh_webp_3",
+   "stream": {},
+   "livePhoto": false,
+   "fileId": "notes_pre_post/1040g3k0326gf5uk3lg105puc3bm1jolpq557jo8",
+   "height": 1920,
+   "width": 1440
+  },
+  {
+   "stream": {},
+   "fileId": "notes_pre_post/1040g3k0326gf5uk3lg0g5puc3bm1jolp8uti6do",
+   "height": 1920,
+   "width": 1440,
+   "url": "",
+   "traceId": "",
+   "urlPre": "http://sns-webpic-qc.xhscdn.com/202612231713/3f9aec72a89f5044f1a2da59023294f7/notes_pre_post/1040g3k0326gf5uk3lg0g5puc3bm1jolp8uti6do!nd_prv_wlteh_webp_3",
+   "urlDefault": "http://sns-webpic-qc.xhscdn.com/202612231713/2f8a08b17dccb28d6f5afda60ddd74f0/notes_pre_post/1040g3k0326gf5uk3lg0g5puc3bm1jolp8uti6do!nd_dft_wlteh_webp_3",
+   "livePhoto": false,
+   "infoList": [
+    {
+     "url": "http://sns-webpic-qc.xhscdn.com/202612231713/3f9aec72a89f5044f1a2da59023294f7/notes_pre_post/1040g3k0326gf5uk3lg0g5puc3bm1jolp8uti6do!nd_prv_wlteh_webp_3",
+     "imageScene": "WB_PRV"
+    },
+    {
+     "url": "http://sns-webpic-qc.xhscdn.com/202612231713/2f8a08b17dccb28d6f5afda60ddd74f0/notes_pre_post/1040g3k0326gf5uk3lg0g5puc3bm1jolp8uti6do!nd_dft_wlteh_webp_3",
+     "imageScene": "WB_DFT"
+    }
+   ]
+  },
+  {
+   "url": "",
+   "infoList": [
+    {
+     "imageScene": "WB_PRV",
+     "url": "http://sns-webpic-qc.xhscdn.com/202612231713/def5473f34c2f6369f27de665fe7eadf/notes_pre_post/1040g3k0326gf5uk3lg3g5puc3bm1jolphrsjk78!nd_prv_wlteh_webp_3"
+    },
+    {
+     "imageScene": "WB_DFT",
+     "url": "http://sns-webpic-qc.xhscdn.com/202612231713/bdbef6874ed8af4b08586a8821a1cda8/notes_pre_post/1040g3k0326gf5uk3lg3g5puc3bm1jolphrsjk78!nd_dft_wlteh_webp_3"
+    }
+   ],
+   "urlDefault": "http://sns-webpic-qc.xhscdn.com/202612231713/bdbef6874ed8af4b08586a8821a1cda8/notes_pre_post/1040g3k0326gf5uk3lg3g5puc3bm1jolphrsjk78!nd_dft_wlteh_webp_3",
+   "stream": {},
+   "livePhoto": false,
+   "fileId": "notes_pre_post/1040g3k0326gf5uk3lg3g5puc3bm1jolphrsjk78",
+   "height": 1920,
+   "width": 1440,
+   "traceId": "",
+   "urlPre": "http://sns-webpic-qc.xhscdn.com/202612231713/def5473f34c2f6369f27de665fe7eadf/notes_pre_post/1040g3k0326gf5uk3lg3g5puc3bm1jolphrsjk78!nd_prv_wlteh_webp_3"
+  },
+  {
+   "fileId": "notes_pre_post/1040g3k0326gf5uk3lg505puc3bm1jolprchje50",
+   "height": 1920,
+   "width": 1440,
+   "traceId": "",
+   "urlPre": "http://sns-webpic-qc.xhscdn.com/202612231713/281ffc253785ab1574fb0635fe2fd05d/notes_pre_post/1040g3k0326gf5uk3lg505puc3bm1jolprchje50!nd_prv_wlteh_webp_3",
+   "urlDefault": "http://sns-webpic-qc.xhscdn.com/202612231713/ad1bb1b09d9e9240e07b18e5d9d4ba07/notes_pre_post/1040g3k0326gf5uk3lg505puc3bm1jolprchje50!nd_dft_wlteh_webp_3",
+   "stream": {},
+   "url": "",
+   "infoList": [
+    {
+     "imageScene": "WB_PRV",
+     "url": "http://sns-webpic-qc.xhscdn.com/202612231713/281ffc253785ab1574fb0635fe2fd05d/notes_pre_post/1040g3k0326gf5uk3lg505puc3bm1jolprchje50!nd_prv_wlteh_webp_3"
+    },
+    {
+     "imageScene": "WB_DFT",
+     "url": "http://sns-webpic-qc.xhscdn.com/202612231713/ad1bb1b09d9e9240e07b18e5d9d4ba07/notes_pre_post/1040g3k0326gf5uk3lg505puc3bm1jolprchje50!nd_dft_wlteh_webp_3"
+    }
+   ],
+   "livePhoto": false
+  },
+  {
+   "height": 1920,
+   "width": 1440,
+   "url": "",
+   "traceId": "",
+   "urlPre": "http://sns-webpic-qc.xhscdn.com/202612231713/662079a6bf24c80cc1d8827618db4c3f/notes_pre_post/1040g3k0326gf5uk3lg405puc3bm1jolp2g8d57g!nd_prv_wlteh_webp_3",
+   "urlDefault": "http://sns-webpic-qc.xhscdn.com/202612231713/9c7675bcb523cae3bc814ba90e6e9dd6/notes_pre_post/1040g3k0326gf5uk3lg405puc3bm1jolp2g8d57g!nd_dft_wlteh_webp_3",
+   "stream": {},
+   "livePhoto": false,
+   "fileId": "notes_pre_post/1040g3k0326gf5uk3lg405puc3bm1jolp2g8d57g",
+   "infoList": [
+    {
+     "imageScene": "WB_PRV",
+     "url": "http://sns-webpic-qc.xhscdn.com/202612231713/662079a6bf24c80cc1d8827618db4c3f/notes_pre_post/1040g3k0326gf5uk3lg405puc3bm1jolp2g8d57g!nd_prv_wlteh_webp_3"
+    },
+    {
+     "imageScene": "WB_DFT",
+     "url": "http://sns-webpic-qc.xhscdn.com/202612231713/9c7675bcb523cae3bc814ba90e6e9dd6/notes_pre_post/1040g3k0326gf5uk3lg405puc3bm1jolp2g8d57g!nd_dft_wlteh_webp_3"
+    }
+   ]
+  }
+ ],
+ "shareInfo": {
+  "unShare": false
+ },
+ "type": "normal",
+ "title": "当我尝试用AI做课件PPT！10分钟一套✅",
+ "desc": "上面是我喂给 AI 的，下面是 AI 还给我的，最后一张是在 PowerPoint 里全选：每个字、每只小怪兽都能单独改。\n\t\nAI 做 PPT 有两条路：\n一种是 Kimi 这类直接生成，本质是往模板里填字，千篇一律；\n另一种是让 AI 一页页生图，好看很多，但改不了字。我们的做法是先生图，再转成可编辑。\n\t\n📌 全程记住一句话：每一步都跟 AI 说清楚“现在做什么、不要做什么、做完停下来等我确认”，它就不容易跑偏👇\n\t\n🧰 准备\nAI 助手：国外用 Codex，国内用 WorkBuddy。\n生图：接 GPT Image 2.5 的 API，中转站就能买。指令里写明模型名，不然可能默认用贵好几倍的 VIP 版。\n\t\n1️⃣ 喂内容\n旧 PPT、Word、课本都行，丑没关系。跟它说：“这是参考资料，提取文字、结构和重要插图，先不要做设计。”\n资料不止一份就说清主次，比如“原 PPT 为主，课本用来校准内容”。\n\t\n2️⃣ 定每页 + 喂参考图\n让 AI 列出每页标题和要放的字，你逐页确认，后面画图都照这份来。同时让它统一标题位置、配色和页码样式，整套才像一套。\n⚠️ AI 爱顺手改文案，只想换个好看的样子就加一句“原内容尽量保留，不要大改”。\n风格别自己描述，找张喜欢的 PPT 截图发给它，说“整套照这个风格”。\n\t\n3️⃣ 并发生图\n⚠️ 先避个坑：别用 Codex 内置的生图工具。不是不能用，是太慢，没法并发，只能干等它一张张出。要批量就必须把生图接到中转站的 API 上，好几页同时开画，速度快非常多。\n💰 成本：一张大概 3 分钱，20 多页一整套不到 1 块钱，几分钟出完，自动打包成 PDF。\n📦 批量：多开几个对话窗口，每个窗口一个项目、一个文件夹；提示词提前排进队列，只在挑风格时看一眼，一天 30～50 份没问题。整理资料、写逐字稿这些重复活，换成 DeepSeek Flash 这类便宜模型跑，能省一大截。\n\t\n4️⃣ Canva 国际版转可编辑\n让 Codex 直接把 PDF 传到 Canva 并转成可编辑，下载就是全元素可改的 PPT，偶尔认错的字也让它对照原稿改掉。\n会员认准“国际版 + 商业版”，闲鱼一般不超过 30 元，每月约 400 次 AI 图层额度。\n⚠️ 别让 GPT 自己拆图层，烧 token 还不稳定。\n\t\n5️⃣ 顺手出教案和逐字稿\n一句话“根据这份 PPT 写逐字稿和教案，不要照读 PPT，要像真人讲课”，每页怎么开口、教学目标和流程都写好。\n#AI做PPT[话题]# #PPT教程[话题]# #可编辑PPT[话题]# #AI课件[话题]# #GPT生图[话题]# #Codex[话题]# #教师必备[话题]#",
+ "xsecToken": "AB66rIIau3kPLfbBT02w_ZzxIegO_xQP0XUc5W5SSpEMY="
+}

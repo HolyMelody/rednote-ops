@@ -1,0 +1,457 @@
+[
+ {
+  "id": "6ad5cab00000000028003106",
+  "type": "normal",
+  "title": "精细喂饭：AI制作PPT的保姆级教程",
+  "time": 1792395952000,
+  "desc": "上面是我喂给 AI 的，下面是 AI 还给我的：插画、配色、排版全配好了，每个字、每张图都能单独改（看最后一张）。\n\t\nAI 做 PPT 一般有两种方式：\n一种是直接生成，比如 Kimi 这类工具，本质是套模板，千篇一律，很丑；\n另一种是让 AI 生图，把每一页直接画出来，好看很多，但画出来是图片，字改不了。\n\t\n我们的做法是两头都要：先用生图把 PPT 画好看，再转成能编辑的。照着做就行👇\n🛠 准备工作\n一个能帮你操作电脑文件的 AI 助手：国外用 Codex，国内用 WorkBuddy。\n\t\n再接一个 GPT Image 2.5 的生图 API（中转站就能买），它画中文字基本不出错。\n\t\n完整流程:\n1️⃣ 把内容喂给 AI\n把你要做的内容发给它，可以是一份旧 PPT、一篇文档，或者一份课本。跟它说：“这是参考资料，把文字和结构都提取出来，先不要做设计。”\n整理完看一眼内容全不全，缺了就现在补。\n\t\n2️⃣ 定好每页写什么，再喂一张参考图\n让 AI 列出一共几页、每页标题、页面上放哪些字。这步要认真看，后面画图字都照着这份来。\n风格最省事的定法是喂参考图：在小红书找一张你喜欢的 PPT 截图发给它，说“照这个风格来”，出来的整套都会往这个方向走。\n\t\n3️⃣ 批量并发生成，几分钟出一整套\n内容和风格定好，就让 AI 调用生图 API 好几页同时画，不用一页一页等。\n每张图大概 3 分钱，一套 20 多页不到 1 块钱，几分钟出完，最后打包成一份 PDF。\n哪页不满意，直接说“第 5 页字太挤了，重画一下”，它只改这一页。\n\t\n4️⃣ 用 Canva 国际版转成可编辑\n这套课件就是这么转的，效果非常好。直接让 Codex 把 PDF 上传到 Canva 国际版，转成可编辑，下载下来就是插画、图标、文字全部能单独改的 PPT。\n⚠️ 别让 GPT 自己去拆图层，特别费 token，还不稳定，很坑。\n\t\n5️⃣ 顺带让 AI 写好教案和逐字稿\nPPT 做完，再跟它说一句“基于这份 PPT 生成逐字稿和教案”，每一页讲什么、怎么开口、教学目标和流程都会写好。讲的和放的完全对得上。\n交付前放映一遍查查错字，保存时勾上“将字体嵌入文件”，别人电脑上打开才不会变样。\n\t\n#AI做PPT[话题]# #PPT教程[话题]# #可编辑PPT[话题]# #AI工具[话题]# #GPT生图[话题]# #Codex[话题]# #主题班会[话题]# #Ai课件[话题]#",
+  "tags": [
+   "AI做PPT",
+   "PPT教程",
+   "可编辑PPT",
+   "AI工具",
+   "GPT生图",
+   "Codex",
+   "主题班会",
+   "Ai课件"
+  ],
+  "inter": {
+   "collectedCount": "34",
+   "commentCount": "2",
+   "followed": true,
+   "relation": "follows",
+   "niceCount": "",
+   "liked": false,
+   "likedCount": "20",
+   "collected": false,
+   "shareCount": "13"
+  },
+  "masterUrl": null,
+  "streamKey": null,
+  "images": [
+   {
+    "fileId": "notes_pre_post/1040g3k0326gf5uk3lg6g5puc3bm1jolpek4mtq8",
+    "w": 1440,
+    "h": 1920,
+    "url": "http://sns-webpic-qc.xhscdn.com/202612231713/921024fd6ef259e0a65d068dc72e0e1b/notes_pre_post/1040g3k0326gf5uk3lg6g5puc3bm1jolpek4mtq8!nd_dft_wlteh_webp_3"
+   },
+   {
+    "fileId": "notes_pre_post/1040g3k8326gf5uhqkqdg5puc3bm1jolpu2e76k0",
+    "w": 1440,
+    "h": 1920,
+    "url": "http://sns-webpic-qc.xhscdn.com/202612231713/8bdfe205956666d1157e0dbedfadd9f2/notes_pre_post/1040g3k8326gf5uhqkqdg5puc3bm1jolpu2e76k0!nd_dft_wlteh_webp_3"
+   },
+   {
+    "fileId": "notes_pre_post/1040g3k0326gf5uk3lg4g5puc3bm1jolp8ibvtp0",
+    "w": 1440,
+    "h": 1920,
+    "url": "http://sns-webpic-qc.xhscdn.com/202612231713/faac036cc0ee9df200bd4458211a8e0f/notes_pre_post/1040g3k0326gf5uk3lg4g5puc3bm1jolp8ibvtp0!nd_dft_wlteh_webp_3"
+   },
+   {
+    "fileId": "notes_pre_post/1040g3k0326gf5uk3lg005puc3bm1jolpttgq6k0",
+    "w": 1440,
+    "h": 1920,
+    "url": "http://sns-webpic-qc.xhscdn.com/202612231713/bd6b3d60f0b1484e5d78da00374d1da0/notes_pre_post/1040g3k0326gf5uk3lg005puc3bm1jolpttgq6k0!nd_dft_wlteh_webp_3"
+   },
+   {
+    "fileId": "notes_pre_post/1040g3k0326gf5uk3lg5g5puc3bm1jolprlkuadg",
+    "w": 1440,
+    "h": 1920,
+    "url": "http://sns-webpic-qc.xhscdn.com/202612231713/cb17a3c3c204cc28f66e55b24cb4e73f/notes_pre_post/1040g3k0326gf5uk3lg5g5puc3bm1jolprlkuadg!nd_dft_wlteh_webp_3"
+   },
+   {
+    "fileId": "notes_pre_post/1040g3k0326gf5uk3lg605puc3bm1jolpoa8ods0",
+    "w": 1440,
+    "h": 1920,
+    "url": "http://sns-webpic-qc.xhscdn.com/202612231713/c6dff41a51059a47e0f2e8c279b910cc/notes_pre_post/1040g3k0326gf5uk3lg605puc3bm1jolpoa8ods0!nd_dft_wlteh_webp_3"
+   }
+  ]
+ },
+ {
+  "id": "6ad5f375000000002603bfde",
+  "type": "normal",
+  "title": "当我尝试用AI做课件PPT！10分钟一套✅",
+  "time": 1792406389000,
+  "desc": "上面是我喂给 AI 的，下面是 AI 还给我的，最后一张是在 PowerPoint 里全选：每个字、每只小怪兽都能单独改。\n\t\nAI 做 PPT 有两条路：\n一种是 Kimi 这类直接生成，本质是往模板里填字，千篇一律；\n另一种是让 AI 一页页生图，好看很多，但改不了字。我们的做法是先生图，再转成可编辑。\n\t\n📌 全程记住一句话：每一步都跟 AI 说清楚“现在做什么、不要做什么、做完停下来等我确认”，它就不容易跑偏👇\n\t\n🧰 准备\nAI 助手：国外用 Codex，国内用 WorkBuddy。\n生图：接 GPT Image 2.5 的 API，中转站就能买。指令里写明模型名，不然可能默认用贵好几倍的 VIP 版。\n\t\n1️⃣ 喂内容\n旧 PPT、Word、课本都行，丑没关系。跟它说：“这是参考资料，提取文字、结构和重要插图，先不要做设计。”\n资料不止一份就说清主次，比如“原 PPT 为主，课本用来校准内容”。\n\t\n2️⃣ 定每页 + 喂参考图\n让 AI 列出每页标题和要放的字，你逐页确认，后面画图都照这份来。同时让它统一标题位置、配色和页码样式，整套才像一套。\n⚠️ AI 爱顺手改文案，只想换个好看的样子就加一句“原内容尽量保留，不要大改”。\n风格别自己描述，找张喜欢的 PPT 截图发给它，说“整套照这个风格”。\n\t\n3️⃣ 并发生图\n⚠️ 先避个坑：别用 Codex 内置的生图工具。不是不能用，是太慢，没法并发，只能干等它一张张出。要批量就必须把生图接到中转站的 API 上，好几页同时开画，速度快非常多。\n💰 成本：一张大概 3 分钱，20 多页一整套不到 1 块钱，几分钟出完，自动打包成 PDF。\n📦 批量：多开几个对话窗口，每个窗口一个项目、一个文件夹；提示词提前排进队列，只在挑风格时看一眼，一天 30～50 份没问题。整理资料、写逐字稿这些重复活，换成 DeepSeek Flash 这类便宜模型跑，能省一大截。\n\t\n4️⃣ Canva 国际版转可编辑\n让 Codex 直接把 PDF 传到 Canva 并转成可编辑，下载就是全元素可改的 PPT，偶尔认错的字也让它对照原稿改掉。\n会员认准“国际版 + 商业版”，闲鱼一般不超过 30 元，每月约 400 次 AI 图层额度。\n⚠️ 别让 GPT 自己拆图层，烧 token 还不稳定。\n\t\n5️⃣ 顺手出教案和逐字稿\n一句话“根据这份 PPT 写逐字稿和教案，不要照读 PPT，要像真人讲课”，每页怎么开口、教学目标和流程都写好。\n#AI做PPT[话题]# #PPT教程[话题]# #可编辑PPT[话题]# #AI课件[话题]# #GPT生图[话题]# #Codex[话题]# #教师必备[话题]#",
+  "tags": [
+   "AI做PPT",
+   "PPT教程",
+   "可编辑PPT",
+   "AI课件",
+   "GPT生图",
+   "Codex",
+   "教师必备"
+  ],
+  "inter": {
+   "followed": true,
+   "likedCount": "12",
+   "shareCount": "9",
+   "relation": "follows",
+   "niceCount": "",
+   "liked": false,
+   "collected": false,
+   "collectedCount": "26",
+   "commentCount": ""
+  },
+  "masterUrl": null,
+  "streamKey": null,
+  "images": [
+   {
+    "fileId": "notes_pre_post/1040g3k0326gf5uk3lg205puc3bm1jolpe77j8g8",
+    "w": 1440,
+    "h": 1920,
+    "url": "http://sns-webpic-qc.xhscdn.com/202612231713/c43d7b2769ea0fc9f5224125b9700320/notes_pre_post/1040g3k0326gf5uk3lg205puc3bm1jolpe77j8g8!nd_dft_wlteh_webp_3"
+   },
+   {
+    "fileId": "notes_pre_post/1040g3k0326gf5uk3lg105puc3bm1jolpq557jo8",
+    "w": 1440,
+    "h": 1920,
+    "url": "http://sns-webpic-qc.xhscdn.com/202612231713/a6913b9435bd8e5b9fa44c1a2f4b7375/notes_pre_post/1040g3k0326gf5uk3lg105puc3bm1jolpq557jo8!nd_dft_wlteh_webp_3"
+   },
+   {
+    "fileId": "notes_pre_post/1040g3k0326gf5uk3lg0g5puc3bm1jolp8uti6do",
+    "w": 1440,
+    "h": 1920,
+    "url": "http://sns-webpic-qc.xhscdn.com/202612231713/2f8a08b17dccb28d6f5afda60ddd74f0/notes_pre_post/1040g3k0326gf5uk3lg0g5puc3bm1jolp8uti6do!nd_dft_wlteh_webp_3"
+   },
+   {
+    "fileId": "notes_pre_post/1040g3k0326gf5uk3lg3g5puc3bm1jolphrsjk78",
+    "w": 1440,
+    "h": 1920,
+    "url": "http://sns-webpic-qc.xhscdn.com/202612231713/bdbef6874ed8af4b08586a8821a1cda8/notes_pre_post/1040g3k0326gf5uk3lg3g5puc3bm1jolphrsjk78!nd_dft_wlteh_webp_3"
+   },
+   {
+    "fileId": "notes_pre_post/1040g3k0326gf5uk3lg505puc3bm1jolprchje50",
+    "w": 1440,
+    "h": 1920,
+    "url": "http://sns-webpic-qc.xhscdn.com/202612231713/ad1bb1b09d9e9240e07b18e5d9d4ba07/notes_pre_post/1040g3k0326gf5uk3lg505puc3bm1jolprchje50!nd_dft_wlteh_webp_3"
+   },
+   {
+    "fileId": "notes_pre_post/1040g3k0326gf5uk3lg405puc3bm1jolp2g8d57g",
+    "w": 1440,
+    "h": 1920,
+    "url": "http://sns-webpic-qc.xhscdn.com/202612231713/9c7675bcb523cae3bc814ba90e6e9dd6/notes_pre_post/1040g3k0326gf5uk3lg405puc3bm1jolp2g8d57g!nd_dft_wlteh_webp_3"
+   }
+  ]
+ },
+ {
+  "id": "6ae5bf2b000000000300957c",
+  "type": "video",
+  "title": "AI虚拟产品拆解：一份考公PDF卖了40vv",
+  "time": 1793441579000,
+  "desc": "#虚拟资料[话题]#  #小红书虚拟资料[话题]#  #电子资料[话题]#  #考公资料[话题]#  #考公面试[话题]#  #AI原创资料[话题]#",
+  "tags": [
+   "虚拟资料",
+   "小红书虚拟资料",
+   "电子资料",
+   "考公资料",
+   "考公面试",
+   "AI原创资料"
+  ],
+  "inter": {
+   "liked": false,
+   "likedCount": "38",
+   "collected": false,
+   "collectedCount": "57",
+   "followed": true,
+   "relation": "follows",
+   "commentCount": "5",
+   "shareCount": "18",
+   "niceCount": ""
+  },
+  "masterUrl": "http://sns-video-v6.xhscdn.com/stream/79/110/3090/01eae5bef558a86f4f037001a191749c4e_3090.m4s?b=c5a3b28073a16d1007&csig=jQdA6nqHt8kC7nc_&oi=4632838558153853295029&ou=IPmE0z30bEi_7QfjS2pIWttVslw&sign=668912ccb0ffc590d4582527c9b88d10&t=6b302dde&trid=2e8319de6bb393da31a2196a0fcce523",
+  "streamKey": "EF5",
+  "images": [
+   {
+    "fileId": "spectrum/1040g34o32701q7qj6g105puc3bm1jolp94ed0lg",
+    "w": 1263,
+    "h": 1684,
+    "url": "http://sns-webpic-qc.xhscdn.com/202612231713/29d872fdfcbe1fbc184f3b0ed649d554/spectrum/1040g34o32701q7qj6g105puc3bm1jolp94ed0lg!nd_dft_wlteh_webp_3"
+   }
+  ]
+ },
+ {
+  "id": "6ae9cf5f0000000015005620",
+  "type": "video",
+  "title": "63天卖了26万单！测试类AI虚拟品太猛了！",
+  "time": 1793707871000,
+  "desc": "最近拆了一家很有意思的小店🧐\n514个粉丝，开店63天，店铺显示已经卖了26万单。\n\t\n卖的是什么？\n就两个1块钱左右的小测试：一个测你擅长什么、适合做什么工作，一个测你适合去哪座城市生活。\n\t\n我们也用AI做了一个类似的测评，三段提示词就搞定了，完整过程放在视频里～\n#虚拟产品[话题]#  #小红书开店[话题]#  #虚拟资料[话题]#  #心理测试[话题]#  #小红书虚拟资料[话题]#  #小红书电商[话题]#  #店铺运营[话题]#  #AI工具[话题]#  #AI实操[话题]#  #测评[话题]#",
+  "tags": [
+   "虚拟产品",
+   "小红书开店",
+   "虚拟资料",
+   "心理测试",
+   "小红书虚拟资料",
+   "小红书电商",
+   "店铺运营",
+   "AI工具",
+   "AI实操",
+   "测评"
+  ],
+  "inter": {
+   "commentCount": "61",
+   "shareCount": "503",
+   "relation": "follows",
+   "liked": false,
+   "collected": false,
+   "followed": true,
+   "niceCount": "",
+   "likedCount": "1644",
+   "collectedCount": "2696"
+  },
+  "masterUrl": "http://sns-video-v6.xhscdn.com/stream/79/110/3090/01eae9cee077c8fa4f037001a1a1539c14_3090.m4s?b=c5a3b2803a87d30a07&csig=7XKxTXgCxMrn7DE4&oi=695452337395075671050&ou=XpaeTJXCisNG1qMGoBIQ3hNQNUk&sign=97ad826dc780f7cde71e759586407648&t=6b302dd1&trid=5055a727cef57ccc6ce116421da56860",
+  "streamKey": "EF5",
+  "images": [
+   {
+    "fileId": "spectrum/1040g34o32740pcdg6c005puc3bm1jolp1fd8bso",
+    "w": 1263,
+    "h": 1684,
+    "url": "http://sns-webpic-qc.xhscdn.com/202612231712/4c8714882905915f6950ae378f020213/spectrum/1040g34o32740pcdg6c005puc3bm1jolp1fd8bso!nd_dft_wlteh_webp_3"
+   }
+  ]
+ },
+ {
+  "id": "6aef512e0000000003020894",
+  "type": "video",
+  "title": "2个月卖3000+份！宝妈号的辅食手册太猛了",
+  "time": 1794068783000,
+  "desc": "粉丝才 1000 出头，一本辅食手册卖了 3000+ 份？\n没露脸，没拍视频，靠的就是三件事。\n\t\n最后我用 AI 照着做了一本，只发了两段话……\n整个拆解都在视频里了！！！\n#小红书虚拟资料[话题]#  #虚拟资料[话题]#  #虚拟产品[话题]#  #小红书虚拟店铺[话题]#  #案例拆解[话题]#  #辅食手册[话题]#  #宝妈[话题]#  #母婴[话题]#  #AI工具[话题]#  #AI虚拟产品[话题]#",
+  "tags": [
+   "小红书虚拟资料",
+   "虚拟资料",
+   "虚拟产品",
+   "小红书虚拟店铺",
+   "案例拆解",
+   "辅食手册",
+   "宝妈",
+   "母婴",
+   "AI工具",
+   "AI虚拟产品"
+  ],
+  "inter": {
+   "liked": false,
+   "collectedCount": "419",
+   "shareCount": "83",
+   "followed": true,
+   "likedCount": "246",
+   "collected": false,
+   "commentCount": "15",
+   "relation": "follows",
+   "niceCount": ""
+  },
+  "masterUrl": "http://sns-video-v6.xhscdn.com/stream/1/110/259/01eaef500123892001037003a1b6d5d992_259.mp4?b=c5a3b280b6a7217f07&csig=1w_W0mubCn3Egij4&oi=3089524860970702217504&ou=6OFtrarRtf1-fy1fvrxP9ryvBQc&sign=22b03d1a33058d3d5038e4f446169825&t=6b302dca&trid=30a9443161791e9958a8c5dcea8dab92",
+  "streamKey": "EF4",
+  "images": [
+   {
+    "fileId": "spectrum/1040g34o3279cvlq3mi105puc3bm1jolpqp3qb6g",
+    "w": 1263,
+    "h": 1684,
+    "url": "http://sns-webpic-qc.xhscdn.com/202612231712/242b30f3e99d65d4c3e9654fc4dbb9bb/spectrum/1040g34o3279cvlq3mi105puc3bm1jolpqp3qb6g!nd_dft_wlteh_webp_3"
+   }
+  ]
+ },
+ {
+  "id": "6af88cc00000000018039243",
+  "type": "video",
+  "title": "3块钱卖了28万单！小学语文资料杀疯了",
+  "time": 1794673856000,
+  "desc": "一份小学语文资料只卖3块钱，这个号却卖出了28万单😳\n不露脸、全是图文，一本课本拆成上百份小资料，家长每学期都会回来买。\n视频最后我用AI照着做了一份，十分钟就出来了\n\t\n#小红书虚拟资料[话题]#  #虚拟资料[话题]#  #虚拟产品[话题]#  #小红书虚拟店铺[话题]#  #案例拆解[话题]#  #小学语文资料[话题]#  #教辅资料[话题]#  #AI虚拟产品[话题]#  #AI工具[话题]#  #AI资料[话题]#",
+  "tags": [
+   "小红书虚拟资料",
+   "虚拟资料",
+   "虚拟产品",
+   "小红书虚拟店铺",
+   "案例拆解",
+   "小学语文资料",
+   "教辅资料",
+   "AI虚拟产品",
+   "AI工具",
+   "AI资料"
+  ],
+  "inter": {
+   "liked": false,
+   "collected": false,
+   "followed": true,
+   "relation": "follows",
+   "likedCount": "1485",
+   "collectedCount": "2119",
+   "commentCount": "81",
+   "shareCount": "520",
+   "niceCount": ""
+  },
+  "masterUrl": "http://sns-video-v6.xhscdn.com/stream/79/110/3090/01eaf88c6277e5794f037001a1dae74d3e_3090.m4s?b=c5a3b280044811c507&csig=A_KwCgOPM6e-hDGD&oi=3956186761676260177702&ou=nm_evPWbygWAuoVQ4z7d9v2_qeo&sign=27d3692dd477c78358e600b5baff03a5&t=6b302dc6&trid=13c0e559a9d64d2f89a0cd46a7203906",
+  "streamKey": "EF5",
+  "images": [
+   {
+    "fileId": "spectrum/1040g34o327idbapvmg105puc3bm1jolprj4gq50",
+    "w": 1263,
+    "h": 1684,
+    "url": "http://sns-webpic-qc.xhscdn.com/202612231712/0ac3293eac2b5ca4066c62976475bb44/spectrum/1040g34o327idbapvmg105puc3bm1jolprj4gq50!nd_dft_wlteh_webp_3"
+   }
+  ]
+ },
+ {
+  "id": "6b06f92f000000002b03a091",
+  "type": "video",
+  "title": "9块9卖了3万+份！家长会PPT也太能卖了！！",
+  "time": 1795619119000,
+  "desc": "一个9块9的家长会PPT，6000粉的号卖出了3万+份😳\n开店第一个月就踩中期中家长会季，一周连爆三篇，之后跟着学校日历一个节点接一个节点地发。\n视频最后我用AI照着做了一份，十几分钟就出来了\n#小红书虚拟资料[话题]#  #虚拟资料[话题]#  #虚拟产品[话题]#  #小红书虚拟店铺[话题]#  #案例拆解[话题]#  #AI工具[话题]#  #家长会PPT[话题]#  #班主任[话题]#  #教师资料[话题]#  #AI做PPT[话题]#",
+  "tags": [
+   "小红书虚拟资料",
+   "虚拟资料",
+   "虚拟产品",
+   "小红书虚拟店铺",
+   "案例拆解",
+   "AI工具",
+   "家长会PPT",
+   "班主任",
+   "教师资料",
+   "AI做PPT"
+  ],
+  "inter": {
+   "liked": false,
+   "commentCount": "2",
+   "shareCount": "10",
+   "relation": "follows",
+   "niceCount": "",
+   "likedCount": "17",
+   "collected": false,
+   "collectedCount": "21",
+   "followed": true
+  },
+  "ip": "四川",
+  "masterUrl": "http://sns-video-v6.xhscdn.com/stream/79/110/259/01eb06f873340ced01037003a2133e45bd_259.mp4?b=c5a3b28007d8b8ff07&csig=GJ3nSSVgXedsYARl&oi=2340400986718184064159&ou=595z7py3o7IN9tBBNwM_s6AtSp8&sign=bcf49c0da4d9245e74076506604f078c&t=6b302dbb&trid=aa33445231631f698cb987811457d3c4",
+  "streamKey": "EF4",
+  "images": [
+   {
+    "fileId": "spectrum/1040g34o3280g4pul6e105puc3bm1jolp53t7ph8",
+    "w": 1263,
+    "h": 1684,
+    "url": "http://sns-webpic-qc.xhscdn.com/202612231712/c54167b7cb789389f44f11e674aa8bff/spectrum/1040g34o3280g4pul6e105puc3bm1jolp53t7ph8!nd_dft_wlteh_webp_3"
+   }
+  ]
+ },
+ {
+  "id": "6b0e83ac000000002400e9bc",
+  "type": "video",
+  "title": "一套PPT模板卖了2.4万单！职场PPT太猛了",
+  "time": 1796113324000,
+  "desc": "一套PPT模板只卖39块9，一个品却卖了2.4万单，差不多快100万😳\n不拆小模板，500页打成一个大包卖到底，上架两年半还在稳定出单。\n视频最后我用AI照着做了一整套述职PPT，只用两步就出来了！\n#小红书虚拟资料[话题]#  #虚拟资料[话题]#  #虚拟产品[话题]#  #小红书虚拟店铺[话题]#  #案例拆解[话题]#  #AI工具[话题]#  #PPT模板[话题]#  #职场PPT[话题]#  #述职报告[话题]#  #AI做PPT[话题]#",
+  "tags": [
+   "小红书虚拟资料",
+   "虚拟资料",
+   "虚拟产品",
+   "小红书虚拟店铺",
+   "案例拆解",
+   "AI工具",
+   "PPT模板",
+   "职场PPT",
+   "述职报告",
+   "AI做PPT"
+  ],
+  "inter": {
+   "followed": true,
+   "relation": "follows",
+   "niceCount": "",
+   "collectedCount": "289",
+   "liked": false,
+   "likedCount": "235",
+   "collected": false,
+   "commentCount": "10",
+   "shareCount": "63"
+  },
+  "ip": "四川",
+  "masterUrl": "http://sns-video-v6.xhscdn.com/stream/79/110/259/01eb0e88542f029501037003a230c6d5b0_259.mp4?b=c5a3b280b4bc85a607&csig=DSyC6G6Xh1CzkUvO&oi=1493326804612988726212&ou=0lOjAU7vZJWHYRTb0vHCdoici3Q&sign=857749d6a3db8ec862cd24f3e4051b30&t=6b302db2&trid=6cebbc4c81ebb4393192e822a594114b",
+  "streamKey": "EF4",
+  "images": [
+   {
+    "fileId": "spectrum/1040g34o3287rnvi56a105puc3bm1jolppnalalo",
+    "w": 1263,
+    "h": 1684,
+    "url": "http://sns-webpic-qc.xhscdn.com/202612231712/01ea1dbaf601883c226241b55b5435b0/spectrum/1040g34o3287rnvi56a105puc3bm1jolppnalalo!nd_dft_wlteh_webp_3"
+   }
+  ]
+ },
+ {
+  "id": "6b1914d30000000013004d15",
+  "type": "video",
+  "title": "小学练字帖也太能卖了！3块8卖了2.3万单",
+  "time": 1796805843000,
+  "desc": "一份小学练字帖只卖3块8，这家店一个品就卖出了2.3万单😳\n不露脸、不拍视频，跟着开学、期中、期末一个节点发一篇，销量全攒在同一个品里。\n视频最后我用AI照着做了一份，十多分钟就出来了\n#小红书虚拟资料[话题]#  #虚拟资料[话题]#  #虚拟产品[话题]#  #小红书虚拟店铺[话题]#  #案例拆解[话题]#  #AI工具[话题]#  #练字帖[话题]#  #小学语文资料[话题]#  #教辅资料[话题]#  #AI做资料[话题]#",
+  "tags": [
+   "小红书虚拟资料",
+   "虚拟资料",
+   "虚拟产品",
+   "小红书虚拟店铺",
+   "案例拆解",
+   "AI工具",
+   "练字帖",
+   "小学语文资料",
+   "教辅资料",
+   "AI做资料"
+  ],
+  "inter": {
+   "liked": false,
+   "collected": false,
+   "collectedCount": "274",
+   "commentCount": "4",
+   "followed": true,
+   "niceCount": "",
+   "likedCount": "132",
+   "shareCount": "38",
+   "relation": "follows"
+  },
+  "ip": "四川",
+  "masterUrl": "http://sns-video-v6.xhscdn.com/stream/79/110/258/01eb191fc53138c44f037001a25a24a212_258.mp4?b=c5a3b28049e06ff607&csig=UT0xUT3yk2aX4T-z&oi=3550826560585185056681&ou=pDNjCkJKF6DGDw-6ntL9KNUY3s4&sign=a2c2556909423237ff79ef0b46c745dc&t=6b302d48&trid=0504feed719163a777ecb90c0f91e5ff",
+  "streamKey": "EF4",
+  "images": [
+   {
+    "fileId": "spectrum/1040g34o328i60totig105puc3bm1jolp08mskfg",
+    "w": 1263,
+    "h": 1684,
+    "url": "http://sns-webpic-qc.xhscdn.com/202612231710/aec37f1db2c2407035f8ba3c829b7628/spectrum/1040g34o328i60totig105puc3bm1jolp08mskfg!nd_dft_wlteh_webp_3"
+   }
+  ]
+ },
+ {
+  "id": "6b19209b000000001203cfb1",
+  "type": "video",
+  "title": "小学练字帖也太能卖了！3块8卖了2.3万单！",
+  "time": 1796808859000,
+  "desc": "#小红书虚拟资料[话题]#  #虚拟资料[话题]#  #虚拟产品[话题]#  #小红书虚拟店铺[话题]#  #案例拆解[话题]#  #AI工具[话题]#  #练字帖[话题]#  #小学语文资料[话题]#  #教辅资料[话题]#  #AI做资料[话题]#",
+  "tags": [
+   "小红书虚拟资料",
+   "虚拟资料",
+   "虚拟产品",
+   "小红书虚拟店铺",
+   "案例拆解",
+   "AI工具",
+   "练字帖",
+   "小学语文资料",
+   "教辅资料",
+   "AI做资料"
+  ],
+  "inter": {
+   "commentCount": "53",
+   "followed": true,
+   "niceCount": "",
+   "liked": false,
+   "shareCount": "242",
+   "relation": "follows",
+   "likedCount": "1195",
+   "collected": false,
+   "collectedCount": "1704"
+  },
+  "ip": "四川",
+  "masterUrl": "http://sns-video-v6.xhscdn.com/stream/1/110/258/01eb1920792035df01037001a25a27c12f_258.mp4?b=c5a3b2805ec64d8e07&csig=6oeM09oUMnR0BUfb&oi=3411804312457073969600&ou=zDLx6nvXdxutOBGecVNdo5am5J0&sign=b120e38212bc234200ce2a79911b3c54&t=6b302d40&trid=69e13cbfac29df4523343ae452f2fee3",
+  "streamKey": "EF4",
+  "images": [
+   {
+    "fileId": "spectrum/1040g0k0328i7enfgic005puc3bm1jolp2li8q2g",
+    "w": 1263,
+    "h": 1684,
+    "url": "http://sns-webpic-qc.xhscdn.com/202612231710/a27d36e49cef69ad3050ac1d88323708/spectrum/1040g0k0328i7enfgic005puc3bm1jolp2li8q2g!nd_dft_wlteh_webp_3"
+   }
+  ]
+ }
+]
