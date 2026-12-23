@@ -1,0 +1,23 @@
+{
+  "account": "yinsheng508-byte",
+  "email": "yinsheng508@gmail.com",
+  "mirror_at": "2026-12-23",
+  "source": "30_数据/竞品仓库镜像（git clone 全量，HEAD 与 inventory.csv 一致）",
+  "repos": [
+    {"name": "xhs-selection-platform", "group": "选品", "files": 425, "commits": 6, "first": "2026-10-20", "last": "2026-12-08", "author": "yinsheng508-byte", "stack": "py318 / vue28 / ts19", "role": "采集与选品监控平台：手机模拟器采关键词、千帆成交榜前 200 里挑粉丝<2000 的号、Web 工作台按天跟销量", "note": "README 明写 Mac 的 MuMu / Windows 雷电 9 双端安装脚本，公开可直接 clone"},
+    {"name": "xiaohongshu-xuanpin-skill", "group": "选品", "files": 6, "commits": 1, "first": "2026-06-08", "last": "2026-06-08", "author": "yinxinhe", "stack": "md6", "role": "选品 Skill：/选品研究 大方向 → /选品调研 商品表 → /选品分析 候选清单，三步走", "note": "纯提示词+流程文档，没有代码，卖的是判断口径"},
+    {"name": "juguang-keyword-topic-planner", "group": "选品", "files": 9, "commits": 1, "first": "2026-06-30", "last": "2026-06-30", "author": "yinxinhe", "stack": "md6 / py1", "role": "聚光关键词表 → 关键词库 → 话题分类 → 选题参考 → 落地分析，本地出 HTML 报告", "note": "把「投流花钱的词」变成「选题」，是小红书站内最贵的信息"},
+    {"name": "xhs-notes-skill", "group": "生产", "files": 73, "commits": 2, "first": "2026-11-30", "last": "2026-11-30", "author": "yinsheng508-byte", "stack": "md24 / py15 / ttf6", "role": "笔记成套产出：封面+层图+标题+正文+10 个标签，直推飞书多维表格或矩阵发布工作台草稿箱", "note": "随包 6 款手写字体。这是他们「一篇笔记 20 分钟」的真正引擎"},
+    {"name": "ppt-skill-v3-codex-editable", "group": "生产", "files": 141, "commits": 17, "first": "2026-08-18", "last": "2026-12-02", "author": "yinsheng508-byte + yinxinhe", "stack": "py71 / md42", "role": "图片版 PPT + 逐字稿/教案，附加 /动画 与 /canva 入口", "note": "17 次提交，是这批仓里维护最勤的一个，说明 PPT 是主力商品"},
+    {"name": "ppt-skill-v4-editable", "group": "生产", "files": 81, "commits": 1, "first": "2026-12-03", "last": "2026-12-03", "author": "yinsheng508-byte", "stack": "py33 / md26", "role": "直出可编辑 PPTX：文字形状图表都是原生对象，带点击出答案与备注逐字稿", "note": "v3→v4 的升级方向就是「可编辑」，因为学员改了才能交付"},
+    {"name": "jiaofu-ziliaobao-skill", "group": "生产", "files": 145, "commits": 1, "first": "2026-11-25", "last": "2026-11-25", "author": "yinxinhe", "stack": "md54 / py33 / png17", "role": "教辅资料包：把电子课本和自己整理的资料升级成 Word 精排 + PDF 或 A4 手写风笔记", "note": "38.9 MB，含模板与字体资源，是「资料包」这条线的母机"},
+    {"name": "short-video-skill", "group": "生产", "files": 6, "commits": 1, "first": "2026-07-07", "last": "2026-07-07", "author": "yinxinhe", "stack": "md4", "role": "30–60 秒口播稿 + 12 个备选标题，支持对标拆解改写", "note": "和尹星河本人 5–8 分钟的「拆解型」口播不是一个套路，说明是给学员用的短版"},
+    {"name": "ai-content-image", "group": "生产", "files": 12, "commits": 1, "first": "2026-07-02", "last": "2026-07-02", "author": "yinxinhe", "stack": "md10", "role": "AI 配图：先理解业务与平台，再规划画面文字，最后调生图工具出图", "note": "明确写「不做搜图、不下载图、不判断版权」——把责任边界写进提示词"},
+    {"name": "content-creator", "group": "生产", "files": 16, "commits": 1, "first": "2026-07-14", "last": "2026-07-14", "author": "yinxinhe", "stack": "md14", "role": "通用内容生产 Skill：选题标题、大纲、小红书图文、公众号长文、口播、朋友圈", "note": "公开版特意说明「已移除个人身份、公司信息、本地路径、私有案例」"},
+    {"name": "feishu-xhs-field-shortcu", "group": "发布", "files": 20241, "commits": 7, "first": "2026-01-18", "last": "2026-04-21", "author": "yinsheng508-byte + yinxinhe", "stack": "js9714 / ts3820", "role": "飞书多维表格「小红书扫码发布」字段捷径：填完字段生成二维码，手机扫码即发", "note": "把自己塞进飞书生态，学员不用离开表格就能发布；7 次提交跨 3 个月"},
+    {"name": "liuliangfeng-app-releases", "group": "发布", "files": 2, "commits": 3, "first": "2026-09-11", "last": "2026-11-07", "author": "yinxinhe", "stack": "md1", "role": "发版仓：矩阵发布工作台 1.7.0、虚拟笔记工具 2.1.0 的 Mac dmg 下载页", "note": "只有 README + releases，说明这两个工具本体闭源，只发二进制"},
+    {"name": "secondary-knowledge-base", "group": "底座", "files": 35, "commits": 3, "first": "2026-08-18", "last": "2026-09-09", "author": "yinxinhe", "stack": "md25 / py5", "role": "二级知识库：项目目录规范 + Skill 骨架，给所有 Skill 共用", "note": "把「资料怎么存」固化成规范，是这个团队能规模化的前提"},
+    {"name": "ai-project-template", "group": "底座", "files": 32, "commits": 15, "first": "2026-04-14", "last": "2026-06-19", "author": "yinsheng508-byte + yinxinhe", "stack": "md31", "role": "AI 协作开发模板：AGENTS.md 唯一入口 + WORKING_CONTEXT 当前地图 + 验收语义", "note": "README 一句「AI 最大的问题不是不勤奋，而是每次启动都失忆」——这就是他做流水线的世界观"},
+    {"name": "my-site", "group": "底座", "files": 8, "commits": 1, "first": "2025-09-01", "last": "2025-09-01", "author": "yinsheng508-byte", "stack": "html2 / css1 / js1", "role": "超简静态站模板，GitHub Pages 一键部署", "note": "账号最早的一次提交（2025-09-01），当时还在做建站这类泛工具"}
+  ]
+}
