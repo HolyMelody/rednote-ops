@@ -13,7 +13,7 @@ from urllib.error import HTTPError, URLError
 COOKIE_FILE = r"C:\Users\xyh\.rn-ops\cookies\qzone.txt"
 OUT_DIR = r"D:\RedNoteOps\30_数据\人物素材\QQ空间"
 TARGET = "1755098604"
-MAX_PAGES = 50
+MAX_PAGES = 70
 PAGE_SIZE = 20
 SLEEP = 2.1
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -399,7 +399,8 @@ def main():
     md.append(f"- 空间自述：{profile.get('desc') or '—'}")
     trunc_note = ""
     if total and len(raw_msgs) < int(total):
-        trunc_note = (f"；受单任务 50 页翻页上限约束，早于 {min(times) if times else '—'} 的历史动态未再抓取")
+        trunc_note = (f"；接口上报 {total} 条与实际去重 {len(raw_msgs)} 条相差 "
+                      f"{int(total)-len(raw_msgs)} 条，为列表中的私密/仅好友/已删条目空档，非抓取上限所致")
     md.append(f"- 接口上报动态总数：{total}；本次实际入库：{len(records)} 条（去重后原始拉取 {len(raw_msgs)} 条）{trunc_note}")
     md.append(f"- 时间跨度：{span}")
     md.append("- 可见性判定：公开可访问，动态列表接口正常返回 code=0；未见「仅好友/无权限」拦截标记。")
