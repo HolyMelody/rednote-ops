@@ -1,0 +1,63 @@
+{
+  "nickname": "哲宇258",
+  "redId": "9762439033",
+  "userId": "64cbb409000000000b0049a0",
+  "ipLocation": "",
+  "desc": "电商丨干货丨起号\n💪一个不断成长的博主\n👉分享项目干货丨创业经验",
+  "interactions": [
+    {
+      "type": "follows",
+      "name": "关注",
+      "count": "0",
+      "i18nCount": "0",
+      "show": true
+    },
+    {
+      "count": "59",
+      "i18nCount": "59",
+      "show": true,
+      "type": "fans",
+      "name": "粉丝"
+    },
+    {
+      "type": "interaction",
+      "name": "获赞与收藏",
+      "count": "251",
+      "i18nCount": "251"
+    }
+  ],
+  "postedCount_field": 3,
+  "liked": 127,
+  "collected": 124,
+  "tabPublic": {
+    "collection": true,
+    "collectionNote": {
+      "count": 0,
+      "display": true,
+      "lock": false
+    },
+    "collectionBoard": {
+      "display": true,
+      "lock": false,
+      "count": 0
+    },
+    "collectionFile": {
+      "display": true,
+      "lock": false,
+      "count": 0
+    }
+  },
+  "verifyInfo": null,
+  "ssr_visible_notes": 2,
+  "noteQueries": [
+    {
+      "num": 30,
+      "cursor": "",
+      "userId": "64cbb409000000000b0049a0",
+      "page": 1,
+      "hasMore": false
+    }
+  ],
+  "viewer": "鹅黄豆生",
+  "viewer_red_id": "11570802045"
+}

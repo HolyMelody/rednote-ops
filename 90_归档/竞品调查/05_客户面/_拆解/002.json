@@ -1,0 +1,515 @@
+{
+  "source": "002-一份只卖了几单的资料，让我们收到了法院传票.md",
+  "article": {
+    "title": "一份只卖了几单的资料，让我们收到了法院传票",
+    "account": "裴同学玩AI",
+    "publish": "2026-12-22 12:30",
+    "fetched_at": "2026-12-23T05:25:19.996Z",
+    "url": "https://mp.weixin.qq.com/s?__biz=Mzg3MDU3MDU3Mg%3D%3D&mid=2247484489&idx=1&sn=aff71cd971e15baf50709413f63ade2b&chksm=cfb5a63905859e84db7e0e9f059d910e7dfae3a313b0d265b107e5b5fabb97f1720e95232bea&scene=38",
+    "externalKnownFacts": {
+      "note": "以下为登记/外部已知信息，正文未出现对应原文，不作为正文证据；引用时 verdict=unverified",
+      "案由": "侵害作品信息网络传播权纠纷",
+      "诉请": "连续 30 天道歉声明；赔偿经济损失及合理维权费用共计人民币 1 万元"
+    }
+  },
+  "records": [
+    {
+      "source": "002-一份只卖了几单的资料，让我们收到了法院传票.md",
+      "loc": "第1段（正文首段）",
+      "kind": "case",
+      "quote": "上个月，我们有家小红书店收到了法院的传票。起因是之前上架过的一份虚拟资料，这份资料一共就卖了几单，对方认为我们侵权，起诉了好几家店，我们也在其中。",
+      "customerType": "同行卖家（自身小红书店）",
+      "priceBand": null,
+      "promise": null,
+      "blocker": "侵权被起诉，收到法院传票",
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "原告主体名称、案由、诉请金额与道歉要求正文均未写明；涉事资料仅称“一份虚拟资料”，未说明具体品类"
+    },
+    {
+      "source": "002-一份只卖了几单的资料，让我们收到了法院传票.md",
+      "loc": "第2段",
+      "kind": "case",
+      "quote": "目前案子还在走流程，具体细节就先不展开了。",
+      "customerType": "同行卖家（自身小红书店）",
+      "priceBand": null,
+      "promise": null,
+      "blocker": "案件尚未审结",
+      "reusable": false,
+      "verdict": "confirmed",
+      "note": "未披露和解、判决或赔偿结果"
+    },
+    {
+      "source": "002-一份只卖了几单的资料，让我们收到了法院传票.md",
+      "loc": "正文第3段（“做了两年多的小红书虚拟资料…”段）",
+      "kind": "painpoint",
+      "quote": "很多资料在网上转了好几手，最早是谁做的，能不能拿来卖，连我们自己都很难弄清楚。",
+      "customerType": "同行卖家（自身踩过）",
+      "priceBand": null,
+      "promise": null,
+      "blocker": "转手资料权属不清，无法判断可否售卖",
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "归类：他们自己踩的"
+    },
+    {
+      "source": "002-一份只卖了几单的资料，让我们收到了法院传票.md",
+      "loc": "正文第4段（“今年我们陆续有 5 家店被封”段）",
+      "kind": "painpoint",
+      "quote": "今年我们陆续有 5 家店被封，侵权盗版是其中一个原因。几家店都做了一两年了，一个月加起来有好几万元的收益，说没就没了。",
+      "customerType": "同行卖家（自身踩过）",
+      "priceBand": null,
+      "promise": null,
+      "blocker": "侵权盗版导致店铺被封、收益清零",
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "归类：他们自己踩的；除侵权盗版外的其他封店原因未展开"
+    },
+    {
+      "source": "002-一份只卖了几单的资料，让我们收到了法院传票.md",
+      "loc": "外部登记（正文未出现）",
+      "kind": "case",
+      "quote": null,
+      "customerType": "同行卖家（自身小红书店）",
+      "priceBand": null,
+      "promise": null,
+      "blocker": "案由：侵害作品信息网络传播权纠纷",
+      "reusable": false,
+      "verdict": "unverified",
+      "note": "文中未出现；外部已知案由，正文无原文，不作正文证据"
+    },
+    {
+      "source": "002-一份只卖了几单的资料，让我们收到了法院传票.md",
+      "loc": "外部登记（正文未出现）",
+      "kind": "case",
+      "quote": null,
+      "customerType": "同行卖家（自身小红书店）",
+      "priceBand": null,
+      "promise": null,
+      "blocker": "诉请：连续 30 天道歉声明；赔偿经济损失及合理维权费用共计人民币 1 万元",
+      "reusable": false,
+      "verdict": "unverified",
+      "note": "文中未出现；外部已知诉请，正文无原文，不作正文证据"
+    },
+    {
+      "source": "002-一份只卖了几单的资料，让我们收到了法院传票.md",
+      "loc": "小标题“一、小红书上的虚拟产品，都值得用 AI 重新做一遍”下，竞品举例段",
+      "kind": "price",
+      "quote": "一份 3.9 元的卖了 1.3 万多单，一份 5.9 元的卖了 8000 多单，还有一份 8.9 元的也卖了 3000 多单。",
+      "customerType": "同行在售竞品（小学语文阅读理解答题模板）",
+      "priceBand": "3.9–8.9 元（同行标价，非本店售价）",
+      "promise": null,
+      "blocker": null,
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "为本店参考的竞品客单价区间；本店资料售价正文未出现"
+    },
+    {
+      "source": "002-一份只卖了几单的资料，让我们收到了法院传票.md",
+      "loc": "小标题“一…”前，原创教辅单店段",
+      "kind": "price",
+      "quote": "最早跑通的是中小学教辅。下面这家店卖的全是我们用 AI 做的原创教辅资料，不到一个月，销售额就超过了 1 万元。",
+      "customerType": "自身店铺",
+      "priceBand": "单店不到一个月销售额超 1 万元（非客单价）",
+      "promise": null,
+      "blocker": null,
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "未给出单店单量与单价"
+    },
+    {
+      "source": "002-一份只卖了几单的资料，让我们收到了法院传票.md",
+      "loc": "小标题“二、一个员工运营三家店，近 30 天 GMV 达到 3.7 万”下，首段",
+      "kind": "price",
+      "quote": "近 30 天，三家店合计出了 3100 多单，GMV 约 3.7 万元。投流花了销售额的三成多，扣掉广告费还剩两万多元。这里还没扣除退款、人工等成本，算净利润时得另外扣。",
+      "customerType": "自身店铺（三家店，同一员工负责）",
+      "priceBand": "近30天 GMV 约 3.7 万元 / 3100 多单；投流占销售额三成多；扣广告费剩两万多元（未扣退款、人工）",
+      "promise": null,
+      "blocker": null,
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "客单价未直写；按 3.7 万 / 3100 单推算约 11.9 元，属 probable 推断，非原文"
+    },
+    {
+      "source": "002-一份只卖了几单的资料，让我们收到了法院传票.md",
+      "loc": "全篇",
+      "kind": "price",
+      "quote": null,
+      "customerType": "本店资料 / 陪跑服务",
+      "priceBand": null,
+      "promise": null,
+      "blocker": null,
+      "reusable": false,
+      "verdict": "unverified",
+      "note": "文中未出现本店资料售价、客单价，也未出现陪跑交付的价格与服务周期；仅在文末称已整理进“陪跑交付中”"
+    },
+    {
+      "source": "002-一份只卖了几单的资料，让我们收到了法院传票.md",
+      "loc": "小标题“四、用 AI 制作原创虚拟产品，需要注意的三个问题”→“3. 别只换个皮”，末段",
+      "kind": "painpoint",
+      "quote": "如果只是把别人的 PDF 丢给 AI，换个字体、调个顺序，再换张封面拿去卖，那跟以前直接搬运又有什么区别？",
+      "customerType": "警告客户别踩",
+      "priceBand": null,
+      "promise": null,
+      "blocker": "AI 换皮（换字体、调顺序、换封面）仍属搬运，构成侵权风险",
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "归类：他们警告客户别踩的；点名风险类型：字体、封面、PDF 原文搬运"
+    },
+    {
+      "source": "002-一份只卖了几单的资料，让我们收到了法院传票.md",
+      "loc": "小标题“四…”→“3. 别只换个皮”，同质化提醒段",
+      "kind": "painpoint",
+      "quote": "套用同一份模板，换几个关键词、调整一下顺序，或者在图片上加个贴纸，依然可能被判同质化。",
+      "customerType": "警告客户别踩",
+      "priceBand": null,
+      "promise": null,
+      "blocker": "笔记内容同质化：套模板、换关键词、调顺序、加贴纸，可能被限推",
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "归类：他们警告客户别踩的；同段还提到“最近不少同学收到了小红书关于内容同质化的提醒，有些是警告，也有同学的单篇笔记被限制了推荐”"
+    },
+    {
+      "source": "002-一份只卖了几单的资料，让我们收到了法院传票.md",
+      "loc": "小标题“四…”→“2. 不许 AI 自己编”，首段",
+      "kind": "painpoint",
+      "quote": "做教辅最麻烦的一点，是 AI 把答案写错了，后面还能跟上一大段看起来很有道理的解析。尤其是自己不熟悉的学科，光从头到尾读一遍，很难发现问题。",
+      "customerType": "警告客户别踩",
+      "priceBand": null,
+      "promise": null,
+      "blocker": "AI 自编答案/解析出错，人工通读难以察觉",
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "归类：他们警告客户别踩的；对应对策：知识点和题目须在对应版本教材和素材里找到依据，找不到标出，AI 补写部分单列让人核对"
+    },
+    {
+      "source": "002-一份只卖了几单的资料，让我们收到了法院传票.md",
+      "loc": "小标题“四…”→“3. 别只换个皮”，原创做法段",
+      "kind": "painpoint",
+      "quote": "我们做一套资料，通常会找 3～5 份同类产品作参考，了解市面上都在卖什么、有哪些内容没讲全。真正制作时，自己设计目录、组织知识点、编写讲解，逐项核实题目、文字和配图的来源及使用权限。商品图展示自己做好的内页，封面也不用教材书皮。",
+      "customerType": "警告客户别踩（自身合规做法）",
+      "priceBand": null,
+      "promise": null,
+      "blocker": "题目、文字、配图来源与使用权限须逐项核实；封面不得使用教材书皮",
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "归类：他们警告客户别踩的（兼自身合规做法）；点名风险类型：配图、题目、文字、教材书皮；文中未点名商标、题库、文案侵权"
+    },
+    {
+      "source": "002-一份只卖了几单的资料，让我们收到了法院传票.md",
+      "loc": "小标题“四…”→“3. 别只换个皮”，提醒句",
+      "kind": "painpoint",
+      "quote": "用了 AI，不代表做出来的东西就一定是原创。",
+      "customerType": "警告客户别踩",
+      "priceBand": null,
+      "promise": null,
+      "blocker": "AI 产出不自动等于原创，仍有侵权判定风险",
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "归类：他们警告客户别踩的"
+    },
+    {
+      "source": "002-一份只卖了几单的资料，让我们收到了法院传票.md",
+      "loc": "小标题“三…”前，预告段",
+      "kind": "funnel",
+      "quote": "今天就拿这三家店的数据和一套英语资料，跟大家聊聊我们具体是怎么做的。",
+      "customerType": "公众号读者（潜在客户）",
+      "priceBand": null,
+      "promise": null,
+      "blocker": null,
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "第1步（公开可见）：正文以三家店后台数据 + 一套英语资料成品做案例展示"
+    },
+    {
+      "source": "002-一份只卖了几单的资料，让我们收到了法院传票.md",
+      "loc": "小标题“三、从制作商品到发布笔记，我们是如何用 AI 实现全流程提效的？”内",
+      "kind": "funnel",
+      "quote": "我们把这两年做资料、做笔记的经验整理成了两个 Skill。大家可以把 Skill 理解成一套写给 AI 的操作说明。第一个负责制作资料和商品图，第二个负责把做好的资料变成小红书图文笔记。",
+      "customerType": "公众号读者（潜在客户）",
+      "priceBand": null,
+      "promise": null,
+      "blocker": null,
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "第2步（公开可见）：正文公开流程与两个 Skill 的分工，未公开 Skill 本体"
+    },
+    {
+      "source": "002-一份只卖了几单的资料，让我们收到了法院传票.md",
+      "loc": "文末段（第182段）",
+      "kind": "hook",
+      "quote": "我们自己在用的选品方法、制作资料和笔记的 Skill、发布工具，以及后续怎么投流测品，都已经整理进了陪跑交付中。想跟我们一起做 AI 原创虚拟资料的朋友，可以来找我聊聊。",
+      "customerType": "公众号读者（潜在客户）",
+      "priceBand": null,
+      "promise": "选品方法、资料/笔记 Skill、发布工具、投流测品方法，均在陪跑交付中",
+      "blocker": null,
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "第3步（公开可见钩子）：导向“来找我聊聊”，即私信/私下联系；正文未出现微信号、二维码、关注引导或购课链接"
+    },
+    {
+      "source": "002-一份只卖了几单的资料，让我们收到了法院传票.md",
+      "loc": "全篇",
+      "kind": "funnel",
+      "quote": null,
+      "customerType": "公众号读者（潜在客户）",
+      "priceBand": null,
+      "promise": null,
+      "blocker": null,
+      "reusable": false,
+      "verdict": "unverified",
+      "note": "文中未出现：关注公众号引导、私信入口、加微信/加群、二维码、课程链接或价格；钩子落点仅为“来找我聊聊”，具体承接方式正文未写"
+    },
+    {
+      "source": "002-一份只卖了几单的资料，让我们收到了法院传票.md",
+      "loc": "frontmatter account 字段",
+      "kind": "account",
+      "quote": "account: 裴同学玩AI",
+      "customerType": "本公众号账号",
+      "priceBand": null,
+      "promise": null,
+      "blocker": null,
+      "reusable": false,
+      "verdict": "confirmed",
+      "note": "本文发布主体"
+    },
+    {
+      "source": "002-一份只卖了几单的资料，让我们收到了法院传票.md",
+      "loc": "小标题“三…”内，实习生段",
+      "kind": "account",
+      "quote": "以前我们还专门招过实习生，在稿定设计里一张张拖图、对齐、导出。",
+      "customerType": "工具名（非公众号/机构）",
+      "priceBand": null,
+      "promise": null,
+      "blocker": null,
+      "reusable": false,
+      "verdict": "confirmed",
+      "note": "提及工具“稿定设计”；非账号、非律师、非机构"
+    },
+    {
+      "source": "002-一份只卖了几单的资料，让我们收到了法院传票.md",
+      "loc": "小标题“三…”内，笔记发布段",
+      "kind": "account",
+      "quote": "我们审核完，让 AI 把文案、标签和配图按篇存到飞书多维表格里，最后通过一键发布工具发出去。",
+      "customerType": "工具/产品名（非公众号/机构）",
+      "priceBand": null,
+      "promise": null,
+      "blocker": null,
+      "reusable": false,
+      "verdict": "confirmed",
+      "note": "提及“飞书多维表格”及未具名的“一键发布工具”；非账号、非律师、非机构"
+    },
+    {
+      "source": "002-一份只卖了几单的资料，让我们收到了法院传票.md",
+      "loc": "全篇",
+      "kind": "account",
+      "quote": null,
+      "customerType": "其他公众号名 / 名片 / 推荐号 / 律师 / 机构名",
+      "priceBand": null,
+      "promise": null,
+      "blocker": null,
+      "reusable": false,
+      "verdict": "unverified",
+      "note": "文中未出现其他公众号名、名片、推荐号、律师姓名或律所/公司机构名；提及“学员”“同学”均未具名"
+    }
+  ],
+  "cases": [
+    {
+      "loc": "第1段（正文首段）",
+      "quote": "上个月，我们有家小红书店收到了法院的传票。起因是之前上架过的一份虚拟资料，这份资料一共就卖了几单，对方认为我们侵权，起诉了好几家店，我们也在其中。",
+      "field": "被谁起诉 / 案由 / 诉请 / 单量 / 涉事资料",
+      "detail": {
+        "plaintiff": "文中未出现（仅称“对方”，起诉了好几家店）",
+        "cause": "文中未出现（外部已知：侵害作品信息网络传播权纠纷，unverified）",
+        "claims": "文中未出现（外部已知：连续 30 天道歉声明；赔偿经济损失及合理维权费用共计人民币 1 万元，unverified）",
+        "orders": "这份资料一共就卖了几单（具体单数未写）",
+        "material": "之前上架过的一份虚拟资料（具体品类未写）"
+      },
+      "verdict": "confirmed",
+      "note": "案由、诉请与原告信息正文无原文，详见 article.externalKnownFacts"
+    },
+    {
+      "loc": "第2段",
+      "quote": "目前案子还在走流程，具体细节就先不展开了。",
+      "field": "案件进展",
+      "detail": {"status": "流程中，未披露和解/判决/赔偿结果"},
+      "verdict": "confirmed"
+    }
+  ],
+  "hooks": [
+    {
+      "loc": "文末段（第182段）",
+      "quote": "我们自己在用的选品方法、制作资料和笔记的 Skill、发布工具，以及后续怎么投流测品，都已经整理进了陪跑交付中。想跟我们一起做 AI 原创虚拟资料的朋友，可以来找我聊聊。",
+      "offer": "选品方法、资料/笔记 Skill、发布工具、投流测品方法",
+      "cta": "来找我聊聊",
+      "channel": "正文未写明（私信/私下联系，无微信号、二维码、关注引导、购课链接）",
+      "verdict": "confirmed"
+    }
+  ],
+  "pricing": [
+    {
+      "loc": "小标题“一…”下竞品举例段",
+      "quote": "一份 3.9 元的卖了 1.3 万多单，一份 5.9 元的卖了 8000 多单，还有一份 8.9 元的也卖了 3000 多单。",
+      "priceBand": "同行竞品 3.9–8.9 元",
+      "cycle": null,
+      "verdict": "confirmed"
+    },
+    {
+      "loc": "原创教辅单店段",
+      "quote": "不到一个月，销售额就超过了 1 万元。",
+      "priceBand": "单店不到一个月销售额超 1 万元",
+      "cycle": "不到一个月",
+      "verdict": "confirmed"
+    },
+    {
+      "loc": "小标题“二…”下首段",
+      "quote": "近 30 天，三家店合计出了 3100 多单，GMV 约 3.7 万元。投流花了销售额的三成多，扣掉广告费还剩两万多元。这里还没扣除退款、人工等成本，算净利润时得另外扣。",
+      "priceBand": "近30天 GMV 约 3.7 万元 / 3100 多单；投流三成多；扣广告费剩两万多元",
+      "cycle": "近 30 天",
+      "verdict": "confirmed"
+    },
+    {
+      "loc": "全篇",
+      "quote": null,
+      "priceBand": "文中未出现本店资料售价、客单价",
+      "cycle": "文中未出现陪跑交付服务周期与价格",
+      "verdict": "unverified"
+    }
+  ],
+  "painpoints": {
+    "selfIncurred": [
+      {
+        "loc": "正文第3段",
+        "quote": "很多资料在网上转了好几手，最早是谁做的，能不能拿来卖，连我们自己都很难弄清楚。",
+        "type": "转手资料权属不清",
+        "verdict": "confirmed"
+      },
+      {
+        "loc": "正文第4段",
+        "quote": "今年我们陆续有 5 家店被封，侵权盗版是其中一个原因。",
+        "type": "侵权盗版致店铺被封",
+        "verdict": "confirmed"
+      },
+      {
+        "loc": "第1段",
+        "quote": "上个月，我们有家小红书店收到了法院的传票。",
+        "type": "侵权被起诉、收传票",
+        "verdict": "confirmed"
+      }
+    ],
+    "warnedToClients": [
+      {
+        "loc": "小标题“四…”→“3. 别只换个皮”末段",
+        "quote": "如果只是把别人的 PDF 丢给 AI，换个字体、调个顺序，再换张封面拿去卖，那跟以前直接搬运又有什么区别？",
+        "type": "AI 换皮搬运（字体/顺序/封面）",
+        "verdict": "confirmed"
+      },
+      {
+        "loc": "小标题“四…”→“3. 别只换个皮”同质化段",
+        "quote": "套用同一份模板，换几个关键词、调整一下顺序，或者在图片上加个贴纸，依然可能被判同质化。",
+        "type": "笔记内容同质化",
+        "verdict": "confirmed"
+      },
+      {
+        "loc": "小标题“四…”→“2. 不许 AI 自己编”首段",
+        "quote": "做教辅最麻烦的一点，是 AI 把答案写错了，后面还能跟上一大段看起来很有道理的解析。",
+        "type": "AI 自编答案/解析出错",
+        "verdict": "confirmed"
+      },
+      {
+        "loc": "小标题“四…”→“3. 别只换个皮”原创做法段",
+        "quote": "逐项核实题目、文字和配图的来源及使用权限。商品图展示自己做好的内页，封面也不用教材书皮。",
+        "type": "题目/文字/配图来源与权限、教材书皮封面",
+        "verdict": "confirmed"
+      },
+      {
+        "loc": "小标题“四…”→“3. 别只换个皮”提醒句",
+        "quote": "用了 AI，不代表做出来的东西就一定是原创。",
+        "type": "AI 产出不自动等于原创",
+        "verdict": "confirmed"
+      }
+    ],
+    "notNamedTypes": {
+      "trademark": "文中未出现商标侵权",
+      "questionBank": "文中未出现题库侵权",
+      "copywriting": "文中未出现文案侵权",
+      "note": "字体、配图、题目、文字、教材书皮已点名；商标、题库、文案未点名"
+    }
+  },
+  "funnel": [
+    {
+      "step": 1,
+      "visibility": "公开可见（正文）",
+      "loc": "小标题“三…”前预告段",
+      "quote": "今天就拿这三家店的数据和一套英语资料，跟大家聊聊我们具体是怎么做的。",
+      "action": "以三家店后台数据 + 一套英语资料成品做案例展示"
+    },
+    {
+      "step": 2,
+      "visibility": "公开可见（正文）",
+      "loc": "小标题“三…”内",
+      "quote": "我们把这两年做资料、做笔记的经验整理成了两个 Skill。",
+      "action": "公开流程与两个 Skill 分工，未公开 Skill 本体"
+    },
+    {
+      "step": 3,
+      "visibility": "公开可见（文末钩子）",
+      "loc": "文末段（第182段）",
+      "quote": "想跟我们一起做 AI 原创虚拟资料的朋友，可以来找我聊聊。",
+      "action": "引导私信/私下联系进入陪跑交付；正文未给微信号、二维码、关注引导或购课链接"
+    }
+  ],
+  "accounts": [
+    {
+      "kind": "本号",
+      "name": "裴同学玩AI",
+      "loc": "frontmatter account 字段",
+      "quote": "account: 裴同学玩AI",
+      "verdict": "confirmed"
+    },
+    {
+      "kind": "工具名",
+      "name": "稿定设计",
+      "loc": "小标题“三…”内实习生段",
+      "quote": "以前我们还专门招过实习生，在稿定设计里一张张拖图、对齐、导出。",
+      "verdict": "confirmed"
+    },
+    {
+      "kind": "工具/产品名",
+      "name": "飞书多维表格",
+      "loc": "小标题“三…”内笔记发布段",
+      "quote": "让 AI 把文案、标签和配图按篇存到飞书多维表格里",
+      "verdict": "confirmed"
+    },
+    {
+      "kind": "其他公众号/名片/推荐号/律师/机构",
+      "name": null,
+      "loc": "全篇",
+      "quote": null,
+      "verdict": "unverified",
+      "note": "文中未出现；“学员”“同学”均未具名"
+    }
+  ],
+  "bizAndLinks": [
+    {
+      "type": "__biz",
+      "value": "Mzg3MDU3MDU3Mg%3D%3D",
+      "decoded": "Mzg3MDU3MDU3Mg==",
+      "loc": "frontmatter url 字段",
+      "verdict": "confirmed"
+    },
+    {
+      "type": "mp.weixin.qq.com 链接",
+      "value": "https://mp.weixin.qq.com/s?__biz=Mzg3MDU3MDU3Mg%3D%3D&mid=2247484489&idx=1&sn=aff71cd971e15baf50709413f63ade2b&chksm=cfb5a63905859e84db7e0e9f059d910e7dfae3a313b0d265b107e5b5fabb97f1720e95232bea&scene=38",
+      "loc": "frontmatter url 字段",
+      "verdict": "confirmed"
+    },
+    {
+      "type": "正文内 mp.weixin 链接",
+      "value": null,
+      "loc": "正文",
+      "verdict": "unverified",
+      "note": "正文图片均为 mmbiz.qpic.cn 链接，未出现其他 mp.weixin.qq.com 文章链接"
+    }
+  ]
+}

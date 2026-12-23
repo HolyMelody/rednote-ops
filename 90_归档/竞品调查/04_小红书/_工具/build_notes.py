@@ -8,6 +8,7 @@ import os
 BASE = r"D:\RedNoteOps\90_归档\竞品调查\04_小红书"
 PE = os.path.join(BASE, "_抓取", "notes_detail_index.json")
 YIN = os.path.join(BASE, "_抓取", "yin_notes_index.json")
+ZHE = os.path.join(BASE, "_抓取", "zhe_notes_index.json")
 PROF_PE = os.path.join(BASE, "_抓取", "profile_p1.json")
 PROF_YIN = os.path.join(BASE, "_抓取", "yin_profile.json")
 
@@ -45,7 +46,8 @@ def pack(path, account_key, nickname):
 def main():
     pe = pack(PE, "xhs-peitongxue", "裴同学聊AI")
     yin = pack(YIN, "xhs-yinxinghe", "尹星河 Ai 虚拟版")
-    allrows = pe + yin
+    zhe = pack(ZHE, "xhs-zheyu258", "哲宇258")
+    allrows = pe + yin + zhe
 
     summary = {
         "generatedAt": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
@@ -53,9 +55,19 @@ def main():
         "coverage": {
             "xhs-peitongxue": {"posted": 79, "collected": len(pe), "missing": 79 - len(pe)},
             "xhs-yinxinghe": {"posted": 10, "collected": len(yin), "missing": 0},
+            "xhs-zheyu258": {"posted": 3, "ssr_visible": 2, "missing": 1,
+                             "note": "主页计数 3 / SSR 可见 2，差额 1 条疑为隐藏或审核中，不计入发布数"},
         },
         "totals": {},
         "accounts": {
+            "xhs-zheyu258": {
+                "nickname": "哲宇258", "red_id": "9762439033",
+                "user_id": "64cbb409000000000b0049a0",
+                "fans": 59, "follows": 0, "likes_collects": 251,
+                "posted": 3, "ssr_visible": 2, "liked": 127, "collected": 124,
+                "ip": "", "verify_info": None,
+                "note": "老号回收：内容停在 2025-12-22，一年未更新",
+            },
             "xhs-peitongxue": {
                 "nickname": "裴同学聊AI", "red_id": "63019008062",
                 "user_id": "67bc2285000000000e02f907",
@@ -74,7 +86,7 @@ def main():
         },
         "notes": allrows,
     }
-    for key in ("xhs-peitongxue", "xhs-yinxinghe"):
+    for key in ("xhs-peitongxue", "xhs-yinxinghe", "xhs-zheyu258"):
         rows = [r for r in allrows if r["account_key"] == key]
         summary["totals"][key] = {
             "n": len(rows),

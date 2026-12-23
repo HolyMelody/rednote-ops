@@ -1,0 +1,856 @@
+{
+  "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+  "article": {
+    "title": "用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？",
+    "account": "裴同学玩AI",
+    "publish": "2026-12-15 18:54",
+    "url": "https://mp.weixin.qq.com/s/sSxh83irXAIffTexN4QIgQ",
+    "fetched_at": "2026-12-23T04:53:01.357Z",
+    "read_like_looking": "未取得（需微信会话）",
+    "body_length_lines": 777,
+    "summary": "公众号长文，以自营小红书新店首月GMV 1.6万为案例，拆解AI选品、AI批量做笔记、投流测品、AI原创教辅资料制作全流程；文末放二维码引导扫码咨询。正文未出现课程报价、微信号文本、其他公众号名或 __biz。"
+  },
+  "records": [
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "开头第2段（全文首段案例）",
+      "kind": "case",
+      "quote": "10月底的时候，我们在小红书上开了一家新店，交给公司运营去做，卖的是AI原创教辅资料。",
+      "customerType": "自营新店，交给公司运营，类目为AI原创教辅资料",
+      "priceBand": null,
+      "promise": "AI参与选品、制作笔记、产品开发、资料排版全流程",
+      "blocker": null,
+      "reusable": false,
+      "verdict": "confirmed",
+      "note": "案例主体为己方店铺，非外部客户；身份/运营主体文中未进一步展开。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "开头第3段（紧跟开店段）",
+      "kind": "case",
+      "quote": "到了11月底，刚好一个月，店铺GMV做到了**1.6万**。",
+      "customerType": "上述自营新店",
+      "priceBand": null,
+      "promise": "首月GMV 1.6万",
+      "blocker": null,
+      "reusable": false,
+      "verdict": "confirmed",
+      "note": "周期：10月底开店，至11月底刚好一个月；投入金额、客单价、订单数文中未出现。**1.6万** 为原文加粗标记，原样保留。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "二、新店首月GMV 1.6万，我们到底做对了什么？",
+      "kind": "case",
+      "quote": "10月底开的店，11月份整个月GMV突破1.6万，这个店从开店到现在，卖的都是教辅类虚拟资料。",
+      "customerType": "上述自营新店",
+      "priceBand": null,
+      "promise": "11月整月GMV突破1.6万；商品为教辅类虚拟资料",
+      "blocker": null,
+      "reusable": false,
+      "verdict": "confirmed",
+      "note": "与开头第3段为同一案例的复述，数字一致：1.6万。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "二、新店首月GMV 1.6万……（老店铺段）",
+      "kind": "case",
+      "quote": "还有几家老店铺，现在也都是在卖原创教辅资料：",
+      "customerType": "自营老店铺（数量未点名，仅称“几家”）",
+      "priceBand": null,
+      "promise": "老店铺同步在卖原创教辅资料",
+      "blocker": null,
+      "reusable": false,
+      "verdict": "confirmed",
+      "note": "老店铺的店名、GMV、销量文中未出现；后续为图片展示（line 140），图片内数据未在文本层取得。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "一、1、2024年，找对资料，搬过来就能卖",
+      "kind": "case",
+      "quote": "我们在24年七八月份的时候，单月利润就做到了6万。",
+      "customerType": "自营旧店（2024年手动搬运资料时期）",
+      "priceBand": null,
+      "promise": "24年七八月份单月利润6万",
+      "blocker": null,
+      "reusable": false,
+      "verdict": "confirmed",
+      "note": "历史业绩案例，口径为“利润”而非GMV；类目为搬运的大学生/K12/教师教务资料。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "一、2、2025年，一个运营开始管十多家店",
+      "kind": "case",
+      "quote": "这一年年底，还有一个特别疯狂的品类——小说。当时不管是搬运的小说，还是用AI写的短篇小说，都卖得特别好，打开千帆排行榜，经常能看到小说霸榜。我们自己也下场做了，两个多月卖了30万左右。",
+      "customerType": "自营小说品类店（搬运小说/AI短篇小说）",
+      "priceBand": null,
+      "promise": "两个多月卖了30万左右",
+      "blocker": null,
+      "reusable": false,
+      "verdict": "confirmed",
+      "note": "口径为销售额“30万左右”，周期两个多月；属历史品类，非当前教辅方向。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "四、1、把商品资料丢给AI，一次生成5篇完整笔记",
+      "kind": "case",
+      "quote": "拿我们最近正在做的一个品，七年级人教版英语寒假衔接资料举例。",
+      "customerType": "内部在测商品：七年级人教版英语寒假衔接资料",
+      "priceBand": null,
+      "promise": null,
+      "blocker": null,
+      "reusable": true,
+      "verdict": "probable",
+      "note": "工作流演示样品，非已成交客户案例；该品是否持续出单、GMV多少文中未出现。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "四、1、把商品资料丢给AI，一次生成5篇完整笔记",
+      "kind": "other",
+      "quote": "这套资料一共64份文件，包含寒假复习、寒假预习、寒假培优练、检测验收四个板块，里面还有原卷版、解析版以及配套的听力音频。",
+      "customerType": "上述七年级英语寒假衔接资料",
+      "priceBand": null,
+      "promise": "交付清单：64份文件，四个板块，原卷版/解析版/配套听力音频",
+      "blocker": null,
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "为己方商品内部交付结构，非对外课程交付清单。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "四、1、把商品资料丢给AI，一次生成5篇完整笔记",
+      "kind": "other",
+      "quote": "这次任务，AI跑了21分钟左右，生成了5篇完整的小红书图文笔记，每篇10张图片，一共50张图。",
+      "customerType": "上述七年级英语寒假衔接资料",
+      "priceBand": null,
+      "promise": "21分钟左右产出5篇笔记、共50张图",
+      "blocker": null,
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "效率数据，原文口径“21分钟左右”。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "三、1、监控整个赛道的商品，重点看日增销量",
+      "kind": "other",
+      "quote": "目前光是K12这个赛道，我们就已经采集了2万多条商品数据，PPT赛道也采集了15000多条，并且还在持续更新商品的销量。",
+      "customerType": "己方AI自动化选品系统数据库",
+      "priceBand": null,
+      "promise": "K12 2万多条商品数据；PPT赛道15000多条",
+      "blocker": null,
+      "reusable": false,
+      "verdict": "confirmed",
+      "note": "选品工具规模自述，非客户案例。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "写在最后（文末钩子段）",
+      "kind": "hook",
+      "quote": "我是裴同学，一个在一线做小红书虚拟电商的卖家，如果说你也想学习怎么用AI去原创虚拟产品，欢迎扫码咨询：",
+      "customerType": "目标受众：想学习用AI原创虚拟产品的人",
+      "priceBand": null,
+      "promise": "可咨询学习AI原创虚拟产品",
+      "blocker": null,
+      "reusable": false,
+      "verdict": "confirmed",
+      "note": "全文唯一的私域转化话术；承接物为紧跟其后的二维码图片（line 776）。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "写在最后（二维码图片，line 776）",
+      "kind": "hook",
+      "quote": "![](https://mmbiz.qpic.cn/mmbiz_png/ic1sbuVQxSUmVxxLfd43gMwcsKHZJcBycA0azOLuzh5qHu050aAJJsFraEzoIkwShZibyyQ7jpwOnIZ9xhg3mU8LTLC7p1fRTz3aMicQEGA3E4/640?wx_fmt=png&from=appmsg)",
+      "customerType": null,
+      "priceBand": null,
+      "promise": "文末二维码图片（扫码咨询入口）",
+      "blocker": null,
+      "reusable": false,
+      "verdict": "confirmed",
+      "note": "二维码图片链接原样记录；二维码内微信号/名片号未在文本层解析出来，记 null。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "全文检索（微信号/vx/私信/进群/领资料）",
+      "kind": "hook",
+      "quote": null,
+      "customerType": null,
+      "priceBand": null,
+      "promise": null,
+      "blocker": null,
+      "reusable": false,
+      "verdict": "unverified",
+      "note": "文中未出现：微信号文本、vx/VX 字样、“私信”字样、进群/入群话术、“领资料/免费领”类钩子；除文末二维码外无其他联系方式。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "三、开头段（悬念话术）",
+      "kind": "hook",
+      "quote": "可能很多人看到这里，最想知道的是，我们用了什么AI工具，提示词怎么写，怎么让AI一次性生成几十页、上百页的教辅资料。这些后面我都会讲。",
+      "customerType": "对AI工具/提示词/资料制作方法感兴趣的读者",
+      "priceBand": null,
+      "promise": "后文讲AI工具、提示词、上百页资料生成方法",
+      "blocker": null,
+      "reusable": false,
+      "verdict": "confirmed",
+      "note": "阅读内钩子；正文后段公开的是流程与截图，己方Skill/工具本体未在文中交付。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "五、最后一问（客单价段）",
+      "kind": "price",
+      "quote": "所以我们自己做教辅资料，一般会尽量把客单价做到10-20块钱左右。",
+      "customerType": "己方在售教辅虚拟资料",
+      "priceBand": "10-20块钱左右（商品客单价，非课程报价）",
+      "promise": "组合成完整资料包后把客单价做到10-20元区间",
+      "blocker": null,
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "数字与单位原样保留，未换算；这是商品售价区间，不是陪跑课/咨询报价。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "五、最后一问（低客单价反例）",
+      "kind": "price",
+      "quote": "一个卖两三块钱的资料，一天出50单，销售额也就一百多块钱。",
+      "customerType": "低价同行商品（反例）",
+      "priceBand": "两三块钱",
+      "promise": null,
+      "blocker": "低客单价下销量再高销售额与利润都薄，笔记/客服/投流成本压不住",
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "反例口径：一天50单、销售额一百多块钱。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "五、1、新店什么时候开始投流？",
+      "kind": "price",
+      "quote": "有些品投出去之后，很快就能出单，有些品花了十几二十块钱，一单都出不了，还有些品压根就花不出去钱。这些都是非常有价值的市场反馈。",
+      "customerType": "己方投流测品",
+      "priceBand": "十几二十块钱（单笔测品投流花费量级）",
+      "promise": "小预算测品，控制止损",
+      "blocker": null,
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "投流测试花费自述，非课程价格。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "五、1、新店什么时候开始投流？（结论句）",
+      "kind": "price",
+      "quote": "对我们来说，花几十块钱测出一个品值不值得做，远比花三五天时间做完一套原创资料，最后发现根本卖不出去要划算得多。",
+      "customerType": "己方测品策略",
+      "priceBand": "几十块钱（测品成本量级）",
+      "promise": "用小额投流换更快的测试结果",
+      "blocker": null,
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "无具体课程/陪跑报价。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "全文检索（课程/陪跑/咨询报价）",
+      "kind": "price",
+      "quote": null,
+      "customerType": null,
+      "priceBand": null,
+      "promise": null,
+      "blocker": null,
+      "reusable": false,
+      "verdict": "unverified",
+      "note": "本篇未出现课程价、陪跑价、咨询价、年费、期费等任何报价数字；文中未出现 3880、19800 等金额。报价需进入私域后才可见（本篇无文本证据）。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "一、1、2024年，找对资料，搬过来就能卖",
+      "kind": "painpoint",
+      "quote": "但做了一段时间之后，我们发现了一个很大的问题——效率太低了。找一个品要时间，整理资料要时间，做封面、写文案、发笔记也要时间。",
+      "customerType": "做搬运资料的卖家（自述）",
+      "priceBand": null,
+      "promise": null,
+      "blocker": "手动模式下选品、整理、做图、写文案、发笔记全靠人工，效率低",
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "痛点：人工链路耗时长。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "一、1、2024年，找对资料，搬过来就能卖",
+      "kind": "painpoint",
+      "quote": "一个运营手上管几个店，基本上一天就安排得满满当当了。可一旦想把店铺规模做大，办法就只剩一个了，只能招人。",
+      "customerType": "店群运营者（自述）",
+      "priceBand": null,
+      "promise": null,
+      "blocker": "想扩规模只能靠加人，人力成本成为瓶颈",
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "痛点：规模化受人力限制。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "一、2、2025年，一个运营开始管十多家店",
+      "kind": "painpoint",
+      "quote": "店群这边，随着平台对店铺分、用户负反馈越来越重视，几十家店同时运营，商品质量、客服、售后稍微有一块跟不上，店铺就很容易出问题。",
+      "customerType": "店群模式卖家（自述）",
+      "priceBand": null,
+      "promise": null,
+      "blocker": "店铺分与用户负反馈趋严；质量/客服/售后任一短板都会导致店铺出问题",
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "合规/经营风险。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "一、2、2025年，一个运营开始管十多家店",
+      "kind": "painpoint",
+      "quote": "小说这边，违规又特别频繁。今天一个品卖得好好的，明天可能链接就没了。",
+      "customerType": "小说品类卖家（自述）",
+      "priceBand": null,
+      "promise": null,
+      "blocker": "违规频繁，链接随时可能被下架",
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "品类合规风险。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "一、3、2026年，靠搬运和批量铺货赚钱，越来越难了",
+      "kind": "painpoint",
+      "quote": "商品端，各种违规、侵权，尤其是今年七八月份，和教材课本相关的资料，我们看到不少都收到了侵权处理通知。笔记端，同质化、批量搬运、低质量AI内容，也越来越容易出问题。",
+      "customerType": "2026年仍在做小红书虚拟的卖家（泛指同行）",
+      "priceBand": null,
+      "promise": null,
+      "blocker": "商品端违规/侵权（教材课本类资料收侵权处理通知）；笔记端同质化、批量搬运、低质量AI内容易出问题",
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "合规/侵权风险，时间锚点：今年七八月份。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "一、3、2026年，靠搬运和批量铺货赚钱，越来越难了",
+      "kind": "painpoint",
+      "quote": "**你卖的资料，凭什么让用户选择你？**大家的货源都一样，卖的是同一套PDF，甚至连商品介绍都差不多，最后能竞争的东西就只剩下价格和流量了。",
+      "customerType": "同质化资料卖家",
+      "priceBand": null,
+      "promise": null,
+      "blocker": "货源与介绍同质化，竞争只剩价格和流量",
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "竞争本质判断。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "二、新店首月GMV 1.6万，我们到底做对了什么？（踩坑段）",
+      "kind": "painpoint",
+      "quote": "这也是很多人做AI虚拟产品容易踩的一个坑。花了三四天时间，研究提示词、调排版、做封面，好不容易把一套自己觉得特别满意的资料做出来了。结果上架之后，发了十几篇笔记，一单没出。",
+      "customerType": "做AI虚拟产品的新手/同行",
+      "priceBand": null,
+      "promise": null,
+      "blocker": "未验证需求就先打磨产品：三四天做资料、十几篇笔记，零成交",
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "客户失败原因自述：先做产品后找需求。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "五、最后一问（算算一单能留下多少钱）",
+      "kind": "painpoint",
+      "quote": "很多人选品只看销量，容易忽略客单价。一个卖两三块钱的资料，一天出50单，销售额也就一百多块钱。但你该发的笔记一篇都不能少，该回复的客服消息一条都不能少，后面如果还要投流，利润空间就更小了。",
+      "customerType": "只看销量的选品者",
+      "priceBand": "两三块钱",
+      "promise": null,
+      "blocker": "低客单价下笔记/客服/投流成本不减，利润空间被压缩",
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "利润痛点。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "六、1、制作之前，先准备好三样东西",
+      "kind": "painpoint",
+      "quote": "尤其是教辅资料，知识点、专业术语、教材版本，只要有几个地方出错，用户买回去就很容易产生差评和退款。",
+      "customerType": "教辅资料买家（反向风险）",
+      "priceBand": null,
+      "promise": null,
+      "blocker": "知识点/术语/教材版本出错会引发差评和退款",
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "品控与售后风险。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "二、新店首月GMV 1.6万……（差异化好处段）",
+      "kind": "painpoint",
+      "quote": "另一方面，等产品卖起来之后，我们再把原有资料用AI原创/二创一遍，就能规避版权风险。",
+      "customerType": "教辅资料卖家",
+      "priceBand": null,
+      "promise": "AI原创/二创规避版权风险",
+      "blocker": "直接搬运/二创存在版权风险",
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "版权风险表述。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "六、1、制作之前，先准备好三样东西（对标资料段）",
+      "kind": "painpoint",
+      "quote": "我们就可以研究这些产品分别解决了什么需求，再结合教材和自己的内容设计，把这些需求放到一套资料里面去解决。涉及具体内容的使用，也要确保有相应授权。",
+      "customerType": "教辅资料卖家",
+      "priceBand": null,
+      "promise": null,
+      "blocker": "使用对标资料具体内容需确保有相应授权",
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "合规授权提示。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "三、1、监控整个赛道的商品，重点看日增销量",
+      "kind": "painpoint",
+      "quote": "尤其是教辅资料这个赛道，产品的销售周期和时间节点有非常大的关系。开学的时候卖同步资料，期中期末卖复习资料，到了寒暑假又开始卖预习、衔接资料。一个上学期卖了几千单的爆品，放到现在可能一天都卖不出去几单。",
+      "customerType": "教辅资料卖家",
+      "priceBand": null,
+      "promise": null,
+      "blocker": "销售受时间节点强约束，错过节点爆品也滞销",
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "季节性/节点痛点。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "三、funnel 第1步：公开正文",
+      "kind": "funnel",
+      "quote": "整篇文章会结合我们自己的店铺数据、实际操作过程以及AI制作出来的成品来讲。如果你也在做小红书虚拟，或者最近有想法用AI做虚拟产品，应该能给你一些参考。",
+      "customerType": "做/想做小红书虚拟、AI虚拟产品的读者",
+      "priceBand": null,
+      "promise": "公开讲店铺数据、操作过程、AI成品",
+      "blocker": null,
+      "reusable": false,
+      "verdict": "confirmed",
+      "note": "第1步（公开可见）：公众号长文公开讲述选品监控、AI做笔记、投流测品、AI原创资料制作流程与截图，正文内可见。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "三、funnel 第1步：内部资产仅展示截图",
+      "kind": "funnel",
+      "quote": "所以今年，我们专门花了一些时间，自己搭了一套AI自动化选品系统。",
+      "customerType": null,
+      "priceBand": null,
+      "promise": "AI自动化选品系统",
+      "blocker": "系统本体、数据表、Skill、模板、一键发布工具均为己方内部资产，正文只放截图与效果，不公开交付",
+      "reusable": false,
+      "verdict": "confirmed",
+      "note": "第1步公开层与未公开资产的分界：截图可见，工具/文件/模板不可下载。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "三、funnel 第2步：文末扫码",
+      "kind": "funnel",
+      "quote": "我是裴同学，一个在一线做小红书虚拟电商的卖家，如果说你也想学习怎么用AI去原创虚拟产品，欢迎扫码咨询：",
+      "customerType": "想学习AI原创虚拟产品的读者",
+      "priceBand": null,
+      "promise": "扫码咨询",
+      "blocker": "必须扫码进入微信会话后才能看到后续；正文未留微信号文本",
+      "reusable": false,
+      "verdict": "confirmed",
+      "note": "第2步（私域入口）：文末二维码 → 加微信/进入会话。加好友话术、进群环节正文未出现。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "三、funnel 第3步：私域后成交",
+      "kind": "funnel",
+      "quote": null,
+      "customerType": null,
+      "priceBand": null,
+      "promise": null,
+      "blocker": null,
+      "reusable": false,
+      "verdict": "unverified",
+      "note": "第3步（私域内成交）：报价、课程/陪跑交付清单、成交方式在本篇正文中均未出现，无法从文本层还原；是否进群后成交文中未说明。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "front matter（line 3）",
+      "kind": "account",
+      "quote": "account: 裴同学玩AI",
+      "customerType": null,
+      "priceBand": null,
+      "promise": null,
+      "blocker": null,
+      "reusable": false,
+      "verdict": "confirmed",
+      "note": "文章所属公众号名（抓取元数据字段）。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "开头第1段 / 写在最后段",
+      "kind": "account",
+      "quote": "大家好，我是裴同学。",
+      "customerType": null,
+      "priceBand": null,
+      "promise": null,
+      "blocker": null,
+      "reusable": false,
+      "verdict": "confirmed",
+      "note": "正文署名自称“裴同学”，与公众号名“裴同学玩AI”对应；文末亦称“我是裴同学”。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "全文检索（其他公众号/名片/推荐号/矩阵号实名）",
+      "kind": "account",
+      "quote": null,
+      "customerType": null,
+      "priceBand": null,
+      "promise": null,
+      "blocker": null,
+      "reusable": false,
+      "verdict": "unverified",
+      "note": "文中未出现其他公众号名、人名名片、推荐号、矩阵号实名；line 186“用安卓模拟器挂上矩阵号”为泛指己方操作账号，未给名称。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "三、3、找到对标同行，让AI把他的店铺和笔记拆一遍",
+      "kind": "account",
+      "quote": "用安卓模拟器挂上矩阵号，让AI Agent自动搜索关键词、浏览商品、进入同行店铺，采集商品和笔记数据，再交给AI进行分析，最后整理成我们能直接看的数据表和分析报告。",
+      "customerType": null,
+      "priceBand": null,
+      "promise": null,
+      "blocker": null,
+      "reusable": false,
+      "verdict": "probable",
+      "note": "提及己方存在“矩阵号”操作方式，但账号数量、昵称均未在文本层出现。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "全文检索（阅读原文跳转）",
+      "kind": "account",
+      "quote": null,
+      "customerType": null,
+      "priceBand": null,
+      "promise": null,
+      "blocker": null,
+      "reusable": false,
+      "verdict": "unverified",
+      "note": "正文与元数据中未出现“阅读原文”字样，是否配置阅读原文跳转无法从本篇判断；front matter 的 url 为文章自身链接，非跳转链接。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "账号背景线索核验（本篇文本层）",
+      "kind": "account",
+      "quote": null,
+      "customerType": null,
+      "priceBand": null,
+      "promise": null,
+      "blocker": null,
+      "reusable": false,
+      "verdict": "unverified",
+      "note": "背景线索中“作者署名山醒时分”“主体疑为成都流量蜂文化传媒”“地区四川成都”“简介：一个正在用 AI 做产品的创业者”均未在本篇 md 文本层出现，本篇无法证实，仅作线索留存。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "front matter（line 9）",
+      "kind": "other",
+      "quote": "url: https://mp.weixin.qq.com/s/sSxh83irXAIffTexN4QIgQ",
+      "customerType": null,
+      "priceBand": null,
+      "promise": null,
+      "blocker": null,
+      "reusable": false,
+      "verdict": "confirmed",
+      "note": "本篇唯一的 mp.weixin.qq.com 链接，原样记录。"
+    },
+    {
+      "source": "001-用AI做原创教辅资料，首月在小红书卖了1.6万，我们是怎么做的？.md",
+      "loc": "全文检索 __biz",
+      "kind": "other",
+      "quote": null,
+      "customerType": null,
+      "priceBand": null,
+      "promise": null,
+      "blocker": null,
+      "reusable": false,
+      "verdict": "unverified",
+      "note": "本篇 md 文本层未出现任何 __biz 值；背景线索所载 __biz=Mzg3MDU3MDU3Mg== 未在本篇命中，不能记入本篇证据。"
+    }
+  ],
+  "cases": [
+    {
+      "loc": "开头第2-3段 / 二、新店首月GMV 1.6万……",
+      "who": "自营新店，交给公司运营；类目 AI原创教辅资料（教辅类虚拟资料）",
+      "period": "10月底开店，至11月底刚好一个月（11月整月）",
+      "gmv_or_sales": "GMV 1.6万（原文：店铺GMV做到了**1.6万**；11月份整个月GMV突破1.6万）",
+      "spend": "文中未出现具体投入金额；仅有投流测品“十几二十块钱/几十块钱”量级表述",
+      "quote": "10月底的时候，我们在小红书上开了一家新店，交给公司运营去做，卖的是AI原创教辅资料。 / 到了11月底，刚好一个月，店铺GMV做到了**1.6万**。 / 10月底开的店，11月份整个月GMV突破1.6万，这个店从开店到现在，卖的都是教辅类虚拟资料。",
+      "verdict": "confirmed"
+    },
+    {
+      "loc": "二、新店首月GMV 1.6万……（老店铺段）",
+      "who": "几家自营老店铺，在售原创教辅资料（店名/数量未点名）",
+      "period": "文中未出现",
+      "gmv_or_sales": "文中未出现数字",
+      "spend": "文中未出现",
+      "quote": "还有几家老店铺，现在也都是在卖原创教辅资料：",
+      "verdict": "confirmed"
+    },
+    {
+      "loc": "一、1、2024年，找对资料，搬过来就能卖",
+      "who": "自营旧店，2024年手动搬运大学生/K12/教师教务资料",
+      "period": "24年七八月份（单月口径）",
+      "gmv_or_sales": "单月利润6万（口径为利润，非GMV）",
+      "spend": "文中未出现",
+      "quote": "我们在24年七八月份的时候，单月利润就做到了6万。",
+      "verdict": "confirmed"
+    },
+    {
+      "loc": "一、2、2025年，一个运营开始管十多家店",
+      "who": "自营小说品类店，搬运小说/AI写的短篇小说",
+      "period": "两个多月",
+      "gmv_or_sales": "卖了30万左右（销售额口径）",
+      "spend": "文中未出现",
+      "quote": "我们自己也下场做了，两个多月卖了30万左右。",
+      "verdict": "confirmed"
+    },
+    {
+      "loc": "四、1、把商品资料丢给AI，一次生成5篇完整笔记",
+      "who": "内部在测商品：七年级人教版英语寒假衔接资料（64份文件，四板块，原卷版/解析版/听力音频）",
+      "period": "AI跑了21分钟左右；产出5篇笔记、每篇10张图、共50张图",
+      "gmv_or_sales": "文中未出现成交/GMV数据",
+      "spend": "文中未出现",
+      "quote": "拿我们最近正在做的一个品，七年级人教版英语寒假衔接资料举例。 / 这套资料一共64份文件，包含寒假复习、寒假预习、寒假培优练、检测验收四个板块，里面还有原卷版、解析版以及配套的听力音频。 / 这次任务，AI跑了21分钟左右，生成了5篇完整的小红书图文笔记，每篇10张图片，一共50张图。",
+      "verdict": "probable",
+      "note": "工作流演示样品，非成交客户案例。"
+    },
+    {
+      "loc": "三、1、监控整个赛道的商品，重点看日增销量",
+      "who": "己方AI自动化选品系统数据库",
+      "period": "持续更新中",
+      "gmv_or_sales": "K12赛道2万多条商品数据；PPT赛道15000多条",
+      "spend": "文中未出现",
+      "quote": "目前光是K12这个赛道，我们就已经采集了2万多条商品数据，PPT赛道也采集了15000多条，并且还在持续更新商品的销量。",
+      "verdict": "confirmed"
+    }
+  ],
+  "hooks": [
+    {
+      "loc": "写在最后（line 774-776）",
+      "type": "文末二维码 + 咨询话术",
+      "wechat_id": null,
+      "qr_image": "https://mmbiz.qpic.cn/mmbiz_png/ic1sbuVQxSUmVxxLfd43gMwcsKHZJcBycA0azOLuzh5qHu050aAJJsFraEzoIkwShZibyyQ7jpwOnIZ9xhg3mU8LTLC7p1fRTz3aMicQEGA3E4/640?wx_fmt=png&from=appmsg",
+      "add_friend_line": "我是裴同学，一个在一线做小红书虚拟电商的卖家，如果说你也想学习怎么用AI去原创虚拟产品，欢迎扫码咨询：",
+      "group_hook": null,
+      "lead_magnet_hook": null,
+      "direct_word": "扫码咨询",
+      "quote": "我是裴同学，一个在一线做小红书虚拟电商的卖家，如果说你也想学习怎么用AI去原创虚拟产品，欢迎扫码咨询：",
+      "verdict": "confirmed",
+      "note": "微信号文本、进群话术、领资料钩子、“私信/vx”字样文中均未出现。"
+    },
+    {
+      "loc": "三、开头段（line 142）",
+      "type": "阅读内悬念钩子（工具/提示词在后文展开）",
+      "wechat_id": null,
+      "qr_image": null,
+      "add_friend_line": null,
+      "group_hook": null,
+      "lead_magnet_hook": null,
+      "direct_word": "这些后面我都会讲",
+      "quote": "可能很多人看到这里，最想知道的是，我们用了什么AI工具，提示词怎么写，怎么让AI一次性生成几十页、上百页的教辅资料。这些后面我都会讲。",
+      "verdict": "confirmed"
+    }
+  ],
+  "pricing": [
+    {
+      "loc": "五、最后一问（客单价段）",
+      "item": "己方在售教辅虚拟资料客单价",
+      "price": "10-20块钱左右",
+      "cycle": null,
+      "deliverable": "知识点手册、挖空自测、同步练习、答案解析组成的完整资料包",
+      "quote": "所以我们自己做教辅资料，一般会尽量把客单价做到10-20块钱左右。",
+      "verdict": "confirmed",
+      "note": "商品售价区间，非课程报价；数字单位原样保留。"
+    },
+    {
+      "loc": "五、最后一问（低客单价反例）",
+      "item": "低价同行资料（反例）",
+      "price": "两三块钱；一天50单销售额一百多块钱",
+      "cycle": null,
+      "deliverable": null,
+      "quote": "一个卖两三块钱的资料，一天出50单，销售额也就一百多块钱。",
+      "verdict": "confirmed"
+    },
+    {
+      "loc": "五、1、新店什么时候开始投流？",
+      "item": "单笔测品投流花费量级",
+      "price": "十几二十块钱；几十块钱",
+      "cycle": null,
+      "deliverable": null,
+      "quote": "有些品投出去之后，很快就能出单，有些品花了十几二十块钱，一单都出不了，还有些品压根就花不出去钱。 / 对我们来说，花几十块钱测出一个品值不值得做，远比花三五天时间做完一套原创资料，最后发现根本卖不出去要划算得多。",
+      "verdict": "confirmed"
+    },
+    {
+      "loc": "全文检索",
+      "item": "课程/陪跑/咨询报价",
+      "price": null,
+      "cycle": null,
+      "deliverable": null,
+      "quote": null,
+      "verdict": "unverified",
+      "note": "本篇未出现任何课程价、年费、期费；未出现 3880、19800 等金额。"
+    }
+  ],
+  "painpoints": [
+    {
+      "loc": "一、1、2024年，找对资料，搬过来就能卖",
+      "pain": "手动搬运效率低，选品/整理/做图/文案/发笔记全耗人工；扩规模只能招人",
+      "quote": "但做了一段时间之后，我们发现了一个很大的问题——效率太低了。找一个品要时间，整理资料要时间，做封面、写文案、发笔记也要时间。 / 一个运营手上管几个店，基本上一天就安排得满满当当了。可一旦想把店铺规模做大，办法就只剩一个了，只能招人。",
+      "verdict": "confirmed"
+    },
+    {
+      "loc": "一、2、2025年，一个运营开始管十多家店",
+      "pain": "店群风险：店铺分与用户负反馈趋严，质量/客服/售后短板会导致店铺出问题",
+      "quote": "店群这边，随着平台对店铺分、用户负反馈越来越重视，几十家店同时运营，商品质量、客服、售后稍微有一块跟不上，店铺就很容易出问题。",
+      "verdict": "confirmed"
+    },
+    {
+      "loc": "一、2、2025年，一个运营开始管十多家店",
+      "pain": "小说品类违规频繁，链接随时被下架",
+      "quote": "小说这边，违规又特别频繁。今天一个品卖得好好的，明天可能链接就没了。",
+      "verdict": "confirmed"
+    },
+    {
+      "loc": "一、3、2026年，靠搬运和批量铺货赚钱，越来越难了",
+      "pain": "商品端违规侵权（教材课本类资料收侵权处理通知）；笔记端同质化、批量搬运、低质量AI内容易出问题",
+      "quote": "商品端，各种违规、侵权，尤其是今年七八月份，和教材课本相关的资料，我们看到不少都收到了侵权处理通知。笔记端，同质化、批量搬运、低质量AI内容，也越来越容易出问题。",
+      "verdict": "confirmed"
+    },
+    {
+      "loc": "一、3、2026年，靠搬运和批量铺货赚钱，越来越难了",
+      "pain": "货源与商品介绍同质化，竞争只剩价格和流量",
+      "quote": "**你卖的资料，凭什么让用户选择你？**大家的货源都一样，卖的是同一套PDF，甚至连商品介绍都差不多，最后能竞争的东西就只剩下价格和流量了。",
+      "verdict": "confirmed"
+    },
+    {
+      "loc": "二、新店首月GMV 1.6万，我们到底做对了什么？",
+      "pain": "新手未验证需求就先打磨产品：三四天做资料、发十几篇笔记，零成交",
+      "quote": "这也是很多人做AI虚拟产品容易踩的一个坑。花了三四天时间，研究提示词、调排版、做封面，好不容易把一套自己觉得特别满意的资料做出来了。结果上架之后，发了十几篇笔记，一单没出。",
+      "verdict": "confirmed"
+    },
+    {
+      "loc": "五、最后一问",
+      "pain": "低客单价下笔记/客服/投流成本不减，利润空间被压缩",
+      "quote": "很多人选品只看销量，容易忽略客单价。一个卖两三块钱的资料，一天出50单，销售额也就一百多块钱。但你该发的笔记一篇都不能少，该回复的客服消息一条都不能少，后面如果还要投流，利润空间就更小了。",
+      "verdict": "confirmed"
+    },
+    {
+      "loc": "六、1、制作之前，先准备好三样东西",
+      "pain": "知识点/术语/教材版本出错会引发差评和退款",
+      "quote": "尤其是教辅资料，知识点、专业术语、教材版本，只要有几个地方出错，用户买回去就很容易产生差评和退款。",
+      "verdict": "confirmed"
+    },
+    {
+      "loc": "二、新店首月GMV 1.6万…… / 六、1、制作之前，先准备好三样东西",
+      "pain": "版权/授权风险：直接搬运二创有版权风险；使用对标资料具体内容需确保有相应授权",
+      "quote": "另一方面，等产品卖起来之后，我们再把原有资料用AI原创/二创一遍，就能规避版权风险。 / 我们就可以研究这些产品分别解决了什么需求，再结合教材和自己的内容设计，把这些需求放到一套资料里面去解决。涉及具体内容的使用，也要确保有相应授权。",
+      "verdict": "confirmed"
+    },
+    {
+      "loc": "三、1、监控整个赛道的商品，重点看日增销量",
+      "pain": "教辅销售受时间节点强约束，错过节点爆品也滞销",
+      "quote": "尤其是教辅资料这个赛道，产品的销售周期和时间节点有非常大的关系。开学的时候卖同步资料，期中期末卖复习资料，到了寒暑假又开始卖预习、衔接资料。一个上学期卖了几千单的爆品，放到现在可能一天都卖不出去几单。",
+      "verdict": "confirmed"
+    }
+  ],
+  "funnel": [
+    {
+      "step": 1,
+      "stage": "公开长文（公众号正文，公开可见）",
+      "visible": "公开可见",
+      "quote": "整篇文章会结合我们自己的店铺数据、实际操作过程以及AI制作出来的成品来讲。",
+      "note": "公开内容：赛道变化、AI选品监控、AI批量做笔记、投流测品判断、AI原创资料制作流程、Skill/工具截图与成品展示。"
+    },
+    {
+      "step": 1,
+      "stage": "未公开资产（正文只展示截图，不可获取）",
+      "visible": "公开可见截图，本体不可获取",
+      "quote": "所以今年，我们专门花了一些时间，自己搭了一套AI自动化选品系统。",
+      "note": "AI自动化选品系统、教辅资料制作Skill、笔记制作Skill、保存的模板、一键发布工具、飞书多维表格配置均为内部资产，正文不交付文件/权限。"
+    },
+    {
+      "step": 2,
+      "stage": "私域入口（文末二维码）",
+      "visible": "需扫码加微信/进入会话后继续",
+      "quote": "我是裴同学，一个在一线做小红书虚拟电商的卖家，如果说你也想学习怎么用AI去原创虚拟产品，欢迎扫码咨询：",
+      "note": "正文未留微信号文本；加好友话术、是否进群，本篇未出现。"
+    },
+    {
+      "step": 3,
+      "stage": "私域内成交（报价/交付/成交方式）",
+      "visible": "正文未公开",
+      "quote": null,
+      "note": "报价、课程/陪跑交付清单、成交方式本篇均未出现，文本层无法还原。"
+    }
+  ],
+  "accounts": [
+    {
+      "name": "裴同学玩AI",
+      "type": "公众号（文章所属号，front matter account 字段）",
+      "loc": "front matter line 3",
+      "quote": "account: 裴同学玩AI",
+      "is_read_more_jump": null,
+      "verdict": "confirmed"
+    },
+    {
+      "name": "裴同学",
+      "type": "正文署名/自称",
+      "loc": "开头第1段；写在最后段",
+      "quote": "大家好，我是裴同学。 / 我是裴同学，一个在一线做小红书虚拟电商的卖家",
+      "is_read_more_jump": null,
+      "verdict": "confirmed"
+    },
+    {
+      "name": null,
+      "type": "其他公众号名/名片/推荐号/矩阵号实名",
+      "loc": "全文检索",
+      "quote": null,
+      "is_read_more_jump": null,
+      "verdict": "unverified",
+      "note": "本篇未出现；“矩阵号”为泛指己方操作账号，未给名称。"
+    },
+    {
+      "name": "山醒时分（背景线索，本篇未命中）",
+      "type": "作者署名（待核验）",
+      "loc": "无",
+      "quote": null,
+      "is_read_more_jump": null,
+      "verdict": "unverified"
+    },
+    {
+      "name": "成都流量蜂文化传媒（背景线索，本篇未命中）",
+      "type": "运营主体（待核验）",
+      "loc": "无",
+      "quote": null,
+      "is_read_more_jump": null,
+      "verdict": "unverified"
+    }
+  ],
+  "bizAndLinks": [
+    {
+      "type": "mp.weixin.qq.com 链接",
+      "value": "https://mp.weixin.qq.com/s/sSxh83irXAIffTexN4QIgQ",
+      "loc": "front matter line 9",
+      "quote": "url: https://mp.weixin.qq.com/s/sSxh83irXAIffTexN4QIgQ",
+      "note": "文章自身链接，唯一一条 mp.weixin.qq.com 链接。"
+    },
+    {
+      "type": "__biz",
+      "value": null,
+      "loc": "全文检索",
+      "quote": null,
+      "note": "本篇 md 文本层未出现任何 __biz 值；背景线索 __biz=Mzg3MDU3MDU3Mg== 未在本篇命中，不作为本篇证据。"
+    },
+    {
+      "type": "mmbiz.qpic.cn 图片链接（非 mp.weixin 域，附记数量）",
+      "value": "共45张正文配图链接，域名 mmbiz.qpic.cn",
+      "loc": "正文 line 18-776",
+      "quote": null,
+      "note": "按任务口径只记录 mp.weixin.qq.com 链接与 __biz；图床链接不逐条列入，仅说明数量。"
+    }
+  ]
+}

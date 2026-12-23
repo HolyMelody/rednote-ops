@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T13:37:27+08:00",
+  "generatedAt": "2026-12-23T13:44:35+08:00",
   "source": "小红书主页与笔记详情 SSR（__INITIAL_STATE__）实测，curl + cookie，只读",
   "coverage": {
     "xhs-peitongxue": {
@@ -11,6 +11,12 @@
       "posted": 10,
       "collected": 10,
       "missing": 0
+    },
+    "xhs-zheyu258": {
+      "posted": 3,
+      "ssr_visible": 2,
+      "missing": 1,
+      "note": "主页计数 3 / SSR 可见 2，差额 1 条疑为隐藏或审核中，不计入发布数"
     }
   },
   "totals": {
@@ -79,9 +85,42 @@
           "date": "2026-12-01"
         }
       ]
+    },
+    "xhs-zheyu258": {
+      "n": 2,
+      "likes": 19,
+      "collects": 22,
+      "comments": 6,
+      "top": [
+        {
+          "title": "做小红书虚拟资料怎么选品？一分钟教会你！",
+          "likes": 12,
+          "date": "2025-12-22"
+        },
+        {
+          "title": "这五类虚拟赛道直接抄！不侵权还好做！",
+          "likes": 7,
+          "date": "2025-12-22"
+        }
+      ]
     }
   },
   "accounts": {
+    "xhs-zheyu258": {
+      "nickname": "哲宇258",
+      "red_id": "9762439033",
+      "user_id": "64cbb409000000000b0049a0",
+      "fans": 59,
+      "follows": 0,
+      "likes_collects": 251,
+      "posted": 3,
+      "ssr_visible": 2,
+      "liked": 127,
+      "collected": 124,
+      "ip": "",
+      "verify_info": null,
+      "note": "老号回收：内容停在 2025-12-22，一年未更新"
+    },
     "xhs-peitongxue": {
       "nickname": "裴同学聊AI",
       "red_id": "63019008062",
@@ -1104,6 +1143,58 @@
       "url": "https://www.xiaohongshu.com/explore/6ad5f375000000002603bfde",
       "collect_like_ratio": 2.17,
       "desc_head": "上面是我喂给 AI 的，下面是 AI 还给我的，最后一张是在 PowerPoint 里全选：每个字、每只小怪兽都能单独改。 \t AI 做 PPT 有两条路： 一种是 Kimi 这类直接生成，本质是往模板里填字，千篇一律； 另一种是让 AI 一页页生图，好看很多，但改不了字。我们的做法是先生图，再转成可编辑。 \t 📌 全"
+    },
+    {
+      "account_key": "xhs-zheyu258",
+      "account": "哲宇258",
+      "note_id": "69492138000000001b022c36",
+      "title": "这五类虚拟赛道直接抄！不侵权还好做！",
+      "type": "video",
+      "publish_date": "2025-12-22",
+      "likes": 7,
+      "collects": 11,
+      "comments": 3,
+      "shares": 2,
+      "tags": [
+        "小红书卖虚拟资料",
+        "虚拟资料货源",
+        "虚拟资料",
+        "小红书店铺",
+        "小红书开店",
+        "小红书开店教程",
+        "自媒体拆解爆款",
+        "小红书虚拟资料开店",
+        "小红书怎么卖虚拟资料"
+      ],
+      "url": "https://www.xiaohongshu.com/explore/69492138000000001b022c36",
+      "collect_like_ratio": 1.57,
+      "desc_head": "#小红书卖虚拟资料[话题]#﻿ #虚拟资料货源[话题]#﻿ ﻿#虚拟资料[话题]#﻿ #小红书店铺[话题]#﻿ #小红书开店[话题]#﻿ #小红书开店教程[话题]#﻿ ﻿#自媒体拆解爆款[话题]#﻿ #小红书虚拟资料开店[话题]#﻿ #小红书怎么卖虚拟资料[话题]#"
+    },
+    {
+      "account_key": "xhs-zheyu258",
+      "account": "哲宇258",
+      "note_id": "694900a1000000000d035f75",
+      "title": "做小红书虚拟资料怎么选品？一分钟教会你！",
+      "type": "video",
+      "publish_date": "2025-12-22",
+      "likes": 12,
+      "collects": 11,
+      "comments": 3,
+      "shares": 6,
+      "tags": [
+        "小红书卖虚拟资料",
+        "虚拟资料货源",
+        "虚拟资料",
+        "小红书店铺",
+        "小红书开店",
+        "小红书开店教程",
+        "自媒体拆解爆款",
+        "小红书虚拟资料开店",
+        "小红书怎么卖虚拟资料"
+      ],
+      "url": "https://www.xiaohongshu.com/explore/694900a1000000000d035f75",
+      "collect_like_ratio": 0.92,
+      "desc_head": "#小红书卖虚拟资料[话题]#﻿ #虚拟资料货源[话题]#﻿ ﻿#虚拟资料[话题]#﻿ #小红书店铺[话题]#﻿ #小红书开店[话题]#﻿ #小红书开店教程[话题]#﻿ ﻿#自媒体拆解爆款[话题]#﻿ #小红书虚拟资料开店[话题]#﻿ #小红书怎么卖虚拟资料[话题]#"
     }
   ]
 }

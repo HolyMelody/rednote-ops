@@ -8,7 +8,13 @@
     "loggedInBrowseNote": "主页与笔记详情 SSR 可用（SSR 返回 loggedIn=true，profil/笔记卡片/互动数齐全）；站内 API（/api/sns/web/*）仍一律 guest/-104/406，翻页、tab 切换、评论全量、店铺接口均不可用；内置浏览器 bib 会话在服务端仍被判非登录。",
     "schemaVersion": 3,
     "fields": ["nickname", "red_id", "user_id", "fans", "likes_collects", "posted", "ip_location", "verify", "shop_name", "shop_items", "price_band", "shop_rating", "profile_url", "relation", "evidence"],
-    "collectionDiscipline": "只读：不点赞/收藏/关注/评论/私信/下单；单次请求间隔 5 秒；cookie 仅在 C:\\Users\\xyh\\.rn-ops\\xhs-cookie.txt，不入库不出现在交付物"
+    "collectionDiscipline": "只读：不点赞/收藏/关注/评论/私信/下单；单次请求间隔 5 秒；cookie 仅在 C:\\Users\\xyh\\.rn-ops\\xhs-cookie.txt，不入库不出现在交付物",
+    "viewerAccount": {
+      "nickname": "鹅黄豆生",
+      "red_id": "11570802045",
+      "user_id": "67cc7711000000000e012166",
+      "note": "cookie 登录态归属账号（页面侧栏「我」即此人，user.guest=false）。此前误记为「尹星河 SSR userInfo.userId」，实为登录者本人。该号不在竞品矩阵内，未做任何读取以外的操作，是否与流量蜂相关待用户确认。"
+    }
   },
   "accounts": [
     {
@@ -70,22 +76,31 @@
     {
       "key": "xhs-zheyu258",
       "nickname": "哲宇258",
-      "red_id": null,
-      "user_id": null,
-      "fans": null,
-      "likes_collects": "251（用户口述量级）",
-      "posted": null,
-      "ip_location": null,
+      "red_id": "9762439033",
+      "user_id": "64cbb409000000000b0049a0",
+      "fans": 59,
+      "follows": 0,
+      "likes_collects": 251,
+      "posted": 3,
+      "ssr_visible": 2,
+      "posted_note": "主页计数 3 / SSR 可见 2，差额 1 条疑为隐藏或审核中；报数用「SSR 可见 2 / 主页计数 3」，不把 SSR 条数当真实发布数",
+      "liked": 127,
+      "collected": 124,
+      "ip_location": "",
       "verify": null,
       "shop_name": null,
       "shop_items": null,
       "price_band": null,
       "shop_rating": null,
-      "profile_url": null,
-      "profile_url_note": "分享短链 https://xhslink.com/o/mLMBMfhWi1y 302 跳首页裸地址、无 redirectPath，HEAD 直 404，页面内既无昵称也无 profile id → 判定分享链接残缺/过期，需用户在 App 内重新分享",
-      "relation": "unverified",
-      "relation_basis": "粉丝与互动量级（251 赞藏）更像个人号/客服助理号，非主力内容号；抓到后按 unverified 起档，不并入矩阵主体",
-      "status": "PENDING USER"
+      "shop_status": "NOT RUN：店铺入口在 App 端；截图可见招牌图与「尹星河 Ai 虚拟版」完全同一张（AI原创 虚拟产品 完全指南）",
+      "profile_url": "https://www.xiaohongshu.com/user/profile/64cbb409000000000b0049a0",
+      "bio": "电商丨干货丨起号；一个不断成长的博主；分享项目干货丨创业经验",
+      "note_stats": {"collected": 2, "missing": 1, "likes": 19, "collects": 22, "video": 2, "range": "2025-12-22 当日两条，此后一年未更新"},
+      "relation": "confirmed(与尹星河) / unverified(与成都流量蜂)",
+      "relation_basis": "【与尹星河 = confirmed】① 用户手机截图：主页头像下方平台徽章「尹星河 Ai 虚拟版 · 关联账号」；② 同一截图「尹星河 Ai 虚拟版 关注了他」；③ 店铺招牌图与尹星河同图。三条中前两条来自平台自身标注与关注关系，非推测。【与成都流量蜂 = unverified】无任何主体证据，不因同赛道就并入主体。",
+      "recycling_note": "老号回收证据：内容停在 2025-12-22，一年未更新，0 关注 / 59 粉丝；同期新号尹星河 2026-10 起号 10 篇做到 4795 粉。判断为其早期试验号被拿来做关联节点/备用店铺，非活跃内容号。",
+      "status": "confirmed(账号存在)",
+      "evidence": ["_抓取/zhe_profile.json", "_抓取/zhe_notes_index.json", "C:\\Users\\xyh\\.rn-ops\\zhe2.html", "用户手机截图（关联账号徽章）"]
     },
     {
       "key": "xhs-guangfang-liuliangfeng",
@@ -99,6 +114,13 @@
     }
   ],
   "edges": [
+    {
+      "from": "xhs-yinxinghe",
+      "to": "xhs-zheyu258",
+      "type": "platform_related_account",
+      "evidence": "用户手机截图：哲宇258 主页头像下方平台徽章「尹星河 Ai 虚拟版 · 关联账号」+「尹星河 Ai 虚拟版 关注了他」+ 店铺招牌图同图",
+      "confidence": "confirmed(平台标注+截图)"
+    },
     {
       "from": "xhs-peitongxue",
       "to": "xhs-yinxinghe",
@@ -124,6 +146,9 @@
     {"what": "SSR 带 page/cursor/tab 翻页", "why": "6 个变体各间隔 5 秒，返回完全相同首屏（同 first_id / 同 cursor / hasMore true）——服务端固定渲染 tab0/page1", "status": "CONFIRMED DEAD"},
     {"what": "内置浏览器 bib 注入 cookie 后滚动加载", "why": "profile 页常驻「登录即可查看 Ta 的笔记」gate，cards 10→7，滚动不触发客户端拉取", "status": "CONFIRMED DEAD"},
     {"what": "PC 端店铺/商品 tab", "why": "两个号主页 tab 都只有「笔记/收藏」；SSR 无 shop/goods 字段", "status": "CONFIRMED DEAD（PC 侧）"},
-    {"what": "评论全量", "why": "笔记详情 SSR comments.list 为空；浏览器可读约 12–20 条后遇「登录查看全部评论内容」", "status": "PARTIAL"}
+    {"what": "评论全量", "why": "笔记详情 SSR comments.list 为空；浏览器可读约 12–20 条后遇「登录查看全部评论内容」", "status": "PARTIAL"},
+    {"what": "关注列表 / 粉丝列表", "why": "SSR 的 user.follow 恒为 []；/user/profile/<id>/follow 返回 200 但 0 条卡片；?tab=follow 只重渲染同一主页（2–30 条笔记卡片），页面内除本人与「鹅黄豆生」无第三个 profile id", "status": "CONFIRMED DEAD"},
+    {"what": "「关联账号」字段直读", "why": "三份 HTML（裴 / 尹 / 哲）grep「关联」「relatedUser」「associate」「relationTag」命中 0（related 的命中全是 msite_note_related_search 之类开关）；该徽章是 App 端 UI，不在 SSR", "status": "CONFIRMED DEAD（关系只能靠截图）"},
+    {"what": "合集内笔记", "why": "tabPublic 只给 collectionNote 计数（裴 32），SSR 不含合集 id 与合集内笔记", "status": "NOT RUN（无 id 可拼）"}
   ]
 }

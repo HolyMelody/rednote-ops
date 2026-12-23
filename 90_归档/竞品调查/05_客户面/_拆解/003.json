@@ -1,0 +1,346 @@
+{
+  "source": "003-2小时AI直出一套PPT课件，效果惊艳.md",
+  "article": {
+    "title": "2小时AI直出一套PPT课件，效果惊艳",
+    "account": "裴同学玩AI",
+    "publish": "2026-11-25 15:33",
+    "read": "未取得（需微信会话）",
+    "like": "未取得（需微信会话）",
+    "looking": "未取得（需微信会话）",
+    "comments": "未取得（客户端异步加载）",
+    "fetched_at": "2026-12-23T05:25:28.262Z",
+    "imageCount": 8,
+    "type": "引流/展示型短文",
+    "notes": "标题含“2小时”承诺，但正文未出现“2小时”字样；正文唯一时长为“两个月”，指旧方法至今的间隔，非制作耗时。"
+  },
+  "records": [
+    {
+      "source": "003-2小时AI直出一套PPT课件，效果惊艳.md",
+      "loc": "正文 L38；配图 L34、L36、L62、L64、L66",
+      "kind": "case",
+      "quote": "这套直出的历史课件，不仅彻底解决了以前文生图方案里字体大小、位置不一致的问题，所有文字和文字背景全都是原生可编辑的，画面干净、没有任何涂抹和阴影。",
+      "customerType": null,
+      "priceBand": null,
+      "promise": "原生可编辑、画面干净无涂抹阴影；配套 L40“连每一页的过渡动画都直接帮你加好了……整套演示下来行云流水”",
+      "blocker": null,
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "成品有配图佐证，但课件主题、页数、客户名称均未在文中给出；L58 称“一整套高质量、带动画的 PPT”。"
+    },
+    {
+      "source": "003-2小时AI直出一套PPT课件，效果惊艳.md",
+      "loc": "front matter L2（标题）；正文无对应叙述",
+      "kind": "case",
+      "quote": "2小时AI直出一套PPT课件，效果惊艳",
+      "customerType": null,
+      "priceBand": null,
+      "promise": "2小时直出一套课件",
+      "blocker": null,
+      "reusable": true,
+      "verdict": "unverified",
+      "note": "“2小时”仅出现在标题，正文未出现该时长叙述，标题承诺未在正文落地；文中未出现其它制作时长数字。"
+    },
+    {
+      "source": "003-2小时AI直出一套PPT课件，效果惊艳.md",
+      "loc": "正文 L14–L26；配图 L20、L24",
+      "kind": "case",
+      "quote": "两个月前，我们团队出过一版用 AI 做 PPT 的方法。当时的制作流程是：先通过“文生图”的方式做出视觉比较高级的 PPT 页面图片，再用各种转换工具把图片变成可编辑的 PPT。",
+      "customerType": null,
+      "priceBand": null,
+      "promise": "旧方案作为对比铺垫，衬托新方案“一步到位”",
+      "blocker": "旧方案转可编辑后字体/位置不一致、有涂抹痕迹和多余阴影",
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "对比案例，非成交客户案例；未点名具体客户。"
+    },
+    {
+      "source": "003-2小时AI直出一套PPT课件，效果惊艳.md",
+      "loc": "正文 L70–L72（L72 为二维码配图）",
+      "kind": "hook",
+      "quote": "关于这套课件的完整实操细节和具体工具用法，我们也会放在这次新开的 AI 原创虚拟课程里详细拆解。 如果你也对这套AI做PPT的流程感兴趣，可以扫下方二维码：",
+      "customerType": "对这套 AI 做 PPT 流程感兴趣的人（L70 原句）",
+      "priceBand": null,
+      "promise": "课程内详细拆解完整实操细节与具体工具用法",
+      "blocker": "文章内只给四步流程概览，完整细节需进课程获取",
+      "reusable": true,
+      "verdict": "probable",
+      "note": "微信号：null（文中未出现微信号/加好友话术）；二维码图片未解码，无法确认落地为个人微信、企业微信或课程报名页；领资料/要模板/进群原句：文中未出现。"
+    },
+    {
+      "source": "003-2小时AI直出一套PPT课件，效果惊艳.md",
+      "loc": "正文 L28",
+      "kind": "price",
+      "quote": "最近，我们团队新开了 AI 原创虚拟的课程，其中正好有一节要讲“AI 原创 PPT”的内容。",
+      "customerType": "课程学员（文中未点名身份）",
+      "priceBand": null,
+      "promise": "课程含一节“AI 原创 PPT”主题内容",
+      "blocker": null,
+      "reusable": true,
+      "verdict": "probable",
+      "note": "客单价：null（文中未出现）；课程总课时：null；周期：null。“一节”为单节主题，非课程总课时；未出现报价、课时包、陪跑周期等数字。"
+    },
+    {
+      "source": "003-2小时AI直出一套PPT课件，效果惊艳.md",
+      "loc": "正文 L16",
+      "kind": "painpoint",
+      "quote": "用那种方式做出来的页面，背景质感确实很高级。但一到“转可编辑”这一步，就会出现各种小问题——比如字体大小和位置前后不一致、背景出现涂抹痕迹、多余的阴影等等。",
+      "customerType": null,
+      "priceBand": null,
+      "promise": null,
+      "blocker": "字体大小和位置前后不一致、背景出现涂抹痕迹、多余的阴影",
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "旧方案痛点，作为新方案的对照。"
+    },
+    {
+      "source": "003-2小时AI直出一套PPT课件，效果惊艳.md",
+      "loc": "正文 L26",
+      "kind": "painpoint",
+      "quote": "客观来说，当时做出来的整体效果已经不错了，但如果想用于正式展示、追求完美交付，后期还是得花不少时间一页一页去手动调整。",
+      "customerType": null,
+      "priceBand": null,
+      "promise": null,
+      "blocker": "正式展示/完美交付前需逐页手动调整，耗时",
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "同段配图说明见 L22：“用工具完成可编辑后的PPT，字体大小、格式、位置、都有偏差：”"
+    },
+    {
+      "source": "003-2小时AI直出一套PPT课件，效果惊艳.md",
+      "loc": "正文 L68",
+      "kind": "painpoint",
+      "quote": "以前最耗时间的调字号、对齐、擦背景，现在 AI 已经能帮你解决得干干净净，甚至连动画节奏都考虑到了。",
+      "customerType": null,
+      "priceBand": null,
+      "promise": null,
+      "blocker": "调字号、对齐、擦背景最耗时间",
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "同句前半：“仅仅过去了两个月，AI 做 PPT 就已经从‘曲线救国’进化到了‘一步到位’。”"
+    },
+    {
+      "source": "003-2小时AI直出一套PPT课件，效果惊艳.md",
+      "loc": "正文 L42",
+      "kind": "painpoint",
+      "quote": "很多朋友可能会好奇，做出这种效果操作是不是很复杂？",
+      "customerType": null,
+      "priceBand": null,
+      "promise": null,
+      "blocker": "担心操作复杂",
+      "reusable": true,
+      "verdict": "probable",
+      "note": "作者反问，非客户原话；后文回应“一共只需要四步”。"
+    },
+    {
+      "source": "003-2小时AI直出一套PPT课件，效果惊艳.md",
+      "loc": "正文 L12–L68",
+      "kind": "funnel",
+      "quote": "大家好，我是裴同学。",
+      "customerType": null,
+      "priceBand": null,
+      "promise": "公开文章内展示新旧方案对比、成品截图与四步流程（L44–L58：给 AI 提供基础资料 → 设计 PPT 框架 → 确定 PPT 风格 → 直接生成可编辑 PPT）",
+      "blocker": null,
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "公开可见：公众号文章正文、8 张配图、四步流程。"
+    },
+    {
+      "source": "003-2小时AI直出一套PPT课件，效果惊艳.md",
+      "loc": "正文 L70–L72",
+      "kind": "funnel",
+      "quote": "如果你也对这套AI做PPT的流程感兴趣，可以扫下方二维码：",
+      "customerType": "对 AI 做 PPT 流程感兴趣者",
+      "priceBand": null,
+      "promise": null,
+      "blocker": null,
+      "reusable": true,
+      "verdict": "probable",
+      "note": "二维码图片在公开文章内可见；扫码后的落地页不在正文描述范围。"
+    },
+    {
+      "source": "003-2小时AI直出一套PPT课件，效果惊艳.md",
+      "loc": "正文 L28、L70",
+      "kind": "funnel",
+      "quote": "关于这套课件的完整实操细节和具体工具用法，我们也会放在这次新开的 AI 原创虚拟课程里详细拆解。",
+      "customerType": "课程购买/报名者",
+      "priceBand": null,
+      "promise": "进入 AI 原创虚拟课程后获取完整实操细节与工具用法",
+      "blocker": "成交环节（报名、付费、进群）在正文中未出现",
+      "reusable": true,
+      "verdict": "unverified",
+      "note": "必须扫码后进入；正文未写课程价格、报名方式、售后或群聊，无法从本篇核实成交路径。"
+    },
+    {
+      "source": "003-2小时AI直出一套PPT课件，效果惊艳.md",
+      "loc": "front matter L3；正文 L12",
+      "kind": "account",
+      "quote": "account: 裴同学玩AI；“大家好，我是裴同学。”",
+      "customerType": null,
+      "priceBand": null,
+      "promise": null,
+      "blocker": null,
+      "reusable": true,
+      "verdict": "confirmed",
+      "note": "其它公众号名/名片/推荐号/署名：文中未出现（null）。"
+    },
+    {
+      "source": "003-2小时AI直出一套PPT课件，效果惊艳.md",
+      "loc": "正文 L46",
+      "kind": "other",
+      "quote": "把你手头现有的参考素材喂给 AI，比如老旧的 PPT、原版课本、教案或者文字底稿，让它先把内容吃透。",
+      "customerType": "暗示教师/培训场景（未点名）",
+      "priceBand": null,
+      "promise": null,
+      "blocker": null,
+      "reusable": true,
+      "verdict": "probable",
+      "note": "出现“原版课本、教案”字样，暗示教学课件场景；全文未出现“老师”称谓，客户类型未被明确点名。"
+    }
+  ],
+  "cases": [
+    {
+      "caseId": "case_001",
+      "loc": "正文 L38；配图 L34、L36、L62、L64、L66",
+      "quote": "这套直出的历史课件，不仅彻底解决了以前文生图方案里字体大小、位置不一致的问题，所有文字和文字背景全都是原生可编辑的，画面干净、没有任何涂抹和阴影。",
+      "output": "一整套高质量、带动画的可编辑 PPT 课件（L58）；过渡动画由 AI 直接加好（L40）",
+      "duration": "正文未出现制作时长；标题“2小时”未在正文落地（unverified）",
+      "audience": "未明确（课程学员/对 AI 做 PPT 流程感兴趣者）",
+      "verdict": "confirmed",
+      "note": "未给出课件主题、页数、客户名称。"
+    },
+    {
+      "caseId": "case_002",
+      "loc": "front matter L2（标题）",
+      "quote": "2小时AI直出一套PPT课件，效果惊艳",
+      "output": "标题承诺：2小时直出一套课件",
+      "duration": "2小时（仅标题，正文无佐证）",
+      "audience": null,
+      "verdict": "unverified",
+      "note": "正文时长数字仅有“两个月”（L14、L68），指旧方案至今的间隔。"
+    },
+    {
+      "caseId": "case_003",
+      "loc": "正文 L14–L26；配图 L20、L24",
+      "quote": "两个月前，我们团队出过一版用 AI 做 PPT 的方法。",
+      "output": "旧版文生图→转可编辑方案（对比案例）",
+      "duration": "两个月前（旧方案推出时间）",
+      "audience": null,
+      "verdict": "confirmed",
+      "note": "用于新旧对比，非成交客户案例。"
+    }
+  ],
+  "hooks": [
+    {
+      "hookId": "hook_001",
+      "loc": "正文 L70–L72",
+      "quote": "关于这套课件的完整实操细节和具体工具用法，我们也会放在这次新开的 AI 原创虚拟课程里详细拆解。 如果你也对这套AI做PPT的流程感兴趣，可以扫下方二维码：",
+      "wechatId": null,
+      "wechatIdNote": "文中未出现微信号",
+      "qrCode": "L72 二维码配图（mmbiz 图片，未解码，落地页未知）",
+      "addFriendScript": null,
+      "addFriendScriptNote": "文中未出现加好友话术",
+      "resourceHook": null,
+      "resourceHookNote": "领资料/要模板/进群原句：文中未出现；钩子以“课程内拆解实操细节与工具用法”替代",
+      "promise": "课程内详细拆解完整实操细节与具体工具用法",
+      "verdict": "probable",
+      "note": "二维码指向个人微信、企业微信还是课程报名页，本篇无法判定。"
+    }
+  ],
+  "pricing": [
+    {
+      "priceId": "price_001",
+      "loc": "正文 L28",
+      "quote": "最近，我们团队新开了 AI 原创虚拟的课程，其中正好有一节要讲“AI 原创 PPT”的内容。",
+      "unitPrice": null,
+      "unitPriceNote": "客单价：文中未出现",
+      "classHours": "一节（AI 原创 PPT 主题）",
+      "cycle": null,
+      "cycleNote": "课程周期/总课时：文中未出现",
+      "verdict": "probable",
+      "note": "全文未出现任何金额、课时包、陪跑周期数字。"
+    }
+  ],
+  "painpoints": [
+    {
+      "painId": "pain_001",
+      "loc": "正文 L16",
+      "quote": "字体大小和位置前后不一致、背景出现涂抹痕迹、多余的阴影",
+      "verdict": "confirmed"
+    },
+    {
+      "painId": "pain_002",
+      "loc": "正文 L22",
+      "quote": "用工具完成可编辑后的PPT，字体大小、格式、位置、都有偏差：",
+      "verdict": "confirmed"
+    },
+    {
+      "painId": "pain_003",
+      "loc": "正文 L26",
+      "quote": "后期还是得花不少时间一页一页去手动调整。",
+      "verdict": "confirmed"
+    },
+    {
+      "painId": "pain_004",
+      "loc": "正文 L68",
+      "quote": "以前最耗时间的调字号、对齐、擦背景",
+      "verdict": "confirmed"
+    },
+    {
+      "painId": "pain_005",
+      "loc": "正文 L42",
+      "quote": "做出这种效果操作是不是很复杂？",
+      "verdict": "probable",
+      "note": "作者反问，非客户原话。"
+    }
+  ],
+  "funnel": [
+    {
+      "step": 1,
+      "stage": "公众号公开文章展示",
+      "loc": "正文 L12–L68",
+      "visibility": "公开可见",
+      "quote": "很多朋友可能会好奇，做出这种效果操作是不是很复杂？其实整个 PPT 的制作流程和之前区别并不大，一共只需要四步：",
+      "detail": "新旧方案对比、8 张成品截图、四步流程（L44–L58）全部公开",
+      "verdict": "confirmed"
+    },
+    {
+      "step": 2,
+      "stage": "扫文末二维码",
+      "loc": "正文 L70–L72",
+      "visibility": "二维码公开可见；扫码后落地页不在正文",
+      "quote": "如果你也对这套AI做PPT的流程感兴趣，可以扫下方二维码：",
+      "detail": "文章内无微信号、无加好友话术，动作入口为二维码图片",
+      "verdict": "probable"
+    },
+    {
+      "step": 3,
+      "stage": "进入 AI 原创虚拟课程（私域/成交）",
+      "loc": "正文 L28、L70",
+      "visibility": "必须扫码后进入；正文未公开",
+      "quote": "我们也会放在这次新开的 AI 原创虚拟课程里详细拆解。",
+      "detail": "课程报名、付费、进群等成交环节本篇未描述，无法核实",
+      "verdict": "unverified"
+    }
+  ],
+  "accounts": [
+    {
+      "accountId": "acc_001",
+      "type": "公众号",
+      "name": "裴同学玩AI",
+      "loc": "front matter L3",
+      "signature": "裴同学（正文 L12：“大家好，我是裴同学。”）",
+      "otherAccounts": null,
+      "otherAccountsNote": "其它公众号名/名片/推荐号：文中未出现",
+      "verdict": "confirmed"
+    }
+  ],
+  "bizAndLinks": [
+    {
+      "loc": "front matter L9",
+      "__biz": "Mzg3MDU3MDU3Mg%3D%3D",
+      "__biz_decoded": "Mzg3MDU3MDU3Mg==",
+      "url": "https://mp.weixin.qq.com/s?__biz=Mzg3MDU3MDU3Mg%3D%3D&mid=2247484268&idx=1&sn=7dee46a5533fe369535b39e25c749624&chksm=cfb5a63905859e84db7e0e9f059d910e7dfae3a313b0d265b107e5b5fabb97f1720e95232bea&scene=38",
+      "verdict": "confirmed"
+    }
+  ]
+}
