@@ -6,12 +6,12 @@
   "stage": 3,
   "floor": "核对",
   "agent": "claude@LAPTOP-UC93AMMR",
-  "status": "active",
+  "status": "done",
   "created_at": "2026-12-23T22:17:41+08:00",
-  "updated_at": "2026-12-23T22:17:45+08:00",
-  "heartbeat_at": "2026-12-23T22:17:45+08:00",
-  "progress": 55,
-  "phase": "口令边界已定稿；文档差 1 份（判定手册仍在飞书）",
+  "updated_at": "2026-12-23T23:12:22+08:00",
+  "heartbeat_at": "2026-12-23T23:12:22+08:00",
+  "progress": 100,
+  "phase": "文档同步完成：DOC-004 站内可读；说明文档第六节逐字复核过，release 号已从旧 7722503161528847659 更正为 7722516521696201697，全文无口令值",
   "artifact": [
     {
       "path": "D:\\RedNoteOps\\10_规范\\01_正本规则.md",
@@ -30,6 +30,12 @@
       "kind": "file",
       "bytes": 144292,
       "sha256": "c1cfdd211a62a1a28ce8ff1087cc9a1ee713508774eb0f412923ebcdb4aeaf30"
+    },
+    {
+      "path": "D:\\RedNoteOps\\40_成品\\总站\\_src\\manuals\\DOC-004.md",
+      "kind": "file",
+      "bytes": 144573,
+      "sha256": "0c5af4f7d40ca901de2d81fd260a06f1658b4fb43960f972874be1e417e8151e"
     }
   ],
   "evidence": [
@@ -42,6 +48,16 @@
       "source": "D:\\RedNoteOps\\MANIFEST.md 二、待同步",
       "quote": "| 判定手册 v2（14 章） | 飞书 doc `BJbadnnjCok1JYxyeyHc2Zvcnzf` | `10_规范/`（导出 md） | ⬜ |",
       "fetched_at": "2026-12-23T22:17:45+08:00"
+    },
+    {
+      "source": "实测",
+      "quote": "lark-cli docs +fetch --doc BJbadnnjCok1JYxyeyHc2Zvcnzf --doc-format markdown -> ok:true, 70,965 字符，落 DOC-004.md 147,573 B",
+      "fetched_at": "2026-12-23T23:10:33+08:00"
+    },
+    {
+      "source": "实测",
+      "quote": "lark-cli docs +fetch OddHdS1jKozt9pxUzCTcvQS1nuf -> 含新 release=True、旧 release=False、口令值命中=False",
+      "fetched_at": "2026-12-23T23:12:20+08:00"
     }
   ],
   "quality": {
@@ -57,14 +73,10 @@
         "judge": "总站 _src/manuals 只有 DOC-001 至 DOC-003，判定手册未落 md"
       }
     ],
-    "self_score": 72,
+    "self_score": 84,
     "review_score": null
   },
-  "blocker": {
-    "kind": "human",
-    "note": "判定手册 v2 仍在飞书 doc（BJbadnnjCok1JYxyeyHc2Zvcnzf），需人工导出 md 后放 10_规范/",
-    "since": "2026-12-23T22:17:45+08:00"
-  },
+  "blocker": null,
   "events": [
     {
       "ts": "2026-12-23T22:17:41+08:00",
@@ -116,6 +128,47 @@
       "ts": "2026-12-23T22:17:45+08:00",
       "type": "blocker",
       "note": "human：判定手册 v2 仍在飞书 doc（BJbadnnjCok1JYxyeyHc2Zvcnzf），需人工导出 md 后放 10_规范/"
+    },
+    {
+      "ts": "2026-12-23T23:10:33+08:00",
+      "type": "report",
+      "phase": "四本手册均已有站内可读版：DOC-004 由 docx 经 lark-cli docs +fetch 转 md 入站（147 KB），human 卡点消；剩说明文档第六节逐字复核（T-07）",
+      "progress": 80,
+      "note": "四本手册均已有站内可读版：DOC-004 由 docx 经 lark-cli docs +fetch 转 md 入站（147 KB），human 卡点消；剩说明文档第六节逐字复核（T-07） → 80% · 产物+1 · 证据+1 · 卡点已解除",
+      "artifact": [
+        {
+          "path": "D:\\RedNoteOps\\40_成品\\总站\\_src\\manuals\\DOC-004.md",
+          "kind": "file",
+          "bytes": 144573,
+          "sha256": "0c5af4f7d40ca901de2d81fd260a06f1658b4fb43960f972874be1e417e8151e"
+        }
+      ],
+      "evidence": [
+        {
+          "source": "实测",
+          "quote": "lark-cli docs +fetch --doc BJbadnnjCok1JYxyeyHc2Zvcnzf --doc-format markdown -> ok:true, 70,965 字符，落 DOC-004.md 147,573 B",
+          "fetched_at": "2026-12-23T23:10:33+08:00"
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-23T23:12:20+08:00",
+      "type": "report",
+      "phase": "文档同步完成：DOC-004 站内可读；说明文档第六节逐字复核过，release 号已从旧 7722503161528847659 更正为 7722516521696201697，全文无口令值",
+      "progress": 100,
+      "note": "文档同步完成：DOC-004 站内可读；说明文档第六节逐字复核过，release 号已从旧 7722503161528847659 更正为 7722516521696201697，全文无口令值 → 100% · 证据+1",
+      "evidence": [
+        {
+          "source": "实测",
+          "quote": "lark-cli docs +fetch OddHdS1jKozt9pxUzCTcvQS1nuf -> 含新 release=True、旧 release=False、口令值命中=False",
+          "fetched_at": "2026-12-23T23:12:20+08:00"
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-23T23:12:22+08:00",
+      "type": "release",
+      "note": "done：四本手册站内可读 + 说明文档第六节逐字复核并更正 release 号"
     }
   ]
 }

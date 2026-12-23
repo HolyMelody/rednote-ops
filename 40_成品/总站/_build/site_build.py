@@ -40,6 +40,7 @@ FEISHU = {
     "doc1": "https://my.feishu.cn/file/KzJvbdbC3oEljIxf1LKcOftGnjh",
     "doc2": "https://my.feishu.cn/file/FlE9b6MI2ou8aSx3FOQcIqk6nth",
     "doc3": "https://my.feishu.cn/file/KzOCbXvYZoFV0vx7kFwcySuon8b",
+    "doc4": "https://my.feishu.cn/docx/BJbadnnjCok1JYxyeyHc2Zvcnzf",
 }
 
 
@@ -455,6 +456,7 @@ def page_home():
         ("b-doc1", "DOC-001 运转手册", "两条链逐段可跑：输入、工具、落表、回退", "88 KB"),
         ("b-doc2", "DOC-002 站点拆解", "离线优先的自建方案与突破点", "36 KB"),
         ("b-doc3", "DOC-003 判定手册", "能不能过、能不能卖：二值判据与闸门清单", "144 KB"),
+        ("b-doc4", "DOC-004 决策手册 v2", "公基常识资料 2–5 人小团队：教培赛道怎么跑、发到哪一步停", "141 KB"),
         ("b-spec", "规范与脚本", "四份作业规范 + 全部可复算脚本清单", "57 KB"),
         ("b-term", "术语手册", "小红书虚拟资料这条链上的行话扫盲", "19 KB"),
         ("b-cal", "选品日历 2027", "225 场考试 × 12 领域，每场回填在售数与价格带", "225 行"),
@@ -465,6 +467,7 @@ def page_home():
         ("DOC-001 运转手册", "飞书原档 .md", FEISHU["doc1"], "b-doc1"),
         ("DOC-002 站点拆解手册", "飞书原档 .md", FEISHU["doc2"], "b-doc2"),
         ("DOC-003 判定手册", "飞书原档 .md", FEISHU["doc3"], "b-doc3"),
+        ("DOC-004 决策手册 v2", "飞书原档 .docx（公基常识电子资料）", FEISHU["doc4"], "b-doc4"),
         ("01_成品 目录", "飞书云空间成品目录", FEISHU["folder"], ""),
     ]
 
@@ -496,9 +499,9 @@ def page_home():
   <p class="lede">今天所有产物收进同一个入口：左边一条目录，右边一篇正文，地址栏 hash 直达。
   台前卖课的是裴明亮，照同一套模板批量做号的是尹星河，技术底座在
   <code>yinsheng508-byte</code> 名下 15 个仓库；我们自己的线是 30,888 条选品库、
-  225 场考试日历和三本手册。整站单一文件、AES-GCM 密文，口令对才出字。</p>
+  225 场考试日历和四本手册。整站单一文件、AES-GCM 密文，口令对才出字。</p>
   <div class="pills">
-    <span class="pill">2 扇门 · 18 条路由</span>
+    <span class="pill">2 扇门 · 19 条路由</span>
     <span class="pill">15 张统计图（内联 SVG）</span>
     <span class="pill">30,888 条选品库按需解密</span>
     <span class="pill">零 CDN · 离线可用</span>
@@ -513,7 +516,7 @@ def page_home():
 
 <section class="block">
   <div class="bhead"><span class="tag tb">B</span><h2>我们的作战台</h2>
-    <span class="bmeta">9 篇 · 数据、手册与规范</span></div>
+    <span class="bmeta">10 篇 · 数据、手册与规范</span></div>
   %s
 </section>
 
@@ -540,7 +543,7 @@ def page_about():
     <div class="farrow">→</div>
     <div class="fstep"><b>AI</b><span>多代理分工：一条线做竞品档案，一条线做自有作战台，交叉复核</span></div>
     <div class="farrow">→</div>
-    <div class="fstep"><b>飞书</b><span>协同与存档：说明文档、多维表格、三本手册原档</span></div>
+    <div class="fstep"><b>飞书</b><span>协同与存档：说明文档、多维表格、四本手册原档</span></div>
     <div class="farrow">→</div>
     <div class="fstep"><b>本站</b><span>唯一阅读入口：加密单页，离线可开，手机能看</span></div>
   </div>
@@ -1346,6 +1349,12 @@ def build_payload(pw):
                                     "能不能过、能不能卖：二值判据、判例出处、闸门清单。"
                                     "同步自飞书原档 <code>DOC-003</code>。",
                                     [("d3", m)]) if os.path.exists(m) else "<p>未同步</p>"}
+    m = os.path.join(SRC_MANUAL, "DOC-004.md")
+    pages["b-doc4"] = {"k": "html", "h": "DOC-004 决策手册 v2",
+                       "b": md_page("DOC-004 决策手册 v2",
+                                    "公基常识电子资料 · 教培赛道的第一站：2–5 人小团队怎么分工、"
+                                    "判据怎么落、发到「待点发布」为止。同步自飞书原档 <code>DOC-004</code>。",
+                                    [("d4", m)]) if os.path.exists(m) else "<p>未同步</p>"}
     pages["b-spec"] = {"k": "html", "h": "规范与脚本", "b": page_spec()}
     pages["b-term"] = {"k": "html", "h": "术语手册", "b": page_term()}
     pages["b-cal"] = {"k": "html", "h": "选品日历 2027", "b": page_cal(), "w": 1}
@@ -1362,7 +1371,8 @@ def build_payload(pw):
         {"k": "B", "t": "tb", "cls": "gb", "title": "我们的作战台", "items": [
             ["b/dash", "作战台概览"], ["b/goods", "选品库 · 30,888 条"], ["b/duibiao", "对标库"],
             ["b/doc1", "DOC-001 运转手册"], ["b/doc2", "DOC-002 站点拆解"],
-            ["b/doc3", "DOC-003 判定手册"], ["b/spec", "规范与脚本"],
+            ["b/doc3", "DOC-003 判定手册"], ["b/doc4", "DOC-004 决策手册 v2"],
+            ["b/spec", "规范与脚本"],
             ["b/term", "术语手册"], ["b/cal", "选品日历 2027"]]},
         {"k": "C", "t": "tc", "cls": "gc", "title": "入口与说明", "items": [
             ["c/feishu", "飞书入口"], ["about", "关于本站"]]},
@@ -1407,6 +1417,7 @@ def page_feishu():
         ("DOC-001 运转手册", "流水线运转层原档（.md）", FEISHU["doc1"], "#/b/doc1", "手册原档"),
         ("DOC-002 站点拆解手册", "选品站施工图原档（.md）", FEISHU["doc2"], "#/b/doc2", "手册原档"),
         ("DOC-003 判定手册", "二值判据与闸门清单原档（.md）", FEISHU["doc3"], "#/b/doc3", "手册原档"),
+        ("DOC-004 决策手册 v2", "公基常识资料教培赛道运营决策原档（.docx）", FEISHU["doc4"], "#/b/doc4", "手册原档"),
         ("01_成品 目录", "云空间成品目录：所有可交付物", FEISHU["folder"], "", "目录"),
     ]
     o = ['<section class="paper">', "<h1>飞书入口</h1>",
@@ -1424,7 +1435,8 @@ def page_feishu():
     o.append('<p class="note">外链形态：说明文档 <code>docx/OddHdS1jKozt9pxUzCTcvQS1nuf</code>、'
              '多维表格 <code>base/OpeYbYRhIaFGKps7iwmc0ec8nyd</code>、'
              '目录 <code>drive/folder/FDOQfCIxpl4wqSd05aucwGlpnnd</code>；'
-             '三本手册是云空间 .md 原件，站内版由构建脚本从飞书原档同步后重排。</p>')
+             '四本手册：DOC-001/002/003 是云空间 .md 原件、DOC-004 是 docx 原档，'
+             '站内版由构建脚本从飞书原档同步后重排。</p>')
     o.append("</section>")
     return "".join(o)
 

@@ -6,12 +6,12 @@
   "stage": 4,
   "floor": "发布/交付",
   "agent": "claude@LAPTOP-UC93AMMR",
-  "status": "active",
+  "status": "done",
   "created_at": "2026-12-23T22:17:42+08:00",
-  "updated_at": "2026-12-23T22:17:46+08:00",
-  "heartbeat_at": "2026-12-23T22:17:46+08:00",
-  "progress": 80,
-  "phase": "构建完成但未部署：目录下无 online_url.txt 与 release_id.txt",
+  "updated_at": "2026-12-23T23:10:32+08:00",
+  "heartbeat_at": "2026-12-23T23:10:32+08:00",
+  "progress": 100,
+  "phase": "已上线并更新：release 7722516521696201697（DOC-004 入站后重建），线上 HTTP 200 / 3,089,620 B；旧 release 7722503161528847659 保留不删",
   "artifact": [
     {
       "path": "D:\\RedNoteOps\\40_成品\\总站\\index.html",
@@ -24,6 +24,18 @@
       "kind": "file",
       "bytes": 74284,
       "sha256": "400f10240234498b2664d73f951519c260598cb11adf333a69db1f0472ce8308"
+    },
+    {
+      "path": "D:\\RedNoteOps\\40_成品\\总站\\online_url.txt",
+      "kind": "file",
+      "bytes": 51,
+      "sha256": "21a51d2432bb00f05f3dbc0c3ee2ff3736bbd22af355f1f5d3a45bf310ac998a"
+    },
+    {
+      "path": "D:\\RedNoteOps\\40_成品\\总站\\release_id.txt",
+      "kind": "file",
+      "bytes": 20,
+      "sha256": "61f144fbfbc97b20a3ffad21ef6d6786be52843e9a365299d8365a4960e9daa0"
     }
   ],
   "evidence": [
@@ -36,6 +48,21 @@
       "source": "D:\\RedNoteOps\\10_规范\\03_竞品情报作业.md §10.6.6",
       "quote": "`40_成品/总站/online_url.txt` —— **站点线部署后由脚本写入**；文件不在就是还没部署，别凭记忆贴链接",
       "fetched_at": "2026-12-23T22:17:46+08:00"
+    },
+    {
+      "source": "实测",
+      "quote": "curl -sI https://ev78q3rs0g.doubao.link/app/app_17mjcd2vkb8 -> HTTP 200；online_url.txt(22:21 落盘) 与 release_id.txt 内均为新 release；grep 明文「裴明亮」在 index.html 密文中 0 命中",
+      "fetched_at": "2026-12-23T23:05:20+08:00"
+    },
+    {
+      "source": "实测",
+      "quote": "curl -sS -o live.html -w http=%{http_code} size=%{size_download} https://ev78q3rs0g.doubao.link/app/app_17mjcd2vkb8 -> http=200 size=3089620",
+      "fetched_at": "2026-12-23T23:10:24+08:00"
+    },
+    {
+      "source": "实测",
+      "quote": "node 解密线上 index.html（口令取 10_规范/站点密码.txt）-> 路由 20、b/doc4 正文 161,354 字符、含「公基常识」与「待点发布」",
+      "fetched_at": "2026-12-23T23:10:24+08:00"
     }
   ],
   "quality": {
@@ -56,14 +83,10 @@
         "judge": "未部署，无 online_url.txt，只有本机双击能读"
       }
     ],
-    "self_score": 65,
+    "self_score": 88,
     "review_score": null
   },
-  "blocker": {
-    "kind": "human",
-    "note": "总站未部署（40_成品/总站 下没有 online_url.txt 与 release_id.txt），地址与密码只能等部署后交付",
-    "since": "2026-12-23T22:17:46+08:00"
-  },
+  "blocker": null,
   "events": [
     {
       "ts": "2026-12-23T22:17:42+08:00",
@@ -109,6 +132,72 @@
       "ts": "2026-12-23T22:17:46+08:00",
       "type": "blocker",
       "note": "human：总站未部署（40_成品/总站 下没有 online_url.txt 与 release_id.txt），地址与密码只能等部署后交付"
+    },
+    {
+      "ts": "2026-12-23T23:05:20+08:00",
+      "type": "report",
+      "phase": "已上线：release 7722503161528847659，HTTP 200，3,004,660 B，密文不含明文正文",
+      "progress": 100,
+      "note": "已上线：release 7722503161528847659，HTTP 200，3,004,660 B，密文不含明文正文 → 100% · 产物+2 · 证据+1 · 卡点已解除",
+      "artifact": [
+        {
+          "path": "D:\\RedNoteOps\\40_成品\\总站\\online_url.txt",
+          "kind": "file",
+          "bytes": 51,
+          "sha256": "21a51d2432bb00f05f3dbc0c3ee2ff3736bbd22af355f1f5d3a45bf310ac998a"
+        },
+        {
+          "path": "D:\\RedNoteOps\\40_成品\\总站\\release_id.txt",
+          "kind": "file",
+          "bytes": 20,
+          "sha256": "88fcf973a9e10aff20d6999c96745f380f0b5a8ed765afa44c8d5e05f43807e3"
+        }
+      ],
+      "evidence": [
+        {
+          "source": "实测",
+          "quote": "curl -sI https://ev78q3rs0g.doubao.link/app/app_17mjcd2vkb8 -> HTTP 200；online_url.txt(22:21 落盘) 与 release_id.txt 内均为新 release；grep 明文「裴明亮」在 index.html 密文中 0 命中",
+          "fetched_at": "2026-12-23T23:05:20+08:00"
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-23T23:10:24+08:00",
+      "type": "report",
+      "phase": "已上线并更新：release 7722516521696201697（DOC-004 入站后重建），线上 HTTP 200 / 3,089,620 B；旧 release 7722503161528847659 保留不删",
+      "progress": 100,
+      "note": "已上线并更新：release 7722516521696201697（DOC-004 入站后重建），线上 HTTP 200 / 3,089,620 B；旧 release 7722503161528847659 保留不删 → 100% · 产物+2 · 证据+2",
+      "artifact": [
+        {
+          "path": "D:\\RedNoteOps\\40_成品\\总站\\online_url.txt",
+          "kind": "file",
+          "bytes": 51,
+          "sha256": "21a51d2432bb00f05f3dbc0c3ee2ff3736bbd22af355f1f5d3a45bf310ac998a"
+        },
+        {
+          "path": "D:\\RedNoteOps\\40_成品\\总站\\release_id.txt",
+          "kind": "file",
+          "bytes": 20,
+          "sha256": "61f144fbfbc97b20a3ffad21ef6d6786be52843e9a365299d8365a4960e9daa0"
+        }
+      ],
+      "evidence": [
+        {
+          "source": "实测",
+          "quote": "curl -sS -o live.html -w http=%{http_code} size=%{size_download} https://ev78q3rs0g.doubao.link/app/app_17mjcd2vkb8 -> http=200 size=3089620",
+          "fetched_at": "2026-12-23T23:10:24+08:00"
+        },
+        {
+          "source": "实测",
+          "quote": "node 解密线上 index.html（口令取 10_规范/站点密码.txt）-> 路由 20、b/doc4 正文 161,354 字符、含「公基常识」与「待点发布」",
+          "fetched_at": "2026-12-23T23:10:24+08:00"
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-23T23:10:32+08:00",
+      "type": "release",
+      "note": "done：总站已上线：release 7722516521696201697，HTTP 200，DOC-004 已入站且解密可读，旧 release 保留"
     }
   ]
 }
