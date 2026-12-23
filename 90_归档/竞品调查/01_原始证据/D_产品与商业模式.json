@@ -1,0 +1,290 @@
+{
+  "partition": "D",
+  "owner_note": "本分区取证流量蜂（liuliangfeng.com 全系站点 + Chrome 扩展 + 公众号侧证）的产品矩阵、公开定价、商业模式与竞品对标；未绕过登录、未抓付费内容；价格查不到的标未核实，未做估价。",
+  "survey_meta": {
+    "survey_time": "2026-12-23 10:50-10:56 CST",
+    "targets": [
+      "https://data.liuliangfeng.com",
+      "https://ai.liuliangfeng.com",
+      "https://caiji.liuliangfeng.com/privacy/",
+      "https://key.liuliangfeng.com/",
+      "https://www.liuliangfeng.com/",
+      "https://chromewebstore.google.com/detail/流量蜂小红书采集助手/anglfaefjceecjicpddeidjdfdmpgeac"
+    ],
+    "boundary": "本地、只读、不上线、不对外分发、不卖数据；借鉴建议不越界"
+  },
+  "facts": [
+    {
+      "key": "company.name",
+      "value": "成都流量蜂文化传媒有限公司",
+      "source": "https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html?from=doubao",
+      "fetched_at": "2026-12-23 10:52",
+      "confidence": "confirmed",
+      "quote": "企业名称：成都流量蜂文化传媒有限公司；法定代表人：杨豪；注册资本：100.000000万人民币"
+    },
+    {
+      "key": "company.icp",
+      "value": "蜀ICP备2025174114号；域名 liuliangfeng.com；审核时间 2025-12-01",
+      "source": "https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html?from=doubao",
+      "fetched_at": "2026-12-23 10:52",
+      "confidence": "confirmed",
+      "quote": "主体备案号：蜀ICP备2025174114号；域名：liuliangfeng.com；审核时间：2025-12-01"
+    },
+    {
+      "key": "company.credit_code",
+      "value": "91510100MAED2K3K2D；成立 2025-03-11；实缴 1.8 万元",
+      "source": "https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html?from=doubao",
+      "fetched_at": "2026-12-23 10:52",
+      "confidence": "confirmed",
+      "quote": "统一社会信用代码：91510100MAED2K3K2D；核准日期：2025-03-11；实缴资本：1.80万人民币"
+    },
+    {
+      "key": "domain.registrar",
+      "value": "liuliangfeng.com 注册于 2025-11-19，DNSPod，腾讯云 DNS",
+      "source": "https://urlscan.io/domain/liuliangfeng.com",
+      "fetched_at": "2026-12-23 10:52",
+      "confidence": "confirmed",
+      "quote": "Creation Date: 2025-11-19 09:07:02; Registrar: DNSPod, Inc."
+    },
+    {
+      "key": "site.www",
+      "value": "官网落地页，Next.js，定位小红书获客系统化咨询",
+      "source": "https://www.liuliangfeng.com/",
+      "fetched_at": "2026-12-23 10:51",
+      "confidence": "confirmed",
+      "quote": "流量蜂传媒 · 小红书获客系统化咨询；小红书流量获客专家"
+    },
+    {
+      "key": "site.data",
+      "value": "Vue3 SPA「流量蜂虚拟选品中心」；未登录接口返回 LOGIN_REQUIRED",
+      "source": "https://data.liuliangfeng.com/",
+      "fetched_at": "2026-12-23 10:50",
+      "confidence": "confirmed",
+      "quote": "流量蜂虚拟选品中心；数据仅用于选品学习与交流！若需免费体验网站，请添加微信：teaxh613"
+    },
+    {
+      "key": "site.data.api_endpoints",
+      "value": "/api/v1/workbench/{overview,dataset,favorites,submissions,login,logout,me}、/api/v1/monitoring/、/api/v1/product-categories；路由 /goods /shops /manage /login",
+      "source": "https://data.liuliangfeng.com/assets/index-C4G7LAH8.js",
+      "fetched_at": "2026-12-23 10:50",
+      "confidence": "confirmed",
+      "quote": "前端 bundle 枚举接口 /api/v1/workbench/overview、/api/v1/workbench/dataset、/api/v1/monitoring/、/api/v1/product-categories"
+    },
+    {
+      "key": "site.ai",
+      "value": "AI 工作站：笔记改写、视频文案提取、商品采集（关键词采集商品列表，导出 Excel，记录保留 30 天）",
+      "source": "https://ai.liuliangfeng.com/",
+      "fetched_at": "2026-12-23 10:50",
+      "confidence": "confirmed",
+      "quote": "智能识别参考内容 · 自动生成 标题/正文/标签 · 扫码直接发布；商品采集 选品数据 按关键词批量采集商品列表和核心经营数据"
+    },
+    {
+      "key": "site.caiji",
+      "value": "采集助手扩展隐私政策：Cookie/飞书 Base Token/AI 密钥/偏好存本地浏览器，声明不上传服务器",
+      "source": "https://caiji.liuliangfeng.com/privacy/",
+      "fetched_at": "2026-12-23 10:51",
+      "confidence": "confirmed",
+      "quote": "所有上述数据仅保存在您的本地浏览器中，我们不会上传、存储或传输任何数据到我们的服务器"
+    },
+    {
+      "key": "site.key",
+      "value": "密钥/授权管理后台，管理员登录；key 格式 HT-XXXX-XXXX-XXXX；按应用设备数/有效期授权",
+      "source": "https://key.liuliangfeng.com/",
+      "fetched_at": "2026-12-23 10:51",
+      "confidence": "confirmed",
+      "quote": "管理员登录；密钥授权应用设备数有效期规则备注状态；API 测试 {\"key\":\"HT-XXXX-XXXX-XXXX\"}"
+    },
+    {
+      "key": "extension.store",
+      "value": "Chrome 扩展「流量蜂小红书采集助手」，作者 yinsheng508，版本 2.1.0，商店页 222 用户，0 评分",
+      "source": "https://chromewebstore.google.com/detail/流量蜂小红书采集助手/anglfaefjceecjicpddeidjdfdmpgeac",
+      "fetched_at": "2026-12-23 10:55",
+      "confidence": "confirmed",
+      "quote": "222用户；版本 2.1.0；0 星（5 星制）无评分；单篇笔记、博主笔记、关键词搜索三种采集"
+    },
+    {
+      "key": "extension.permissions",
+      "value": "主机权限含 xiaohongshu.com、xhscdn、飞书 base-api、key.liuliangfeng.com、prenote.limyai.com；权限含 cookies/tabs/clipboardWrite/alarms",
+      "source": "https://chrome-stats.com/d/anglfaefjceecjicpddeidjdfdmpgeac?hl=zh-CN",
+      "fetched_at": "2026-12-23 10:52",
+      "confidence": "confirmed",
+      "quote": "主机权限：*://*.xiaohongshu.com/*、*://base-api.feishu.cn/*、*://key.liuliangfeng.com/*、https://prenote.limyai.com/*"
+    },
+    {
+      "key": "pricing.training",
+      "value": "虚拟电商培训 3880 元/年",
+      "source": "https://www.liuliangfeng.com/",
+      "fetched_at": "2026-12-23 10:51",
+      "confidence": "confirmed",
+      "quote": "虚拟电商培训 3880/年｜建立可持续的小红书虚拟电商打法，覆盖选品、内容、账号搭建与矩阵执行"
+    },
+    {
+      "key": "pricing.peer",
+      "value": "获客陪跑 19800 元/3 个月",
+      "source": "https://www.liuliangfeng.com/",
+      "fetched_at": "2026-12-23 10:51",
+      "confidence": "confirmed",
+      "quote": "获客陪跑 19800/3个月｜围绕团队、账号、内容和数据，陪跑搭建你的获客系统"
+    },
+    {
+      "key": "pricing.credit",
+      "value": "商品采集积分制：100 商品预计最多 100 积分；档位 20/100/300；积分单价未核实",
+      "source": "https://ai.liuliangfeng.com/product-collection",
+      "fetched_at": "2026-12-23 10:51",
+      "confidence": "probable",
+      "quote": "100 商品 · 预计最多 100 积分；采集数量 20/100/300；记录保留 30 天"
+    },
+    {
+      "key": "pricing.extension",
+      "value": "扩展商店页未列价格与会员档位，是否收费未核实",
+      "source": "https://chromewebstore.google.com/detail/流量蜂小红书采集助手/anglfaefjceecjicpddeidjdfdmpgeac",
+      "fetched_at": "2026-12-23 10:55",
+      "confidence": "unverified",
+      "quote": "完整描述未出现价格、会员档位或付费说明"
+    },
+    {
+      "key": "touchpoint.wechat",
+      "value": "官网 gengxu04；data 站体验 teaxh613；扩展客服 xhtea613",
+      "source": "https://www.liuliangfeng.com/；https://data.liuliangfeng.com/；https://caiji.liuliangfeng.com/privacy/",
+      "fetched_at": "2026-12-23 10:51",
+      "confidence": "confirmed",
+      "quote": "官网微信：gengxu04；data 站：teaxh613；隐私政策联系微信：xhtea613"
+    },
+    {
+      "key": "claim.merchants",
+      "value": "「帮助 1000+ 商家从小红书每天加 100 人」为单方自述，无第三方核实",
+      "source": "https://www.liuliangfeng.com/",
+      "fetched_at": "2026-12-23 10:51",
+      "confidence": "unverified",
+      "quote": "帮助 1000+ 商家从小红书每天加 100 人"
+    },
+    {
+      "key": "claim.accounts",
+      "value": "「团队运营 100+ 账号经验」为单方自述",
+      "source": "https://www.liuliangfeng.com/",
+      "fetched_at": "2026-12-23 10:51",
+      "confidence": "unverified",
+      "quote": "团队运营 100+ 账号经验；7*24 小时顾问支持"
+    },
+    {
+      "key": "positioning",
+      "value": "定位完整小红书获客系统，非单一功能工具；工具矩阵引流，培训/陪跑变现",
+      "source": "https://www.liuliangfeng.com/",
+      "fetched_at": "2026-12-23 10:51",
+      "confidence": "confirmed",
+      "quote": "流量蜂不做单一功能工具，而是做完整小红书获客系统；AI 工具 + 账号矩阵 + 一体化陪跑"
+    },
+    {
+      "key": "case.pei",
+      "value": "操盘手侧证：教辅店首月 GMV 1.6 万（作者自述，非净收入）；同名 B站 PeiJingbobo / GitHub，未做身份合并",
+      "source": "https://jingxuan-fuye.pages.dev/cases/scys-82258151152822852/",
+      "fetched_at": "2026-12-23 10:52",
+      "confidence": "probable",
+      "quote": "作者自述新教辅店十一月GMV超过一万六千元；这个数字是店铺GMV，不能当作到账或利润"
+    },
+    {
+      "key": "competitor.xinhong.price",
+      "value": "免费版 0；个人 799/月；团队 1499/月；企业 3299/月；二手年套餐 8980/12800/29800 元/年",
+      "source": "https://edit.newrank.cn/detail.html?uuid=69C3B912616ACB78198DEDF3DCD753BD",
+      "fetched_at": "2026-12-23 10:53",
+      "confidence": "probable",
+      "quote": "高级商务版（个人）799/月；豪华商务版（团队）1499/月；企业尊享版 3299/月"
+    },
+    {
+      "key": "competitor.qiangua.price",
+      "value": "高级版 1599/月；专业版 2599/月；豪华版 3599/月；尊享版 5599/月（App Store）",
+      "source": "https://www.qian-gua.com/Home/AllPrice",
+      "fetched_at": "2026-12-23 10:53",
+      "confidence": "confirmed",
+      "quote": "高级版 ￥1599/月；专业版 ￥2599/月；App Store：豪华版 1个月 ¥3,599.00；尊享版 1个月 ¥5,599.00"
+    },
+    {
+      "key": "competitor.huitun.price",
+      "value": "免费版 0；个人 Pro 低至 240/月；企业版 708/月；品牌版 4400/月",
+      "source": "https://xhs.huitun.com/?mobile=2#/version/version_page",
+      "fetched_at": "2026-12-23 10:55",
+      "confidence": "confirmed",
+      "quote": "免费版 ￥0/月；个人版Pro 低至￥240/月；企业版 低至￥708/月；品牌版 低至￥4,400/月"
+    },
+    {
+      "key": "competitor.chanmama.price",
+      "value": "个人版 198/月；运营版 268/月；包季低至 190/月、包年低至 117/月；AI 58/月、VIP-PLUS 199/月；主战场抖音",
+      "source": "https://apps.apple.com/cn/app/id1508944184",
+      "fetched_at": "2026-12-23 10:54",
+      "confidence": "confirmed",
+      "quote": "蝉妈妈连续订阅一个月个人版会员 ¥198.00；运营版 ¥268.00；AI 会员连续包月 ¥58.00；VIP-PLUS 连续包月 199 元"
+    },
+    {
+      "key": "competitor.kaogujia.price",
+      "value": "轻享版约 129/月；旗舰版约 199/月；主战场抖音电商，无小红书版",
+      "source": "https://apps.apple.com/cn/app/id1592901394",
+      "fetched_at": "2026-12-23 10:54",
+      "confidence": "probable",
+      "quote": "考古加轻享版会员月卡 ¥129.00；旗舰版会员月卡 ¥199.00；轻享版年卡 ¥1,398.00"
+    },
+    {
+      "key": "oss.mediacrawler",
+      "value": "Python 多平台采集框架，Playwright/CDP 登录态采集笔记/评论/互动；仅供学习研究，禁止商业；星标 6.4 万+（二手口径，GitHub API 403 未回读）",
+      "source": "https://gitee.com/tian_testeg/MediaCrawler",
+      "fetched_at": "2026-12-23 10:53",
+      "confidence": "probable",
+      "quote": "目前能抓取小红书、抖音、快手、B站、微博的视频、图片、评论、点赞、转发等信息；原理：利用 playwright 搭桥，保留登录成功后的上下文浏览器环境"
+    },
+    {
+      "key": "oss.spider_xhs",
+      "value": "Python 逆向 API，笔记/用户/达人采集，含发布接口；星标约 7.4k（二手口径）",
+      "source": "https://mcpagentsmarket.com/skill/spider-xhs",
+      "fetched_at": "2026-12-23 10:53",
+      "confidence": "probable",
+      "quote": "Stars 7.4k; Updated 2026-08-18; reverse-engineers the PC and creator endpoints for collecting notes, user data, KOL analytics"
+    },
+    {
+      "key": "oss.rednote_mcp",
+      "value": "TypeScript 只读 MCP，无写入工具",
+      "source": "http://raw.githubusercontent.com/YashShelar007/rednote-gate/HEAD/docs/landscape.md",
+      "fetched_at": "2026-12-23 10:53",
+      "confidence": "confirmed",
+      "quote": "iFurySt/RedNote-MCP (owns npm rednote-mcp) TS; Read only; None found"
+    },
+    {
+      "key": "our.dataset",
+      "value": "离线快照 30,887 商品 / 8,835 店铺；价格中位 ¥8.79；65.4% 定价 ≤¥9.9；已售 ≥1 万 237 件(0.77%)；前 1% 商品吃掉 22.9% 销量",
+      "source": "D:\\RedNoteOps\\10_规范\\00_判定指标.md",
+      "fetched_at": "2026-12-23 10:55",
+      "confidence": "confirmed",
+      "quote": "全量库 30,887 商品——价格中位 ¥8.79、65.4% 定价 ≤¥9.9、已售 ≥1 万仅 237 件(0.77%)、前 1% 商品吃掉 22.9% 的销量"
+    }
+  ],
+  "dead_ends": [
+    {
+      "target": "data.liuliangfeng.com 榜单明细、监控记录、商品/店铺详情、收藏、导出",
+      "blocked_by": "未登录，/api/v1/* 返回 LOGIN_REQUIRED；登录需学员名称+密码（浏览器 key 本地存储）",
+      "tried": ["读取公开 HTML/JS/CSS 产物", "读取 robots/元信息", "检索公开页面文案"]
+    },
+    {
+      "target": "站点会员档位、积分单价、积分包价格",
+      "blocked_by": "公开页未列出；商品采集按积分扣减，兑换关系不可见",
+      "tried": ["ai 站商品采集页", "data 站登录页", "官网 SERVICES 区"]
+    },
+    {
+      "target": "课程 / 训练营 / 知识星球 / 社群价格与权益",
+      "blocked_by": "公开站点、应用店、检索均未发现独立入口；推测私域微信内成交",
+      "tried": ["检索「流量蜂 知识星球 小鹅通 训练营 社群」", "遍历官网公开链接 /privacy /terms"]
+    },
+    {
+      "target": "公众号「裴同学玩AI」历史文章与全量内容",
+      "blocked_by": "搜狗微信搜索需验证码，页面解析失败",
+      "tried": ["weixin.sogou.com 检索", "通用搜索引擎检索同名账号"]
+    },
+    {
+      "target": "注册用户数 / 商家数 / 团队规模 / GMV",
+      "blocked_by": "除扩展商店 222 用户（chrome-stats 217，截至 2026-12-17）外，其余均为单方自述，无第三方披露",
+      "tried": ["水滴信用/企查查/爱企查/BOSS 直聘", "通用搜索"]
+    },
+    {
+      "target": "GitHub 开源项目星标数实时回读",
+      "blocked_by": "api.github.com 返回 403 rate limit exceeded",
+      "tried": ["未认证 API 连续请求 4 个仓库"]
+    }
+  ]
+}

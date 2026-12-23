@@ -1,0 +1,393 @@
+{
+  "partition": "B",
+  "topic": "公众号「裴同学玩AI」内容与变现画像（含全平台同名账号）",
+  "owner_note": "公开网页、第三方应用商店、公开知识星球预览、招聘站与开源平台可回读的内容与变现口；未绕过登录/付费/验证码，未采集私人信息。公众号正文在公开渠道不可枚举，相关结论均标注证据强度。",
+  "fetched_at_window": "2026-12-23 10:51–11:05 CST",
+  "facts": [
+    {
+      "key": "brand.official_site",
+      "value": "官网 liuliangfeng.com，标题「流量蜂 - 小红书获客系统化咨询官网」，定位为小红书获客系统化咨询；服务含虚拟电商培训、获客陪跑、采集/发布/AI工作站工具矩阵",
+      "source": "https://liuliangfeng.com/",
+      "fetched_at": "2026-12-23 10:52",
+      "confidence": "confirmed",
+      "quote": "流量蜂为小红书商家提供 AI+运营方法论支持，提供虚拟电商培训与获客陪跑服务，并提供采集、发布、AI工作站等工具。"
+    },
+    {
+      "key": "brand.marketing_claims",
+      "value": "官网自述「帮助 1000+ 商家打造日增 100 客户的增长系统」「团队核心成员均为批量运营过 100+ 账号的操盘手」，无第三方公开数据，记主体自述",
+      "source": "https://liuliangfeng.com/",
+      "fetched_at": "2026-12-23 10:52",
+      "confidence": "unverified",
+      "quote": "帮助 1000+ 商家打造日增 100 客户的增长系统。"
+    },
+    {
+      "key": "brand.data_site",
+      "value": "data.liuliangfeng.com「流量蜂虚拟选品中心」，首页留体验微信 teaxh613；选品数据接口需登录",
+      "source": "https://data.liuliangfeng.com",
+      "fetched_at": "2026-12-23 10:51",
+      "confidence": "confirmed",
+      "quote": "数据仅用于选品学习与交流！若需免费体验网站， 请添加微信：teaxh613"
+    },
+    {
+      "key": "brand.ai_workstation",
+      "value": "ai.liuliangfeng.com「流量蜂AI工作站」：笔记 AI 改写（标题/正文/标签/配图）、视频口播文案提取、商品关键词采集与 Excel 导出；公开页未列价格",
+      "source": "https://ai.liuliangfeng.com/",
+      "fetched_at": "2026-12-23 10:51",
+      "confidence": "confirmed",
+      "quote": "智能识别参考内容 · 自动生成 标题 / 正文 / 标签 · 扫码直接发布"
+    },
+    {
+      "key": "brand.caiji_site",
+      "value": "caiji.liuliangfeng.com 采集助手落地页，文案称 v2.6.1，采集/改写/下载/飞书同步；以关注公众号获取验证码为免费使用条件；联系开发者微信 teaxh613",
+      "source": "https://caiji.liuliangfeng.com/",
+      "fetched_at": "2026-12-23 10:54",
+      "confidence": "confirmed",
+      "quote": "扫码登录 关注公众号获取验证码，输入即可免费使用全部功能。"
+    },
+    {
+      "key": "brand.key_admin",
+      "value": "key.liuliangfeng.com 为密钥管理系统（管理员登录后台：密钥/应用/微信配置/API 测试），无公开业务数据",
+      "source": "https://key.liuliangfeng.com/",
+      "fetched_at": "2026-12-23 10:51",
+      "confidence": "confirmed",
+      "quote": "管理员登录 密钥管理 应用管理 微信配置 API测试"
+    },
+    {
+      "key": "brand.extension_store",
+      "value": "Chrome 扩展「流量蜂小红书采集助手」，开发者 yinsheng508，邮箱 yinsheng508@gmail.com；用户量 217（Chrome-Stats 截至 2026-12-17）/ 222（Crx 搜搜），评价 0、留言 0；商店版本 2.1.0 更新于 2026-02-15；扩展简介客服微信 xhtea613",
+      "source": "https://www.crxsoso.com/webstore/detail/anglfaefjceecjicpddeidjdfdmpgeac",
+      "fetched_at": "2026-12-23 10:55",
+      "confidence": "confirmed",
+      "quote": "流量蜂小红书采集助手 yinsheng508 …… 开发者：与开发者联系 mailto:yinsheng508@gmail.com"
+    },
+    {
+      "key": "brand.extension_permissions",
+      "value": "扩展权限覆盖小红书域名、飞书多维表格接口、key.liuliangfeng.com、prenote.limyai.com；Chrome-Stats 评级为低用户量、中等信任，可访问浏览器标签属 Critical 权限风险",
+      "source": "https://chrome-stats.com/d/anglfaefjceecjicpddeidjdfdmpgeac?hl=zh-CN",
+      "fetched_at": "2026-12-23 10:55",
+      "confidence": "probable",
+      "quote": "Critical Grants access to browser tabs, which can be used to track user browsing habits and history, presenting a privacy concern."
+    },
+    {
+      "key": "brand.feishu_manual",
+      "value": "采集助手使用手册（副本）公开于飞书文档：安装、Cookie 管理、三种采集场景、飞书同步、风控建议；注明仅限本人使用请勿外传；安装包经百度网盘分发（提取码 6666）",
+      "source": "https://o7nsrridj4.feishu.cn/docx/TneadlCdHoBz07xasMuc4Sbonah",
+      "fetched_at": "2026-12-23 10:55",
+      "confidence": "confirmed",
+      "quote": "仅限本人使用，请勿外传！！！"
+    },
+    {
+      "key": "entity.company",
+      "value": "成都流量蜂文化传媒有限公司，法定代表人杨豪，注册资本 100 万元，成立 2025-03-11，统一社会信用代码 91510100MAED2K3K2D，注册地址成都高新区吉庆四路 188 号 1 栋 1 单元 6 层 603 号；BOSS 直聘 0–20 人、未融资（主体深挖归 C 分区）",
+      "source": "https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html",
+      "fetched_at": "2026-12-23 10:53",
+      "confidence": "confirmed",
+      "quote": "法定代表人：杨豪 注册资本：100.000000万人民币 成立于2025-03-11"
+    },
+    {
+      "key": "entity.job_listing",
+      "value": "BOSS 直聘在招「小红书电商运营」，工作地成都新都区新城市购物广场 1004，更新 2026-11-22；公司页 2026-12-22 更新；岗位对应自营小红书店铺选品/上品/测品/笔记制作",
+      "source": "https://m.zhipin.com/job_detail/387ff546b5ee35af03F62du_FFtT.html",
+      "fetched_at": "2026-12-23 10:51",
+      "confidence": "confirmed",
+      "quote": "负责小红书店铺的选品、上品、测品 主要制作图片笔记"
+    },
+    {
+      "key": "entity.trademark",
+      "value": "商标「流量蜂」第 38 类，注册号 90367891，申请 2026-03-04；归属存在公开信息冲突（阿里云页与水滴另一条目所列主体不一致），需 C 分区核实",
+      "source": "https://tm.aliyun.com/detail/6082_90367891_38",
+      "fetched_at": "2026-12-23 10:53",
+      "confidence": "unverified",
+      "quote": "商标名称 流量蜂 注册号 90367891 申请日期 2026-03-04"
+    },
+    {
+      "key": "contact.wechat_gengxu04",
+      "value": "官网/隐私政策/用户协议留存微信 gengxu04（备注「AI工作流」）",
+      "source": "https://liuliangfeng.com/privacy",
+      "fetched_at": "2026-12-23 10:52",
+      "confidence": "confirmed",
+      "quote": "如有隐私相关问题，请联系微信号：gengxu04。"
+    },
+    {
+      "key": "contact.wechat_teaxh613",
+      "value": "选品数据站与采集助手落地页留存微信 teaxh613",
+      "source": "https://data.liuliangfeng.com",
+      "fetched_at": "2026-12-23 10:51",
+      "confidence": "confirmed",
+      "quote": "若需免费体验网站， 请添加微信：teaxh613"
+    },
+    {
+      "key": "contact.wechat_xhtea613",
+      "value": "Chrome 扩展商店简介留存客服微信 xhtea613；与 teaxh613 是否同号未核实",
+      "source": "https://www.crxsoso.com/webstore/detail/anglfaefjceecjicpddeidjdfdmpgeac",
+      "fetched_at": "2026-12-23 10:55",
+      "confidence": "probable",
+      "quote": "技术支持 官网：https://liuliangfeng.com 微信客服：xhtea613"
+    },
+    {
+      "key": "contact.ibeian",
+      "value": "备案：蜀ICP备2025174114号；川公网安备51011402001007号",
+      "source": "https://caiji.liuliangfeng.com/",
+      "fetched_at": "2026-12-23 10:54",
+      "confidence": "confirmed",
+      "quote": "蜀ICP备2025174114号 川公网安备51011402001007号"
+    },
+    {
+      "key": "article.wechat_account_count",
+      "value": "公开可回读的 mp.weixin.qq.com 文章 0 篇；公众号主页/历史消息未在公开网页定位到；阅读量/点赞全部未核实",
+      "source": "https://weixin.sogou.com/weixin?type=2&query=%E6%B5%81%E9%87%8F%E8%9C%82",
+      "fetched_at": "2026-12-23 10:53",
+      "confidence": "probable",
+      "quote": "搜狗微信检索返回空内容/反爬；通用搜索引擎无 mp.weixin.qq.com 文章链接命中"
+    },
+    {
+      "key": "article.zsxq_preview_1",
+      "value": "知识星球「生财有术」公开预览中成员昵称「裴同学」动态：Antigravity 做原创教辅资料实测新店首月 GMV 破万（首月投流成本占 30%），正在写复盘文章；约 2026-12-14；正文需付费入圈",
+      "source": "https://wx.zsxq.com/group/1824528822?group_id=1824528822&p=1&sort=by_create_time&type=group",
+      "fetched_at": "2026-12-23 10:55",
+      "confidence": "probable",
+      "quote": "裴同学 Antigravity做原创教辅资料实测新店首月GMV破万（首月投流成本占30%），正在写复盘文章"
+    },
+    {
+      "key": "article.aggregator_1",
+      "value": "第三方聚合站「精选副业」2026-12-15 解读：小红书教辅店首月 GMV 超 1.6 万；数字为作者自述，未拆退款/推广/人工/制作成本，不能单独归因 AI",
+      "source": "https://jingxuan-fuye.pages.dev/cases/scys-82258151152822852/",
+      "fetched_at": "2026-12-23 11:00",
+      "confidence": "probable",
+      "quote": "这个数字是店铺GMV，不能当作到账或利润，也不能单独归因于AI。"
+    },
+    {
+      "key": "monetization.training",
+      "value": "虚拟电商培训：赛道/商品定位、内容生产与发布节奏、获客漏斗、私域承接；公开价未核实；成交路径加微信咨询",
+      "source": "https://liuliangfeng.com/",
+      "fetched_at": "2026-12-23 10:52",
+      "confidence": "confirmed",
+      "quote": "建立可持续的小红书虚拟电商打法，覆盖选品、内容、账号搭建与矩阵执行"
+    },
+    {
+      "key": "monetization.coaching",
+      "value": "获客陪跑/咨询服务：诊断→执行→复盘；公开价未核实；扫码或加微信咨询",
+      "source": "https://liuliangfeng.com/",
+      "fetched_at": "2026-12-23 10:52",
+      "confidence": "confirmed",
+      "quote": "围绕团队、账号、内容和数据，陪跑搭建你的获客系统。从诊断到执行到复盘"
+    },
+    {
+      "key": "monetization.extension_free_gated",
+      "value": "采集助手浏览器插件：页面宣称完全免费，以关注公众号获取验证码为解锁条件；AI 改写需用户自带模型 API Key；未发现独立会员定价",
+      "source": "https://caiji.liuliangfeng.com/",
+      "fetched_at": "2026-12-23 10:54",
+      "confidence": "confirmed",
+      "quote": "当前版本所有采集、下载、同步功能均可免费使用。"
+    },
+    {
+      "key": "monetization.lead_magnet",
+      "value": "免费引流钩子：AI 工作流模板、爆款采集分析模板、飞书多维表格自动化模板、0→1 获客 SOP 文档；加微信领取（备注 AI工作流）",
+      "source": "https://liuliangfeng.com/",
+      "fetched_at": "2026-12-23 10:52",
+      "confidence": "confirmed",
+      "quote": "添加微信时请备注「AI工作流」，我会把模板和使用说明一起发给你。"
+    },
+    {
+      "key": "monetization.missing_channels",
+      "value": "自有知识星球/小报童/付费社群/代运营/分销入口在官网、产品站、扩展简介与公开检索中均未见到；记未核实/未见公开口",
+      "source": "https://liuliangfeng.com/",
+      "fetched_at": "2026-12-23 10:52",
+      "confidence": "unverified",
+      "quote": "全渠道检索无对应公开入口"
+    },
+    {
+      "key": "quality.assessment",
+      "value": "公众号正文 0 篇可回读，原创/搬运证据不足；可见经营数字均为自述 GMV；工具采集与配置链路在公开手册中可复现，店铺复盘完整链条位于付费星球；官网背书话术无公开出处",
+      "source": "https://jingxuan-fuye.pages.dev/cases/scys-82258151152822852/",
+      "fetched_at": "2026-12-23 11:00",
+      "confidence": "probable",
+      "quote": "GMV为作者自述，未拆退款、推广、人工和制作成本。AI改写不能代替来源授权，也不保证教学准确。"
+    },
+    {
+      "key": "platform.wechat_account",
+      "value": "微信公众号：未定位到可公开回读的主页或文章；采集站「关注公众号获取验证码」佐证存在公众号，名称/ID 未回读",
+      "source": "https://caiji.liuliangfeng.com/",
+      "fetched_at": "2026-12-23 10:54",
+      "confidence": "unverified",
+      "quote": "关注公众号获取验证码"
+    },
+    {
+      "key": "platform.video_account",
+      "value": "视频号：未检索到公开索引结果",
+      "source": "https://www.bing.com/search?q=%22%E8%A3%B4%E5%90%8C%E5%AD%A6%E7%8E%A9AI%22",
+      "fetched_at": "2026-12-23 10:53",
+      "confidence": "unverified",
+      "quote": "检索无品牌命中"
+    },
+    {
+      "key": "platform.xiaohongshu",
+      "value": "小红书：站内登录墙，通用检索无品牌命中；站内是否有号未核实",
+      "source": "https://www.xiaohongshu.com/search_result?keyword=%E6%B5%81%E9%87%8F%E8%9C%82",
+      "fetched_at": "2026-12-23 10:55",
+      "confidence": "unverified",
+      "quote": "站内搜索登录/JS 渲染，静态抓取无结果"
+    },
+    {
+      "key": "platform.douyin",
+      "value": "抖音：静态检索无品牌命中",
+      "source": "https://www.douyin.com/search/%E6%B5%81%E9%87%8F%E8%9C%82",
+      "fetched_at": "2026-12-23 10:55",
+      "confidence": "unverified",
+      "quote": "检索无品牌命中"
+    },
+    {
+      "key": "platform.bilibili_possible",
+      "value": "B 站疑似个人号「热心的裴同学」（PeiJingbobo）：BV1j5KZ66E5M（2026-06-30 AI 声音克隆）、BV1sUg36vEYt（2026-08-15 TangoForge）；粉丝量未核实；与流量蜂业务关联未核实",
+      "source": "https://www.bilibili.com/video/BV1sUg36vEYt/",
+      "fetched_at": "2026-12-23 10:56",
+      "confidence": "unverified",
+      "quote": "热心的裴同学 ?：PeiJingbobo"
+    },
+    {
+      "key": "platform.zhihu",
+      "value": "知乎：检索接口 403，无公开结果",
+      "source": "https://www.zhihu.com/search?type=content&q=%E6%B5%81%E9%87%8F%E8%9C%82",
+      "fetched_at": "2026-12-23 10:55",
+      "confidence": "unverified",
+      "quote": "403 Forbidden"
+    },
+    {
+      "key": "platform.jike",
+      "value": "即刻：静态检索无命中",
+      "source": "https://web.okjike.com/search?keyword=%E6%B5%81%E9%87%8F%E8%9C%82",
+      "fetched_at": "2026-12-23 10:55",
+      "confidence": "unverified",
+      "quote": "检索无品牌命中"
+    },
+    {
+      "key": "platform.twitter_x",
+      "value": "X/Twitter：检索 liuliangfeng/流量蜂 无命中",
+      "source": "https://x.com/search?q=liuliangfeng",
+      "fetched_at": "2026-12-23 10:55",
+      "confidence": "unverified",
+      "quote": "检索无品牌命中"
+    },
+    {
+      "key": "platform.github_business",
+      "value": "GitHub 公开仓库 yinsheng508-byte/liuliangfeng-app-releases（release 分发仓）；仓库详情/Release 说明因 API 限流与页面合规拦截未能完整读取",
+      "source": "https://api.github.com/search/repositories?q=liuliangfeng",
+      "fetched_at": "2026-12-23 10:54",
+      "confidence": "confirmed",
+      "quote": "full_name: yinsheng508-byte/liuliangfeng-app-releases"
+    },
+    {
+      "key": "platform.github_personal_possible",
+      "value": "GitHub 疑似个人号 PeiJingbobo/TangoForge（本地优先 AI 协作看板，开源），站点 tangoforge.pei.cool；与业务主体关联未核实",
+      "source": "https://tangoforge.pei.cool/",
+      "fetched_at": "2026-12-23 10:57",
+      "confidence": "unverified",
+      "quote": "github.com/PeiJingbobo/TangoForge"
+    },
+    {
+      "key": "platform.xiaobot",
+      "value": "小报童：无命中",
+      "source": "https://xiaobot.net/search?q=%E6%B5%81%E9%87%8F%E8%9C%82",
+      "fetched_at": "2026-12-23 10:55",
+      "confidence": "unverified",
+      "quote": "检索无品牌命中"
+    },
+    {
+      "key": "platform.zsxq_membership",
+      "value": "无自有知识星球；成员昵称「裴同学」见于生财有术 group 1824528822（星球整体成员 83000+，非该账号粉丝）",
+      "source": "https://wx.zsxq.com/group/1824528822?group_id=1824528822",
+      "fetched_at": "2026-12-23 10:55",
+      "confidence": "confirmed",
+      "quote": "成员数 83000+ 星球已运营 9 年零 278 天"
+    },
+    {
+      "key": "reputation.store_reviews",
+      "value": "扩展商店评价 0、留言 0；第三方安全评级为低用户量、中等信任；未检索到针对该主体的公开投诉/维权/差评",
+      "source": "https://www.crxsoso.com/webstore/detail/anglfaefjceecjicpddeidjdfdmpgeac",
+      "fetched_at": "2026-12-23 10:55",
+      "confidence": "probable",
+      "quote": "来自商店的评价 (0) 没有留言"
+    },
+    {
+      "key": "reputation.industry_context_only",
+      "value": "2026-11 央视/政府门户报道自媒体陪跑乱象属行业共性，不指向流量蜂，不作为其口碑结论",
+      "source": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202611/t20261112_4943498.html",
+      "fetched_at": "2026-12-23 10:56",
+      "confidence": "probable",
+      "quote": "在消费者投诉平台「黑猫投诉」中，涉及陪跑服务、课程、讲师的纠纷多达1万多件"
+    },
+    {
+      "key": "data_site.health_public",
+      "value": "数据站公开健康检查接口：service=xhs-selection-platform, version=0.1.0, status=ok, database=xhs_workbench, role=xhs_app, release=yesterday-fallback-20261209-a9cdb23；业务接口 401 未绕过",
+      "source": "https://data.liuliangfeng.com/api/v1/health",
+      "fetched_at": "2026-12-23 10:57",
+      "confidence": "confirmed",
+      "quote": "{\"service\":\"xhs-selection-platform\",\"version\":\"0.1.0\",\"status\":\"ok\",\"database\":{\"status\":\"ok\",\"database\":\"xhs_workbench\"}}"
+    },
+    {
+      "key": "education.lead_note",
+      "value": "「电子科技大学毕业、已毕业」线索在本次公开检索中未见可回读印证或反例，不下结论，移交 C 分区",
+      "source": "本地检索记录",
+      "fetched_at": "2026-12-23 11:00",
+      "confidence": "unverified",
+      "quote": "公开检索未见到学历相关表述"
+    }
+  ],
+  "dead_ends": [
+    {
+      "target": "公众号历史文章全量枚举",
+      "blocked_by": "搜狗微信反爬（返回空内容/验证码）；公众号历史消息需微信内关注，网页端不可枚举",
+      "tried": [
+        "weixin.sogou.com/weixin?type=2&query=流量蜂",
+        "weixin.sogou.com/weixin?type=1&query=裴同学玩AI",
+        "PowerShell 带浏览器 UA 请求仍 200 但 body 长度 0",
+        "官网/产品站/落地页/扩展简介查找公众号链接与 gh_ 原始 ID"
+      ]
+    },
+    {
+      "target": "文章阅读量/点赞/在看",
+      "blocked_by": "需登录微信客户端，公开网页不可见",
+      "tried": ["通用搜索引擎快照与第三方聚合站，均未取得互动数"]
+    },
+    {
+      "target": "小红书/抖音站内账号与笔记检索",
+      "blocked_by": "登录墙 + JS 渲染，静态抓取无品牌结果",
+      "tried": ["site:xiaohongshu.com 检索", "site:douyin.com 检索", "PowerShell 请求站内搜索页"]
+    },
+    {
+      "target": "知乎检索",
+      "blocked_by": "403 Forbidden",
+      "tried": ["https://www.zhihu.com/search?type=content&q=流量蜂"]
+    },
+    {
+      "target": "B站作者检索",
+      "blocked_by": "作者搜索接口 412 风控；视频搜索命中均为无关「蜜蜂」游戏内容",
+      "tried": ["api.bilibili.com/x/web-interface/search/type?search_type=author/video"]
+    },
+    {
+      "target": "GitHub 仓库详情与 Release 说明",
+      "blocked_by": "API 未认证限流 403；github.com 页面合规拦截",
+      "tried": ["api.github.com/repos/... 多次请求", "web_fetch 仓库页面"]
+    },
+    {
+      "target": "数据站业务数据",
+      "blocked_by": "/api/v1/* 返回 401 Unauthorized（LOGIN_REQUIRED）；未绕过、未爆破、未抓付费内容",
+      "tried": ["/api/v1/products", "/api/health", "/api/v1/health 公开健康检查"]
+    },
+    {
+      "target": "公众号文章网页索引",
+      "blocked_by": "通用搜索对 mp.weixin.qq.com 中文文章覆盖低，精确名无文章链接命中",
+      "tried": ["通用搜索引号精确匹配", "Bing HTML 检索品牌词组合"]
+    },
+    {
+      "target": "知识星球精华帖正文",
+      "blocked_by": "需付费加入，公开预览仅见昵称/标题/片段",
+      "tried": ["星球公开分组页读取预览区"]
+    },
+    {
+      "target": "付费产品定价",
+      "blocked_by": "官网/产品站/扩展简介均未列培训、陪跑、工作站会员价格",
+      "tried": ["逐页提取中文文案、价格符号与套餐区块"]
+    }
+  ]
+}

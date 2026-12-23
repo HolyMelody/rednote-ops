@@ -1,0 +1,351 @@
+{
+  "partition": "C",
+  "owner_note": "本分区取证流量蜂（liuliangfeng.com 体系）与公众号「裴同学玩AI」背后的工商主体、备案归属、股东与自然人公开履历、关联资产与风险记录；未绕过登录、未抓付费内容；私人信息不采集；学历/人数/店铺等无公开出处一律标未核实，同名主体不绑定。",
+  "survey_meta": {
+    "survey_time": "2026-12-23 10:50-10:57 CST",
+    "targets": [
+      "https://liuliangfeng.com/",
+      "https://data.liuliangfeng.com/",
+      "https://ai.liuliangfeng.com/",
+      "https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html",
+      "https://m.qcc.com/firm/5d0380461e39488dbcc3387bf7045c7e.html",
+      "https://m.qixin.com/shareholders/a9fab263-1f65-4904-9af3-2cad554b1e77"
+    ],
+    "boundary": "只采公开信息；不采集住址/家庭成员/手机号/身份证号/私人聊天；不做人身攻击式评价；工商数据附可回读 URL。"
+  },
+  "facts": [
+    {
+      "key": "company.name",
+      "value": "成都流量蜂文化传媒有限公司",
+      "source": "https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html?from=doubao",
+      "fetched_at": "2026-12-23 10:52",
+      "confidence": "confirmed",
+      "quote": "企业名称：成都流量蜂文化传媒有限公司"
+    },
+    {
+      "key": "company.english_name",
+      "value": "Chengdu Flow Bee Culture Media Co., Ltd.",
+      "source": "https://m.qcc.com/firm/5d0380461e39488dbcc3387bf7045c7e.html",
+      "fetched_at": "2026-12-23 10:55",
+      "confidence": "confirmed",
+      "quote": "英文名 Chengdu Flow Bee Culture Media Co., Ltd."
+    },
+    {
+      "key": "company.credit_code",
+      "value": "91510100MAED2K3K2D；工商注册号 510109003937518；组织机构代码 MAED2K3K2",
+      "source": "https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html?from=doubao",
+      "fetched_at": "2026-12-23 10:52",
+      "confidence": "confirmed",
+      "quote": "统一社会信用代码：91510100MAED2K3K2D"
+    },
+    {
+      "key": "company.founding_date",
+      "value": "登记 2025-03-10（企查查/启信宝）；核准/发照 2025-03-11（水滴/信用中国/BOSS/爱企查）；营业期限至无固定期限",
+      "source": "https://m.qcc.com/firm/5d0380461e39488dbcc3387bf7045c7e.html",
+      "fetched_at": "2026-12-23 10:55",
+      "confidence": "confirmed",
+      "quote": "成立时间 2025-03-10；核准日期 2025-03-11"
+    },
+    {
+      "key": "company.registered_capital",
+      "value": "注册资本 100 万元人民币；实缴 1.8005 万元（实缴时间 2025-07-31）",
+      "source": "https://m.qixin.com/shareholders/a9fab263-1f65-4904-9af3-2cad554b1e77",
+      "fetched_at": "2026-12-23 10:53",
+      "confidence": "confirmed",
+      "quote": "杨豪 认缴 51 万，实缴 1.8005 万人民币，实缴时间 2025-07-31"
+    },
+    {
+      "key": "company.legal_rep",
+      "value": "杨豪；董事；大股东；疑似实控人/最终受益人",
+      "source": "https://www.aiqicha.com/person?personId=e7fc08c02bc5e6b66f4bbea4d20328e5",
+      "fetched_at": "2026-12-23 10:51",
+      "confidence": "confirmed",
+      "quote": "杨豪目前担任成都流量蜂文化传媒有限公司法定代表人、董事"
+    },
+    {
+      "key": "company.status",
+      "value": "存续（在营、开业、在册）；爱企查/BOSS 标注开业",
+      "source": "https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html?from=doubao",
+      "fetched_at": "2026-12-23 10:52",
+      "confidence": "confirmed",
+      "quote": "经营状态：存续（在营、开业、在册）"
+    },
+    {
+      "key": "company.type_industry",
+      "value": "有限责任公司（自然人投资或控股）；行业：文化艺术业",
+      "source": "https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html?from=doubao",
+      "fetched_at": "2026-12-23 10:52",
+      "confidence": "confirmed",
+      "quote": "企业类型：有限责任公司(自然人投资或控股)；所属行业：文化艺术业"
+    },
+    {
+      "key": "company.location",
+      "value": "四川省成都市；注册地成都高新区；办公/招聘地址见于成都新都区新城市购物广场（市级口径：成都市）",
+      "source": "https://m.zhipin.com/companys/c36810554711cddd0nR529q1GVU~.html",
+      "fetched_at": "2026-12-23 10:51",
+      "confidence": "confirmed",
+      "quote": "注册地址位于中国（四川）自由贸易试验区成都高新区吉庆四路188号"
+    },
+    {
+      "key": "company.registration_authority",
+      "value": "成都高新区市场监督管理局",
+      "source": "https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html?from=doubao",
+      "fetched_at": "2026-12-23 10:52",
+      "confidence": "confirmed",
+      "quote": "机关/部门：成都高新区市场监督管理局"
+    },
+    {
+      "key": "company.scope",
+      "value": "文艺创作；技术服务/开发/咨询/推广；信息系统集成与运维；广告设计代理制作发布；摄像视频制作；数字内容制作；互联网销售（除许可商品）；教育咨询（不含许可类培训）等（除许可项目外凭营业执照自主经营）",
+      "source": "https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html?from=doubao",
+      "fetched_at": "2026-12-23 10:52",
+      "confidence": "confirmed",
+      "quote": "经营范围：一般项目：文艺创作；技术服务、技术开发……互联网销售（除销售需要许可的商品）"
+    },
+    {
+      "key": "company.insurance_headcount",
+      "value": "参保 0 人；人员规模企业选择不公示；年报明细需登录",
+      "source": "https://m.qcc.com/firm/5d0380461e39488dbcc3387bf7045c7e.html",
+      "fetched_at": "2026-12-23 10:55",
+      "confidence": "confirmed",
+      "quote": "参保人数 0；人员规模 -；2025 年度报告 2026-06-08"
+    },
+    {
+      "key": "shareholder.yanghao",
+      "value": "杨豪 51%，认缴 51 万元，董事，法定代表人，大股东/疑似实控人；关联企业 5 家",
+      "source": "https://m.qixin.com/shareholders/a9fab263-1f65-4904-9af3-2cad554b1e77",
+      "fetched_at": "2026-12-23 10:53",
+      "confidence": "confirmed",
+      "quote": "杨豪 直接持股比例 51%，认缴出资额 51 万人民币，任职职务 董事"
+    },
+    {
+      "key": "shareholder.yinsheng",
+      "value": "尹胜 30%，认缴 30 万元；受益所有人；企查查口径关联 4 家企业，水滴口径关联 1 家（明细登录墙）",
+      "source": "https://m.qixin.com/shareholders/a9fab263-1f65-4904-9af3-2cad554b1e77",
+      "fetched_at": "2026-12-23 10:53",
+      "confidence": "confirmed",
+      "quote": "尹胜 直接持股比例 30%，认缴出资额 30 万人民币"
+    },
+    {
+      "key": "shareholder.peimingliang",
+      "value": "裴明亮 19%，认缴 19 万元；自然人股东；企查查口径关联 3 家，爱企查公开页仅 1 家（本公司）",
+      "source": "https://www.aiqicha.com/person?personId=adb9709da1bd38a622f576705791f4bc",
+      "fetched_at": "2026-12-23 10:51",
+      "confidence": "confirmed",
+      "quote": "裴明亮 持股 19%，担任股东 1 家"
+    },
+    {
+      "key": "icp.liuliangfeng",
+      "value": "主体备案号 蜀ICP备2025174114号；网站备案号 -1；域名 liuliangfeng.com；审核 2025-12-01；备案更新 2026-03-12；备案主体成都流量蜂文化传媒有限公司",
+      "source": "https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html?from=doubao",
+      "fetched_at": "2026-12-23 10:52",
+      "confidence": "confirmed",
+      "quote": "主体备案号：蜀ICP备2025174114号；域名：liuliangfeng.com；审核时间：2025-12-01"
+    },
+    {
+      "key": "icp.official_footer",
+      "value": "官网页脚公开展示蜀ICP备2025174114号并链接 beian.miit.gov.cn",
+      "source": "https://liuliangfeng.com/",
+      "fetched_at": "2026-12-23 10:55",
+      "confidence": "confirmed",
+      "quote": "蜀ICP备2025174114号；© 2026 流量蜂传媒 All Rights Reserved"
+    },
+    {
+      "key": "domain.registrar",
+      "value": "liuliangfeng.com 注册于 2025-11-19，DNSPod，腾讯云 DNS",
+      "source": "https://urlscan.io/domain/liuliangfeng.com",
+      "fetched_at": "2026-12-23 10:52",
+      "confidence": "confirmed",
+      "quote": "Creation Date: 2025-11-19 09:07:02; Registrar: DNSPod, Inc."
+    },
+    {
+      "key": "domain.subdomains",
+      "value": "已解析：data / ai / www / caiji / key（liuliangfeng.com）；NXDOMAIN：shop / api",
+      "source": "https://liuliangfeng.com/",
+      "fetched_at": "2026-12-23 10:56",
+      "confidence": "confirmed",
+      "quote": "本机 DNS 解析：data→1.117.60.101，ai→124.222.245.65，www/caiji/key→110.40.201.89"
+    },
+    {
+      "key": "person.chain.pei_brand",
+      "value": "公众号「裴同学玩AI」与股东裴明亮（19%）为大概率对应；公开文档未显式声明，链条未核实",
+      "source": "https://www.aiqicha.com/person?personId=adb9709da1bd38a622f576705791f4bc",
+      "fetched_at": "2026-12-23 10:51",
+      "confidence": "probable",
+      "quote": "股东唯一姓裴；对外称呼「裴同学」，未见本人或公司声明同一"
+    },
+    {
+      "key": "person.chain.boss_founder",
+      "value": "BOSS 招聘岗位由「杨先生 · 创始人」发布；法定代表人/大股东为杨豪；姓名未在公开页写明",
+      "source": "https://m.zhipin.com/job_detail/387ff546b5ee35af03F62du_FFtT.html",
+      "fetched_at": "2026-12-23 10:51",
+      "confidence": "probable",
+      "quote": "杨先生 成都流量蜂文化传媒 · 创始人"
+    },
+    {
+      "key": "education.uestc",
+      "value": "仅一条弱印证：2020-04-23 电子科技大学官方 B 站视频署名「V豆短视频：裴明亮」；V豆为校新闻中心下属学生短视频团队。学历层次/专业/毕业年份/已毕业状态均未核实",
+      "source": "https://www.bilibili.com/video/BV1j64y1M7JB/",
+      "fetched_at": "2026-12-23 10:51",
+      "confidence": "unverified",
+      "quote": "（V豆短视频：裴明亮）；（B站编辑：王鹏霖）"
+    },
+    {
+      "key": "education.uestc.vdou_team",
+      "value": "V豆短视频为电子科技大学新闻中心（党委宣传部）下属学生短视频团队（成电新闻网人物报道佐证）",
+      "source": "https://www.news.uestc.edu.cn/?n=UestcNews.Front.DocumentV2.ArticlePage&Id=87991",
+      "fetched_at": "2026-12-23 10:54",
+      "confidence": "confirmed",
+      "quote": "担任校新闻中心V豆短视频团队负责人"
+    },
+    {
+      "key": "timeline.2025_company",
+      "value": "2025-03 成都流量蜂文化传媒有限公司登记成立（品牌工商主体起点）",
+      "source": "https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html?from=doubao",
+      "fetched_at": "2026-12-23 10:52",
+      "confidence": "confirmed",
+      "quote": "核准日期：2025-03-11"
+    },
+    {
+      "key": "timeline.2026_zsxq",
+      "value": "2026-12-14 生财有术成员「裴同学」发帖：Antigravity 原创教辅新店首月 GMV 破万（投流成本占 30%）",
+      "source": "https://wx.zsxq.com/group/1824528822",
+      "fetched_at": "2026-12-23 10:51",
+      "confidence": "probable",
+      "quote": "裴同学 Antigravity做原创教辅资料实测新店首月GMV破万"
+    },
+    {
+      "key": "timeline.2026_case",
+      "value": "2026-12-15 第三方案例：自称两年多虚拟资料电商；老店曾单月利润 6 万、小说品类 2 个月卖 30 万；教辅新店首月 GMV 1.6 万（GMV 自述，未拆退款/推广/成本）",
+      "source": "https://airadar.com.cn/sidehustle/82258151152822852.html",
+      "fetched_at": "2026-12-23 10:54",
+      "confidence": "probable",
+      "quote": "新店首月GMV1.6万；老店曾单月利润6万；小说品类2个月卖30万"
+    },
+    {
+      "key": "assets.github",
+      "value": "GitHub PeiJingbobo（2018-09-23 创建）；公开仓库 16；已辨识 TangoForge、aispeak-content、ant-design(fork)、douyin-push-link(fork)；账号归属未核实",
+      "source": "https://api.github.com/users/PeiJingbobo",
+      "fetched_at": "2026-12-23 10:52",
+      "confidence": "unverified",
+      "quote": "created_at 2018-09-23；public_repos 16；location China Shandong Liaocheng"
+    },
+    {
+      "key": "assets.tangoforge",
+      "value": "TangoForge：Go+Electron+MCP 本地 AI 协作任务看板，GPL-3.0，v0.7.0；产品站 tangoforge.pei.cool；与 liuliangfeng 无公开交叉链接",
+      "source": "https://github.com/PeiJingbobo/TangoForge",
+      "fetched_at": "2026-12-23 10:54",
+      "confidence": "unverified",
+      "quote": "人机协作的任务管理中间件——本地守护进程+桌面客户端"
+    },
+    {
+      "key": "assets.other_platforms",
+      "value": "未发现可回读的自有知识星球、抖音/视频号/微博/知乎/即刻账号、淘宝/闲鱼/拼多多店铺、小程序；小红书店铺名与账号名未核实",
+      "source": "https://m.zhipin.com/job_detail/387ff546b5ee35af03F62du_FFtT.html",
+      "fetched_at": "2026-12-23 10:51",
+      "confidence": "unverified",
+      "quote": "招聘职责含小红书店铺选品、上品、测品、图片笔记"
+    },
+    {
+      "key": "assets.private_wechat",
+      "value": "公开留资微信：官网 gengxu04；data 站 teaxh613；扩展隐私政策 xhtea613",
+      "source": "https://www.liuliangfeng.com/",
+      "fetched_at": "2026-12-23 10:55",
+      "confidence": "confirmed",
+      "quote": "微信号：gengxu04；data 站：teaxh613；隐私政策：xhtea613"
+    },
+    {
+      "key": "ip.records",
+      "value": "司法案件 0；被执行人 0；经营异常 0；行政处罚 0；作品著作权 0；备案网站 1；资质证书 0",
+      "source": "https://m.qcc.com/firm/5d0380461e39488dbcc3387bf7045c7e.html",
+      "fetched_at": "2026-12-23 10:55",
+      "confidence": "confirmed",
+      "quote": "司法案件 0 被执行人 0 经营异常 0 行政处罚 0 作品著作权 0 备案网站 1"
+    },
+    {
+      "key": "risk.complaints",
+      "value": "黑猫投诉及公开网页未检索到以流量蜂/裴同学/成都流量蜂文化传媒为名的投诉、退款纠纷、抄袭指控或平台处罚；检索未发现不等于不存在",
+      "source": "https://tousu.sina.com.cn/",
+      "fetched_at": "2026-12-23 10:56",
+      "confidence": "unverified",
+      "quote": "site:tousu.sina.com.cn 检索无命中"
+    },
+    {
+      "key": "trademark.third_party.dalangfeng",
+      "value": "第38类「流量蜂」商标（注册号 90367891）申请人为广州大狼蜂信息科技有限公司，非本主体；无绑定证据",
+      "source": "https://tm.aliyun.com/detail/6082_90367891_38",
+      "fetched_at": "2026-12-23 10:53",
+      "confidence": "confirmed",
+      "quote": "申请人 广州大狼蜂信息科技有限公司"
+    },
+    {
+      "key": "trademark.third_party.hundun",
+      "value": "杭州混沌文化发展有限公司持有 2019 年申请的 09/35 类「流量蜂」商标，与本主体无绑定证据",
+      "source": "https://shuidi.cn/company-d8f517a5e63994eab2441dd5a53140a1.html",
+      "fetched_at": "2026-12-23 10:53",
+      "confidence": "confirmed",
+      "quote": "2019-05-09 流量蜂 38089105(09)、38089109(35) 已注册"
+    },
+    {
+      "key": "team.size",
+      "value": "参保 0；年报不公示；BOSS 自标 0–20 人、未融资；热招职位 0（快照）；可见岗位 1 个（小红书电商运营，2026-11-22 更新）；真实雇员人数未核实",
+      "source": "https://m.zhipin.com/gongsi/858382378885236903Z63dq9FlY~.html",
+      "fetched_at": "2026-12-23 10:55",
+      "confidence": "confirmed",
+      "quote": "0-20人 · 未融资；热招职位(0)"
+    },
+    {
+      "key": "related.yanghao_entities",
+      "value": "杨豪名下其他工商记录：金牛区瑾佰雅书店(2022-03-23 成都金牛 开业)、海口美兰乐束百货店(2022-11-23 开业)、阳江阳东膀莱雄信息咨询服务部(2025-02-28 开业)、连城建盛百货店(2021-07-07 注销)；与流量蜂品牌关联证据不足",
+      "source": "https://www.aiqicha.com/person?personId=e7fc08c02bc5e6b66f4bbea4d20328e5",
+      "fetched_at": "2026-12-23 10:51",
+      "confidence": "probable",
+      "quote": "担任法定代表人 5 家"
+    },
+    {
+      "key": "related.yinsheng_name_collision",
+      "value": "爱企查另见成都库测占勇电子商务有限公司法定代表人尹胜(60%，2022-04-14 锦江区)，合作伙伴为张彪；是否同一人未核实",
+      "source": "https://www.aiqicha.com/person?personId=d4ba827767b8655335177d86da92428f&subtab=personal-allenterprises",
+      "fetched_at": "2026-12-23 10:54",
+      "confidence": "unverified",
+      "quote": "尹胜 持股 60%，合作伙伴张彪"
+    }
+  ],
+  "dead_ends": [
+    {
+      "target": "工信部备案系统官方详情（beian.miit.gov.cn）",
+      "blocked_by": "滑块/图形验证码，主体详情需验证码",
+      "tried": ["水滴信用聚合页", "官网页脚备案号互证", "chinaz ICP 查询页维护中"]
+    },
+    {
+      "target": "公众号「裴同学玩AI」主体、历史文章与全量内容",
+      "blocked_by": "搜狗微信需验证码；公众号主体信息需微信内查看",
+      "tried": ["通用搜索引擎检索", "site:weixin.sogou.com 检索"]
+    },
+    {
+      "target": "企查查/爱企查自然人关联企业明细、股东持股比例打码字段、年报明细",
+      "blocked_by": "登录墙 / 百度安全验证",
+      "tried": ["公开搜索快照", "启信宝股东页", "水滴信用交叉读取"]
+    },
+    {
+      "target": "小红书/抖音/视频号/闲鱼/淘宝店铺与主体绑定关系",
+      "blocked_by": "站内搜索与店铺主体不在公开网页索引，部分需 App 内查看",
+      "tried": ["公开网页检索"]
+    },
+    {
+      "target": "知识星球生财有术原帖全文与成员资料",
+      "blocked_by": "付费社群，需加入",
+      "tried": ["公开索引页摘要"]
+    },
+    {
+      "target": "GitHub 仓库全量清单",
+      "blocked_by": "匿名 API 触发 403 限流",
+      "tried": ["users API", "repos API（部分取到 4 个仓库）"]
+    },
+    {
+      "target": "创始人学历/专业/毕业年份公开印证",
+      "blocked_by": "无校友名单、竞赛获奖、论文、软著发明人单位等公开旁证",
+      "tried": ["校名+人名检索", "成电新闻网", "B 站官方账号检索"]
+    }
+  ]
+}

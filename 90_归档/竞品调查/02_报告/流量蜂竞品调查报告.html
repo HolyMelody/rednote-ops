@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>流量蜂 / 裴同学玩AI 竞品调查报告</title>
+<style>
+  :root{
+    --ink:#1c1c1e; --ink-2:#48484a; --ink-3:#8a8a8e; --line:#e6e4df;
+    --bg:#faf9f6; --paper:#ffffff; --amber:#a9761f; --amber-soft:#f6efe0;
+    --ok:#2f6b4f; --warn:#a9761f; --bad:#8a4a3a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.75 "Noto Serif SC","Songti SC",-apple-system,"Segoe UI",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:56px 28px 96px}
+  header.top{border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:40px}
+  .kicker{font-size:12px;letter-spacing:.18em;color:var(--ink-3);text-transform:uppercase;margin-bottom:14px}
+  h1{font-size:34px;line-height:1.3;margin:0 0 12px;font-weight:700;letter-spacing:-.01em}
+  .sub{color:var(--ink-2);font-size:15px}
+  .meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:18px;font-size:13px;color:var(--ink-3)}
+  h2{font-size:22px;margin:56px 0 16px;padding-top:18px;border-top:1px solid var(--line);font-weight:700}
+  h3{font-size:17px;margin:30px 0 10px;font-weight:700}
+  p{margin:0 0 14px}
+  .lead{font-size:17px;color:var(--ink-2)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:22px 0 8px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .card .k{font-size:12px;color:var(--ink-3);letter-spacing:.06em;margin-bottom:8px}
+  .card .v{font-size:20px;font-weight:700;line-height:1.35}
+  .card .n{font-size:12.5px;color:var(--ink-3);margin-top:6px}
+  table{width:100%;border-collapse:collapse;margin:16px 0 20px;font-size:14px;background:var(--paper)}
+  th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+  th{background:#f3f1ea;font-weight:600;font-size:13px;color:var(--ink-2);white-space:nowrap}
+  td.n{white-space:nowrap}
+  blockquote{margin:16px 0;padding:12px 18px;background:var(--amber-soft);border-left:3px solid var(--amber);
+    border-radius:0 8px 8px 0;font-size:14.5px;color:var(--ink-2)}
+  blockquote .src{display:block;margin-top:8px;font-size:12px;color:var(--ink-3);word-break:break-all}
+  .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:20px;border:1px solid;margin-left:6px;vertical-align:2px;white-space:nowrap}
+  .t-ok{color:var(--ok);border-color:#bcd6c8;background:#f0f6f2}
+  .t-warn{color:var(--warn);border-color:#e6d4b0;background:#fbf5e9}
+  .t-bad{color:var(--bad);border-color:#e0c6bd;background:#f9f1ee}
+  ul,ol{margin:0 0 16px;padding-left:22px}
+  li{margin-bottom:8px}
+  li>b{font-weight:700}
+  .note{font-size:13px;color:var(--ink-3);margin-top:-6px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:720px){.two{grid-template-columns:1fr}h1{font-size:26px}.wrap{padding:32px 18px 64px}}
+  .box{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+  .box h4{margin:0 0 8px;font-size:15px}
+  .risk{background:#f9f1ee;border-color:#e0c6bd}
+  footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3)}
+  a{color:var(--amber);text-decoration:none;border-bottom:1px solid #e8d7b6}
+  .srclist{font-size:13px;line-height:1.9;word-break:break-all}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker">Competitive Dossier · 小红书选品赛道</div>
+  <h1>流量蜂 / 公众号「裴同学玩AI」竞品调查</h1>
+  <p class="sub">一家 2025 年 3 月才登记、注册资本 100 万实缴不足 2 万的成都公司，用一套开源可复刻的工具矩阵，做出了「日增榜 + 低粉高销 + 年课 3880 + 陪跑 19800」的生意。真正值钱的不是它的数据，是它的私域。</p>
+  <div class="meta">
+    <span>调查时间 2026-12-23 CST</span>
+    <span>取证范围 公开网页 / 前端产物 / 工商公开页</span>
+    <span>证据文件 D:\RedNoteOps\90_归档\竞品调查\01_原始证据\</span>
+    <span>可信度：<span class="tag t-ok">confirmed</span><span class="tag t-warn">probable</span><span class="tag t-bad">unverified</span></span>
+  </div>
+</header>
+
+<p class="lead">结论先摆出来：这是一家「工具引流 → 私域沉淀 → 培训陪跑变现」的公司，不是在卖数据订阅。它的数据站技术上干净（Vue3 SPA、Nginx、自建接口、无第三方埋点），但数据本身来自小红书公开页面，没有独家源；能收钱的是把选品、内容、承接串成 SOP 之后卖给人。对我们要做的事，可抄的是它的时间序列口径和入榜规则，不该抄的是它的登录墙与对外分发。</p>
+
+<h2>一、三条硬结论</h2>
+<div class="cards">
+  <div class="card">
+    <div class="k">经营主体</div>
+    <div class="v">成都流量蜂文化传媒有限公司</div>
+    <div class="n">91510100MAED2K3K2D ｜ 备案 蜀ICP备2025174114号 ｜ 成立 2025-03-11</div>
+  </div>
+  <div class="card">
+    <div class="k">公开收入结构</div>
+    <div class="v">3880 / 年 ＋ 19800 / 3 个月</div>
+    <div class="n">虚拟电商培训年课、获客陪跑，官网明码；数据站会员价未公开</div>
+  </div>
+  <div class="card">
+    <div class="k">真实体量</div>
+    <div class="v">参保 0 人，扩展 217–222 用户</div>
+    <div class="n">「1000+ 商家」「100+ 账号」为其单方自述，无第三方出处</div>
+  </div>
+</div>
+<p class="note">前两项可回读原文；第三项为公开页口径，「0–20 人、未融资」来自 BOSS 直聘自填，不能当核实数。</p>
+
+<ol>
+  <li><b>主体是真的，人设是断的。</b>工商、备案、域名、站点全链条指向同一家公司；但「公众号裴同学玩AI = 股东裴明亮」只有姓裴这一条间接对应，公开文档里没有任何一句自我声明，链条每一环都标未核实。</li>
+  <li><b>「电子科大毕业」查不到印证，也查不到反例。</b>唯一线索是 2020-04-23 电子科技大学官方账号一条视频的片尾署名「V豆短视频：裴明亮」，V豆是校新闻中心下属学生团队。学历层次、专业、毕业年份、是否已毕业，全部无公开记录。</li>
+  <li><b>它的技术护城河比看上去浅。</b>前端 bundle 里能读到 23 个接口、31 个采集状态码、17 个日增不可用原因码，说明工程做得细；但数据源是小红书公开页，同类采集用开源项目就能复刻，壁垒在私域成交，不在代码。</li>
+</ol>
+
+<h2>二、主体、股权与人物</h2>
+
+<h3>2.1 工商底牌</h3>
+<table>
+  <tr><th>字段</th><th>内容</th><th>可信度</th></tr>
+  <tr><td class="n">企业名称</td><td>成都流量蜂文化传媒有限公司（Chengdu Flow Bee Culture Media Co., Ltd.）</td><td>confirmed</td></tr>
+  <tr><td class="n">统一社会信用代码</td><td>91510100MAED2K3K2D</td><td>confirmed（水滴、企查查、BOSS 三处一致）</td></tr>
+  <tr><td class="n">成立日期</td><td>2025-03-11（核准/发照口径）；企查查、启信宝记 2025-03-10</td><td>confirmed（两口径并存）</td></tr>
+  <tr><td class="n">注册资本 / 实缴</td><td>100 万元 / 1.8005 万元（实缴时间 2025-07-31）</td><td>confirmed</td></tr>
+  <tr><td class="n">法定代表人</td><td>杨豪（董事，持股 51%）</td><td>confirmed</td></tr>
+  <tr><td class="n">股东结构</td><td>杨豪 51% ｜ 尹胜 30% ｜ 裴明亮 19%</td><td>confirmed（启信宝/爱企查）</td></tr>
+  <tr><td class="n">登记机关 / 行业</td><td>成都高新区市场监督管理局 / 文化艺术业</td><td>confirmed</td></tr>
+  <tr><td class="n">参保人数</td><td>0；年报人员规模「企业选择不公示」</td><td>confirmed（公开页口径）</td></tr>
+  <tr><td class="n">风险记录</td><td>司法案件 0、被执行 0、经营异常 0、行政处罚 0、失信 0</td><td>confirmed（检索未发现不等于不存在）</td></tr>
+</table>
+<blockquote>「法定代表人：杨豪　注册资本：100.000000万人民币　成立于2025-03-11」
+<span class="src">来源：https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html ｜ 2026-12-23 10:52</span></blockquote>
+
+<h3>2.2 备案与域名</h3>
+<table>
+  <tr><th>项</th><th>值</th><th>可信度</th></tr>
+  <tr><td class="n">ICP 备案</td><td>蜀ICP备2025174114号（网站号 -1），审核 2025-12-01，主体即成都流量蜂文化传媒有限公司</td><td>probable（第三方工商库 + 官网页脚互证）</td></tr>
+  <tr><td class="n">公安备案</td><td>川公网安备51011402001007号</td><td>confirmed（采集站页脚）</td></tr>
+  <tr><td class="n">域名注册</td><td>liuliangfeng.com，2025-11-19 注册、2027-11-19 到期，注册商 DNSPod（腾讯系），注册人信息隐私保护</td><td>confirmed（RDAP）</td></tr>
+  <tr><td class="n">子域（CT 日志）</td><td>www / ai / caiji / caiwu / cdn / cdnai / dl.caiji / hemiao / key / publish / xhsapi（data 未进本次快照，证书 2026-12-17 才签发）</td><td>confirmed（crt.sh）</td></tr>
+  <tr><td class="n">服务器</td><td>数据站 1.117.60.101；官网 110.40.201.89（nginx/1.18.0 Ubuntu），均腾讯云 AS45090</td><td>confirmed（DNS + ip-api）</td></tr>
+</table>
+<p class="note">官方备案系统 beian.miit.gov.cn 需滑块验证码，本次未直读，「备案主体=该公司」由第三方工商库与官网页脚两处交叉得到，故记 probable。</p>
+
+<h3>2.3 人物时间线（只取可回读的节点）</h3>
+<table>
+  <tr><th>时间</th><th>事件</th><th>可信度</th></tr>
+  <tr><td class="n">2020-04-23</td><td>电子科技大学官方账号视频片尾署名「V豆短视频：裴明亮」，V豆为校新闻中心学生短视频团队</td><td>probable（校名关联）；学历未核实</td></tr>
+  <tr><td class="n">2025-03-11</td><td>成都流量蜂文化传媒有限公司登记成立</td><td>confirmed</td></tr>
+  <tr><td class="n">2025-11-19</td><td>liuliangfeng.com 注册</td><td>confirmed</td></tr>
+  <tr><td class="n">2025-12-01</td><td>域名备案审核通过</td><td>confirmed</td></tr>
+  <tr><td class="n">2026-02-15</td><td>Chrome 扩展「流量蜂小红书采集助手」v2.1.0 更新</td><td>confirmed</td></tr>
+  <tr><td class="n">2026-11-22</td><td>BOSS 直聘招「小红书电商运营」，职责含店铺选品/上品/测品、图片笔记；发布人「杨先生·创始人」</td><td>confirmed（岗位）；发布人=杨豪 probable</td></tr>
+  <tr><td class="n">2026-12-14</td><td>知识星球「生财有术」成员「裴同学」发帖：AI 做原创教辅，新店首月 GMV 破万，投流成本占 30%</td><td>probable</td></tr>
+  <tr><td class="n">2026-12-15</td><td>副业案例聚合站收录该案例：自述做虚拟资料两年多，老店单月利润 6 万、小说品类两月卖 30 万，10 月底开教辅新店首月 GMV 1.6 万</td><td>probable（自述口径，未拆退款/推广/成本）</td></tr>
+</table>
+
+<div class="two">
+  <div class="box">
+    <h4>「裴同学玩AI」↔ 股东裴明亮</h4>
+    <p style="font-size:14.5px;margin:0">公开依据只有一条：股东里唯一的裴姓。公众号正文在公开渠道 0 篇可回读，工商与公众号之间没有任何一句显式声明。<b>记 probable，关键环节 unverified。</b></p>
+  </div>
+  <div class="box">
+    <h4>GitHub / B 站「PeiJingbobo」</h4>
+    <p style="font-size:14.5px;margin:0">2018 年建的账号，地区标「山东聊城」，有开源项目 TangoForge（Go+Electron+MCP，GPL-3.0）、16 个公开仓库，README 与站点都不提流量蜂。<b>与本主体是否同一人，未核实，不做合并。</b></p>
+  </div>
+</div>
+
+<h3>2.4 学历这条线，只能记到这一步</h3>
+<p>按用户提供的「电子科技大学、已毕业」去查，能查到的只有上面那条 V豆署名。它证明了一个叫裴明亮的人 2020 年前后出现在成电官方视频里，无法区分是学生本人、学生团队成员还是工作人员；没有校友名单、竞赛获奖、论文、软著发明人单位等旁证。所以报告中统一写成：<b>2020 年前后以 V豆短视频成员身份出现在成电官方视频中的裴明亮（疑似本主体股东），学历、专业、毕业年份及是否已毕业均未核实。</b></p>
+<p class="note">同名排查已做过：兰州大学专利发明人、江淮汽车专利发明人、赛门铁克/博通相关人员均为不同人，未绑定。全国范围内「裴明亮」同名者较多，任何进一步识别都需要本人公开声明，本报告不做推断。</p>
+
+<h2>三、产品矩阵：一个钩子、两条收费线</h2>
+<table>
+  <tr><th>模块</th><th>解决什么</th><th>入口</th><th>收费</th></tr>
+  <tr><td class="n">选品库·商品/店铺监控</td><td>跟踪竞品商品销量、价格、粉丝、日增</td><td>data.liuliangfeng.com（登录后 /goods、/shops）</td><td>未公开标价，需加微信开通体验</td></tr>
+  <tr><td class="n">增长榜 / 日增榜 / 7 天榜</td><td>按增速而非累计销量找机会品</td><td>同上榜单区</td><td>未登录不可见</td></tr>
+  <tr><td class="n">低粉高销筛选</td><td>粉丝 &lt;1000 且店铺总销量 &gt;1000，商品销量 ≥100 且粉丝 &lt;1000</td><td>同上</td><td>未登录不可见</td></tr>
+  <tr><td class="n">采集助手（Chrome 扩展）</td><td>单篇/博主/关键词三种采集，同步飞书多维表格，内置 AI 改写</td><td>Chrome 应用店</td><td>页面称免费，需关注公众号取验证码</td></tr>
+  <tr><td class="n">商品采集（AI 站）</td><td>关键词批量采集商品列表导出 Excel，记录留 30 天</td><td>ai.liuliangfeng.com</td><td>积分制：100 商品 ≈ 最多 100 积分，积分单价未公开</td></tr>
+  <tr><td class="n">AI 改写 / 视频文案提取</td><td>笔记标题正文标签生成、扫码发布；短视频口播转文字</td><td>ai 站</td><td>未公开标价</td></tr>
+  <tr><td class="n">发布助手 / 虚拟笔记工具</td><td>飞书字段映射 + 插件协同发布；Word/PPT/PDF 转笔记素材</td><td>官网「扫码咨询」</td><td>定制，未公开标价</td></tr>
+  <tr><td class="n">虚拟电商培训（年课）</td><td>赛道与商品定位、内容节奏、获客漏斗、私域承接</td><td>官网 SERVICES</td><td><b>3880 元/年</b></td></tr>
+  <tr><td class="n">获客陪跑（季度）</td><td>团队、账号、内容、数据陪跑，诊断→执行→周复盘</td><td>官网 SERVICES</td><td><b>19800 元/3 个月</b></td></tr>
+</table>
+<blockquote>「虚拟电商培训　3880/年」「获客陪跑　19800/3个月」「帮助 1000+ 商家」
+<span class="src">来源：https://liuliangfeng.com/ ｜ 本报告 2026-12-23 二次复核，页面对 3880、19800 各命中 1 处，备案号同页可见</span></blockquote>
+<p>两档价格是本报告唯一能坐实的收费数字，其余（数据站会员、积分包、课程/星球/训练营）在公开页一律不列价，成交发生在私域微信内。公开留存的三个微信号：官网与隐私政策 <b>gengxu04</b>（备注「AI工作流」）、数据站与采集站 <b>teaxh613</b>、扩展客服 <b>xhtea613</b>（是否同号未核实）。</p>
+
+<h3>3.1 它卖的到底是什么</h3>
+<p>表层卖工具，中层卖确定性，底层卖陪跑交付。官网自己把这层说得很直白：「流量蜂不做单一功能工具，而是做完整小红书获客系统」。工具矩阵（采集、改写、发布、选品库）都是获客钩子，收费主体是年课与季度陪跑，成交和复购都落在微信里。</p>
+<table>
+  <tr><th>候选护城河</th><th>判断</th><th>依据</th></tr>
+  <tr><td class="n">数据源</td><td><b>弱</b></td><td>商品/店铺/笔记均来自小红书公开页，开源项目即可采同类字段</td></tr>
+  <tr><td class="n">方法论</td><td><b>中</b></td><td>把选品、内容、承接做成 SOP 与模板，有自己的店铺案例背书，但可被模仿</td></tr>
+  <tr><td class="n">私域</td><td><b>强</b></td><td>三个微信号承接，免费体验→年课→陪跑，是最实质的资产</td></tr>
+  <tr><td class="n">技术壁垒</td><td><b>弱</b></td><td>常规 SPA + 接口 + 密钥授权后台，无独家源或算法证据</td></tr>
+</table>
+
+<h2>四、数据站技术剖面</h2>
+<p>这一节全部来自公开前端产物（HTML/JS/CSS）、响应头、证书与公开元信息；未登录、未爆破、未抓付费内容。未登录时 <code>/api/v1/*</code> 一律返回 <code>{"error":{"code":"LOGIN_REQUIRED"}}</code>。</p>
+
+<h3>4.1 技术栈与部署</h3>
+<table>
+  <tr><th>层</th><th>观测结果</th><th>证据</th></tr>
+  <tr><td class="n">前端</td><td>Vue 3 SPA（runtime-core/runtime-dom esm-bundler 分包），Vite + Rolldown 打包，Element Plus 组件，ECharts + zrender 图表（chartTheme chunk 440 KB）</td><td>chunk 名、<code>_echarts_instance_</code>、<code>el-select/el-dialog</code> 标签、<code>vite:preloadError</code></td></tr>
+  <tr><td class="n">请求层</td><td>原生 fetch + <code>credentials:same-origin</code>，Cookie 同域会话，无 Bearer/Token，API 无 CORS 头</td><td>assets/request-CrY9JU6o.js</td></tr>
+  <tr><td class="n">服务端</td><td>nginx（版本掩码）；官网 Next.js（X-Powered-By）</td><td>响应头</td></tr>
+  <tr><td class="n">证书 / CDN</td><td>Let's Encrypt YR2，CN=data.liuliangfeng.com，2026-12-17 → 2027-03-17；无外部 CDN、无第三方统计埋点（51.la/百度/CNZZ/友盟/GA/神策/Sentry 全无命中）</td><td>证书链 + bundle 检索</td></tr>
+  <tr><td class="n">构建指纹</td><td>静态资源 Last-Modified 2026-11-15 08:55 GMT，与计算口径版本日期戳 20261115 同日</td><td>响应头</td></tr>
+  <tr><td class="n">公开健康检查</td><td>service=xhs-selection-platform，version=0.1.0，database=xhs_workbench，release=yesterday-fallback-20261209-a9cdb23</td><td>/api/v1/health</td></tr>
+</table>
+
+<h3>4.2 接口面与数据模型</h3>
+<p>前端共引用 23 个接口：workbench 域 19 个（me / login / logout / overview / dataset / product-categories / favorites / submissions / submissions/{id} / manage/catalog / manage/imports / manage/imports/history / manage/imports/jobs / manage/status / manage/cohort/{id} / manage/trace/{id} / manage/{platform_id}/{action} …），monitoring 域 4 个（list / detail / trend / shops/{id}/goods）。</p>
+<p>监控实体的字段设计得比一般榜单站细：主键 <code>platform_id</code>，含 <code>current_sales / sales_value / sales_precision / sales_min / sales_max</code>、<code>current_fans / fans_min / fans_max</code>、<code>growth_min / growth_max / growth_is_fallback</code>、<code>estimated_daily_revenue</code>、<code>sales_fans_ratio</code>、<code>seven_day_sales</code>、<code>pending_sales</code>、<code>shop_sales / shop_growth</code>、<code>monitor_status / ineligible_reason</code>、<code>source_revision / source_task_id / last_seen_at</code>。区间值与精度标记并存，说明它把「销量是模糊数」这件事显式建模了。</p>
+<p>趋势观测点另带 <code>observed_at / delta_value / estimated_24h_growth / input_precision / interval_hours</code> —— 日增是按真实采样间隔折算出来的，不是拍出来的。</p>
+<blockquote>「按实际间隔折算24小时日均」＋ 版本串 <code>monitor-growth-v3-unbounded-20261115</code>
+<span class="src">来源：https://data.liuliangfeng.com/assets/index-C4G7LAH8.js ｜ 2026-12-23 11:00</span></blockquote>
+<p>命名可拆为：域 <code>monitor-growth</code> · 大版本 <code>v3</code> · 口径参数 <code>unbounded</code>（不设采样窗口上限，按实际间隔折算）· 日期戳 <code>20261115</code>。另外两个格式串是导入包用的：<code>xhs-history-v1</code>、<code>xhs-catalog-job-v1</code>。</p>
+
+<h3>4.3 状态码里藏着它的运维经验</h3>
+<p>31 个采集状态码里能看到它踩过的坑：<code>MONITOR_EVIDENCE_HASH_MISMATCH</code>（证据哈希不一致，防篡改/防串号）、<code>MONITOR_BUDGET_EXHAUSTED</code>（采集预算耗尽）、<code>MONITOR_SESSION_RESTRICTED</code>（登录态受限）、<code>MONITOR_TARGET_TYPE_MISMATCH</code>（商品/店铺类型错配）、<code>MONITOR_WORKER_STOPPED</code>（采集 worker 停摆）。另有 17 个日增不可用原因码：<code>INTERVAL_TOO_LONG</code>、<code>NO_VALID_SALES</code>、<code>SALES_DECREASE</code>、<code>APPROXIMATE_UNCHANGED</code>。</p>
+<p>这套码表的含义很直接：它承认数据会缺、会错、会前后矛盾，所以用「不可用原因」代替「编一个数」。这一点比榜单本身更值得学。</p>
+
+<div class="box" style="margin-top:18px">
+  <h4>关于 <code>cohort_sha256</code> 这条线索的更正</h4>
+  <p style="font-size:14.5px;margin:0">任务起始线索提到 dataset 元数据里有 <code>cohort_sha256</code>。本次对公开前端 bundle 做了全量检索，<b>该字段名并未出现</b>，能读到的只有 <code>cohorts[].planned</code>、<code>cohorts[].counts</code>、<code>/api/v1/workbench/manage/cohort/{id}</code> 与 <code>MONITOR_EVIDENCE_HASH_MISMATCH</code>。合理推断是 cohort 指同批比较样本集合、sha256 指成员摘要哈希，用于批次一致性与溯源校验——但真实负载在登录墙之后，<b>该字段本身记 unverified</b>，本报告不把它当既定事实。</p>
+</div>
+
+<h2>五、内容侧：公众号是一块黑箱</h2>
+<p>「裴同学玩AI」的正文在公开渠道 0 篇可回读。搜狗微信反爬返回空内容，公众号历史消息需在微信内关注才能看，阅读量需登录。通用搜索引擎对精确名的 mp.weixin.qq.com 链接也无命中。</p>
+<p>能间接证明公众号存在的是采集站那句「关注公众号获取验证码」——它把公众号当成了免费工具的授权入口。也就是说，这个号在体系里的角色是<b>发码器和私域入口</b>，不是内容主阵地。跨平台同名账号（视频号、小红书、抖音、知乎、即刻、X、小报童）均未检索到可确认的官方账号；B 站「热心的裴同学」与 GitHub「PeiJingbobo」疑似同一人，但与本主体无公开交叉链接，未做合并。</p>
+<p>可见的经营数字全部是作者自述：教辅店首月 GMV 1.6 万、老店单月利润 6 万、小说品类两月卖 30 万。聚合站在转载时自己也标注了「这是店铺 GMV，不能当到账或利润，也不能单独归因于 AI」。这类数字只能当营销素材看，不能当业绩证据。</p>
+
+<h2>六、与我方对标</h2>
+<table>
+  <tr><th>维度</th><th>我方（RedNoteOps 本地自建）</th><th>流量蜂</th><th>商业工具（千瓜/灰豚/新红）</th></tr>
+  <tr><td class="n">数据口径</td><td>离线快照：30,887 商品 / 8,835 店铺，价格中位 ¥8.79，65.4% 定价 ≤¥9.9</td><td>持续监控：日增按两次采样间隔 &gt;6h 折算，7 天榜要求首尾两日有有效记录</td><td>大盘实时数据，含达人、笔记互动、舆情、直播、投放</td></tr>
+  <tr><td class="n">指标覆盖</td><td>商品/店铺：价格、销量、粉丝、粉销比、类目、店铺归属</td><td>再加日增、低粉高销、增长榜、店铺合并跟踪</td><td>再加达人画像、评论分析、品牌 SOV、投放归因</td></tr>
+  <tr><td class="n">成本</td><td>0 订阅，本机 + 内网冷备 + 飞书正本</td><td>数据站会员未公开；年课 3880、陪跑 19800</td><td>千瓜 1599–5599/月，灰豚 0–4400/月，新红 799–3299/月</td></tr>
+  <tr><td class="n">合规</td><td>只读、本地落库、不上线、不外分发、不卖数据</td><td>扩展用本人 Cookie，浏览器权限连自有授权后端，商店自述不上传服务器</td><td>公司侧整合平台数据，商用合规姿态完整</td></tr>
+  <tr><td class="n">可维护性</td><td>字段与阈值版本留痕，可重跑复现</td><td>跟随平台改版迭代，前端可见大量「格式变化需检查采集规则」状态</td><td>厂商维护，用户免运维</td></tr>
+</table>
+<p class="note">同赛道价格旁证：千瓜官网价格页 1599/2599/3599 月档、App Store 尊享 5599/月；灰豚红薯版免费至 4400/月；新红 799–3299/月（年套餐为二手口径）；蝉妈妈、考古加主战场在抖音，小红书不直接对标。</p>
+
+<div class="two">
+  <div class="box">
+    <h4>它比我们强的三点</h4>
+    <ol style="margin:0;padding-left:20px;font-size:14.5px">
+      <li>时间序列与增速口径：日增折算、7 天榜首尾规则、不可用原因码，一整套可执行规则。</li>
+      <li>产品化闭环：采集 → 改写 → 发布 → 飞书落库，有统一工作台，我们仍是脚本 + 人工。</li>
+      <li>获客结构：免费钩子 → 年课 → 陪跑，工具只是入口；这套结构做内部流程设计时值得抄形。</li>
+    </ol>
+  </div>
+  <div class="box">
+    <h4>我们天然占优的三点</h4>
+    <ol style="margin:0;padding-left:20px;font-size:14.5px">
+      <li>合规边界最干净：本地只读、不上线、不卖数据，凭据隔离。</li>
+      <li>口径与规则自主：字段、阈值、版本全部留痕，可重跑复现，不受平台配额卡脖子。</li>
+      <li>零订阅、可离线：不因涨价停服断供，对标库长期沉淀成自己的资产。</li>
+    </ol>
+  </div>
+</div>
+
+<h3>6.1 五条可以立刻做的借鉴（全部在「本地、只读、不对外」边界内）</h3>
+<ol>
+  <li><b>建本地时间序列采样。</b>对重点类目、候选商品与店铺每日追加快照，本地算日增、7 天增量、粉销比变化。验证：同一商品两次记录可手工复算，榜单可脚本重跑复现。</li>
+  <li><b>入榜规则机械化并版本化。</b>把「低粉高销」「增长榜」写成阈值（粉丝 &lt;1000、已售 &gt;1000、首末次记录齐全），规则版本写入记录且只追加。验证：同批数据重跑结果一致，改规则升版本号。</li>
+  <li><b>字段 schema 固定化。</b>固定字段名、类型、来源、采样时间，新采集直接进飞书多维表格对应表且不丢列。验证：导入一条样例，字段完整、类型正确、可按采样时间检索。</li>
+  <li><b>补内容侧弱信号（只读）。</b>公开笔记的标题与互动数作为需求热度旁证，与商品库交叉，不做达人画像与舆情。验证：关键词下互动快照可回溯，只落本地与飞书正本。</li>
+  <li><b>SOP 模板化。</b>选题表 → 判定报告 → 复盘，三段写成模板，只对内。验证：新主题能独立走到判定报告，失分明细与规则版本齐全。</li>
+</ol>
+
+<h2>七、风险与红线提示</h2>
+<div class="box risk">
+  <h4>三条要点</h4>
+  <ul style="margin:0;padding-left:20px;font-size:14.5px">
+    <li><b>主体无公开违规记录，但赛道有系统性风险。</b>企查查公开页司法、被执行、异常、处罚均为 0，黑猫投诉未检索到以「流量蜂/裴同学」为名的记录（检索未发现≠不存在）。与此同时 2026-11 多家媒体与政府门户集中曝光自媒体「陪跑/起号培训」虚假宣传、收款失联乱象，投诉平台涉陪跑、课程、讲师的纠纷过万件——这是行业背景，不指向该主体，但 19800/3 个月的陪跑报价落在同一模式里，评估其商业模式时应把这一点计入。</li>
+    <li><b>数据站的合规姿态与我们不同。</b>它对外提供登录后的榜单服务，采集扩展要求用户使用本人小红书 Cookie。我们不复制这条路：不上线、不对外分发、不卖数据，是从第一天就定死的边界。</li>
+    <li><b>营销数字不可引用。</b>「1000+ 商家」「100+ 账号」「日增 100 客户」均无第三方出处；公众号阅读量、粉丝数、真实营收全部未核实。任何对外材料都不应把这些当事实转述。</li>
+  </ul>
+</div>
+
+<h2>八、未核实清单与取证缺口</h2>
+<table>
+  <tr><th>未核实项</th><th>卡在哪</th><th>下一步怎么拿</th></tr>
+  <tr><td>公众号历史文章全量、阅读量</td><td>搜狗微信验证码；历史消息需微信内关注；阅读量需登录</td><td>微信客户端内查看该号历史消息并截屏；或用已关注账号导出</td></tr>
+  <tr><td>创始人学历、专业、毕业年份、是否已毕业</td><td>无校友名单、论文、竞赛获奖、软著发明人单位等旁证</td><td>需本人公开自述或成电官方材料；否则永久标未核实</td></tr>
+  <tr><td>裴明亮 ↔ 公众号人设、PeiJingbobo ↔ 股东</td><td>无显式声明，仅有姓氏与行为相似</td><td>本人公开声明、实名露面、商标/软著著作权人</td></tr>
+  <tr><td>数据站会员价、积分单价、私域课程价</td><td>公开页不列价，成交在微信内</td><td>只能以客户身份进入私域询价（本次不做）</td></tr>
+  <tr><td>真实用户数、商家数、营收、团队人数</td><td>参保 0、年报不公示、BOSS 自填 0–20 人</td><td>无公开口径可得；只能引其自述并标注来源性质</td></tr>
+  <tr><td>cohort_sha256 字段与批次明细</td><td>登录墙后；bundle 内不含该字段名</td><td>需登录 dataset 响应；当前记 unverified</td></tr>
+  <tr><td>备案主体官方直读</td><td>beian.miit.gov.cn 滑块验证码</td><td>人工在官方系统查询后回填，可把 probable 升为 confirmed</td></tr>
+  <tr><td>小红书/抖音店铺与账号主体绑定</td><td>站内登录墙，不在公开网页索引</td><td>无公开路径；不做推断</td></tr>
+</table>
+
+<h2>九、证据来源</h2>
+<p class="srclist">
+工商：shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html ｜ m.qcc.com/firm/5d0380461e39488dbcc3387bf7045c7e.html ｜ m.qixin.com/shareholders/a9fab263-1f65-4904-9af3-2cad554b1e77 ｜ aiqicha.com/person?personId=e7fc08c02bc5e6b66f4bbea4d20328e5 ｜ aiqicha.com/person?personId=adb9709da1bd38a622f576705791f4bc<br>
+招聘：m.zhipin.com/job_detail/387ff546b5ee35af03F62du_FFtT.html ｜ m.zhipin.com/companys/c36810554711cddd0nR529q1GVU~.html<br>
+站点：liuliangfeng.com ｜ data.liuliangfeng.com ｜ ai.liuliangfeng.com ｜ caiji.liuliangfeng.com ｜ key.liuliangfeng.com ｜ data.liuliangfeng.com/api/v1/health<br>
+前端产物：data.liuliangfeng.com/assets/index-C4G7LAH8.js ｜ request-CrY9JU6o.js ｜ ManagePage-ByAtLZ6g.js ｜ TrendPanel-C1ALLnfM.js ｜ chartTheme-CjbK9ojt.js<br>
+域名：rdap.verisign.com/com/v1/domain/liuliangfeng.com ｜ crt.sh/?q=%25.liuliangfeng.com&output=json ｜ urlscan.io/domain/liuliangfeng.com<br>
+扩展：chromewebstore.google.com/detail/流量蜂小红书采集助手/anglfaefjceecjicpddeidjdfdmpgeac ｜ chrome-stats.com/d/anglfaefjceecjicpddeidjdfdmpgeac ｜ crxsoso.com/webstore/detail/anglfaefjceecjicpddeidjdfdmpgeac<br>
+案例与社群：wx.zsxq.com/group/1824528822 ｜ jingxuan-fuye.pages.dev/cases/scys-82258151152822852/ ｜ airadar.com.cn/sidehustle/82258151152822852.html<br>
+教育线索：bilibili.com/video/BV1j64y1M7JB/ ｜ news.uestc.edu.cn（V豆团队人物报道 Id=87991）<br>
+竞品价格：qian-gua.com/Home/AllPrice ｜ xhs.huitun.com ｜ edit.newrank.cn（新红） ｜ apps.apple.com/cn/app/id1508944184（蝉妈妈） ｜ apps.apple.com/cn/app/id1592901394（考古加）<br>
+行业背景：beijing.gov.cn 2026-11 陪跑乱象报道
+</p>
+
+<footer>
+  本报告仅使用公开渠道信息，未绕过任何登录、付费墙或验证码；未采集住址、家庭成员、手机号、身份证等私人信息；同名主体一律未做绑定。凡标 unverified 的结论不得作为事实对外引用。原始证据与机读事实见同目录 01_原始证据/。
+</footer>
+
+</div>
+</body>
+</html>

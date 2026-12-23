@@ -1,0 +1,291 @@
+{
+  "partition": "A",
+  "owner_note": "公开面技术测绘：仅采集 HTML/JS/CSS/响应头/证书/公开第三方元信息；未登录、未爆破、未抓取付费内容。未登录时 /api/v1/* 全部 401 LOGIN_REQUIRED，接口字段表来自前端 bundle 静态引用，未与真实响应比对。原始产物存于同目录 work_A/。",
+  "facts": [
+    {
+      "key": "frontend.title",
+      "value": "流量蜂虚拟选品中心",
+      "source": "https://data.liuliangfeng.com/",
+      "fetched_at": "2026-12-23 10:50 CST",
+      "confidence": "confirmed",
+      "quote": "<title>流量蜂虚拟选品中心</title>"
+    },
+    {
+      "key": "frontend.architecture",
+      "value": "Vue3 SPA（runtime-core/runtime-dom esm-bundler 分包），挂载点 <div id=\"app\">，原生 fetch 封装，Cookie 同域会话；无 axios 标记",
+      "source": "https://data.liuliangfeng.com/assets/request-CrY9JU6o.js",
+      "fetched_at": "2026-12-23 10:56 CST",
+      "confidence": "confirmed",
+      "quote": "fetch(i,{method:\"GET\",credentials:\"same-origin\",headers:{Accept:\"application/json\"}})"
+    },
+    {
+      "key": "frontend.vue_major",
+      "value": "Vue 3（主版本）；精确 semver 在压缩产物中被剥离，bundle 内无 version 串，精确版本 unverified",
+      "source": "https://data.liuliangfeng.com/assets/runtime-core.esm-bundler-YmvM1XHZ.js",
+      "fetched_at": "2026-12-23 10:56 CST",
+      "confidence": "confirmed",
+      "quote": "runtime-core.esm-bundler-YmvM1XHZ.js / runtime-dom.esm-bundler-SS4DATuk.js"
+    },
+    {
+      "key": "frontend.chartlib",
+      "value": "ECharts（含 zrender）打包于 chartTheme chunk（440,027 字节）；实例标记 _echarts_instance_；精确版本 unverified",
+      "source": "https://data.liuliangfeng.com/assets/chartTheme-CjbK9ojt.js",
+      "fetched_at": "2026-12-23 11:01 CST",
+      "confidence": "probable",
+      "quote": "var LS=`_echarts_instance_`;function RS(e"
+    },
+    {
+      "key": "frontend.component_lib",
+      "value": "Element Plus 组件（el-select/el-dialog/el-checkbox/el-tooltip/el-tag/el-scrollbar/el-option/el-icon 等）；精确版本 unverified",
+      "source": "https://data.liuliangfeng.com/assets/index-C4G7LAH8.js",
+      "fetched_at": "2026-12-23 11:01 CST",
+      "confidence": "probable",
+      "quote": "pe:`el-checkbox`,ref:`https://element-plus.org/en-US/component/checkbox."
+    },
+    {
+      "key": "frontend.bundler",
+      "value": "Vite + Rolldown（Rolldown 运行时桩 chunk，vite:preloadError 事件，__vite__mapDeps 懒加载映射）",
+      "source": "https://data.liuliangfeng.com/assets/rolldown-runtime-DK3Fl9T5.js",
+      "fetched_at": "2026-12-23 10:56 CST",
+      "confidence": "confirmed",
+      "quote": "`vite:preloadError`"
+    },
+    {
+      "key": "frontend.trackers",
+      "value": "未检出 51.la/百度统计/CNZZ/友盟/GTag/神策/Sentry 等第三方统计埋点标记（数据站 HTML、JS bundle、父站首页 HTML 均检索过）",
+      "source": "https://data.liuliangfeng.com/",
+      "fetched_at": "2026-12-23 11:02 CST",
+      "confidence": "confirmed",
+      "quote": "index.html 与 bundle 内无 51.la、hm.baidu、cnzz、umeng、gtag、sensorsdata、sentry 字符串"
+    },
+    {
+      "key": "frontend.cdn",
+      "value": "未使用外部 CDN；全部 JS/CSS/图片同源 /assets/ 与 /brand-logo.png；响应头无 CDN 指纹",
+      "source": "https://data.liuliangfeng.com/assets/index-C4G7LAH8.js",
+      "fetched_at": "2026-12-23 10:57 CST",
+      "confidence": "confirmed",
+      "quote": "Cache-Control: public, max-age=31536000, immutable"
+    },
+    {
+      "key": "deploy.server",
+      "value": "Server: nginx（版本号掩码，未返回 nginx/x.y.z 版本串）；父站为 nginx/1.18.0 (Ubuntu)",
+      "source": "https://data.liuliangfeng.com/",
+      "fetched_at": "2026-12-23 10:50 CST",
+      "confidence": "confirmed",
+      "quote": "Server: nginx"
+    },
+    {
+      "key": "deploy.dns_ip",
+      "value": "data.liuliangfeng.com → 1.117.60.101；父域 liuliangfeng.com/www → 110.40.201.89",
+      "source": "DNS 本地解析 + http://ip-api.com/json/1.117.60.101",
+      "fetched_at": "2026-12-23 10:58 CST",
+      "confidence": "confirmed",
+      "quote": "query 1.117.60.101, AS45090 Shenzhen Tencent Computer Systems Company Limited"
+    },
+    {
+      "key": "deploy.cert",
+      "value": "CN=data.liuliangfeng.com；Issuer CN=YR2, O=Let's Encrypt, C=US；有效期 2026-12-17 20:58 → 2027-03-17 20:58；Serial 0566BADEA5C021568E12A3A7436D62660186",
+      "source": "https://data.liuliangfeng.com/",
+      "fetched_at": "2026-12-23 10:57 CST",
+      "confidence": "confirmed",
+      "quote": "Subject: CN=data.liuliangfeng.com；Issuer: CN=YR2, O=Let's Encrypt, C=US"
+    },
+    {
+      "key": "deploy.cors",
+      "value": "API 响应无 Access-Control-Allow-Origin 头；凭证 credentials:same-origin；同源 SPA，未见跨域开放",
+      "source": "https://data.liuliangfeng.com/api/v1/workbench/me",
+      "fetched_at": "2026-12-23 10:57 CST",
+      "confidence": "confirmed",
+      "quote": "401 响应头无 ACAO；body {\"error\":{\"code\":\"LOGIN_REQUIRED\",\"message\":\"请先登录\"}}"
+    },
+    {
+      "key": "deploy.security_headers",
+      "value": "X-Content-Type-Options: nosniff；未返回 HSTS/CSP/X-Frame-Options（父站有 HSTS max-age=31536000; includeSubDomains）",
+      "source": "https://data.liuliangfeng.com/",
+      "fetched_at": "2026-12-23 10:57 CST",
+      "confidence": "confirmed",
+      "quote": "X-Content-Type-Options: nosniff"
+    },
+    {
+      "key": "deploy.http_redirect",
+      "value": "80 端口 301 永久跳转至 https://data.liuliangfeng.com/",
+      "source": "http://data.liuliangfeng.com/",
+      "fetched_at": "2026-12-23 10:57 CST",
+      "confidence": "confirmed",
+      "quote": "HTTP/1.1 301 Moved Permanently, Location: https://data.liuliangfeng.com/"
+    },
+    {
+      "key": "deploy.last_modified",
+      "value": "HTML/JS/静态资源 Last-Modified: Sun, 15 Nov 2026 08:55:11 GMT；HTML Cache-Control: no-cache",
+      "source": "https://data.liuliangfeng.com/",
+      "fetched_at": "2026-12-23 10:57 CST",
+      "confidence": "confirmed",
+      "quote": "Last-Modified: Sun, 15 Nov 2026 08:55:11 GMT"
+    },
+    {
+      "key": "api.login_wall",
+      "value": "未登录探测 8 个端点（product-categories/overview/me/dataset/monitoring/goods/favorites/submissions/manage/status）全部 401 LOGIN_REQUIRED，无任何真实数据可读",
+      "source": "https://data.liuliangfeng.com/api/v1/workbench/me",
+      "fetched_at": "2026-12-23 10:57 CST",
+      "confidence": "confirmed",
+      "quote": "{\"error\":{\"code\":\"LOGIN_REQUIRED\",\"message\":\"请先登录\"}}"
+    },
+    {
+      "key": "api.endpoints",
+      "value": "前端 bundle 共引用 23 个接口：workbench 域 19 个（me/login/logout/overview/dataset/product-categories/favorites/submissions/submissions/{id}/manage/catalog/imports/imports/history/imports/jobs/status/cohort/{id}/trace/{id}/{platform_id}/manage/{action}）；monitoring 域 4 个（list/detail/trend/shops/{id}/goods）",
+      "source": "https://data.liuliangfeng.com/assets/index-C4G7LAH8.js",
+      "fetched_at": "2026-12-23 11:00 CST",
+      "confidence": "confirmed",
+      "quote": "`/api/v1/monitoring/${o.kind}`；`/api/v1/workbench/manage/catalog`；`/api/v1/workbench/manage/cohort/`"
+    },
+    {
+      "key": "api.read_whitelist",
+      "value": "前端将 /api/v1/monitoring/*、/api/v1/workbench/overview、/api/v1/product-categories 列为 dataset_id 自动透传白名单；当前服务端实际未登录全部 401",
+      "source": "https://data.liuliangfeng.com/assets/request-CrY9JU6o.js",
+      "fetched_at": "2026-12-23 10:56 CST",
+      "confidence": "confirmed",
+      "quote": "e.startsWith(`/api/v1/monitoring/`)||e===`/api/v1/workbench/overview`||e===`/api/v1/product-categories`"
+    },
+    {
+      "key": "api.error_codes",
+      "value": "HTTP 层：INVALID_ENDPOINT/INVALID_RESPONSE/DATASET_EXPIRED(410)/HTTP_ERROR/TIMEOUT/NETWORK_ERROR；业务：LOGIN_REQUIRED/LOGIN_FAILED/INVALID_MONITOR_LINK/SHORT_LINK_UNAVAILABLE/MONITOR_MANAGED_BY_OPERATOR/IDEMPOTENCY_CONFLICT/REQUEST_FAILED/QUERY_FAILED/IMPORT_FAILED/MANAGE_FAILED/MATCHER_NOT_FOUND/FAILED；采集监控状态码 31 个（MONITOR_ITEM_FROZEN/MONITOR_SESSION_RESTRICTED/MONITOR_EVIDENCE_HASH_MISMATCH/MONITOR_TARGET_TYPE_MISMATCH/MONITOR_BUDGET_EXHAUSTED/MONITOR_WORKER_STOPPED 等）；日增不可用原因码 17 个（APPROXIMATE_UNCHANGED/INTERVAL_TOO_LONG/NO_VALID_SALES/SALES_DECREASE 等）",
+      "source": "https://data.liuliangfeng.com/assets/index-C4G7LAH8.js",
+      "fetched_at": "2026-12-23 11:02 CST",
+      "confidence": "confirmed",
+      "quote": "`MONITOR_EVIDENCE_HASH_MISMATCH`、`DATASET_EXPIRED`、`IDEMPOTENCY_CONFLICT`"
+    },
+    {
+      "key": "model.overview_summary",
+      "value": "summary.goods.{total,active,updated_24h,comparable}；summary.shop.{total,active,updated_24h,comparable}；含 calculation_version、data_mode、items",
+      "source": "https://data.liuliangfeng.com/assets/index-C4G7LAH8.js",
+      "fetched_at": "2026-12-23 11:00 CST",
+      "confidence": "confirmed",
+      "quote": "e.goods.total??e.goods.active；e.goods.updated_24h；e.goods.comparable"
+    },
+    {
+      "key": "model.monitoring_fields",
+      "value": "主键 platform_id；字段含 name/nickname/title/cover_url/goods_url/category_name/current_sales/current_fans/current_price/sales_value/sales_text/sales_precision/sales_min/sales_max/fans_min/fans_max/growth_min/growth_max/growth_is_fallback/rank/collected/last_seen_at/latest_observed_at/source_name/source_ref/source_revision/source_task_id/estimated_daily_revenue/sales_fans_ratio/sales_fans_ratio_precision/seven_day_sales/seven_day_precision/pending_sales/shop_sales/shop_growth/shop_growth_precision/monitor_status/ineligible_reason；趋势观测点 observed_at/sales_value/sales_text/sales_precision/delta_value/estimated_24h_growth/input_precision/interval_hours/growthPoint",
+      "source": "https://data.liuliangfeng.com/assets/TrendPanel-C1ALLnfM.js",
+      "fetched_at": "2026-12-23 11:01 CST",
+      "confidence": "confirmed",
+      "quote": "i.sales_value, i.sales_precision, i.delta_value, i.estimated_24h_growth, i.input_precision, i.interval_hours"
+    },
+    {
+      "key": "model.calculation_version",
+      "value": "可见串 monitor-growth-v3-unbounded-20261115；推断命名：域 monitor-growth · 大版本 v3 · 口径参数 unbounded · 日期戳 20261115；unbounded 指按实际观测间隔折算 24h 日均（依据 UI 文案「按实际间隔折算24小时日均」）",
+      "source": "https://data.liuliangfeng.com/assets/index-C4G7LAH8.js",
+      "fetched_at": "2026-12-23 11:00 CST",
+      "confidence": "probable",
+      "quote": "o.value?.calculation_version===`monitor-growth-v3-unbounded-20261115`"
+    },
+    {
+      "key": "model.cohort_sha256",
+      "value": "cohort_sha256 字段名在前端 bundle 未出现；可见 cohort 相关串 cohorts[i].planned/counts、/manage/cohort/{id}、MONITOR_EVIDENCE_HASH_MISMATCH。推断为同批比较样本集合的成员摘要哈希，用于版本一致性/溯源校验；实际负载登录后核实",
+      "source": "https://data.liuliangfeng.com/assets/ManagePage-ByAtLZ6g.js",
+      "fetched_at": "2026-12-23 11:01 CST",
+      "confidence": "unverified",
+      "quote": "V.value.cohorts[i]?.planned；/manage/cohort/；MONITOR_EVIDENCE_HASH_MISMATCH"
+    },
+    {
+      "key": "model.version_strings",
+      "value": "计算口径版本：monitor-growth-v3-unbounded-20261115；导入包格式：xhs-history-v1、xhs-catalog-job-v1；bundle 内未发现 v1/v2 历史计算口径串",
+      "source": "https://data.liuliangfeng.com/assets/ManagePage-ByAtLZ6g.js",
+      "fetched_at": "2026-12-23 11:01 CST",
+      "confidence": "confirmed",
+      "quote": "xhs-history-v1；xhs-catalog-job-v1"
+    },
+    {
+      "key": "domain.rdap",
+      "value": "LIULIANGFENG.COM；注册商 DNSPod, Inc.（腾讯系，IANA 1697）；注册 2025-11-19 09:07:02Z；到期 2027-11-19 09:07:02Z；状态 client transfer/update prohibited；NS chinchilla.dnspod.net / strike.dnspod.net；注册人信息被隐私保护",
+      "source": "https://rdap.verisign.com/com/v1/domain/liuliangfeng.com",
+      "fetched_at": "2026-12-23 10:58 CST",
+      "confidence": "confirmed",
+      "quote": "\"eventAction\":\"registration\",\"eventDate\":\"2025-11-19T09:07:02Z\""
+    },
+    {
+      "key": "domain.icp",
+      "value": "第三方工商库：主办单位 成都流量蜂文化传媒有限公司；主体备案号 蜀ICP备2025174114号；网站备案号 蜀ICP备2025174114号-1；域名 liuliangfeng.com；审核 2025-12-01。父站页脚一手可见同一备案号。官方备案系统需验证码，未直读；可信度 probable",
+      "source": "https://shuidi.cn/company-dfc5c8f92fab382a408299107f7b8f01.html?from=doubao",
+      "fetched_at": "2026-12-23 10:59 CST",
+      "confidence": "probable",
+      "quote": "主体备案号：蜀ICP备2025174114号；网站备案号：蜀ICP备2025174114号-1；域名：liuliangfeng.com"
+    },
+    {
+      "key": "domain.ct_subdomains",
+      "value": "crt.sh 2026-12-23 快照 81 条记录，去重 12 个域名：liuliangfeng.com、www、ai、caiji、caiwu、cdn、cdnai、dl.caiji、hemiao、key、publish、xhsapi；data.liuliangfeng.com 未在本次快照（证书 2026-12-17 签发，日志滞后）",
+      "source": "https://crt.sh/?q=%25.liuliangfeng.com&output=json",
+      "fetched_at": "2026-12-23 11:00 CST",
+      "confidence": "confirmed",
+      "quote": "publish.liuliangfeng.com、caiji.liuliangfeng.com、xhsapi.liuliangfeng.com、ai.liuliangfeng.com、key.liuliangfeng.com、caiwu.liuliangfeng.com、hemiao.liuliangfeng.com"
+    },
+    {
+      "key": "domain.robots_sitemap",
+      "value": "robots.txt / sitemap.xml / favicon.ico / security.txt 均不存在：请求返回 200 text/html 1064 字节 SPA 首页（nginx history fallback）；HTML 实际引用 /brand-logo.png（508,158 字节 PNG）",
+      "source": "https://data.liuliangfeng.com/robots.txt",
+      "fetched_at": "2026-12-23 10:57 CST",
+      "confidence": "confirmed",
+      "quote": "robots.txt 返回 200, Content-Type: text/html, 1064 字节"
+    },
+    {
+      "key": "parent_site.title",
+      "value": "流量蜂 - 小红书获客系统化咨询官网；Next.js（X-Powered-By: Next.js, x-nextjs-cache: HIT）；meta description：流量蜂为小红书商家提供 AI+运营方法论支持，提供虚拟电商培训与获客陪跑服务，并提供采集、发布、AI工作站等工具",
+      "source": "https://liuliangfeng.com/",
+      "fetched_at": "2026-12-23 10:59 CST",
+      "confidence": "confirmed",
+      "quote": "流量蜂为小红书商家提供 AI+运营方法论支持，提供虚拟电商培训与获客陪跑服务，并提供采集、发布、AI工作站等工具。"
+    },
+    {
+      "key": "parent_site.contact",
+      "value": "父站页脚微信 gengxu04；数据站体验微信 teaxh613（bundle 文案「数据仅用于选品学习与交流！若需免费体验网站，请添加微信：teaxh613」）；两号不同",
+      "source": "https://data.liuliangfeng.com/assets/index-C4G7LAH8.js",
+      "fetched_at": "2026-12-23 11:02 CST",
+      "confidence": "confirmed",
+      "quote": "数据仅用于选品学习与交流！若需免费体验网站，`请添加微信：`teaxh613"
+    },
+    {
+      "key": "parent_site.marketing_claim",
+      "value": "OG 文案「帮助 1000+ 商家打造日增 100 客户的增长系统」为营销话术，商家/客户规模 unverified",
+      "source": "https://liuliangfeng.com/",
+      "fetched_at": "2026-12-23 10:59 CST",
+      "confidence": "unverified",
+      "quote": "帮助 1000+ 商家打造日增 100 客户的增长系统"
+    }
+  ],
+  "dead_ends": [
+    {
+      "target": "商品/店铺榜单、概览、收藏、提交记录、类目、趋势等全部真实业务数据",
+      "blocked_by": "未登录；/api/v1/* 统一 401 LOGIN_REQUIRED；按约束不绕过登录态",
+      "tried": ["8 个端点公开 GET 探测，均 401", "前端 bundle 静态提取字段名与状态码", "未进行任何登录尝试或越权访问"]
+    },
+    {
+      "target": "cohort_sha256 字段本体、数据集成员、批次明细、source_revision 等溯源负载",
+      "blocked_by": "位于 /workbench/dataset 与 /manage/* 响应内，登录后可见；管理后台接口 401",
+      "tried": ["bundle 全量正则检索 cohort_sha256 字段名（未出现）", "manage 系列端点公开探测均 401"]
+    },
+    {
+      "target": "付费/权限层级、会员等级、价格表、试用名额规则、用户/商家数量与样本量",
+      "blocked_by": "数据站无公开定价页；账号为学员/运营密码登录；付费内容不可抓取",
+      "tried": ["bundle 检索价格/会员/付费/额度文案（仅见每日 10 条添加名额文案）", "未登录访问被拒"]
+    },
+    {
+      "target": "Vue / ECharts / Element Plus 精确 semver",
+      "blocked_by": "压缩产物内版本串被剥离，bundle 无 x.y.z 版本串",
+      "tried": ["全量正则 semver、version 属性、库名字符串检索", "仅取得主版本/库身份特征串"]
+    },
+    {
+      "target": "官方备案主体名直读（beian.miit.gov.cn）",
+      "blocked_by": "公共查询需验证码；RDAP 注册人被 DNSPod 隐私保护",
+      "tried": ["第三方工商库交叉核对", "父站页脚备案号一手比对"]
+    },
+    {
+      "target": "data.liuliangfeng.com 的 CT 日志记录",
+      "blocked_by": "本地证书 2026-12-17 签发，crt.sh 本次快照尚未收录（日志滞后）",
+      "tried": ["查询 crt.sh ?q=%.liuliangfeng.com 快照 81 条记录，未见 data 子域"]
+    },
+    {
+      "target": "其他子站（caiji/xhsapi/publish/caiwu/ai 等）技术与数据",
+      "blocked_by": "本次范围限定数据站；未访问这些站点本身",
+      "tried": ["CT 日志仅做域名枚举，未抓取其页面/接口"]
+    }
+  ]
+}
