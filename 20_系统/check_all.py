@@ -30,6 +30,7 @@ STEPS = [
     ("禁用词（语料）", ["20_系统/check_forbidden_words.py"]),
     ("文案闸门自检", ["20_系统/check_copy_gate.py", "--selftest"]),
     ("选题门自检", ["20_系统/check_topic_gate.py", "--selftest"]),
+    ("日历复算校验", ["20_系统/check_calendar_consistency.py"]),
 ]
 SITE = ("站点规则审计", ["40_成品/总站/_build/audit_site_rules.py"])
 
