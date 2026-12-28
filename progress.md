@@ -677,3 +677,57 @@ node C:/Users/xyh/tmp/pw-run/live_sync_doc5.cjs                     # 线上：D
 > `check_preview.cjs` 的 `manual results` 仍是 273：它的手册用例是写死的四份，DOC-005 由新增的 `preview_doc5.cjs` 覆盖。要纳入正式用例，得改 `check_preview.cjs` 的手册清单，留作下一批。
 
 **5. 本批收口状态。** `MANIFEST` §2 现只剩 1 项 ⬜：大文件包 38.6 MB 待 scp 到 251（需要 251 可达与人工确认落点）。
+
+---
+
+## 15. 批次 12：冷备落地 251 + 编号交叉检查（2026-12-28 19:15–19:35）
+
+### 15.1 做了什么（都实测，不是计划）
+
+1. **把「大文件包」真正传上 251**（`MANIFEST` §2 最后一个 ⬜）。先测通路：`Test-NetConnection 192.168.2.251:22` True，`ssh -o BatchMode=yes` 免密可用，`/data` 916 G 用 24 G。然后 tar 流式传输（本机不落临时包）：
+
+```bash
+tar -C "D:/RedNoteOps/30_数据/竞品仓库镜像" -cf - . | ssh -o BatchMode=yes xyh@192.168.2.251 "tar -xf - -C /data/backup/xhs/06_竞品仓库镜像"
+tar -C "D:/RedNoteOps/30_数据/人物素材"   -cf - . | ssh … "tar -xf - -C /data/backup/xhs/03_数据/人物素材"
+tar -C "D:/RedNoteOps/30_数据/选品数据"   -cf - . | ssh … "tar -xf - -C /data/backup/xhs/03_数据/选品数据"
+```
+
+| 落点 | 远端实测 | 本地对照 |
+|---|---|---|
+| `/data/backup/xhs/06_竞品仓库镜像/` | 825 M / 21,888 文件 | 652 M / 1,612 文件（本地统计排除 `node_modules`） |
+| `/data/backup/xhs/03_数据/人物素材/` | 653 M / 506 文件 | 651 M / 506 文件 |
+| `/data/backup/xhs/03_数据/选品数据/` | 8.1 M / 33 文件 | 7.9 M / 33 文件 |
+
+合计 `/data/backup/xhs` **1.5 G**，`/data` 已用 25 G / 845 G 可用。清单与核对命令写进 **`90_归档/251归档清单.md`**。原 `MANIFEST` 记的「38.6 MB」是 12-23 的口径，实际已长到 1.5 G —— 这次按实测传，不按旧数字。
+
+2. **补齐运转手册 §5.6 点名的「编号交叉检查脚本」**：新建 `20_系统/check_index_refs.py`（R1 引用了不存在的编号 / R2 引用已废止 / R3 注册但未被引用（只提示）/ R4 编号格式；退出码 0/1/2）。首跑结果：
+
+```
+注册表：10_规范\索引.csv（74 条，其中废止 0 条）
+扫描：16 个 md 文件，命中引用 68 个编号 / 共 455 处
+[R3] 已注册但全库未引用（6 个，仅提示）：R-08, R-18, R-19, R-21, R-22, T-17
+判定：PASS（R1 0 / R2 0 / R4 0；R3 未引用 6）
+```
+
+即：**手册里 455 处编号引用，没有一处指向不存在的编号**；只有 6 个注册项还没被任何手册引用（不是错，是这批条目还没落到正文里，属可追的覆盖缺口）。
+
+3. **把 DOC-005 纳入正式验收用例**：`_build/check_preview.cjs` 增加一段「进 `#/b/doc5` → 必要时再解锁 → 断言正文 >8,000 字符、H1 含「市场拆解」、`h2` ≥8、含 `30,869` 与「飞书原档」」。首跑 rc=0：
+
+```
+Manual and specification chapter links, back and forward, refresh and legacy link OK
+DOC-005 manual page OK, chars 12388 h2 16
+manual results 273
+Local handoff, independent shortlist, … mobile width OK
+```
+
+> 踩坑记录：单文件站是 hash 路由，`page.goto(url+"#/b/doc5")` 若已解锁则**不会再出现门页**，硬调 `page.fill("#gpw")` 会 `TimeoutError`。改成「先看 `#gpw` 是否可见，可见才解锁」的 `maybeUnlock`。这条对以后写线上/本地校验脚本都适用。
+
+### 15.2 现在的账
+
+| 项 | 状态 |
+|---|---|
+| `MANIFEST` §2 待同步表 | **全部 ✅**（判定/运转手册、索引 74 条、市场拆解、tokens、7 脚本、模板 + 样张、大文件包） |
+| 站点线上 | release `7724307077947395022`，五份手册 + 21 项导航 |
+| 冷备 | 251 `/data/backup/xhs` 1.5 G，清单在 `90_归档/251归档清单.md` |
+| 编号一致性 | `check_index_refs.py` PASS（455 处引用零悬空） |
+| 仍待人工 | `review_score` 全空、`index.html` 写锁、T-03 评论补采（`auth`）、T-08 实机 |
