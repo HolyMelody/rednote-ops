@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-27",
+  "fetchedAt": "2026-12-27T09:00:08+08:00",
+  "sites": {
+    "liuliangfeng.com": {
+      "url": "https://liuliangfeng.com",
+      "reachable": true,
+      "status": 200,
+      "title": "流量蜂 - 小红书获客系统化咨询官网",
+      "beian": "蜀ICP备2025174114号",
+      "keyCopy": "流量蜂专注小红书流量获客，提供虚拟电商培训、获客陪跑及 AI 小红书工具矩阵。帮助 1000+ 商家打造日增 100 客户的增长系统。",
+      "version": null,
+      "error": null
+    },
+    "data.liuliangfeng.com": {
+      "url": "https://data.liuliangfeng.com",
+      "reachable": true,
+      "status": 200,
+      "title": "流量蜂虚拟选品中心",
+      "beian": null,
+      "keyCopy": null,
+      "version": null,
+      "error": null
+    }
+  }
+}
