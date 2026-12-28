@@ -12,9 +12,9 @@ git -C "D:/RedNoteOps" status --short --branch
 git -C "D:/RedNoteOps" diff --cached --stat
 ```
 
-- 分支 `main`，最新提交 `263f97c`；暂存区为空。
-- 未提交成果**全部保留**：6 项已跟踪修改（`.gitignore`、`40_成品/总站/_build/site_build.py`、竞品情报 `data/*` 与 `state/seen.json`）+ 12 项未跟踪（站点 `check_preview.cjs`、竞品情报日志 6 份、站点快照 5 份）+ 本轮新增 `_ops/rooms/101/events.jsonl`、`state/rednoteops/brief.txt`、`progress.md`、`AGENTS.md`、`NEXT_AGENT.md`、`roadmap.md`。
-- **不要 `git add .`**，不要清理这些文件，归属未确认。
+- 分支 `main`，最新提交 `1d24bcc`（批次 11 收口，已推 GitHub `HolyMelody/rednote-ops` 与 Gitee `xyh0817/rednote-ops`）；**工作树干净**，暂存区为空。
+- 线上站点 release **`7724307077947395022`**（含第五份手册 DOC-005 市场拆解）。
+- **不要 `git add .`**（会吞 `90_归档/竞品仓库镜像/` 15 个第三方仓），逐路径 `git add`。
 
 ## 2. 必读顺序
 
@@ -26,9 +26,16 @@ git -C "D:/RedNoteOps" diff --cached --stat
 
 ## 3. 第一件该做的事
 
-按 `roadmap.md` §3：**P0-1（口令轮换 + 品牌解耦 + 上线）已闭环**——线上现在跑 `release 7724293001980578768`，门页标题与品牌名不再含口令，旧口令在线上实测被拒（`progress.md` §13）。
+按 `roadmap.md` §3：**P0-1（口令轮换 + 品牌解耦 + 上线）已闭环**，**手册与云空间同步也已闭环**（`progress.md` §14）：站内五份手册（DOC-001…005）与飞书原档对齐、`10_规范/索引.csv` 74 条、`20_系统/` 补齐 7 个脚本 + tokens + 模板 v2 + 样张 PDF。
 
-剩下的第一优先是 **P1**（T-03 评论补采，101 房已登记 `auth` 阻塞）与 **P2**（`40_成品/总站/index.html` 被外部进程写锁，锁释放后 `cp _deploy/index.html index.html` 对齐仓库记录）。
+现在能做且不越权的事，按性价比排：
+
+1. **`40_成品/总站/index.html` 与线上对齐**（外部写锁，锁释放后 `cp _deploy/index.html index.html`；**不要反复试**）。
+2. **大文件包 38.6 MB scp 到 251**（`MANIFEST` §2 唯一剩下的 ⬜，需 251 可达 + 落点确认）。
+3. **房间红灯**：`room.py doctor` 的 `review_score` 空必须人来填，代理**不得代填**；sha 不符与 evidence 不可寻址可查不可跨房代改。
+4. T-03 评论补采（101 房登记 `auth` 阻塞）、T-08 手机核对（实机）。
+
+验收口径：站点改版后依次跑 `audit_site_rules.py`（R1~R6）→ `check_preview.cjs`（含 DOC-005 用例）→ 部署 → 线上逐页核对（`progress.md` §14.4 有完整命令）。
 
 ## 4. 本地验收命令速查（不触发发布/正式服务）
 
@@ -54,7 +61,7 @@ python "C:/Users/xyh/Doubao/skills/ops-room/room.py" --root "D:/RedNoteOps" doct
 
 - `schtasks.exe` 被本机安全策略 Program Blacklist 拦截，不可绕过；不要换命令尝试。
 - `site_build.py` 的 `localPreview` 只对文件名 `preview.html` 生效；输出到其他名字会缺 `.transfer` 链接而验收失败。
-- `20_系统/` 缺 `templates/` 与 `tokens/`，无法本地渲样张；竞品情报 `run_daily.bat` 会请求外部站点并推群，未授权不要跑。
+- `20_系统/` 现有 `templates/`（TPL-001 v2 解包）、`tokens/`（tokens.json 15 键）、7 个云空间脚本与 `40_成品/样张/样张.pdf`；渲染样张可直接跑 `20_系统/templates/build.py`。仍缺的是 `render_notice.py`（云空间 `04_脚本` 里就没有，不是没下）。竞品情报 `run_daily.bat` 会请求外部站点并推群，未授权不要跑。
 - `lark-cli` **可用**（`sandbox_envs_dir\envs\<env>\override_dlcs\lark-cli.exe`，v1.0.125）：部署为 `cd 40_成品/总站/_deploy && lark-cli apps +deploy --app-id app_17mjcd2vkb8 --dir .`；`+get / +release-get / +release-list` 只读排障同样可用。见 `progress.md` §13.1。
 - `40_成品/总站/index.html` 长期被外部进程写锁，`cp`/`os.replace`/`>>` 都会内核级挂起（`timeout` 也杀不掉），**不要反复试**；新版一律落 `_deploy/index.html`。见 `progress.md` §10.3、§13.6。
 - 运行 `site_build.py` 时**不要接 `head`/`tail` 管道**（会导致子进程管道挂起），改为重定向到日志文件。

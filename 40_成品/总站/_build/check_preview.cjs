@@ -115,6 +115,37 @@ const accessIds=async({dbName,ids})=>{
     await checkChapter("#/b/spec#h-p00","b/spec");
     await page.click(".brand");
     console.log("Manual and specification chapter links, back and forward, refresh and legacy link OK");
+    // DOC-005（市场拆解手册）：章节目录可点、正文口径在位（2026-12-28 新增手册）
+    {
+      const previewUrl=pathToFileURL(preview).href;
+      const maybeUnlock=async()=>{
+        if(await page.locator("#gpw").isVisible().catch(()=>false)) return unlock();
+        await page.waitForTimeout(400);
+        if(await page.locator("#gpw").isVisible().catch(()=>false)) return unlock();
+      };
+      await page.goto(previewUrl+"#/b/doc5");
+      await page.waitForTimeout(400);
+      await maybeUnlock();
+      await page.waitForSelector("#view article.md", {timeout:8000});
+      const doc5=await page.evaluate(()=>{
+        const art=document.querySelector("#view article.md");
+        const t=art?.innerText||"";
+        return {chars:t.length,
+                h1:(art?.querySelector("h1")?.textContent||"").trim(),
+                h2:art?art.querySelectorAll("h2").length:0,
+                hasStat:t.includes("30,869"),
+                hasSource:t.includes("飞书原档")};
+      });
+      assert.ok(doc5.chars>8000,`DOC-005 正文偏短：${doc5.chars}`);
+      assert.ok(doc5.h1.includes("市场拆解"),`DOC-005 H1 异常：${doc5.h1}`);
+      assert.ok(doc5.h2>=8,`DOC-005 章节数偏少：${doc5.h2}`);
+      assert.ok(doc5.hasStat,"DOC-005 缺 30,869 实证口径");
+      assert.ok(doc5.hasSource,"DOC-005 缺同步来源说明");
+      console.log("DOC-005 manual page OK, chars",doc5.chars,"h2",doc5.h2);
+      await page.goto(previewUrl);
+      await page.waitForTimeout(400);
+      await maybeUnlock();
+    }
     await page.click(".shelves a");
     await page.waitForSelector("#gbody tr");
     const chosen=page.locator("#gbody tr").first();
