@@ -180,7 +180,13 @@ def main():
                             "error": "missing"})
             missing += 1
             continue
-        label = t if t.startswith("http") else os.path.relpath(t, ROOT)
+        if t.startswith("http"):
+            label = t
+        else:
+            try:
+                label = os.path.relpath(t, ROOT)
+            except ValueError:      # 跨盘符（预览文件落在 C: 时）保留绝对路径，不抛错
+                label = t
         try:
             txt = read_text(t)
         except Exception as e:

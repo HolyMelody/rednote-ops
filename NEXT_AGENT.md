@@ -13,7 +13,7 @@ git -C "D:/RedNoteOps" diff --cached --stat
 ```
 
 - 分支 `main`，最新提交见 `git log --oneline -1`（批次 13~16 已推 GitHub `HolyMelody/rednote-ops` 与 Gitee `xyh0817/rednote-ops`）；**工作树干净**，暂存区为空。
-- 线上站点 release **`7724307077947395022`**（含第五份手册 DOC-005 市场拆解）。
+- 线上站点 release **`7724322458937592760`**（五份手册 + 「规范与脚本」页的自检工具清单与 6 项自检现状表）。上一个 release `7724307077947395022` 保留可回滚。
 - **不要 `git add .`**（会吞 `90_归档/竞品仓库镜像/` 15 个第三方仓），逐路径 `git add`。
 - **一条命令体检全部前置检查**：`python -B -X utf8 20_系统/check_all.py --site`（编号一致性 / 禁用词 / 文案闸门自检 / 选题门自检 / 站点规则审计；全 PASS 时 rc=0）。
 

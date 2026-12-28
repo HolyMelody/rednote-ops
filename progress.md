@@ -984,3 +984,39 @@ R5 第一版我自己编了一组阈值（50/200/500/1500），跑出 53 处「�
 [PASS] 编号一致性 / 禁用词 / 文案闸门自检 / 选题门自检 / 日历复算校验 / 站点规则审计
 判定：全 PASS   rc=0
 ```
+
+## §21 批次 18：把工具线接上站（「规范与脚本」页）+ 部署与线上核对
+
+工具在本地跑得通，但站上还没有它们的位置——「规范与脚本」页（`#/b/spec`）原来只列 13 条旧脚本。这批做两件事：**把 7 条新脚本登记进站，并把「自检现状」作为一张 6 项表放到页面上**（读数全部是 `check_all.py --site` 的实跑结果，不是承诺值）。
+
+### 21.1 改了什么
+
+`_build/site_build.py` 的 `page_spec()` 里：
+
+1. 脚本清单新增 7 行：`check_all.py`、`check_index_refs.py`、`check_forbidden_words.py`、`check_copy_gate.py`、`check_topic_gate.py`、`check_calendar_consistency.py`、`10_规范/判定台账.csv`。
+2. 追加「自检现状（2026-12-28 实跑）」表：6 行（编号一致性 74 条/455 处；禁用词 17 文件 68 处全为引用；文案闸门 3/3；选题门 3/3；日历复算 225 行×128 族逐字节一致 65,804 B；站点审计 R1~R6），并在表下写清**判不了的三项**（A 版式 / D 商业终判 / 内容真实性抽检 10%）与该跑的命令。
+
+### 21.2 两个坑（都记下来）
+
+- **`%` 与中文标点撞车**：`'…要抽检 10%。</p>'` 用 `%` 拼字符串时，`10%。` 里的 `%` 被当成格式符，报 `ValueError: unsupported format character '?' (0x3002)`。改成 `10%%`。这类错误只在构建时炸，编辑器看不出来。
+- **`audit_site_rules.py` 跨盘符崩**：`--target /c/.../preview.html` 时 `os.path.relpath(t, ROOT)` 抛 `ValueError: path is on mount 'C:', start on mount 'D:'`。加了 try/except 保留绝对路径——和批次 13 在 `check_forbidden_words.py` 里踩的是同一个坑，说明「预览/临时文件放 C:、仓库在 D:」这个习惯会反复咬人。
+
+### 21.3 验收链（每步都可复跑）
+
+| 步 | 命令 | 结果 |
+|---|---|---|
+| 构建 | `python -B -u -X utf8 _build/site_build.py --out <tmp>/preview.html` | rc=0，明文 2.93 MB / 选品库 4.17 MB → 密文 3.60 MB，15 张图 |
+| 规则审计 | `_build/audit_site_rules.py --target <tmp>/preview.html` | R1~R6 全 PASS（PBKDF2 190,000 / AES-GCM-256 / 零外链 / noindex / 凭据 0 命中 / 旧品牌 0 命中） |
+| 页面验收 | `check_preview.cjs --preview <tmp>/preview.html` | rc=0，`manual results 273`，DOC-005 `chars 12388 h2 16` |
+| 部署 | `cd _deploy && lark-cli apps +deploy --app-id app_17mjcd2vkb8 --dir .` | release `7724322458937592760` accepted（publishing，zip 2,834,404 B）→ 轮询第 1 次即 finished |
+| 线上审计 | `audit_site_rules.py --url <线上地址>` | R1~R6 全 PASS（3,828,127 B） |
+| 线上逐项核对 | `live_spec_check.cjs`（新写） | 门页解锁 OK；页面「规范与脚本」30,677 字符 / 表格 145 行；`自检现状` `check_all.py` `check_calendar_consistency.py` `判定台账.csv` `check_topic_gate.py` 五个标记全命中；截图 `C:\Users\xyh\tmp\pw-run\shot_spec_gate.png` |
+
+### 21.4 账
+
+| 项 | 值 |
+|---|---|
+| 线上 release | `7724322458937592760`（旧的 `7724307077947395022` 保留可回滚） |
+| `release_id.txt` / `release_history.txt` | 已更新（history 追加一行说明，不是裸 ID） |
+| 站内导航 | 仍 21 项（本轮没加页面，只给已有页补内容） |
+| `_deploy/index.html` | 3,777,332 B，与线上同源 |
