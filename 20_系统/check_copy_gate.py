@@ -277,9 +277,75 @@ def selftest():
     return 0 if ok == len(SELFTEST) else 1
 
 
+def run_batch(csv_path, args):
+    """批量：CSV 每行一条文案，列名取 `标题`/`正文`（也认 title/body/标题文案/正文文案），可选 `业务ID`。"""
+    import csv as _csv
+    rows = list(_csv.DictReader(io.open(csv_path, encoding="utf-8-sig")))
+    if not rows:
+        print("FAIL 批处理文件为空：%s" % csv_path)
+        return 3
+    def pick(row, names):
+        for n in names:
+            if n in row and row[n]:
+                return row[n]
+        return ""
+    head = rows[0].keys()
+    tkey = [k for k in ("标题", "title", "标题文案") if k in head]
+    bkey = [k for k in ("正文", "body", "正文文案") if k in head]
+    if not bkey:
+        print("FAIL 批处理 CSV 缺正文列（正文 / body / 正文文案）。现有列：%s" % "、".join(head))
+        return 3
+    print("批量过闸门：%d 条（标题列 %s / 正文列 %s）\n" % (
+        len(rows), tkey[0] if tkey else "无", bkey[0]))
+    tally = {"可发": 0, "待改": 0, "不出片": 0}
+    detail = []
+    worst = 0
+    for i, row in enumerate(rows, start=2):
+        title = pick(row, tkey) if tkey else ""
+        body = pick(row, bkey)
+        text = (title + "\n" + body) if title else body
+        class A:
+            pass
+        a = A()
+        a.ai = args.ai
+        a.ai_declared = args.ai_declared
+        a.title = title
+        a.form = args.form
+        results, verdict, code = run_gate(text, a)
+        tally[verdict] += 1
+        worst = max(worst, code)
+        fails = [r["id"] for r in results if r["level"] == "fail"]
+        warns = [r["id"] for r in results if r["level"] == "warn"]
+        line = "第 %-3d 行 %-5s %s" % (i, verdict, (title or body)[:34].replace("\n", " "))
+        if fails:
+            line += "  FAIL:" + ",".join(fails)
+        if warns:
+            line += "  WARN:" + ",".join(warns)
+        print(line)
+        detail.append((i, title or body, verdict, results))
+        if not args.no_ledger:
+            append_ledger((pick(row, ["业务ID", "biz_id", "id"]) or "BATCH-%d" % i),
+                          verdict, results, os.path.abspath(csv_path))
+    print("\n小计：可发 %d / 待改 %d / 不出片 %d（共 %d 条）" % (
+        tally["可发"], tally["待改"], tally["不出片"], len(rows)))
+    bad = [d for d in detail if d[2] == "不出片"]
+    if bad:
+        print("\n不出片的 %d 条，逐条失分：" % len(bad))
+        for i, name, _v, results in bad[:5]:
+            miss = "；".join("%s %s" % (r["id"], "、".join(h[2] for h in r["hits"][:3]))
+                            for r in results if r["hits"])
+            print("  第 %d 行 %s → %s" % (i, (name or "")[:30], miss))
+        if len(bad) > 5:
+            print("  …其余 %d 条" % (len(bad) - 5))
+    if not args.no_ledger:
+        print("\n台账：已追加 %d 行 → %s" % (len(rows), os.path.relpath(LEDGER, ROOT)))
+    return worst
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--file")
+    ap.add_argument("--batch", help="批量 CSV：每行一条文案（列：标题 / 正文，可选 业务ID）")
     ap.add_argument("--title", default="")
     ap.add_argument("--form", default="", help="资料/模板/卡片/错题本/计划表/月报")
     ap.add_argument("--ai", default="", help="used / none")
@@ -291,6 +357,11 @@ def main():
 
     if args.selftest:
         return selftest()
+    if args.batch:
+        if not os.path.exists(args.batch):
+            print("FAIL 批处理文件不存在：%s" % args.batch)
+            return 3
+        return run_batch(args.batch, args)
     if not args.file or not os.path.exists(args.file):
         print("FAIL 草稿不存在：%s（--file）" % (args.file or "(未给)"))
         return 3

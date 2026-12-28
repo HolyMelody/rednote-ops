@@ -1037,3 +1037,30 @@ manual results 273
 断言 9 条：`#/b/spec` 正文 >20,000 字符、含「自检现状」、含 `check_all.py` / `check_calendar_consistency.py` / `check_topic_gate.py` / `判定台账.csv`、含「内容真实性要抽检」（判不了的三项说明）、`h2` 里有「自检现状」、表格行 ≥30。
 
 > 坑：第一版取 `#view article.md` 的 innerText，只有 **2,213** 字符，直接断言失败。原因是 `page_spec()` 把两张表插在 `</section>` 之前（`article.md` 之外），表格不在 `article.md` 里。改成取 `#view` 全文 → 30,437 字符 / 145 行。**「页面正文」和「article.md 正文」不是一回事**，这和 §14.5 那条「点导航会过门页」一样，是单文件站的结构性陷阱。
+
+## §23 批次 20：文案闸门支持批量（`--batch`）+ 站内更新记录与再部署
+
+单条过闸门只能管「写完这一篇」，实际发的时候是一批（一个系列 10~20 条）。给 `20_系统/check_copy_gate.py` 加 `--batch`：
+
+```
+$ python -B -X utf8 20_系统/check_copy_gate.py --batch 20_系统/样例/文案过闸门/批量样例.csv --no-ledger --form 模板
+批量过闸门：3 条（标题列 标题 / 正文列 正文）
+
+第 2   行 可发    公基高频考点卡片 12 张
+第 3   行 不出片   必过公基押题包  FAIL:C1,C2
+第 4   行 可发    职测综应答题卡模板
+
+小计：可发 2 / 待改 0 / 不出片 1（共 3 条）
+
+不出片的 1 条，逐条失分：
+  第 3 行 必过公基押题包 → C1 必过、包过；C2 加微信
+rc=2
+```
+
+口径：CSV 列 `标题 / 正文 / 业务ID`（也认 `title/body/标题文案/正文文案`）；逐行判定、逐行落台账；**整批退出码取最差那一行**（有不出片的就 rc=2）；`--no-ledger` 给回归样例用，避免把测试数据写进真账。样例入 `20_系统/样例/文案过闸门/批量样例.csv`。
+
+踩坑两处：
+1. 首跑为了省事没加 `--no-ledger`，3 行测试数据写进了 `判定台账.csv`；当场把文件回写成「只剩表头」（BOM 保留），复核 `rows 1`。**台账是真账，样例一律 `--no-ledger`。回写时多补了行尾 CRLF，与原始表头字节不同（原表头末尾无换行），已 `git checkout -- 10_规范/判定台账.csv` 恢复原字节；以后再遇到测试写入，按「删掉那几行、保留原表头字节」处理，不整文件回写。**台账是真账，样例一律 `--no-ledger`**。
+2. `_build/site_updates.json` 追加新条目必须**插在数组最前**（构建期断言「按时区并倒序」），追加到尾部直接 `ValueError: 站点更新记录须包含时区并按时间倒序排列`。
+
+上站与验收：`page_spec()` 的脚本清单补「`--batch` 一次过一批 CSV」，自检块下补一条批量复跑命令；`site_updates.json` 加一条。构建 rc=0（密文 3.60 MB）→ 本地 `audit_site_rules --target` R1~R6 PASS → `check_preview.cjs` rc=0（`Spec page self-check OK, chars 30577 rows 145`、`manual results 273`）→ 部署 release `7724325439665900774`（zip 2,834,741 B，第 2 次轮询 finished）→ 线上 `audit --url` R1~R6 PASS（3,828,499 B）→ `live_spec_check.cjs` 线上核对 PASS（规范页 30,817 字符 / 145 行）。`check_preview.cjs` 的 spec 断言从 9 条加到 10 条（多一条 `--batch`）。`check_all.py --site` 6/6 PASS rc=0。

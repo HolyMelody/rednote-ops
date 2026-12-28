@@ -749,7 +749,7 @@ def page_spec():
         ("20_系统/check_all.py", "统一前置检查入口：一条命令跑 6 项，全 PASS 时 rc=0", "入库"),
         ("20_系统/check_index_refs.py", "编号一致性：注册表 74 条 / 455 处引用，R1/R2/R4 零悬空", "入库"),
         ("20_系统/check_forbidden_words.py", "禁用词扫描：6 类词表，corpus（语料豁免）/ draft（零豁免）两模式", "入库"),
-        ("20_系统/check_copy_gate.py", "文案过闸门：10 项 C/B 判定，结论追加进判定台账", "入库"),
+        ("20_系统/check_copy_gate.py", "文案过闸门：10 项 C/B 判定，结论追加进判定台账；<code>--batch</code> 一次过一批 CSV 文案", "入库"),
         ("20_系统/check_topic_gate.py", "选题供给门：D 类四档（可做同质 / 只做差异 / 不做同质 / 数据不足）", "入库"),
         ("20_系统/check_calendar_consistency.py", "日历数字复算：R0~R6，含重跑 build_stats 逐字节比对", "入库"),
         ("10_规范/判定台账.csv", "判定留痕：judgment_id / 规则版本 / 四类结果 / 失分明细，只追加", "入库"),
@@ -774,7 +774,9 @@ def page_spec():
            'A 版式要看渲染结果（归站点审计）、D 的商业终判要人看竞品与审美、内容真实性要抽检 10%%。</p>'
            '<div class="tw"><table class="md"><thead><tr><th>检查项</th><th>读数</th>'
            '<th class="r">结果</th></tr></thead><tbody>%s</tbody></table></div>'
-           '<p>复跑：<code>python -B -X utf8 20_系统/check_all.py --site</code></p>' % chrows)
+           '<p>复跑：<code>python -B -X utf8 20_系统/check_all.py --site</code></p>'
+           '<p>批量文案：<code>python -B -X utf8 20_系统/check_copy_gate.py --batch 文案表.csv</code>'
+           '（列：标题 / 正文 / 业务ID），逐行出结论，最差的那行的退出码当整批退出码。</p>' % chrows)
     body = md_page("规范与脚本", "四份作业规范是这套系统的「法」：判定指标、正本规则、生产结构、"
                    "竞品情报作业口径。下面是可复算脚本清单——每一条都能自己跑一遍。", files)
     head, sep, tail = body.rpartition("</section>")

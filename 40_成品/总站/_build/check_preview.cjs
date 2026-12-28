@@ -171,6 +171,7 @@ const accessIds=async({dbName,ids})=>{
                 calCheck:t.includes("check_calendar_consistency.py"),
                 ledger:t.includes("判定台账.csv"),
                 topicGate:t.includes("check_topic_gate.py"),
+                batch:t.includes("--batch"),
                 limits:t.includes("内容真实性要抽检")};
       });
       assert.ok(spec.chars>20000,`规范页正文偏短：${spec.chars}`);
@@ -179,6 +180,7 @@ const accessIds=async({dbName,ids})=>{
       assert.ok(spec.calCheck,"规范页缺 check_calendar_consistency.py");
       assert.ok(spec.ledger,"规范页缺 判定台账.csv");
       assert.ok(spec.topicGate,"规范页缺 check_topic_gate.py");
+      assert.ok(spec.batch,"规范页缺批量过闸门（--batch）复跑命令");
       assert.ok(spec.limits,"规范页缺「判不了的三项」说明");
       assert.ok(spec.h2.some(h=>h.includes("自检现状")),"规范页 h2 缺 自检现状");
       assert.ok(spec.rows>=30,`规范页表格行偏少：${spec.rows}`);

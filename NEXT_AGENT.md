@@ -50,6 +50,7 @@ python -B -X utf8 20_系统/check_all.py --site          # 5 项，全 PASS 时 
 python -B -X utf8 20_系统/check_index_refs.py            # 编号一致性
 python -B -X utf8 20_系统/check_forbidden_words.py       # 禁用词（--mode draft 扫成品初稿）
 python -B -X utf8 20_系统/check_copy_gate.py --selftest  # 文案闸门 3/3
+python -B -X utf8 20_系统/check_copy_gate.py --batch 20_系统/样例/文案过闸门/批量样例.csv --no-ledger  # 批量：可发 2 / 不出片 1，rc=2
 python -B -X utf8 20_系统/check_topic_gate.py --kw 公基,事业单位,三支一扶,选调
 
 # 站点改版验收（需本机 Chrome；playwright 装在仓库外临时目录，详见 progress.md §2）
