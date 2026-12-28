@@ -102,8 +102,8 @@ const accessIds=async({dbName,ids})=>{
     await page.click('#drawer [data-id="b/spec"]');
     const specLinks=page.locator('#view .toc a[href^="#/b/spec#"]');
     await specLinks.first().waitFor();
-    assert.equal(await specLinks.count(),4);
-    for(let i=0;i<4;i++){
+    assert.equal(await specLinks.count(),5);
+    for(let i=0;i<5;i++){
       const link=specLinks.nth(i);
       const hash=await link.getAttribute("href");
       await link.click();

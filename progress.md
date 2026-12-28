@@ -1064,3 +1064,31 @@ rc=2
 2. `_build/site_updates.json` 追加新条目必须**插在数组最前**（构建期断言「按时区并倒序」），追加到尾部直接 `ValueError: 站点更新记录须包含时区并按时间倒序排列`。
 
 上站与验收：`page_spec()` 的脚本清单补「`--batch` 一次过一批 CSV」，自检块下补一条批量复跑命令；`site_updates.json` 加一条。构建 rc=0（密文 3.60 MB）→ 本地 `audit_site_rules --target` R1~R6 PASS → `check_preview.cjs` rc=0（`Spec page self-check OK, chars 30577 rows 145`、`manual results 273`）→ 部署 release `7724325439665900774`（zip 2,834,741 B，第 2 次轮询 finished）→ 线上 `audit --url` R1~R6 PASS（3,828,499 B）→ `live_spec_check.cjs` 线上核对 PASS（规范页 30,817 字符 / 145 行）。`check_preview.cjs` 的 spec 断言从 9 条加到 10 条（多一条 `--batch`）。`check_all.py --site` 6/6 PASS rc=0。
+
+## §24 批次 21：补上「索引里有、正文没落地」的 6 条（R3 归零）+ 规范页五份
+
+`check_index_refs.py` 的 R3 从批次 12 起一直报 6 个编号没人引用：`R-08, R-18, R-19, R-21, R-22, T-17`。这 6 条是索引从平台文档抽出来、但正文写作时漏掉的**边界类**与**运行时类**——`00_判定指标` 管「怎么判」、`01_正本规则` 管「什么不许碰」，中间缺一层「平台怎么罚、罚到谁头上」。
+
+新建 `10_规范/09_规则覆盖补注.md`，每条写「触发场景 → 我们做什么 → 落到哪」，不抄平台原文、只写我们的动作：
+
+| 编号 | 我们实际的动作 |
+|---|---|
+| R-08 退出后再入驻禁入期 | 不设「备用号轮换」预案；账号出问题就停手整改，不靠换壳继续 |
+| R-18 买手导流处罚阶梯 | 一次都不做导流；罚是阶梯的（首次只限权 7 天）容易让人试一次，所以口径前移到 C2 命中即不出片 |
+| R-19 关联账号联动处置 | 不做自家矩阵；竞品档案的「账号矩阵表」只作观察对象，不作自营扩张依据 |
+| R-21 商品笔记双价值 | 每条商品笔记必带一个可互动钩子（选择题 / 自测表 / 踩坑提问），发布后 30 天记保存·评论·转化三项 |
+| R-22 蒲公英入驻条件 | 现阶段不接商单，不为凑 1000 粉刷互动；这是门槛不是方向 |
+| T-17 本机 Node 运行时 | headless 验收走仓库外 `playwright-core` + 系统 Chrome，升级 Node 前先跑 `check_preview.cjs` |
+
+实测：
+
+```
+$ python -B -X utf8 20_系统/check_index_refs.py
+注册表：10_规范\索引.csv（74 条，其中废止 0 条）
+扫描：18 个 md 文件，命中引用 74 个编号 / 共 468 处
+判定：PASS（R1 0 / R2 0 / R4 0；R3 未引用 0）
+```
+
+顺带把 09 挂上站：`page_spec()` 的文档清单加 `09_规则覆盖补注.md`（fid `p09`），导语从「四份作业规范」改「五份」；`check_preview.cjs` 的规范页章节链接断言 4→5。构建 rc=0（密文 3.61 MB）→ 本地审计 R1~R6 PASS → `check_preview.cjs` rc=0（`Spec page self-check OK, chars 32998 rows 145`）→ 部署 release `7724328200010173669`（zip 2,837,223 B，第 2 次轮询 finished）→ 线上 `audit --url` PASS（3,832,211 B）→ `live_spec_check.cjs` 线上规范页 33,238 字符 / 145 行、五标记全命中。
+
+`release_id.txt` → `7724328200010173669`；`index.new.html` 同步成新构建（3,781,416 B，与 `_deploy/index.html` 同字节）。`audit_site_rules.py` 不带参数时会连带审 `_deploy/index.html`、`index.new.html`、线上三处，本次三处全 PASS。

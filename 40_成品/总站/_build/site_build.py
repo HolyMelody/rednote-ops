@@ -728,7 +728,8 @@ def page_spec():
     spec = os.path.join(ROOT, "10_规范")
     files = []
     for fn, fid in (("00_判定指标.md", "p00"), ("01_正本规则.md", "p01"),
-                    ("02_生产结构.md", "p02"), ("03_竞品情报作业.md", "p03")):
+                    ("02_生产结构.md", "p02"), ("03_竞品情报作业.md", "p03"),
+                    ("09_规则覆盖补注.md", "p09")):
         p = os.path.join(spec, fn)
         if os.path.exists(p):
             files.append((fid, p))
@@ -777,8 +778,9 @@ def page_spec():
            '<p>复跑：<code>python -B -X utf8 20_系统/check_all.py --site</code></p>'
            '<p>批量文案：<code>python -B -X utf8 20_系统/check_copy_gate.py --batch 文案表.csv</code>'
            '（列：标题 / 正文 / 业务ID），逐行出结论，最差的那行的退出码当整批退出码。</p>' % chrows)
-    body = md_page("规范与脚本", "四份作业规范是这套系统的「法」：判定指标、正本规则、生产结构、"
-                   "竞品情报作业口径。下面是可复算脚本清单——每一条都能自己跑一遍。", files)
+    body = md_page("规范与脚本", "五份作业规范是这套系统的「法」：判定指标、正本规则、生产结构、"
+                   "竞品情报作业口径，外加一份「索引里有、正文里没落地」的边界补注。"
+                   "下面是可复算脚本清单——每一条都能自己跑一遍。", files)
     head, sep, tail = body.rpartition("</section>")
     return head + table + chk + sep + tail
 
