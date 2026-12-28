@@ -29,7 +29,14 @@
 
 **注意（2026-12-28 实测）**：站点口令与公开 GitHub 账号名相同，因此仓库历史文档中的账号名处会命中该口令子串；新写任何文档时不要复制完整 GitHub 克隆 URL 或账号名。更换口令的方案与 SOP 见 `progress.md` §7.1（待授权）。
 
-**站点外壳硬规则（2026-12-28 批次 9 血案后立）**：门页的 `<title>`、导航 `.brand`、`document.title` **一律不得**使用口令字面值、个人账号名或其子串——口令写在 title 里等于把锁挂在门上却不锁。每次跑完 `site_build.py` 必须做一次口令字面值扫描（`python C:/Users/xyh/tmp/pw-run/audit_site_rules.py`，要求 `R4 credential_hits` 为空）再谈上线。
+**站点外壳硬规则（2026-12-28 批次 9 血案后立）**：门页的 `<title>`、导航 `.brand`、`document.title` **一律不得**使用口令字面值、个人账号名或其子串——口令写在 title 里等于把锁挂在门上却不锁。每次跑完 `site_build.py` 必须过一次闸门：
+
+```
+cd 40_成品/总站 && python -B -X utf8 _build/audit_site_rules.py            # R1~R6，要求「总判定：PASS」
+python -B -X utf8 _build/audit_site_rules.py --target <线上地址>            # 部署后复核同一套规则
+```
+
+`R1` 加密口径（PBKDF2≥150000/AES-256-GCM/原生 WebCrypto）、`R2` 运行时零第三方子资源、`R3` noindex、`R4` 凭据字面值、`R5` 旧品牌与账号名、`R6` 结构。线上模式会把豆包外框注入的子资源单列为 `platform_injected`，不算违规。
 
 发通知只走 `pwsh -File C:\Users\xyh\.rn-ops\notify.ps1 -Text "内容" -Level ok|info|alert`，调用方永远看不到 URL。
 
