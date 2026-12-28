@@ -618,3 +618,62 @@ node C:/Users/xyh/tmp/pw-run/live_sync_check.cjs                        # 线上
 | 2 | 排版令牌 tokens / 渲染器 7 个脚本 / 三套模板 + 样张 PDF | 云空间 `02_模板与skill`、`04_脚本` 未下载 | `lark-cli drive` 列目录 → `+download` 落到 `20_系统/` |
 | 3 | `40_成品/总站/index.html` 与线上不一致 | 外部进程写锁（内核级，`cp`/`os.replace`/`>>` 全挂起） | 锁释放后一条 `cp` 对齐，勿反复试 |
 | 4 | 房间红灯（`review_score` 空 / 产物 sha 不符 / evidence 不可寻址） | 代理不得代填评分、不得跨房代改 | 只登记，等人复核 |
+
+### 14.7 批次 11 后半程：索引 74 条、DOC-005 上线、云空间 7 脚本 + 令牌 + 样张落地（2026-12-28 18:50–19:15）
+
+同批继续清 `MANIFEST` §2 的其余 ⬜，结果如下。
+
+**1. 工具与出处索引 74 条 → `10_规范/索引.csv`。**
+接 `progress` 里的「base 第 9 表」描述去找，`OpeYbYRhIaFGKps7iwmc0ec8nyd`（流量蜂竞品情报）只有 14 张表、没有 `index_registry`；真正的表在 **`XtMxbyouKaoKRgskxLHcptwrnbf`（公基常识运营账本）的 `tblkkaPIitJlyEVq`**。导出并自检：
+
+```
+rows=74  T=28 R=28 C=10 K=8  重复编号=0  空编号=0  编号格式异常=0  空出处=0
+```
+
+CSV 13 列（编号/类别/名称/一句话/证据等级/风险档/状态/生效或版本/用在环节/最近核验/出处/备注/记录ID），UTF-8 BOM，Excel 直开。四类计数与索引文档正文「T 工具 28 条、R 规则 28 条、C 判例法条 10 条、K 人工卡点 8 条」完全对上。
+
+**2. 站内新增第五份手册 DOC-005（市场拆解），已上线。**
+飞书 `PSLPdp86ZoVlb4xxS2hcPPNjnFe` 是《小红书虚拟资料市场拆解手册（30,869 条在售商品实证）》14,864 字符 revision 6，站内原先没有对应页（`DOC-002` 是本地原创的流量蜂站点技术拆解，两者不是一份东西，别混）。改动：
+
+```
+MODIFIED    : _build/site_build.py 5 处 —— FEISHU["doc5"]、首页 B 组卡片、飞书入口卡、b-doc5 页面构建、导航项
+DIFF        : +("b-doc5", "DOC-005 市场拆解", …) / +["b/doc5", "DOC-005 市场拆解"] / +pages["b-doc5"]
+VERIFICATION: 本地 preview 解锁后导航 21 项、`#/b/doc5` 页 12,715 字符，标记 title/9.9/22.7%/供给/飞书原档 全命中；线上同页同字符数
+ROLLBACK    : C:\Users\xyh\tmp\pw-run\fs 无；仓库内 `_build/site_build.py.bak-doc5-20261228`，或 git revert 本提交
+```
+
+第一次打补丁时把两行字符串拼接写漏了一个引号，`site_build.py` 报 `SyntaxError: invalid character '。'`；已用 Edit 就地改成两段字符串，构建 rc=0。
+
+**3. 云空间资产落地（4 项 ⬜ 清 3 项，1 项证明不存在）。**
+
+| 落了什么 | 从哪来 | 落到 |
+|---|---|---|
+| 7 个脚本 SCR-001…005 + TPL-001_score v1/v2 | 云空间 `04_脚本`（`N2SlfqgUQloWejdwWDmcTY3TnAd`） | `20_系统/` |
+| 排版令牌 tokens.json（15 个顶层键）/ tokens.css | `02_模板与skill`（`TtOvfocK5lBNbydGlXuchXKvnBc`）TPL-001 v2 包内 | `20_系统/tokens/`、`20_系统/templates/` |
+| 模板 v2 整包解包（build.py 25,970 B、content.schema.json 14,358 B、5 个 component、2 张 svg、README） | 同上 | `20_系统/templates/` |
+| 样张 PDF 712,313 B + 样张 HTML | TPL-001 **v1** 包 `out/` | `40_成品/样张/` |
+
+`render_notice.py` 在云空间 `04_脚本` 里**不存在**（该目录就 7 个文件），已在 `MANIFEST` 写明「此项无正本」，不再当待同步项挂着。v1 整包 651 KB 只留云空间，不入库（样张已抽出）。
+
+`.gitignore` 补 7 行例外：`*token*.json` 原先把 `tokens.json` 误伤，`40_成品/**` 把样张排除在外 —— 现已放行（`!20_系统/tokens/…`、`!40_成品/样张/…`）。
+
+**4. 验收与上线（实测）。**
+
+```bash
+python -B -X utf8 _build/audit_site_rules.py                       # 总判定 PASS（两份产物 R1~R6 全 PASS）
+NODE_PATH=… node _build/check_preview.cjs --preview preview.html    # rc=0, manual results 273
+node C:/Users/xyh/tmp/pw-run/preview_doc5.cjs                       # 本地：nav 21、DOC-005 12,715 字符
+cd _deploy && lark-cli apps +deploy --app-id app_17mjcd2vkb8 --dir .
+node C:/Users/xyh/tmp/pw-run/live_sync_doc5.cjs                     # 线上：DOC-005 12,715 字符、DOC-002 16,320 字符
+```
+
+| 项 | 值 |
+|---|---|
+| 新 release | **`7724307077947395022`**（status `finished`，zip 2,833,245 B） |
+| 产物 | `_deploy/index.html` 3,775,932 B（明文站点 2.92 MB） |
+| 线上 | 导航 21 项；DOC-001 37,862 / DOC-003 60,945 / DOC-004 61,160 / DOC-005 12,715 / DOC-002 16,320 字符 |
+| 更新记录 | `_build/site_updates.json` 顶部新增一条（3 条 changes），条目数 3 |
+
+> `check_preview.cjs` 的 `manual results` 仍是 273：它的手册用例是写死的四份，DOC-005 由新增的 `preview_doc5.cjs` 覆盖。要纳入正式用例，得改 `check_preview.cjs` 的手册清单，留作下一批。
+
+**5. 本批收口状态。** `MANIFEST` §2 现只剩 1 项 ⬜：大文件包 38.6 MB 待 scp 到 251（需要 251 可达与人工确认落点）。

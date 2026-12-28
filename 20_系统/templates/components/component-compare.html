@@ -1,0 +1,23 @@
+<!-- ==========================================================================
+ 组件 5 · 对照表页（compare）
+ 版式语法：多列对照 + 单位行 + 表注。
+ 机制：图文共叙——对照项与结论并置，读者按列横向比较。
+ 令牌：--compare-first-col（首列宽）、--compare-unit-row（单位行高）、
+       --size-caption（表注与单位行字号档）、--color-line（表线）。
+ 对应 schema 块：compare（caption / headers / rows / unit_row / note / cite / source_ids）。
+ 渲染出口：build.py Renderer.render_compare()。
+ ========================================================================== -->
+<figure class="table-block compare">
+  <figcaption class="caption">表 N　对照表标题</figcaption>
+  <p class="compare-unit">单位行：金额单位 / 规模单位，按表头逐项标注。</p>
+  <table>
+    <thead>
+      <tr><th>对照项</th><th>甲口径</th><th>乙口径</th><th>依据编号</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>对照项一</td><td>取值说明</td><td>取值说明</td><td>R-00</td></tr>
+      <tr><td>对照项二</td><td>取值说明</td><td>取值说明</td><td>R-00</td></tr>
+    </tbody>
+  </table>
+  <p class="table-note">表注：口径边界、证据等级与核验日期以索引注册表为准。</p>
+</figure>

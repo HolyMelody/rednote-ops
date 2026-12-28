@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>电子资源选品合规速记</title>
+<style>
+/* ---- 页面与书眉（CY/T 120：书眉置于版心与上切口之间；封面不编页码） ---- */
+@page {
+  size: var(--page-size);
+  margin: var(--margin-top) var(--margin-right) var(--margin-bottom) var(--margin-left);
+  @top-left { content: var(--meta-series); font-size: var(--size-footer); color: var(--color-muted); }
+  @top-right { content: var(--meta-title); font-size: var(--size-footer); color: var(--color-muted); }
+  @bottom-right { content: counter(page); font-size: var(--size-footer); color: var(--color-ink-soft);
+    margin-right: var(--page-number-outer-offset); }
+}
+@page cover {
+  @top-left { content: none; } @top-right { content: none; } @bottom-right { content: none; }
+}
+.page-cover { page: cover; break-after: page; }
+.page-toc { break-after: page; }
+
+/* ---- 基础 ---- */
+* { box-sizing: border-box; }
+body { font-family: var(--font-sans); color: var(--color-ink); font-size: var(--size-body);
+  line-height: var(--leading-body); margin: 0; }
+p { margin: 0 0 0.5em 0; text-indent: 2em; }
+h1, h2, h3 { line-height: var(--leading-heading); break-after: avoid; }
+.block, figure, .module-unit, .tl-card { break-inside: avoid; }
+
+/* ---- 封面 ---- */
+.page-cover { position: relative; height: 257mm; }
+.cover-band { height: var(--cover-band-height); background: var(--color-accent);
+  border-radius: 0 0 var(--radius-lg) 0; }
+.cover-title-block { position: absolute; top: var(--cover-title-top); left: 0; right: 0; padding: 0 20mm; }
+.cover-series { font-size: var(--size-cover-subtitle); color: var(--color-muted); margin-bottom: 6mm; }
+.cover-title { font-size: var(--size-cover-title); margin: 0 0 4mm 0; }
+.cover-rule { width: 40mm; height: var(--cover-accent-rule); background: var(--color-accent); margin: 0 0 5mm 0; }
+.cover-subtitle { font-family: var(--font-serif); font-size: var(--size-cover-subtitle); color: var(--color-ink-soft); }
+.cover-meta { position: absolute; bottom: var(--cover-meta-bottom); left: 20mm; right: 20mm;
+  font-size: var(--size-body-small); color: var(--color-ink-soft); }
+.meta-row { margin: 1.5mm 0; }
+.meta-row.muted { color: var(--color-muted); }
+
+/* ---- 目录（target-counter 自动页码） ---- */
+.page-toc { break-after: page; }
+.toc-title { font-size: var(--size-h1); margin: 0 0 8mm 0; }
+.toc-list { list-style: none; padding: 0; }
+.toc-entry { display: flex; align-items: baseline; font-size: var(--size-toc);
+  margin: 3mm 0; border-bottom: 1px dotted var(--color-line); padding-bottom: 1.5mm; }
+.toc-link { color: var(--color-ink); text-decoration: none; }
+.toc-dot { flex: 1; }
+.toc-page::after { content: target-counter(attr(href url), page); color: var(--color-accent);
+  font-family: var(--font-mono); }
+
+/* ---- 章节 ---- */
+.chapter { break-before: page; }
+.chapter-cols .chapter-body, .chapter-cols { display: flex; gap: var(--grid-gutter); }
+.chapter-col { flex: 1; min-width: 0; }
+.chapter-title { font-size: var(--size-h1); border-bottom: 2px solid var(--color-accent);
+  padding-bottom: 2mm; margin: 0 0 var(--block-gap) 0; }
+
+/* ---- 语义块 ---- */
+.block { border-radius: var(--radius-md); padding: 4mm 5mm; margin-bottom: var(--block-gap); }
+.block-head { font-weight: 700; font-size: var(--size-h3); margin-bottom: 2mm; }
+.key_point { background: var(--color-accent-soft); border-left: 3px solid var(--color-accent); }
+.pitfall { background: var(--color-warn-soft); border-left: 3px solid var(--color-warn); }
+.pf-wrong { color: var(--color-warn); }
+.pf-correct { color: var(--color-note); }
+.mnemonic { background: var(--color-note-soft); border-left: 3px solid var(--color-note); }
+.mem-rhyme { font-family: var(--font-kai); font-size: var(--size-h3); text-indent: 0; }
+.mem-note { color: var(--color-ink-soft); }
+.example { background: var(--color-paper); border: 1px solid var(--color-line); }
+.tag { font-weight: 700; color: var(--color-accent); }
+.cite-line { margin-top: 2mm; }
+.cite-chip { display: inline-block; font-family: var(--font-mono); font-size: var(--size-caption);
+  color: var(--color-accent); border: 1px solid var(--color-line); border-radius: var(--radius-sm);
+  padding: 0.5mm 2mm; margin-right: 1.5mm; }
+.question .options { margin: 2mm 0 0 6mm; }
+.answer { background: var(--color-accent-soft); }
+.ans-text { font-weight: 700; text-indent: 0; }
+.ans-explain { color: var(--color-ink-soft); }
+.cite-ref { font-size: var(--size-caption); color: var(--color-ink-soft); text-indent: 0; }
+.summary ul { margin: 0; padding-left: 6mm; }
+.summary li { margin: 1.5mm 0; }
+.diff { font-weight: 400; color: var(--color-muted); }
+
+/* ---- 图表 ---- */
+.figure, .table-block { margin-bottom: var(--block-gap); }
+.figure svg, .hero svg, .annotated svg { width: 100%; height: auto; }
+.caption { text-align: center; font-size: var(--size-caption); color: var(--color-ink-soft);
+  margin-top: 2mm; text-indent: 0; }
+.table-block table { width: 100%; border-collapse: collapse; font-size: var(--size-body-small);
+  line-height: var(--leading-tight); }
+.table-block th { background: var(--color-accent-soft); border: 1px solid var(--color-line);
+  padding: 2mm 3mm; text-align: left; }
+.table-block td { border: 1px solid var(--color-line); padding: 2mm 3mm; }
+.table-note, .compare-unit { font-size: var(--size-caption); color: var(--color-ink-soft);
+  text-indent: 0; margin-top: 2mm; }
+
+/* ---- 组件 1：主视觉页 ---- */
+.hero svg { height: var(--hero-image-height); }
+.hero-band { position: relative; background: var(--color-paper); padding: 3mm 0; }
+.hero-title { font-size: var(--size-h2); font-weight: 700; }
+.hero-lede { font-size: var(--size-body-small); color: var(--color-ink-soft); }
+
+/* ---- 组件 2：模块并列页 ---- */
+.modules { display: flex; gap: var(--grid-gutter); }
+.module-sidebar { width: var(--modules-sidebar-width); flex: none; display: flex;
+  flex-direction: column; gap: var(--modules-unit-gap); }
+.module-unit { border: 1px solid var(--color-line); border-radius: var(--radius-md); padding: 3mm 4mm; }
+.unit-label { font-size: var(--size-caption); color: var(--color-muted); }
+.unit-title { font-weight: 700; margin: 1mm 0 2mm 0; }
+.module-unit ul { margin: 0; padding-left: 5mm; }
+
+/* ---- 组件 3：标注图页 ---- */
+.ann-list { margin: 3mm 0; padding-left: 6mm; }
+.ann-label { font-family: var(--font-mono); color: var(--color-accent); }
+.legend { width: 100%; border-collapse: collapse; font-size: var(--size-body-small); }
+.legend td { border-top: 1px solid var(--color-line); padding: 2mm 3mm; }
+
+/* ---- 组件 4：时间线页 ---- */
+.tl-axis { border-left: var(--timeline-axis-width) solid var(--timeline-axis-color);
+  padding-left: 8mm; }
+.tl-card { width: var(--timeline-card-width); margin-bottom: var(--timeline-card-gap); }
+.tl-year { font-family: var(--font-mono); font-size: var(--size-caption); color: var(--color-accent); }
+.tl-title { font-weight: 700; }
+.tl-detail { font-size: var(--size-body-small); color: var(--color-ink-soft); }
+
+/* ---- 组件 5：对照表页 ---- */
+.compare th:first-child, .compare td:first-child { width: var(--compare-first-col); }
+
+:root {
+  --grid-columns: 2;
+  --line_height-body: body;
+  --font_size-body: 10.5pt;
+  --page-margin_top: 22mm;
+  --font_family-body: var(--font-sans);
+  --meta-series: 选品对标库 · 讲义样张;
+  --meta-title: 电子资源选品合规速记;
+}</style></head>
+<body data-variant="infographic" data-stage="generic">
+
+    <section class="page-cover">
+      <div class="cover-band"></div>
+      <div class="cover-title-block">
+        <div class="cover-series">选品对标库 · 讲义样张</div>
+        <h1 class="cover-title">电子资源选品合规速记</h1>
+        <div class="cover-rule"></div>
+        <div class="cover-subtitle">准入边界 · 易错点 · 流程节点一页对照</div>
+      </div>
+      <div class="cover-meta">
+        <div class="meta-row">批次号：B-20261223-01</div>
+        <div class="meta-row">schema 1.0.0 · 内容 1.0.0
+          · 数据 2026.12.22 · 规则 2026.02.10</div>
+        <div class="meta-row">AI 状态：ai_reviewed　成稿：2026-12-23</div>
+        <div class="meta-row muted">版式：infographic　学段：generic</div>
+      </div>
+    </section>
+
+    <section class="page-toc">
+      <h1 class="toc-title">目录</h1>
+      <ul class="toc-list"><li class="toc-entry"><a class="toc-link" href="#sec-boundary">准入边界与常见易错</a><span class="toc-dot"></span><a class="toc-page" href="#sec-boundary"></a></li><li class="toc-entry"><a class="toc-link" href="#sec-flow">类目边界与核验流程示意</a><span class="toc-dot"></span><a class="toc-page" href="#sec-flow"></a></li><li class="toc-entry"><a class="toc-link" href="#sec-table">准入条件对照</a><span class="toc-dot"></span><a class="toc-page" href="#sec-table"></a></li><li class="toc-entry"><a class="toc-link" href="#sec-quiz">自测题卡</a><span class="toc-dot"></span><a class="toc-page" href="#sec-quiz"></a></li></ul>
+    </section>
+<section class="chapter chapter-cols" id="sec-boundary"><h1 class="chapter-title">准入边界与常见易错</h1><div class="chapter-col"><section class="block key_point"><div class="block-head">定向准入只覆盖三个二级类目</div><p>定向准入范围仅限 PPT/简历/其他模版、课件/教案/手抄报、头像壁纸三个二级类目；类目之外的电子资源不在本次准入口径内，先核类目再谈条件。</p><div class="cite-line"><span class="cite-chip">R-01</span></div></section><section class="block pitfall"><div class="block-head">易错：把「摘一小段」当成免责</div><p>引用比例低仍可能实质替代原作品而构成侵权；只摘片段并不免责。</p><p class="pf-wrong">✕ 觉得只摘一小段解析、只放一页题干就不会有问题。</p><p class="pf-correct">✓ 题干类公有素材可参考；思路分析、考查目标、难度、点评等解析类表达须自行重写，不照搬。</p><div class="cite-line"><span class="cite-chip">C-03</span> <span class="cite-chip">C-04</span></div></section></div><div class="chapter-col"><section class="block mnemonic"><div class="block-head">口诀：先类目，后条件，解析不搬</div><p class="mem-rhyme">三类目先划界，两证明再对照，解析原文一概不搬。</p><p class="mem-note">三类目指模版、课件教案手抄报、头像壁纸；两证明指货盘流水与流水证明二选一。</p><div class="cite-line"><span class="cite-chip">R-03</span></div></section><section class="block example"><div class="block-head">举例：个人店入驻门槛</div><p><span class="tag">场景</span> 个人店申请电子资源类目准入，平台侧核验入驻时长、笔记数量与粉丝规模。</p><p><span class="tag">结论</span> 需同时满足入驻超 180 天、笔记超 30 篇、粉丝超 1000、无恶意违规，缺一不可。</p><div class="cite-line"><span class="cite-chip">R-02</span></div></section></div></section><section class="chapter chapter-cols" id="sec-flow"><h1 class="chapter-title">类目边界与核验流程示意</h1><div class="chapter-col"><figure class="figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 230" font-family="Noto Sans CJK SC, sans-serif">
+  <rect x="0" y="0" width="630" height="230" fill="#ffffff"/>
+  <!-- 卡片一：模版类 -->
+  <rect x="16" y="24" width="188" height="140" rx="10" fill="#e8effe" stroke="#2b5aed" stroke-width="1.2"/>
+  <text x="110" y="62" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2329">模版类</text>
+  <text x="110" y="94" text-anchor="middle" font-size="12" fill="#4e5560">PPT / 简历 / 其他模版</text>
+  <text x="110" y="122" text-anchor="middle" font-size="11" fill="#8a9099">二级类目：模版</text>
+  <text x="110" y="146" text-anchor="middle" font-size="11" fill="#8a9099">依据 R-01</text>
+  <!-- 卡片二：课件教案手抄报 -->
+  <rect x="221" y="24" width="188" height="140" rx="10" fill="#ecf7f3" stroke="#0e7a5f" stroke-width="1.2"/>
+  <text x="315" y="62" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2329">课件教案</text>
+  <text x="315" y="94" text-anchor="middle" font-size="12" fill="#4e5560">课件 / 教案 / 手抄报</text>
+  <text x="315" y="122" text-anchor="middle" font-size="11" fill="#8a9099">二级类目：教学资料</text>
+  <text x="315" y="146" text-anchor="middle" font-size="11" fill="#8a9099">依据 R-01</text>
+  <!-- 卡片三：头像壁纸 -->
+  <rect x="426" y="24" width="188" height="140" rx="10" fill="#fef3f2" stroke="#b42318" stroke-width="1.2"/>
+  <text x="520" y="62" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2329">头像壁纸</text>
+  <text x="520" y="94" text-anchor="middle" font-size="12" fill="#4e5560">头像 / 壁纸类素材</text>
+  <text x="520" y="122" text-anchor="middle" font-size="11" fill="#8a9099">二级类目：图像素材</text>
+  <text x="520" y="146" text-anchor="middle" font-size="11" fill="#8a9099">依据 R-01</text>
+  <!-- 边界条 -->
+  <rect x="16" y="184" width="598" height="28" rx="6" fill="#f5f6f7" stroke="#d9dde3" stroke-width="1"/>
+  <text x="315" y="203" text-anchor="middle" font-size="12" fill="#4e5560">类目之外的电子资源不在本次准入口径：先核类目，再核条件。</text>
+</svg>
+<figcaption class="caption">图 1　定向准入覆盖的三个二级类目边界</figcaption><div class="cite-line"><span class="cite-chip">R-01</span></div></figure></div><div class="chapter-col"><figure class="figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 210" font-family="Noto Sans CJK SC, sans-serif">
+  <rect x="0" y="0" width="630" height="210" fill="#ffffff"/>
+  <!-- 五个流程节点 -->
+  <g font-size="12" fill="#1f2329">
+    <rect x="14" y="60" width="100" height="64" rx="8" fill="#e8effe" stroke="#2b5aed" stroke-width="1.2"/>
+    <text x="64" y="88" text-anchor="middle" font-weight="700">实名认证</text>
+    <text x="64" y="110" text-anchor="middle" font-size="10" fill="#8a9099">K-01</text>
+
+    <rect x="140" y="60" width="100" height="64" rx="8" fill="#e8effe" stroke="#2b5aed" stroke-width="1.2"/>
+    <text x="190" y="88" text-anchor="middle" font-weight="700">人脸核验</text>
+    <text x="190" y="110" text-anchor="middle" font-size="10" fill="#8a9099">K-02</text>
+
+    <rect x="266" y="60" width="100" height="64" rx="8" fill="#ecf7f3" stroke="#0e7a5f" stroke-width="1.2"/>
+    <text x="316" y="88" text-anchor="middle" font-weight="700">缴保证金</text>
+    <text x="316" y="110" text-anchor="middle" font-size="10" fill="#8a9099">K-03</text>
+
+    <rect x="392" y="60" width="100" height="64" rx="8" fill="#ecf7f3" stroke="#0e7a5f" stroke-width="1.2"/>
+    <text x="442" y="88" text-anchor="middle" font-weight="700">类目审核</text>
+    <text x="442" y="110" text-anchor="middle" font-size="10" fill="#8a9099">K-04</text>
+
+    <rect x="518" y="60" width="100" height="64" rx="8" fill="#fef3f2" stroke="#b42318" stroke-width="1.2"/>
+    <text x="568" y="88" text-anchor="middle" font-weight="700">点发布</text>
+    <text x="568" y="110" text-anchor="middle" font-size="10" fill="#8a9099">K-05</text>
+  </g>
+  <!-- 箭头 -->
+  <g stroke="#8a9099" stroke-width="1.6" fill="none">
+    <line x1="114" y1="92" x2="138" y2="92"/>
+    <line x1="240" y1="92" x2="264" y2="92"/>
+    <line x1="366" y1="92" x2="390" y2="92"/>
+    <line x1="492" y1="92" x2="516" y2="92"/>
+  </g>
+  <g fill="#8a9099">
+    <polygon points="138,92 132,88 132,96"/>
+    <polygon points="264,92 258,88 258,96"/>
+    <polygon points="390,92 384,88 384,96"/>
+    <polygon points="516,92 510,88 510,96"/>
+  </g>
+  <text x="315" y="166" text-anchor="middle" font-size="11" fill="#4e5560">节点顺序固定；前一节点未完成不进入下一节点。工具口径：本机 Agent（T-01）。</text>
+</svg>
+<figcaption class="caption">图 2　上架前核验流程节点（本地 Agent 执行口径）</figcaption><div class="cite-line"><span class="cite-chip">T-01</span> <span class="cite-chip">K-01</span></div></figure></div></section><section class="chapter chapter-cols" id="sec-table"><h1 class="chapter-title">准入条件对照</h1><div class="chapter-col"><figure class="table-block"><figcaption class="caption">表 1　个人店与非个人店准入条件对照</figcaption><table><thead><tr><th>对照项</th><th>个人店</th><th>非个人店</th><th>依据编号</th></tr></thead><tbody><tr><td>入驻时长</td><td>入驻超 180 天</td><td>公司注册时间大于 1 年</td><td>R-02 / R-04</td></tr><tr><td>内容积累</td><td>笔记超 30 篇</td><td>无对应口径</td><td>R-02</td></tr><tr><td>粉丝规模</td><td>粉丝超 1000</td><td>无对应口径</td><td>R-02</td></tr><tr><td>资本要求</td><td>无对应口径</td><td>注册资本不低于 20 万元</td><td>R-04</td></tr><tr><td>违规记录</td><td>无恶意违规</td><td>以平台核验为准</td><td>R-02</td></tr><tr><td>货盘/流水</td><td>第三方近 12 个月任一自然月 GMV 超 6000 元，或本站类目某自然月超 6000 元</td><td>同左口径</td><td>R-03</td></tr></tbody></table><p class="table-note">流水证明二选一：货盘证明与平台流水证明满足其一即可；证据等级与核验日期以索引注册表为准。</p><div class="cite-line"><span class="cite-chip">R-02</span> <span class="cite-chip">R-03</span> <span class="cite-chip">R-04</span></div></figure></div><div class="chapter-col"><p class="cite-ref"><span class="cite-chip">C-01</span> 著作权法第五条：立法、行政、司法性质文件不适用本法 — 边界判断时先区分素材性质，再谈引用比例。</p></div></section><section class="chapter chapter-cols" id="sec-quiz"><h1 class="chapter-title">自测题卡</h1><div class="chapter-col"><section class="block question"><div class="block-head">题 <span class="diff">中</span></div><p>注册资本不低于 20 万元、公司注册时间大于 1 年，是哪一类店铺的准入条件？</p><ol class="options"><li>个人店</li><li>非个人店</li><li>个体工商户</li><li>均不适用</li></ol></section><section class="block answer"><div class="block-head">答案</div><p class="ans-text">非个人店。</p><p class="ans-explain">个人店看入驻时长、笔记数与粉丝量；非个人店看注册资本与注册年限，两套口径不可混用。</p><div class="cite-line"><span class="cite-chip">R-04</span> <span class="cite-chip">R-02</span></div></section></div><div class="chapter-col"><section class="block summary"><div class="block-head">本节收束</div><ul><li>先核二级类目是否落在定向准入三类目内。</li><li>个人店与非个人店条件分两套核验，不可套用。</li><li>解析类表达必须重写，片段引用不免责。</li></ul></section></div></section>
+</body></html>

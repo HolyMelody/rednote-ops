@@ -1,0 +1,26 @@
+<!-- ==========================================================================
+ 组件 3 · 标注图页（annotated_figure）
+ 版式语法：引线标注 + 编号 + 图例表。
+ 机制：灰字拆成 nuggets——把整页说明拆成一口一块的编号短块，图承担信息量。
+ 令牌：--annotated-leader-width（引线粗度）、--color-line（引线色）、
+       --size-body-small（编号标签）、图例表复用对照表组件。
+ 对应 schema 块：annotated_figure（caption / image / annotations[{label,text,anchor}] /
+                 legend[{term,desc}]）。
+ 渲染出口：build.py Renderer.render_annotated()。
+ ========================================================================== -->
+<figure class="annotated">
+  <svg viewBox="0 0 630 210" role="img">
+    <rect x="0" y="0" width="630" height="210" fill="#ffffff"/>
+  </svg>
+  <ol class="ann-list">
+    <li><span class="ann-label">①</span> 标注说明一：指向图中部位，一口一块。</li>
+    <li><span class="ann-label">②</span> 标注说明二：编号与图例表一一对应。</li>
+  </ol>
+  <table class="legend">
+    <tbody>
+      <tr><td>①</td><td>图例术语一：释义</td></tr>
+      <tr><td>②</td><td>图例术语二：释义</td></tr>
+    </tbody>
+  </table>
+  <figcaption class="caption">图 N　图注编号</figcaption>
+</figure>

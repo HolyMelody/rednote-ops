@@ -1,0 +1,23 @@
+<!-- ==========================================================================
+ 组件 4 · 时间线页（timeline）
+ 版式语法：纵向时间轴 + 事件卡片（horizontal 预留横向口径）。
+ 机制：模块化叙事——每个事件一张独立卡片，时间序与卡片可抽换。
+ 令牌：--timeline-axis-width（轴粗）、--timeline-axis-color（轴色）、
+       --timeline-card-width（卡片宽）、--timeline-card-gap（卡片间距）。
+ 对应 schema 块：timeline（heading / orientation / events[{year,title,detail}]）。
+ 渲染出口：build.py Renderer.render_timeline()。
+ ========================================================================== -->
+<section class="timeline">
+  <div class="tl-axis">
+    <div class="tl-card">
+      <div class="tl-year">2026-02</div>
+      <div class="tl-title">事件标题一</div>
+      <div class="tl-detail">事件细节：一句说清动作与结果。</div>
+    </div>
+    <div class="tl-card">
+      <div class="tl-year">2026-12</div>
+      <div class="tl-title">事件标题二</div>
+      <div class="tl-detail">事件细节：与上一节点的衔接关系。</div>
+    </div>
+  </div>
+</section>

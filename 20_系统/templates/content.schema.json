@@ -1,0 +1,342 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://local/xhs-template/content.schema.json",
+  "title": "资料生产内容语义 Schema（写作者只填语义标签，不碰样式）",
+  "type": "object",
+  "required": ["meta", "sections"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": [
+        "title", "batch_no", "schema_version", "content_version",
+        "data_version", "rule_version", "ai_status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string", "description": "稿件主标题，进封面与页眉" },
+        "subtitle": { "type": "string", "description": "封面副标题与一句定位" },
+        "series": { "type": "string", "description": "所属系列名" },
+        "stage": { "type": "string", "description": "学段/适用场景，如 通用/备考" },
+        "level": { "type": "string", "description": "难度，如 常规/进阶" },
+        "batch_no": { "type": "string", "description": "批次号，如 B-20261223-01" },
+        "schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$", "description": "本语义 Schema 版本号" },
+        "content_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$", "description": "内容版本号" },
+        "data_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$", "description": "数据版本号（对标库快照）" },
+        "rule_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$", "description": "规则版本号（合规基线）" },
+        "ai_status": {
+          "type": "string",
+          "enum": ["human_only", "ai_assisted", "ai_reviewed"],
+          "description": "AI 标识状态：human_only 纯人工 / ai_assisted AI 辅助 / ai_reviewed AI 生成经人工复核"
+        },
+        "created_at": { "type": "string", "description": "成稿日期 YYYY-MM-DD" },
+        "owner": { "type": "string", "description": "责任归属" },
+        "source_ids": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "全局来源编号，对应索引注册表 source_id"
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "description": "章节序列；目录由引擎按 section 标题自动生成并带 target-counter 页码",
+      "items": { "$ref": "#/$defs/section" }
+    }
+  },
+  "$defs": {
+    "section": {
+      "type": "object",
+      "required": ["id", "title", "level", "blocks"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "description": "章节锚点 id，供目录链接与图表编号引用" },
+        "title": { "type": "string", "description": "章节标题" },
+        "level": { "type": "string", "enum": ["h1", "h2", "h3"], "description": "标题层级，引擎禁止跳级" },
+        "blocks": { "type": "array", "items": { "$ref": "#/$defs/block" } }
+      }
+    },
+    "cite_ref": {
+      "type": "string",
+      "pattern": "^(R|C|T|K)-[0-9]{2,}",
+      "description": "引用编号：R 规则 / C 判例法条 / T 工具 / K 流程节点，须在索引注册表中存在"
+    },
+    "block": {
+      "type": "object",
+      "required": ["type"],
+      "oneOf": [
+        { "$ref": "#/$defs/key_point" },
+        { "$ref": "#/$defs/pitfall" },
+        { "$ref": "#/$defs/mnemonic" },
+        { "$ref": "#/$defs/example" },
+        { "$ref": "#/$defs/figure" },
+        { "$ref": "#/$defs/table" },
+        { "$ref": "#/$defs/question" },
+        { "$ref": "#/$defs/answer" },
+        { "$ref": "#/$defs/cite" },
+        { "$ref": "#/$defs/summary" },
+        { "$ref": "#/$defs/hero" },
+        { "$ref": "#/$defs/modules" },
+        { "$ref": "#/$defs/annotated_figure" },
+        { "$ref": "#/$defs/timeline" },
+        { "$ref": "#/$defs/compare" }
+      ]
+    },
+    "key_point": {
+      "type": "object",
+      "required": ["type", "body"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "key_point" },
+        "id": { "type": "string" },
+        "heading": { "type": "string", "description": "要点小标题，可缺省" },
+        "body": { "type": "string", "description": "要点正文" },
+        "cite": { "type": "array", "items": { "$ref": "#/$defs/cite_ref" } },
+        "source_ids": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "pitfall": {
+      "type": "object",
+      "required": ["type", "body"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "pitfall" },
+        "id": { "type": "string" },
+        "heading": { "type": "string" },
+        "body": { "type": "string", "description": "易错点说明" },
+        "wrong": { "type": "string", "description": "常见错误做法（可缺省）" },
+        "correct": { "type": "string", "description": "正确做法（可缺省）" },
+        "cite": { "type": "array", "items": { "$ref": "#/$defs/cite_ref" } },
+        "source_ids": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "mnemonic": {
+      "type": "object",
+      "required": ["type", "rhyme"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "mnemonic" },
+        "id": { "type": "string" },
+        "heading": { "type": "string" },
+        "rhyme": { "type": "string", "description": "口诀/记忆句" },
+        "note": { "type": "string", "description": "口诀释义（可缺省）" },
+        "cite": { "type": "array", "items": { "$ref": "#/$defs/cite_ref" } },
+        "source_ids": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "example": {
+      "type": "object",
+      "required": ["type", "scene", "outcome"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "example" },
+        "id": { "type": "string" },
+        "heading": { "type": "string" },
+        "scene": { "type": "string", "description": "举例场景" },
+        "outcome": { "type": "string", "description": "该场景下的结论或处置" },
+        "cite": { "type": "array", "items": { "$ref": "#/$defs/cite_ref" } },
+        "source_ids": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "figure": {
+      "type": "object",
+      "required": ["type", "caption", "image"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "figure" },
+        "id": { "type": "string" },
+        "caption": { "type": "string", "description": "图注，编号由引擎按图 1/图 2 连续生成" },
+        "image": { "type": "string", "description": "图片路径，相对本目录或绝对路径" },
+        "cite": { "type": "array", "items": { "$ref": "#/$defs/cite_ref" } },
+        "source_ids": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "table": {
+      "type": "object",
+      "required": ["type", "caption", "headers", "rows"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "table" },
+        "id": { "type": "string" },
+        "caption": { "type": "string", "description": "表题，编号由引擎按表 1/表 2 连续生成" },
+        "headers": { "type": "array", "items": { "type": "string" }, "description": "表头列名" },
+        "rows": {
+          "type": "array",
+          "items": { "type": "array", "items": { "type": "string" } },
+          "description": "表体行，列数与 headers 一致"
+        },
+        "note": { "type": "string", "description": "表注（可缺省）" },
+        "cite": { "type": "array", "items": { "$ref": "#/$defs/cite_ref" } },
+        "source_ids": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "question": {
+      "type": "object",
+      "required": ["type", "stem"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "question" },
+        "id": { "type": "string" },
+        "stem": { "type": "string", "description": "题干" },
+        "options": { "type": "array", "items": { "type": "string" }, "description": "选项（可缺省）" },
+        "difficulty": { "type": "string", "enum": ["易", "中", "难"] },
+        "source_ids": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "answer": {
+      "type": "object",
+      "required": ["type", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "answer" },
+        "id": { "type": "string" },
+        "text": { "type": "string", "description": "答案" },
+        "explain": { "type": "string", "description": "解析（可缺省）" },
+        "cite": { "type": "array", "items": { "$ref": "#/$defs/cite_ref" } }
+      }
+    },
+    "cite": {
+      "type": "object",
+      "required": ["type", "label", "code"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "cite" },
+        "id": { "type": "string" },
+        "label": { "type": "string", "description": "引用条目名称" },
+        "code": { "$ref": "#/$defs/cite_ref", "description": "注册表编号" },
+        "source_id": { "type": "string", "description": "对应来源编号" },
+        "note": { "type": "string", "description": "引用说明（可缺省）" }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["type", "points"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "summary" },
+        "id": { "type": "string" },
+        "heading": { "type": "string" },
+        "points": { "type": "array", "items": { "type": "string" }, "description": "收束要点列表" }
+      }
+    },
+    "hero": {
+      "type": "object",
+      "required": ["type", "caption", "image"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "hero" },
+        "id": { "type": "string" },
+        "title": { "type": "string", "description": "主视觉压边标题" },
+        "lede": { "type": "string", "description": "压边导语，与图并行互撑（图文共叙）" },
+        "caption": { "type": "string", "description": "图注，编号由引擎连续生成" },
+        "image": { "type": "string", "description": "图片路径，相对本目录或绝对路径" },
+        "cite": { "type": "array", "items": { "$ref": "#/$defs/cite_ref" } },
+        "source_ids": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "modules": {
+      "type": "object",
+      "required": ["type", "units"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "modules" },
+        "id": { "type": "string" },
+        "heading": { "type": "string" },
+        "units": {
+          "type": "array",
+          "description": "侧栏 2–3 个独立小单元（模块化叙事），如简史/人物/档案",
+          "items": {
+            "type": "object",
+            "required": ["title", "items"],
+            "additionalProperties": false,
+            "properties": {
+              "label": { "type": "string", "description": "单元标签，如 简史/人物/档案" },
+              "title": { "type": "string" },
+              "items": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "annotated_figure": {
+      "type": "object",
+      "required": ["type", "caption", "image", "annotations"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "annotated_figure" },
+        "id": { "type": "string" },
+        "caption": { "type": "string" },
+        "image": { "type": "string" },
+        "annotations": {
+          "type": "array",
+          "description": "引线标注：编号 + 说明，锚点对应图中位置",
+          "items": {
+            "type": "object",
+            "required": ["label", "text"],
+            "additionalProperties": false,
+            "properties": {
+              "label": { "type": "string", "description": "标注编号，如 ① / 1" },
+              "text": { "type": "string" },
+              "anchor": { "type": "string", "description": "图内锚点坐标或部位名，可缺省" }
+            }
+          }
+        },
+        "legend": {
+          "type": "array",
+          "description": "图例表：编号与术语对照",
+          "items": {
+            "type": "object",
+            "required": ["term", "desc"],
+            "additionalProperties": false,
+            "properties": {
+              "term": { "type": "string" },
+              "desc": { "type": "string" }
+            }
+          }
+        },
+        "cite": { "type": "array", "items": { "$ref": "#/$defs/cite_ref" } },
+        "source_ids": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "timeline": {
+      "type": "object",
+      "required": ["type", "events"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "timeline" },
+        "id": { "type": "string" },
+        "heading": { "type": "string" },
+        "orientation": { "type": "string", "enum": ["horizontal", "vertical"], "description": "时间轴方向" },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["year", "title", "detail"],
+            "additionalProperties": false,
+            "properties": {
+              "year": { "type": "string" },
+              "title": { "type": "string" },
+              "detail": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "compare": {
+      "type": "object",
+      "required": ["type", "caption", "headers", "rows"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "compare" },
+        "id": { "type": "string" },
+        "caption": { "type": "string" },
+        "headers": { "type": "array", "items": { "type": "string" } },
+        "rows": { "type": "array", "items": { "type": "array", "items": { "type": "string" } } },
+        "unit_row": { "type": "string", "description": "单位行，如 金额单位：元 / 规模单位：篇" },
+        "note": { "type": "string", "description": "表注" },
+        "cite": { "type": "array", "items": { "$ref": "#/$defs/cite_ref" } },
+        "source_ids": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

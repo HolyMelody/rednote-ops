@@ -1,0 +1,20 @@
+<!-- ==========================================================================
+ 组件 1 · 主视觉页（hero）
+ 版式语法：一图半页、文字压边、图注编号。
+ 机制：图文共叙——图与文是两条并行线索互相支撑，图不是配图。
+ 令牌：--hero-image-height（半页图高）、--hero-text-band（压边文字带）、
+       --size-h2 / --size-body-small / --size-caption（图注编号字号档）。
+ 对应 schema 块：hero（title / lede / caption / image / cite / source_ids）。
+ 渲染出口：build.py Renderer.render_hero()。
+ ========================================================================== -->
+<figure class="hero">
+  <!-- 内联 SVG（build.py 按 image 路径读入）；高度由 --hero-image-height 控制 -->
+  <svg viewBox="0 0 630 230" role="img">
+    <rect x="0" y="0" width="630" height="230" fill="#e8effe"/>
+  </svg>
+  <div class="hero-band">
+    <div class="hero-title">主视觉压边标题</div>
+    <div class="hero-lede">压边导语：与图并行互撑，一句说清本节机制。</div>
+  </div>
+  <figcaption class="caption">图 N　图注编号（引擎按 图 1/图 2 连续生成）</figcaption>
+</figure>

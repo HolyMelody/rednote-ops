@@ -40,6 +40,7 @@ FEISHU = {
     "doc2": "https://my.feishu.cn/file/FlE9b6MI2ou8aSx3FOQcIqk6nth",
     "doc3": "https://my.feishu.cn/file/KzOCbXvYZoFV0vx7kFwcySuon8b",
     "doc4": "https://my.feishu.cn/docx/BJbadnnjCok1JYxyeyHc2Zvcnzf",
+    "doc5": "https://my.feishu.cn/docx/PSLPdp86ZoVlb4xxS2hcPPNjnFe",
 }
 
 
@@ -491,6 +492,7 @@ def page_home(updates):
         ("b-doc2", "DOC-002 站点拆解", "离线优先的自建方案与突破点", "36 KB"),
         ("b-doc3", "DOC-003 判定手册", "能不能过、能不能卖：二值判据与闸门清单", "144 KB"),
         ("b-doc4", "DOC-004 决策手册 v2", "公基常识资料 2–5 人小团队：教培赛道怎么跑、发到哪一步停", "141 KB"),
+        ("b-doc5", "DOC-005 市场拆解", "30,869 条在售商品的实证：供给洪水、9.9 的价格钉子、前 1% 拿走 22.7%", "15 KB"),
         ("b-spec", "规范与脚本", "四份作业规范 + 全部可复算脚本清单", "57 KB"),
         ("b-term", "术语手册", "小红书虚拟资料这条链上的行话扫盲", "19 KB"),
         ("b-cal", "选品日历 2027", "225 场考试 × 12 领域，每场回填在售数与价格带", "225 行"),
@@ -502,6 +504,7 @@ def page_home(updates):
         ("DOC-002 站点拆解手册", "飞书原档 .md", FEISHU["doc2"], "b-doc2"),
         ("DOC-003 判定手册", "飞书原档 .md", FEISHU["doc3"], "b-doc3"),
         ("DOC-004 决策手册 v2", "飞书原档 .docx（公基常识电子资料）", FEISHU["doc4"], "b-doc4"),
+        ("DOC-005 市场拆解手册", "飞书原档 .docx（30,869 条在售商品实证）", FEISHU["doc5"], "b-doc5"),
         ("01_成品 目录", "飞书云空间成品目录", FEISHU["folder"], ""),
     ]
 
@@ -1872,6 +1875,12 @@ def build_payload(pw):
                                     "公基常识电子资料 · 教培赛道的第一站：2–5 人小团队怎么分工、"
                                     "判据怎么落、发到「待点发布」为止。同步自飞书原档 <code>DOC-004</code>。",
                                     [("d4", m)]) if os.path.exists(m) else "<p>未同步</p>"}
+    m = os.path.join(SRC_MANUAL, "DOC-005.md")
+    pages["b-doc5"] = {"k": "html", "h": "DOC-005 市场拆解",
+                       "b": md_page("DOC-005 市场拆解手册",
+                                    "30,869 条在售商品的实证拆解：这堆数据能信到什么程度、全站结构、"
+                                    "价格与销量的分布形状。同步自飞书原档 <code>DOC-005</code>。",
+                                    [("d5", m)]) if os.path.exists(m) else "<p>未同步</p>"}
     pages["b-spec"] = {"k": "html", "h": "规范与脚本", "b": page_spec()}
     pages["b-term"] = {"k": "html", "h": "术语手册", "b": page_term()}
     pages["b-cal"] = {"k": "html", "h": "选品日历 2027", "b": page_cal(), "w": 1}
@@ -1889,6 +1898,7 @@ def build_payload(pw):
             ["b/dash", "作战台概览"], ["b/goods", "选品库 · %s 条" % n(len(D.goods))], ["b/duibiao", "对标库"],
             ["b/doc1", "DOC-001 运转手册"], ["b/doc2", "DOC-002 站点拆解"],
             ["b/doc3", "DOC-003 判定手册"], ["b/doc4", "DOC-004 决策手册 v2"],
+            ["b/doc5", "DOC-005 市场拆解"],
             ["b/spec", "规范与脚本"],
             ["b/term", "术语手册"], ["b/cal", "选品日历 2027"]]},
         {"k": "C", "t": "tc", "cls": "gc", "title": "入口与说明", "items": [

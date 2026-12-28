@@ -165,3 +165,13 @@ __pycache__/
 # —— 派生与工具状态：不入库（2026-12-28 批次 10）——
 /state/
 /.workbuddy-ai/
+
+# —— 例外：云空间同步下来的排版令牌与样张（2026-12-28 批次 11）——
+# tokens.json 是排版令牌唯一正本，被上面的 *token*.json 误伤，这里放行
+!20_系统/tokens/
+!20_系统/tokens/tokens.json
+!20_系统/tokens/tokens.css
+# 样张是 MANIFEST §2「三套模板 + 样张 PDF」的交付件
+!40_成品/样张/
+!40_成品/样张/样张.pdf
+!40_成品/样张/样张.html

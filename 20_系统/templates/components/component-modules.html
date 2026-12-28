@@ -1,0 +1,37 @@
+<!-- ==========================================================================
+ 组件 2 · 模块并列页（modules）
+ 版式语法：正文主栏 + 侧栏 2–3 个独立小单元（简史 / 人物 / 档案）。
+ 机制：模块化叙事——正文旁挂独立小单元，各单元可单独抽换，不依赖正文连贯。
+ 令牌：--modules-sidebar-width（侧栏宽）、--modules-unit-gap（单元间距）、
+       --radius-md（小单元圆角）、--size-caption（单元标签）。
+ 对应 schema 块：modules（heading / units[{label, title, items[]}]）。
+ 渲染出口：build.py Renderer.render_modules()。
+ ========================================================================== -->
+<section class="modules">
+  <div class="module-sidebar">
+    <aside class="module-unit">
+      <div class="unit-label">简史</div>
+      <div class="unit-title">单元标题一</div>
+      <ul>
+        <li>独立要点一口一块</li>
+        <li>不承接正文长句</li>
+      </ul>
+    </aside>
+    <aside class="module-unit">
+      <div class="unit-label">人物</div>
+      <div class="unit-title">单元标题二</div>
+      <ul>
+        <li>身份 / 角色定位</li>
+        <li>关键动作</li>
+      </ul>
+    </aside>
+    <aside class="module-unit">
+      <div class="unit-label">档案</div>
+      <div class="unit-title">单元标题三</div>
+      <ul>
+        <li>编号 / 出处</li>
+        <li>核验状态</li>
+      </ul>
+    </aside>
+  </div>
+</section>

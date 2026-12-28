@@ -1,0 +1,178 @@
+/* ==========================================================================
+ * tokens.css — 排版令牌（视觉取值唯一来源）
+ * 与 tokens.json 取值一一对应；写作者只填语义标签，不在此写内容。
+ * 改令牌只影响外观与版式，不影响文案、编号与引用关系。
+ * 标准依据：CY/T 120—2015、CY/T 200—2019、GB/T 18358-2009、W3C clreq。
+ * 变量命名：--<类别>-<名字>，单位与 tokens.json 一致。
+ * ========================================================================== */
+
+/* ---------- 字体族 ---------- */
+/* 正文、标题、题卡默认字体 */
+--font-sans: "Noto Sans CJK SC", "Noto Sans", sans-serif;
+/* 长文阅读、封面副标题、K12 高年级书宋 */
+--font-serif: "Noto Serif CJK SC", "Noto Serif", serif;
+/* 口诀、批注、K12 低段正楷，缺字时回退 sans */
+--font-kai: "AR PL KaitiM GB", var(--font-sans);
+/* 编号、版本号、代码式短串 */
+--font-mono: "DejaVu Sans Mono", monospace;
+
+/* ---------- 字号阶梯（变体只在本阶梯内取档，禁止阶梯外自造字号） ---------- */
+/* 封面主标题，封面栅格内最大字 */
+--size-cover-title: 30pt;
+/* 封面副标题与一句定位 */
+--size-cover-subtitle: 13pt;
+/* 章/扉页标题，全稿唯一最高层级 */
+--size-h1: 18pt;
+/* 节标题，h1 之下一层 */
+--size-h2: 13.5pt;
+/* 小节标题，h2 之下一层，禁止跳级 */
+--size-h3: 11.5pt;
+/* 正文默认字号；CY/T 120—2015 下限 10.5pt（5 号） */
+--size-body: 10.5pt;
+/* 正文次级、表格内文 */
+--size-body-small: 9.5pt;
+/* 图注、表注、来源行 */
+--size-caption: 8.5pt;
+/* 页眉页脚、页码 */
+--size-footer: 8pt;
+/* 目录条目字号 */
+--size-toc: 10pt;
+
+/* ---------- 行距（clreq：行距为字号的 50%–100%） ---------- */
+/* 正文行距；行距/字号 = 0.6，落在 clreq 区间 */
+--leading-body: 1.6;
+/* 表格、题卡、图注等紧凑块；仅限非正文块 */
+--leading-tight: 1.35;
+/* 封面标题与口诀块 */
+--leading-loose: 1.9;
+/* 各级标题行距 */
+--leading-heading: 1.3;
+
+/* ---------- 页边距与纸张 ---------- */
+/* 纸张尺寸 */
+--page-size: A4;
+/* 天头；CY/T 120 宜 >15mm，CY/T 200 边空 ≥7mm；书眉在版心与上切口之间 */
+--margin-top: 22mm;
+/* 切口；CY/T 120 宜 >15mm */
+--margin-right: 20mm;
+/* 地脚；CY/T 120 宜 >15mm；页码距切口 ≥5mm（CY/T 120）/ ≥3mm（CY/T 200） */
+--margin-bottom: 20mm;
+/* 订口；CY/T 120 宜 >20mm；页码不置于订口侧（CY/T 200） */
+--margin-left: 22mm;
+/* 装订线余量 */
+--gutter: 0mm;
+/* 页码字边距切口距离 */
+--page-number-outer-offset: 5mm;
+
+/* ---------- 栅格 ---------- */
+/* 正文栅格列数；1 单栏，2 双栏 */
+--grid-columns: 2;
+/* 栏间距 */
+--grid-gutter: 8mm;
+/* 语义块之间纵向间距 */
+--block-gap: 6mm;
+/* 正文最大行宽，超过则换行 */
+--max-text-width: 168mm;
+
+/* ---------- 色板 ---------- */
+/* 正文主墨色 */
+--color-ink: #1f2329;
+/* 次级文字、图注表注 */
+--color-ink-soft: #4e5560;
+/* 页面底色 */
+--color-paper: #ffffff;
+/* 主强调色：标题装饰、链接、目录页码、时间轴 */
+--color-accent: #2b5aed;
+/* key_point 块底色、表头 */
+--color-accent-soft: #e8effe;
+/* pitfall（易错）文字与侧边条 */
+--color-warn: #b42318;
+/* pitfall 块底色 */
+--color-warn-soft: #fef3f2;
+/* mnemonic（口诀）文字与侧边条 */
+--color-note: #0e7a5f;
+/* mnemonic 块底色、批注块 */
+--color-note-soft: #ecf7f3;
+/* 表格线、引线、分隔线 */
+--color-line: #d9dde3;
+/* 辅助说明、版本行 */
+--color-muted: #8a9099;
+
+/* ---------- 圆角 ---------- */
+/* 表格单元格、小标签 */
+--radius-sm: 2mm;
+/* 语义块卡片、侧栏小单元圆角 */
+--radius-md: 3mm;
+/* 封面装饰块、主视觉图圆角 */
+--radius-lg: 5mm;
+
+/* ---------- 图标尺寸 ---------- */
+/* 行内小图标（清单圆点） */
+--icon-sm: 4mm;
+/* 语义块标题前图标 */
+--icon-md: 6mm;
+/* 封面与扉页大图标 */
+--icon-lg: 10mm;
+
+/* ---------- 封面栅格 ---------- */
+/* 封面顶部主色带高度 */
+--cover-band-height: 38mm;
+/* 标题块距页面顶部 */
+--cover-title-top: 52mm;
+/* 元信息块距页面底部 */
+--cover-meta-bottom: 30mm;
+/* 标题下强调线粗度 */
+--cover-accent-rule: 3mm;
+
+/* ---------- 五组件令牌 ---------- */
+/* 主视觉页：图片高度约半页；压边文字带高度；图注编号字号档 */
+--hero-image-height: 120mm;
+--hero-text-band: 26mm;
+/* 模块并列页：侧栏宽度；小单元纵向间距；圆角档 */
+--modules-sidebar-width: 58mm;
+--modules-unit-gap: 5mm;
+/* 标注图页：引线颜色与粗度；编号标签字号档；图例表复用对照表 */
+--annotated-leader-width: 0.4mm;
+/* 时间线页：轴粗度、轴色、事件卡片宽与纵向间距 */
+--timeline-axis-width: 1.2mm;
+--timeline-axis-color: var(--color-accent);
+--timeline-card-width: 60mm;
+--timeline-card-gap: 6mm;
+/* 对照表页：首列宽；单位行高；表注字号档 */
+--compare-first-col: 38mm;
+--compare-unit-row: 8mm;
+/* 手账体：贴纸位边长；批注块底色档；单页一主题 */
+--notebook-sticker: 18mm;
+--notebook-annotation: var(--color-note-soft);
+
+/* ==========================================================================
+ * 变体（三套版式：教材体 / 信息图体 / 手账体；共用一套令牌，差异只在此覆盖）
+ * 学段字号另由 --stage 按 GB/T 18358-2009 参数化，不在此硬编码。
+ * ========================================================================== */
+:root { --variant-name: "信息图体"; }
+
+/* 教材体：单栏、正文常规行距、章扉页与习题页口径 */
+body[data-variant="textbook"] {
+  --grid-columns: 1;
+  --leading-body: var(--leading-body);
+  --size-body: var(--size-body);
+  --margin-top: 22mm;
+}
+
+/* 信息图体：双栏、nuggets 密集、DK 五组件为主 */
+body[data-variant="infographic"] {
+  --grid-columns: 2;
+  --leading-body: var(--leading-body);
+  --size-body: var(--size-body);
+  --margin-top: 22mm;
+}
+
+/* 手账体：留白大、行距松、批注块与贴纸位、单页一主题 */
+body[data-variant="notebook"] {
+  --grid-columns: 1;
+  --leading-body: var(--leading-loose);
+  --size-body: var(--size-body);
+  --margin-top: 26mm;
+  --margin-left: 26mm;
+  --margin-right: 26mm;
+}

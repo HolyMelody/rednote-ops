@@ -45,11 +45,11 @@
 |---|---|---|---|
 | ~~判定手册 v2（14 章）~~ | 飞书 doc `BJbadnnjCok1JYxyeyHc2Zvcnzf` | `10_规范/运营决策手册_v2.md`（14 章 70,966 字符，revision 18） | ✅ 2026-12-28 导出；标题实为《运营决策手册（v2）》，第 1 章即「24 条二值判定总表」 |
 | ~~运转手册 v2（11 章 + 附录 A–D）~~ | 飞书 doc `Ks9DduqukorQEsxeb2sclWaSnmc` | `10_规范/运转手册_v2.md`（43,979 字符，revision 45） | ✅ 2026-12-28 导出并同步站内 DOC-001（补回附录 D.3 备份分工 / D.4 通知与凭据边界 / 工作副本 24 小时时限） |
-| 工具与出处索引（74 条） | base 第 9 表 `index_registry` | `10_规范/索引.csv` | ⬜ |
-| 站点拆解手册 | 飞书 doc | `10_规范/` | ⬜ |
-| 排版令牌 tokens | 云空间 `02_模板与skill` | `20_系统/tokens/` | ⬜ |
-| 渲染器 + score.py + render_notice.py | 云空间 `04_脚本`（7 个） | `20_系统/` | ⬜ |
-| 三套模板 + 样张 PDF（85 分） | 云空间 `02_模板与skill` / `01_成品` | `20_系统/templates/`、`40_成品/` | ⬜ |
+| ~~工具与出处索引（74 条）~~ | base **`XtMxbyouKaoKRgskxLHcptwrnbf`**（公基常识运营账本）表 `tblkkaPIitJlyEVq` `index_registry` | `10_规范/索引.csv` | ✅ 2026-12-28 导出 74 行（T 28 / R 28 / C 10 / K 8，编号无重号、无空出处），13 列 UTF-8 BOM |
+| ~~站点拆解手册~~ | 飞书 doc `PSLPdp86ZoVlb4xxS2hcPPNjnFe` 实为《小红书虚拟资料市场拆解手册》 | `10_规范/市场拆解手册_v1.md` + 站内新增 **DOC-005** | ✅ 2026-12-28（14,864 字符 revision 6）。注意：站内 `DOC-002` 是本地原创的流量蜂站点技术拆解，飞书无对应件，两者不是一份 |
+| ~~排版令牌 tokens~~ | 云空间 `02_模板与skill`（在 TPL-001 v2 包内） | `20_系统/tokens/tokens.json`、`tokens.css` | ✅ 2026-12-28（tokens.json 可解析，15 个顶层键；`.gitignore` 的 `*token*.json` 已放行） |
+| ~~渲染器 + score.py + render_notice.py~~ | 云空间 `04_脚本` | `20_系统/SCR-00*.py`、`TPL-001_score_v*.py` | ✅ 2026-12-28 实取 **7 个**：SCR-001 label3 / SCR-002 stats2 / SCR-003 charts / SCR-004 build_index_registry / SCR-005 upsert_outputs / TPL-001 score v1、v2。**云空间里没有 `render_notice.py`**，此项目前无正本 |
+| ~~三套模板 + 样张 PDF（85 分）~~ | 云空间 `02_模板与skill` | `20_系统/templates/`（v2 解包：build.py + content.schema.json + tokens + 5 个 component + 2 图）、`40_成品/样张/样张.pdf`、`样张.html` | ✅ 2026-12-28（样张 PDF 712 KB，`%PDF-` 校验通过；v1 整包 651 KB 只在云空间保留，未入库） |
 | ~~离线选品站 Demo（zip 2.30MB）~~ | 原 CDN 短链已 **404 失效** | ~~`20_系统/demo/`~~ → 改为 `40_成品/选品站/` | ✅ 已落地（见一·六） |
 | ~~选品数据统计（stats/extras/12 图）~~ | 251 `/data/backup/xhs/03_数据` | ~~`30_数据/`~~ → `30_数据/选品数据/` | ✅ 已落地（见一·六） |
 | 大文件包（38.6MB） | 待 scp | 251 对应五个目录 | ⬜ |
