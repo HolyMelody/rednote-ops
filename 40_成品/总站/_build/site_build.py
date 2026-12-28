@@ -121,6 +121,9 @@ def load_all():
     D.cmp = rd(D.cmp_path)
     D.cmp_mtime = datetime.fromtimestamp(os.path.getmtime(D.cmp_path)).strftime("%Y-%m-%d %H:%M")
 
+    # 对标池（自营线 D 类判定）
+    D.duibiao = json.loads(rd(os.path.join(ROOT, "30_数据", "对标池", "duibiao.json")))
+
 
 # =====================================================================  切分竞品档案
 def cmp_parent_css():
@@ -430,12 +433,50 @@ def charts_cal():
 
 
 def chart_duibiao():
-    return chart(S.placeholder(
-        "对标池 · 待入库",
-        "自营方向的对标池尚未建表，现有多维表格以竞品为主，暂不展示趋势。",
-        cap="口径：本图不取数。对标池依赖多维表格新增「对标」字段，截至 2026-12-23 未建，"
-            "故只留空位、不画任何估计线；字段建好后由本图直接读表渲染。"),
-        "对标池（待入库）")
+    d = D.duibiao
+    pool = d.get("池") or []
+    cross = d.get("形态客单交叉") or {}
+    forms = list(cross.keys())
+    bands = [b for b in (d.get("客单档顺序") or [])
+             if any(b in m for m in cross.values())]
+    palette = [S.PALETTE["qing"], S.PALETTE["dai"], S.PALETTE["cha"],
+               S.PALETTE["zhu"], S.PALETTE["hui"]]
+    series = [{"name": b, "color": palette[j % len(palette)],
+               "values": [cross.get(f, {}).get(b, 0) for f in forms]}
+              for j, b in enumerate(bands)]
+    out = [chart(S.bars(
+        forms, series, "形态 × 客单档：对标池件数分布",
+        "口径：数据源 <code>30_数据/对标池/duibiao.json</code> 的「形态客单交叉」块；"
+        "字段 形态 × 客单档，筛选范围为进入对标池的全部件数（JSON「件数」%s 件）；"
+        "判据出处 <code>10_规范/00_判定指标.md</code> §1 D 类：3 家在卖、头名 1 万件以上，"
+        "不做同质单份，只做差异化形态。" % n(d.get("件数")),
+        unit="件", h=340), "形态×客单档交叉")]
+
+    TOP = 5
+    by_group = {}
+    for r in pool:
+        by_group.setdefault(r.get("组") or "未分组", []).append(r)
+    top_rows = []
+    for rows in by_group.values():
+        rows.sort(key=lambda x: x.get("单件产出") or 0, reverse=True)
+        top_rows.extend(rows[:TOP])
+    top_rows.sort(key=lambda x: x.get("单件产出") or 0, reverse=True)
+    labels = []
+    for r in top_rows:
+        name = (r.get("商品名") or "").strip()
+        if len(name) > 12:
+            name = name[:12] + "…"
+        labels.append("%s · %s" % (r.get("组") or "—", name))
+    vals = [r.get("单件产出") or 0 for r in top_rows]
+    out.append(chart(S.bars_h(
+        labels, [{"name": "单件产出（元）", "color": S.PALETTE["zhu"], "values": vals}],
+        "每组头部单件：单件产出横条",
+        "口径：数据源 <code>30_数据/对标池/duibiao.json</code> 的「池」；"
+        "单件产出 = 价格 × 已售（JSON 已算好）；"
+        "筛选：每组内按单件产出降序取前 %d 件，对数刻度；判据出处 "
+        "<code>10_规范/00_判定指标.md</code> §1 D 类。" % TOP,
+        unit="元", log_x=True), "头部单件单件产出"))
+    return "".join(out)
 
 
 # =====================================================================  页面
@@ -487,7 +528,10 @@ def page_home(updates):
     B = [
         ("b-dash", "作战台概览", "4 张结构图 + 关键读数：钱在哪个价带、头部有多厚", "3 图"),
         ("b-goods", "选品库 · %s 条" % n(len(D.goods)), "全量商品明细，进页面才解密；可搜索、可排序、可分页", "3.3 MB"),
-        ("b-duibiao", "对标库", "自家对标池：谁值得跟、跟哪一格（当前待入库）", "占位"),
+        ("b-duibiao", "对标库",
+         "自家对标池：谁值得跟、跟哪一格（%s 件 · %s 组）"
+         % (n(D.duibiao.get("件数")), len(D.duibiao.get("组") or [])),
+         "%s 件" % n(D.duibiao.get("件数"))),
         ("b-doc1", "DOC-001 运转手册", "两条链逐段可跑：输入、工具、落表、回退", "88 KB"),
         ("b-doc2", "DOC-002 站点拆解", "离线优先的自建方案与突破点", "36 KB"),
         ("b-doc3", "DOC-003 判定手册", "能不能过、能不能卖：二值判据与闸门清单", "144 KB"),
@@ -686,24 +730,97 @@ def page_goods():
 
 
 def page_duibiao():
+    d = D.duibiao
+    groups = d.get("组") or []
+    pool = d.get("池") or []
+    gen = d.get("生成口径") or ""
+
+    sold = sum(g.get("合计已售") or 0 for g in groups)
+    hi = sum(g.get("低粉高销件数") or 0 for g in groups)
+    bad = sum(g.get("含违规词件数") or 0 for g in groups)
+    top_sold = max((g.get("头名已售") or 0) for g in groups) if groups else 0
+    kpi = S.kpi_strip([
+        (n(d.get("件数")), "对标池件数"),
+        (n(len(groups)), "分组数"),
+        (n(sold), "合计已售"),
+        (n(top_sold), "头名最高已售"),
+        (n(hi), "低粉高销件数"),
+        (n(bad), "含违规词件数"),
+    ])
+
+    ghead = ["组", "件数", "在卖店数", "价格中位", "P25", "P75", "销量中位",
+             "合计已售", "TOP10占比", "头名已售", "头名", "供给档", "低粉高销", "违规词"]
+    grows = []
+    for g in groups:
+        grows.append(
+            "<tr><td><b>%s</b></td><td class=\"r\">%s</td><td class=\"r\">%s</td>"
+            "<td class=\"r\">%s</td><td class=\"r\">%s</td><td class=\"r\">%s</td>"
+            "<td class=\"r\">%s</td><td class=\"r\">%s</td><td class=\"r\">%s%%</td>"
+            "<td class=\"r\">%s</td><td>%s</td><td class=\"c\">%s</td>"
+            "<td class=\"r\">%s</td><td class=\"r\">%s</td></tr>"
+            % (esc(g.get("组") or "—"), n(g.get("件数")), n(g.get("在卖店数")),
+               wn(g.get("价格中位")), wn(g.get("价格P25")), wn(g.get("价格P75")),
+               n(g.get("销量中位")), n(g.get("合计已售")),
+               n(g.get("TOP10占比")), n(g.get("头名已售")),
+               esc((g.get("头名") or "—")[:30]), esc(g.get("供给档") or "—"),
+               n(g.get("低粉高销件数")), n(g.get("含违规词件数"))))
+    gtable = ('<div class="tw"><table class="md"><thead><tr>%s</tr></thead>'
+              '<tbody>%s</tbody></table></div>'
+              % ("".join("<th>%s</th>" % h for h in ghead), "".join(grows)))
+
+    concl = []
+    for g in groups:
+        concl.append(
+            "<li><b>%s</b>：供给档＝%s；价格中位 %s 元，销量中位 %s，合计已售 %s，"
+            "头名已售 %s。</li>"
+            % (esc(g.get("组") or "—"), esc(g.get("供给档") or "—"),
+               wn(g.get("价格中位")), n(g.get("销量中位")),
+               n(g.get("合计已售")), n(g.get("头名已售"))))
+
+    phead = ["组", "商品名", "店铺", "粉丝", "价格", "已售", "单件产出",
+             "形态", "客单档", "低粉高销", "违规词", "命中词"]
+    rows_sorted = sorted(pool, key=lambda x: x.get("单件产出") or 0, reverse=True)
+    prows = []
+    for r in rows_sorted:
+        vv = "、".join(r.get("违规词") or []) or "—"
+        hw = "、".join(r.get("命中词") or []) or "—"
+        prows.append(
+            "<tr><td>%s</td><td>%s</td><td>%s</td><td class=\"r\">%s</td>"
+            "<td class=\"r\">%s</td><td class=\"r\">%s</td><td class=\"r\">%s</td>"
+            "<td class=\"c\">%s</td><td>%s</td><td class=\"c\">%s</td>"
+            "<td>%s</td><td>%s</td></tr>"
+            % (esc(r.get("组") or "—"), esc(r.get("商品名") or "—"),
+               esc(r.get("店铺") or "—"), n(r.get("粉丝")),
+               wn(r.get("价格")), n(r.get("已售")), n(r.get("单件产出")),
+               esc(r.get("形态") or "—"), esc(r.get("客单档") or "—"),
+               "是" if r.get("低粉高销") else "—", esc(vv), esc(hw)))
+    ptable = ('<div class="tw"><table class="md"><thead><tr>%s</tr></thead>'
+              '<tbody>%s</tbody></table></div>'
+              % ("".join("<th>%s</th>" % h for h in phead), "".join(prows)))
+
     return """
-<section class="paper">
+<section class="paper wide">
   <h1>对标库</h1>
-  <p class="lede2">自家线的对标池：从全库里挑出「值得跟」的那几十件，
-  逐件挂上判定结论（能不能卖、卡在哪、跟哪一格）。</p>
-  @@CHART@@
-  <h2>为什么现在是占位</h2>
-  <p>对标池依赖两件事同时成立：判定手册的判据已经定稿（已完成，见 DOC-003），
-  以及多维表格里建了对应的字段（账号、商品、类目、单价、已售、我方能不能做、卡点）。
-  后者截至 2026-12-23 还是竞品字段表，没建对标字段。此处不画假数据。</p>
-  <h2>建起来之后这一页会有什么</h2>
-  <ul>
-    <li>对标池件数 × 类目分布 × 单价带的四象限：跟哪一格最省力。</li>
-    <li>与竞品同款的价格/销量对照（同款竞争 389 组、涉及 854 件，占虚拟商品 2.77%）。</li>
-    <li>每件的判定结论回链 DOC-003 的具体条款号，可回原文。</li>
-  </ul>
+  <p class="lede2">生成口径：%s</p>
+  %s
+  %s
+  <h2>分组读数</h2>
+  %s
+  <h2>供给档结论</h2>
+  <div class="callout"><ul>%s</ul>
+  <p>判据出处：<code>10_规范/00_判定指标.md</code> §1 D 类——一个主题已经 3 家在卖、
+  头名卖了 1 万件以上，就不要做同质单份，只做差异化形态。供给档结论照对标池 JSON 原样呈现，
+  不自造更乐观的说法。</p></div>
+  <h2>逐件明细（%s 件，按单件产出降序）</h2>
+  %s
+  <p class="note">人工待补：上表只落机器可算字段（价格、已售、粉丝、单件产出、形态、客单档、
+  命中词、违规词）。「我方能不能做、卡点、跟哪一格」三列需人工按 DOC-003 判据逐件补录，
+  本站不代填结论；补录后回流对标池原表。</p>
+  <p class="note">口径：数据源 <code>30_数据/对标池/duibiao.json</code> 的「池」；
+  单件产出 = 价格 × 已售；价格单位元，销量为平台在卖件数，非实时、非官方。</p>
 </section>
-""".replace("@@CHART@@", chart_duibiao())
+""" % (esc(gen), kpi, chart_duibiao(), gtable, "".join(concl),
+       n(len(pool)), ptable)
 
 
 def md_page(title, sub, files, note=""):

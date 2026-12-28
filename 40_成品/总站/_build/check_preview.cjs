@@ -189,6 +189,61 @@ const accessIds=async({dbName,ids})=>{
       await page.waitForTimeout(400);
       await maybeUnlock();
     }
+    // 对标库页：真实对标池数据渲染（2026-12-28 批次）
+    {
+      const previewUrl=pathToFileURL(preview).href;
+      const maybeUnlock=async()=>{
+        if(await page.locator("#gpw").isVisible().catch(()=>false)) return unlock();
+        await page.waitForTimeout(400);
+        if(await page.locator("#gpw").isVisible().catch(()=>false)) return unlock();
+      };
+      await page.goto(previewUrl+"#/b/duibiao");
+      await page.waitForTimeout(400);
+      await maybeUnlock();
+      await page.waitForSelector("#view .fig", {timeout:8000});
+      const db=await page.evaluate(()=>{
+        const view=document.querySelector("#view");
+        const t=view?.innerText||"";
+        const figs=view?view.querySelectorAll(".fig").length:0;
+        const caps=Array.from(view?.querySelectorAll(".fig figcaption")||[]).map(f=>f.textContent.replace(/\s+/g," ").trim());
+        const rows=view?view.querySelectorAll("table.md tbody tr").length:0;
+        return {chars:t.length,figs,rows,caps,
+                hasSupply:t.includes("供给档"),
+                hasOutput:t.includes("单件产出"),
+                hasManual:t.includes("人工待补"),
+                hasSource:t.includes("duibiao.json"),
+                noPlace:!t.includes("占位")&&!t.includes("待入库")};
+      });
+      assert.ok(db.chars>1500,`对标库正文偏短：${db.chars}`);
+      assert.ok(db.figs>=2,`对标库图数偏少：${db.figs}`);
+      assert.ok(db.rows>=100,`对标库明细表行数偏少：${db.rows}`);
+      assert.ok(db.hasSupply,"对标库缺「供给档」");
+      assert.ok(db.hasOutput,"对标库缺「单件产出」");
+      assert.ok(db.hasManual,"对标库缺「人工待补」说明");
+      assert.ok(db.hasSource,"对标库缺数据源路径 duibiao.json");
+      assert.ok(db.noPlace,"对标库残留「占位」/「待入库」字样");
+      for(const c of db.caps){
+        assert.ok(/口径[：:]/.test(c),`图注缺口径：${c.slice(0,60)}`);
+        assert.ok(c.includes("duibiao.json"),`图注缺数据源路径：${c.slice(0,60)}`);
+        assert.ok(c.includes("D 类"),`图注缺判据出处：${c.slice(0,60)}`);
+      }
+      console.log("Duibiao page OK, chars",db.chars,"figs",db.figs,"rows",db.rows);
+      await page.goto(previewUrl);
+      await page.waitForTimeout(400);
+      await maybeUnlock();
+      await page.waitForSelector("#view .ecard", {timeout:8000});
+      await page.waitForTimeout(300);
+      const home=await page.evaluate(()=>{
+        const links=Array.from(document.querySelectorAll('#view a[href]'));
+        const card=links.find(a=>(a.innerText||'').includes('对标库'));
+        const t=card?(card.innerText||''):'';
+        return {card:!!card,text:t.slice(0,120),
+                noPlace:!!card&&!t.includes('占位')&&!t.includes('待入库')};
+      });
+      assert.ok(home.card,"首页缺对标库卡片");
+      assert.ok(home.noPlace,`对标库卡片仍写「占位」/「待入库」：${home.text}`);
+      console.log("Home duibiao card OK, no placeholder text");
+    }
     await page.click(".shelves a");
     await page.waitForSelector("#gbody tr");
     const chosen=page.locator("#gbody tr").first();
