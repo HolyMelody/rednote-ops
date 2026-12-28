@@ -12,9 +12,10 @@ git -C "D:/RedNoteOps" status --short --branch
 git -C "D:/RedNoteOps" diff --cached --stat
 ```
 
-- 分支 `main`，最新提交 `1d24bcc`（批次 11 收口，已推 GitHub `HolyMelody/rednote-ops` 与 Gitee `xyh0817/rednote-ops`）；**工作树干净**，暂存区为空。
+- 分支 `main`，最新提交见 `git log --oneline -1`（批次 13~16 已推 GitHub `HolyMelody/rednote-ops` 与 Gitee `xyh0817/rednote-ops`）；**工作树干净**，暂存区为空。
 - 线上站点 release **`7724307077947395022`**（含第五份手册 DOC-005 市场拆解）。
 - **不要 `git add .`**（会吞 `90_归档/竞品仓库镜像/` 15 个第三方仓），逐路径 `git add`。
+- **一条命令体检全部前置检查**：`python -B -X utf8 20_系统/check_all.py --site`（编号一致性 / 禁用词 / 文案闸门自检 / 选题门自检 / 站点规则审计；全 PASS 时 rc=0）。
 
 ## 2. 必读顺序
 
@@ -30,16 +31,27 @@ git -C "D:/RedNoteOps" diff --cached --stat
 
 现在能做且不越权的事，按性价比排：
 
-1. **`40_成品/总站/index.html` 与线上对齐**（外部写锁，锁释放后 `cp _deploy/index.html index.html`；**不要反复试**）。
-2. **大文件包 38.6 MB scp 到 251**（`MANIFEST` §2 唯一剩下的 ⬜，需 251 可达 + 落点确认）。
-3. **房间红灯**：`room.py doctor` 的 `review_score` 空必须人来填，代理**不得代填**；sha 不符与 evidence 不可寻址可查不可跨房代改。
+1. **该干活了就出片**：四件判定工具已齐（`check_all.py` 一条命令全跑）。写一份文案/成品前先过 `check_copy_gate.py --mode draft`（`check_forbidden_words.py --mode draft` 是它的底层词表），定选题前先过 `check_topic_gate.py`。判定会追加进 `10_规范/判定台账.csv`。
+2. **`40_成品/总站/index.html` 与线上对齐**（外部写锁，锁释放后 `cp _deploy/index.html index.html`；**不要反复试**）。
+3. **房间红灯**：`room.py doctor` 的 `review_score` 空必须人来填，代理**不得代填**；sha 不符与 evidence 不可寻址可查不可跨房代改。分诊已落 `_ops/rooms/体检报告-2026-12-28.md`。
 4. T-03 评论补采（101 房登记 `auth` 阻塞）、T-08 手机核对（实机）。
+5. 供给密度交叉验证：`10_规范/08_对标库覆盖边界.md` §5 列了三条待做（站内搜索实测、飞书竞品 base、拿不到就保持保守判定），均标 NOT RUN。
 
 验收口径：站点改版后依次跑 `audit_site_rules.py`（R1~R6）→ `check_preview.cjs`（含 DOC-005 用例）→ 部署 → 线上逐页核对（`progress.md` §14.4 有完整命令）。
 
 ## 4. 本地验收命令速查（不触发发布/正式服务）
 
 ```bash
+# 前置检查一把跑（推荐第一条）
+cd "D:/RedNoteOps"
+python -B -X utf8 20_系统/check_all.py --site          # 5 项，全 PASS 时 rc=0
+
+# 单件
+python -B -X utf8 20_系统/check_index_refs.py            # 编号一致性
+python -B -X utf8 20_系统/check_forbidden_words.py       # 禁用词（--mode draft 扫成品初稿）
+python -B -X utf8 20_系统/check_copy_gate.py --selftest  # 文案闸门 3/3
+python -B -X utf8 20_系统/check_topic_gate.py --kw 公基,事业单位,三支一扶,选调
+
 # 站点改版验收（需本机 Chrome；playwright 装在仓库外临时目录，详见 progress.md §2）
 cd "D:/RedNoteOps/40_成品/总站"
 NODE_PATH="<仓库外 playwright 目录>" node _build/check_preview.cjs
