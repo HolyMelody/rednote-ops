@@ -7,21 +7,19 @@
 
 产物：
     40_成品\\总站\\index.html      密文整站（唯一对外文件）
-    40_成品\\总站\\_build\\site.plain.html   明文构建件（不入库，仅供本地核查）
+    py -3 -B -X utf8 _build/site_build.py --out preview.html  # 在总站目录生成加密预览
 
 架构：明文只放"阅读器"（解密 + 导航 + 表格渲染），所有正文、图表、数据、
 样式全部进密文；数据块单独一段密文，进选品库才解密。
 """
 import argparse
-import base64
 import csv
-import gzip
+import hashlib
 import json
 import os
 import re
 import subprocess
 import sys
-import tempfile
 from datetime import datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -32,6 +30,7 @@ import md2html as M     # noqa: E402
 ROOT = r"D:\RedNoteOps"
 OUT_DIR = os.path.join(ROOT, "40_成品", "总站")
 SRC_MANUAL = os.path.join(OUT_DIR, "_src", "manuals")
+GOODS_SNAPSHOT = "2026-12-20 19:01:37"
 
 FEISHU = {
     "doc": "https://my.feishu.cn/docx/OddHdS1jKozt9pxUzCTcvQS1nuf",
@@ -432,14 +431,49 @@ def charts_cal():
 def chart_duibiao():
     return chart(S.placeholder(
         "对标池 · 待入库",
-        "自营方向 30,888 条里挑出的对标池尚未建表（多维表格 OpeYbYRhIaFGKps7iwmc0ec8nyd 现有为竞品字段），此处留位，不画假线。",
+        "自营方向的对标池尚未建表，现有多维表格以竞品为主，暂不展示趋势。",
         cap="口径：本图不取数。对标池依赖多维表格新增「对标」字段，截至 2026-12-23 未建，"
             "故只留空位、不画任何估计线；字段建好后由本图直接读表渲染。"),
         "对标池（待入库）")
 
 
 # =====================================================================  页面
-def page_home():
+def load_site_updates():
+    updates = json.loads(rd(os.path.join(HERE, "site_updates.json")))
+    if not isinstance(updates, list) or not updates:
+        raise ValueError("站点更新记录不能为空")
+    previous = None
+    for update in updates:
+        date = datetime.fromisoformat(update["date"])
+        if date.utcoffset() is None or (previous is not None and date >= previous):
+            raise ValueError("站点更新记录须包含时区并按时间倒序排列")
+        if (not update["title"].strip() or not isinstance(update["changes"], list)
+                or not update["changes"] or not all(isinstance(s, str) and s.strip() for s in update["changes"])):
+            raise ValueError("每条站点更新须包含标题和具体内容")
+        previous = date
+    return updates
+
+
+def update_time(update):
+    date = datetime.fromisoformat(update["date"])
+    iso = date.isoformat(timespec="seconds")
+    return '<time datetime="%s">%s UTC%s</time>' % (iso, date.strftime("%Y-%m-%d %H:%M"), iso[-6:])
+
+
+def update_changes(update):
+    return "<ul>" + "".join("<li>%s</li>" % esc(change) for change in update["changes"]) + "</ul>"
+
+
+def page_updates(updates):
+    entries = "".join('<article class="update-entry">%s<h2>%s</h2>%s</article>' % (
+        update_time(update), esc(update["title"]), update_changes(update)) for update in updates)
+    return ('<section class="paper site-updates"><h1>更新记录</h1>'
+             '<p class="lede2">这里记录资料站本机预览版的功能与界面改动。正式发布另行确认。</p>'
+             '<p class="update-snapshot">选品数据快照　<time datetime="%s">%s</time></p>%s</section>'
+             % (GOODS_SNAPSHOT.replace(" ", "T"), GOODS_SNAPSHOT, entries))
+
+
+def page_home(updates):
     A = [
         ("a-ov", "总览", "谁在台前、谁在底下：三张面与一条 2018→2026 的时间轴", "4.6 千字"),
         ("a-pml", "裴明亮人物档案", "小红书「裴同学聊AI」· 8,653 粉 · 出镜卖课的那一面", "50 KB"),
@@ -451,7 +485,7 @@ def page_home():
     ]
     B = [
         ("b-dash", "作战台概览", "4 张结构图 + 关键读数：钱在哪个价带、头部有多厚", "3 图"),
-        ("b-goods", "选品库 · 30,888 条", "全量商品明细，进页面才解密；可搜索、可排序、可分页", "3.3 MB"),
+        ("b-goods", "选品库 · %s 条" % n(len(D.goods)), "全量商品明细，进页面才解密；可搜索、可排序、可分页", "3.3 MB"),
         ("b-duibiao", "对标库", "自家对标池：谁值得跟、跟哪一格（当前待入库）", "占位"),
         ("b-doc1", "DOC-001 运转手册", "两条链逐段可跑：输入、工具、落表、回退", "88 KB"),
         ("b-doc2", "DOC-002 站点拆解", "离线优先的自建方案与突破点", "36 KB"),
@@ -492,21 +526,23 @@ def page_home():
                      '<span class="fs dead">站内无副本（纯目录）</span>'))
     fo.append("</div>")
 
+    latest = updates[0]
+    update_card = ('<section class="home-update" aria-labelledby="home-update-title">'
+                   '<header><h2 id="home-update-title">最近更新</h2>%s</header>'
+                   '<p>%s</p>%s<a href="#/updates">查看更新记录 <span aria-hidden="true">→</span></a></section>'
+                   % (update_time(latest), esc(latest["title"]), update_changes(latest)))
     return ("""
 <section class="hero">
-  <div class="kick">小红书虚拟资料 · 竞品情报与自营作战台 · 基线 2026-12-23</div>
-  <h1>HolyMelody · RedNote Ops</h1>
-  <p class="lede">今天所有产物收进同一个入口：左边一条目录，右边一篇正文，地址栏 hash 直达。
-  台前卖课的是裴明亮，照同一套模板批量做号的是尹星河，技术底座在
-  <code>yinsheng508-byte</code> 名下 15 个仓库；我们自己的线是 30,888 条选品库、
-  225 场考试日历和四本手册。整站单一文件、AES-GCM 密文，口令对才出字。</p>
-  <div class="pills">
-    <span class="pill">2 扇门 · 19 条路由</span>
-    <span class="pill">15 张统计图（内联 SVG）</span>
-    <span class="pill">30,888 条选品库按需解密</span>
-    <span class="pill">零 CDN · 离线可用</span>
+  <div class="kick">REDNOTE OPS　 /　资料快照　2026.12.23</div>
+  <h1>小红书资料馆</h1>
+  <div class="shelves">
+    <a href="#/b/goods"><b>选商品 ↗</b>按销量、价格和粉丝数筛选</a>
+    <a href="#/b/cal"><b>看时间 ↗</b>2027 年的 225 场考试</a>
+    <a href="#/b/doc1"><b>查流程 ↗</b>从选品到交付的运转手册</a>
   </div>
 </section>
+
+%s
 
 <section class="block">
   <div class="bhead"><span class="tag ta">A</span><h2>竞品情报 · 成都流量蜂</h2>
@@ -527,7 +563,7 @@ def page_home():
   用每张卡右下角的「站内可读版」——站内副本才是兜底，外链只是方便回到协作现场。</p>
   %s
 </section>
-""" % (cards(A, "ac"), cards(B, "bc"), "".join(fo)))
+""" % (update_card, cards(A, "ac"), cards(B, "bc"), "".join(fo)))
 
 
 def page_about():
@@ -552,9 +588,9 @@ def page_about():
   写回多维表格，形成闭环。这一步没做，就别把它说成做了。</p>
 
   <h2>这个站怎么加密的</h2>
-  <p>整站是<b>一个 HTML 文件</b>：正文、图表、样式、30,888 条明细全部在密文里，
+  <p>整站是<b>一个 HTML 文件</b>：正文、图表、样式、商品明细全部在密文里，
   源码看不到一个字的内容。浏览器端用原生 WebCrypto 解密——
-  PBKDF2-SHA256（190,000 次迭代）派生密钥，AES-256-GCM 认证加密，密文经 gzip 压缩。
+  PBKDF2-SHA256（190,000 次迭代）派生密钥，正文经 gzip 压缩后使用 AES-256-GCM 认证加密。
   口令错时 GCM 认证直接失败，页面只吐乱码，不会「比对口令再跳转」那种假门。</p>
   <p>选品库是<b>第二段独立密文</b>，同一把钥匙、另一条 IV：不进选品库就不解密，
   首页不必背这 3.3 MB。</p>
@@ -599,51 +635,58 @@ def page_dash():
   商品端头部极厚（Top1%% 占 22.65%%），但店铺端 CR10 只有 5.00%%——
   也就是说「一个号能起量」和「一家店能垄断」是两件事，矩阵号才活得下来。</div>
   %s
-  <p class="note">数据版本 2026-12-20 19:01:37（站点自报），导出 2026-12-23；非实时、非官方。
+  <p class="note">数据版本 %s（站点自报），导出 2026-12-23；非实时、非官方。
   GMV 是「价格 × 已售」的粗估量级，只做结构判断，不做金额核算。</p>
 </section>
-""" % (k, charts_dash())
+""" % (k, charts_dash(), GOODS_SNAPSHOT)
 
 
 def page_goods():
     d1 = D.stats1
     return """
 <section class="paper wide">
-  <h1>选品库 · 30,888 条</h1>
-  <p class="lede2">这一页的明细是<b>单独一段密文</b>：进页面才解密，首页不背这 3.3 MB。
-  表里是前台全量导出的原始行，未清洗。</p>
-  <div class="callout"><b>字段口径：</b>商品名 / 平台分类（K12、PPT、未归类）/
-  店铺 / 价格（元）/ 已售（前台文本折算，万×10000）/ 店铺粉丝。
-  销量精度：exact 30,616、approximate 237、missing 34（精确覆盖 99.12%%）。</div>
+  <h1>选品库</h1>
+  <p class="lede2">数据快照 %s · 价格单位为元。带「约」的销量来自平台简写换算。下方统计基于全库。</p>
   %s
-  <div id="gwrap"><div id="gstat" class="gstat">未解密</div>
-    <div class="gtools">
-      <input id="gq" type="search" placeholder="搜商品名 / 店铺名" autocomplete="off">
-      <select id="gc"><option value="-1">全部分类</option><option value="0">K12</option>
+  <div id="gwrap"><div id="gstat" class="gstat" role="status">载入中…</div>
+    <fieldset class="gtools" disabled>
+      <input id="gq" aria-label="商品名或店铺名" type="search" placeholder="搜商品或店铺，空格分隔关键词" autocomplete="off">
+      <select id="gc" aria-label="分类"><option value="-1">全部分类</option><option value="0">K12</option>
         <option value="1">PPT</option><option value="2">未归类</option></select>
-      <select id="gs"><option value="4">按已售降序</option><option value="3">按价格降序</option>
+      <select id="gs" aria-label="排序"><option value="4">按已售降序</option><option value="3">按价格降序</option>
         <option value="5">按粉丝升序</option></select>
-    </div>
-    <div class="tw"><table class="gtable"><thead><tr><th style="width:46%%">商品名</th>
+      <input id="gmin" type="number" min="0" aria-label="最低销量" placeholder="最低销量">
+      <input id="gmax" type="number" min="0" aria-label="粉丝上限" placeholder="粉丝上限">
+      <input id="gprice" type="number" min="0" step="any" aria-label="最高价格" placeholder="最高价格（元）">
+      <button id="greset">重置筛选</button>
+    </fieldset>
+    <div class="gshelf"><button id="gshort" aria-pressed="false" disabled>只看候选（0）</button>
+      <select id="gshortsort" aria-label="候选排序" hidden>
+        <option value="saved">按加入顺序</option><option value="4">按已售降序</option>
+        <option value="3">按价格降序</option><option value="5">按粉丝升序</option>
+      </select>
+      <button id="gshortclear" type="button" hidden>清理无法定位的候选</button>
+      <span id="gtip" role="status"></span></div>
+    <div class="tw"><table class="gtable"><thead><tr><th style="width:40%%">商品名</th>
       <th>分类</th><th>店铺</th><th class="r">价格</th><th class="r">已售</th><th class="r">粉丝</th></tr></thead>
       <tbody id="gbody"></tbody></table></div>
     <div class="gpager"><button id="gprev">上一页</button><span id="ginfo"></span>
       <button id="gnext">下一页</button></div>
   </div>
 </section>
-""" % S.kpi_strip([
+""" % (GOODS_SNAPSHOT, S.kpi_strip([
         (n(d1["商品数"]), "全量行数"),
         (n(d1["店铺数"]), "店铺数"),
         ("%.2f 元" % d1["价格"]["中位"], "价格中位"),
         (n(d1["已售"]["≥1000"]), "已售 ≥1,000 的行"),
-    ])
+    ]))
 
 
 def page_duibiao():
     return """
 <section class="paper">
   <h1>对标库</h1>
-  <p class="lede2">自家线的对标池：从 30,888 条里挑出「值得跟」的那几十件，
+  <p class="lede2">自家线的对标池：从全库里挑出「值得跟」的那几十件，
   逐件挂上判定结论（能不能卖、卡在哪、跟哪一格）。</p>
   @@CHART@@
   <h2>为什么现在是占位</h2>
@@ -888,6 +931,20 @@ main{margin-left:var(--sw);padding:58px 0 0}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 .pill{font-size:12.4px;color:var(--ink2);background:#fff;border:1px solid var(--line);
   border-radius:999px;padding:4px 11px}
+.home-update{margin:0 0 34px;padding:18px 20px;background:#fff;border:1px solid var(--line);
+  border-left:3px solid var(--b);border-radius:8px;color:var(--ink2)}
+.home-update header{display:flex;align-items:baseline;gap:6px 16px;flex-wrap:wrap}
+.home-update h2{color:var(--ink);font-size:18px;margin:0}
+.home-update time,.site-updates time,.update-snapshot{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.home-update p{font-weight:600;margin:8px 0 0}
+.home-update ul{margin:5px 0 10px;padding-left:1.35em}
+.home-update a{color:var(--b);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.site-updates .update-entry{margin:22px 0 0;padding:16px 0 0;border-top:1px solid var(--line)}
+.site-updates .update-entry h2{margin:6px 0 8px}
+#site-updates-link{white-space:nowrap;color:var(--b);font-size:14px}
+#site-updates-link:hover{text-decoration:underline}
+#site-updates-link[aria-current="page"]{font-weight:700}
+@media(max-width:520px){#site-updates-link{display:none}.home-update{padding:14px 15px}}
 .block{margin:0 0 34px}
 .bhead{display:flex;align-items:center;gap:10px;margin:0 0 14px}
 .bhead h2{font-size:19px;margin:0;font-weight:600}
@@ -1018,8 +1075,73 @@ table.cal td.dim{color:var(--muted)}
   .flow{flex-direction:column}
   .farrow{display:none}
 }
+.page{overflow-wrap:anywhere}
+.paper img{max-width:100%;height:auto}
+.tw{overflow-wrap:normal}
+.shelves{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.shelves a{background:#e4ede6;padding:18px;border-radius:12px;color:#30554b;font-size:13px}
+.shelves a:nth-child(2){color:#834938;background:#f3e8dd}
+.shelves a:nth-child(3){color:#495468;background:#e7eaf0}
+.shelves b{display:block;font-size:17px;margin-bottom:5px}
+.shelves a:hover{box-shadow:inset 0 0 0 1px}
+#lookup,#finder button,.gtools button{font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:7px 14px;background:white;color:var(--b)}
+#lookup{margin-left:auto;white-space:nowrap;background:var(--b);color:#fff}
+#finder{border:none;border-radius:16px;width:min(94vw,610px);background:var(--card);padding:18px;color:var(--ink)}
+#finder::backdrop{background:#102b2766;backdrop-filter:blur(3px)}
+#finder>div{display:flex;gap:8px}
+#finder input{min-width:0;flex:1;font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--line)}
+#finder section{overflow:auto;height:52vh;margin-top:10px}
+#finder section button{display:block;text-align:left;width:100%;border:none;background:none;color:var(--ink)}
+#finder section button:hover,#finder section button:focus-visible{background:#e4ede6}
+#finder small{display:block;color:var(--b)}
+#gwrap,h2,h3,h4,.paper [id]{scroll-margin-top:75px}
+fieldset.gtools{padding:12px;border:1px solid var(--line);border-radius:12px;background:#e4ede6;min-width:0}
+.gtools input[type=number]{flex:1 1 128px;width:128px}
+table.gtable .no-match{text-align:center;padding:32px;color:var(--ink2)}
+.gshelf,.gactions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--ink2)}
+.gtools[hidden],#gshortsort[hidden]{display:none}
+#gshortsort{font:inherit;color:var(--b);background:white;border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+.gactions{margin-top:8px;gap:5px}
+.gshelf button,.gactions :is(button,a){background:white;border:1px solid #d1dbd5;border-radius:8px;color:var(--b);
+  padding:6px 10px;cursor:pointer;font:inherit;line-height:1.4;text-decoration:none}
+.gactions a.transfer,.gactions [aria-pressed=true],.gshelf [aria-pressed=true]{background:var(--b);color:white;border-color:var(--b)}
+.gactions :is(button,a):hover,.gshelf button:hover{box-shadow:0 0 0 1px var(--b)}
+table.gtable td{padding-block:13px}
+table.gtable td:first-child{overflow-wrap:anywhere}
+table.gtable tr.is-picked td{background:#eff5ef}
+table.gtable th{position:static}
+table.gtable td:nth-child(5){font-weight:650;color:var(--b)}
+table.gtable td.gunknown{font-weight:400;color:var(--muted)}
+.gactions textarea{width:100%;max-width:100%;box-sizing:border-box;font:inherit;min-height:130px}
+#go-up{position:fixed;right:18px;bottom:24px;border:1px solid var(--line);background:var(--card);
+  color:var(--b);box-shadow:0 4px 18px #0001;border-radius:22px;padding:10px 14px;font-size:14px;cursor:pointer}
+#readline{position:absolute;bottom:0;left:0;height:3px;background:var(--b);width:100%;transform-origin:left;transform:scaleX(0)}
+@media(max-width:780px){
+  #gwrap .tw{overflow:visible;min-width:0}
+  table.gtable,table.gtable tbody{display:block;background:none}
+  table.gtable thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+  table.gtable tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
+    border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;background:var(--card)}
+  table.gtable tbody tr.is-picked{border-color:var(--b);background:#eff5ef}
+  table.gtable tbody tr td,table.gtable tbody tr:hover td{background:none;padding:0;border:none;overflow-wrap:anywhere}
+  table.gtable td:first-child{grid-column:1/-1;font-size:15px;line-height:1.6}
+  table.gtable td:nth-child(3){grid-column:2/-1;text-align:right}
+  table.gtable td:nth-child(2),table.gtable td:nth-child(3){font-size:12px;color:var(--ink2)}
+  table.gtable tbody td.r{text-align:left;border-top:1px solid var(--line2);padding-top:8px;font-size:14px;white-space:normal}
+  table.gtable td.r:before{display:block;content:attr(data-label);font-size:12px;color:var(--ink2);font-weight:400}
+  table.gtable tbody tr td.no-match{padding:10px 0}
+  .gactions :is(button,a){padding:8px 9px;min-width:0;max-width:100%}
+}
+@media(max-width:670px){
+  .shelves{grid-template-columns:1fr;gap:6px}
+  .shelves a{padding:12px}.shelves b{display:inline;margin-right:12px;font-size:15px}
+  header.top{padding:0 12px;gap:8px}.crumb{display:none}
+  .gtools select{flex:1}.gtools button{flex:1 1 128px}
+  .gpager{gap:5px;justify-content:space-between;flex-wrap:wrap}
+  #ginfo{order:-1;width:100%;text-align:center}
+}
 @media print{
-  nav.drawer,header.top,.gtools,.gpager{display:none}
+  nav.drawer,header.top,.gtools,.gpager,.gshelf,.gactions,#go-up{display:none}
   main{margin:0;padding:0}
 }
 """
@@ -1096,17 +1218,74 @@ def build_viewer():
     document.head.appendChild(st);
     document.body.innerHTML=
       '<header class="top"><button class="burger" id="bg" aria-label="目录"><span></span></button>'
-      +'<div class="brand">HolyMelody <i>·</i> RedNote Ops</div>'
-      +'<div class="crumb" id="crumb"></div></header>'
+      +'<a href="#/home" class="brand">RedNote 资料馆<i>·</i></a>'
+      +'<div class="crumb" id="crumb"></div><button id="lookup">搜索目录</button>'
+      +'<a id="site-updates-link" href="#/updates">更新记录</a><i id="readline"></i></header>'
+      +'<dialog id="finder" aria-label="资料检索"><div><input type="search" placeholder="搜页面、手册章节…" aria-label="搜页面和手册章节"><button>关闭</button></div><section></section></dialog>'
       +'<nav class="drawer" id="drawer"></nav><div class="scrim" id="scrim"></div>'
-      +'<main><div class="page" id="view"></div></main>';
+      +'<main><div class="page" id="view"></div></main><button hidden id="go-up">↑ 顶部</button>';
+    const up=$("#go-up"), line=$("#readline");
+    const readProgress=()=>{
+      const extent=document.documentElement.scrollHeight-innerHeight;
+      up.hidden=scrollY<innerHeight;
+      line.style.transform="scaleX("+(extent>0?Math.min(1,Math.max(0,scrollY/extent)):0)+")";
+    };
+    up.onclick=()=>window.scrollTo({top:0,behavior:"instant"});
+    window.addEventListener("scroll",readProgress,{passive:true});
+    window.addEventListener("resize",readProgress);
+    new ResizeObserver(readProgress).observe($("#view"));
     buildNav();
+    setupSearch();
     window.addEventListener("hashchange",route);
     $("#bg").onclick=function(){document.body.classList.toggle("nav-open");};
     $("#scrim").onclick=function(){document.body.classList.remove("nav-open");};
     document.addEventListener("keydown",function(e){
       if(e.key==="Escape")document.body.classList.remove("nav-open");});
     route();
+  }
+
+  var pendingHeading=null;
+  function setupSearch(){
+    const dialog=$("#finder"), input=$("#finder input"), results=$("#finder section");
+    const entries=[{id:"home",title:"资料馆首页",group:"首页"}], headings=[];
+    const selector="h2,h3,h4";
+    PL.nav.forEach(group=>group.items.forEach(([id,title])=>{
+      entries.push({id,title,group:group.title});
+      if(!/^b\/(doc\d|spec)$/.test(id))return;
+      const tpl=document.createElement("template");
+      tpl.innerHTML=findPage(id).b;
+      tpl.content.querySelectorAll(selector).forEach((h,index)=>{
+        headings.push({id,title:h.textContent.trim(),group:title,index});
+      });
+    }));
+    function show(){
+      const terms=input.value.trim().toLowerCase().split(/\s+/);
+      const matches=entries.concat(headings).filter(it=>terms.every(
+        term=>(it.title+" "+it.group).toLowerCase().includes(term)));
+      results.replaceChildren();
+      if(!matches.length)results.textContent="没有匹配的目录或章节，试试更短的词。";
+      matches.forEach(it=>{
+        const btn=document.createElement("button"), group=document.createElement("small");
+        group.textContent=it.group;
+        btn.append(group,it.title);
+        btn.onclick=()=>{
+          dialog.close();
+          pendingHeading=it;
+          if(location.hash==="#/"+it.id)route();else location.hash="#/"+it.id;
+        };
+        results.append(btn);
+      });
+      results.scrollTop=0;
+    }
+    input.oninput=show;
+    input.onkeydown=e=>{
+      if(e.key==="Enter"&&!e.isComposing)results.querySelector("button")?.click();
+    };
+    $("#finder button").onclick=()=>dialog.close();
+    $("#lookup").onclick=()=>{show();dialog.showModal();input.select();input.focus();};
+    document.addEventListener("keydown",e=>{
+      if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#lookup").click();}
+    });
   }
 
   function buildNav(){
@@ -1122,34 +1301,94 @@ def build_viewer():
     d.innerHTML=h.join("");
   }
 
-  function findPage(id){ return PL.pages[id] || PL.pages["home"]; }
+  function findPage(id){ return Object.hasOwn(PL.pages,id) ? PL.pages[id] : PL.pages.home; }
+
+  var currentPageId=null;
+  function anchorId(fragment){
+    try{return decodeURIComponent(fragment);}catch(e){return fragment;}
+  }
+  function anchorTarget(root,id){return id?root.querySelector("#"+CSS.escape(id)):null;}
+  function chapterHash(id,anchor){return "#/"+id+"#"+encodeURIComponent(anchor);}
+  function legacyChapterPage(v,anchor){
+    if(anchorTarget(v,anchor))return currentPageId;
+    // A copied, unqualified link can be restored when its target is unique.
+    const template=document.createElement("template");
+    let match=null;
+    for(const [id,p] of Object.entries(PL.pages)){
+      if(p.k!=="html"||id===currentPageId)continue;
+      template.innerHTML=p.b;
+      if(!anchorTarget(template.content,anchor))continue;
+      if(match)return null;
+      match=id;
+    }
+    return match;
+  }
+  function bindChapterLinks(v,id){
+    for(const a of v.querySelectorAll('a[href^="#"]:not([href^="#/"])')){
+      const anchor=anchorId(a.getAttribute("href").slice(1));
+      if(!anchorTarget(v,anchor))continue;
+      const hash=chapterHash(id,anchor);
+      a.setAttribute("href",hash);
+      a.addEventListener("click",e=>{
+        if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+        if(location.hash===hash){e.preventDefault();route();}
+      });
+    }
+  }
+  function jumpToChapter(target){
+    for(let el=target;el;el=el.parentElement)if(el.matches("details"))el.open=true;
+    if(!target.hasAttribute("tabindex"))target.setAttribute("tabindex","-1");
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:"start"});
+  }
 
   function route(){
-    var id=(location.hash||"").replace(/^#\/?/,"") || "home";
-    if(!PL.pages[id]) id="home";
-    var p=findPage(id), v=$("#view");
-    v.className="page"+(p.w?" wide":"");
-    document.body.classList.remove("nav-open");
-    Array.prototype.forEach.call(document.querySelectorAll("#drawer a"),function(a){
-      a.classList.toggle("on",a.dataset.id===id);});
-    $("#crumb").innerHTML=p.h? "<b>"+p.h+"</b>" : "";
-    document.title=(p.h?p.h+" · ":"")+"HolyMelody · RedNote Ops";
-    if(p.k==="doc"){
-      v.innerHTML="";
-      var f=document.createElement("iframe");
-      f.style.cssText="width:100%;border:0;display:block;min-height:70vh";
-      f.setAttribute("title",p.h||"");
-      f.onload=function(){ fit(f); };
-      f.srcdoc=p.b;
-      v.appendChild(f);
-      fit(f);
-    }else if(p.k==="html"){
-      v.innerHTML=p.b;
-      var kn=id.replace(/\//g,"-");
-      if(kn==="b-goods") goods();
-      if(kn==="b-term") term();
+    var raw=location.hash.slice(1), sep=raw.indexOf("#");
+    var id=(sep<0?raw:raw.slice(0,sep)).replace(/^\//,"") || "home";
+    var anchor=sep<0?"":anchorId(raw.slice(sep+1));
+    if(!Object.hasOwn(PL.pages,id)){
+      if(raw[0]!=="/"&&sep<0){
+        anchor=anchorId(raw);
+        id=legacyChapterPage($("#view"),anchor);
+        if(id)history.replaceState(history.state,"",chapterHash(id,anchor));
+      }
+      if(!id||!Object.hasOwn(PL.pages,id)){id="home";anchor="";}
     }
-    window.scrollTo({top:0,behavior:"auto"});
+    var p=findPage(id), v=$("#view");
+    document.body.classList.remove("nav-open");
+    if(currentPageId!==id){
+      currentPageId=id;
+      if(id==="updates")$("#site-updates-link").setAttribute("aria-current","page");
+      else $("#site-updates-link").removeAttribute("aria-current");
+      v.className="page"+(p.w?" wide":"");
+      Array.prototype.forEach.call(document.querySelectorAll("#drawer a"),function(a){
+        a.classList.toggle("on",a.dataset.id===id);
+        if(a.dataset.id===id)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+      $("#crumb").innerHTML=p.h? "<b>"+p.h+"</b>" : "";
+      document.title=(p.h?p.h+" · ":"")+"RedNote Ops · 资料馆";
+      if(p.k==="doc"){
+        v.innerHTML="";
+        var f=document.createElement("iframe");
+        f.style.cssText="width:100%;border:0;display:block;min-height:70vh";
+        f.setAttribute("title",p.h||"");
+        f.onload=function(){ fit(f); };
+        f.srcdoc=p.b;
+        v.appendChild(f);
+        fit(f);
+      }else if(p.k==="html"){
+        v.innerHTML=p.b;
+        bindChapterLinks(v,id);
+        if(id==="b/goods") goods();
+        if(id==="b/term") term();
+      }
+    }
+    let target=anchorTarget(v,anchor);
+    if(pendingHeading?.id===id && pendingHeading.index!=null){
+      target=v.querySelectorAll("h2,h3,h4")[pendingHeading.index];
+    }
+    pendingHeading=null;
+    if(target)jumpToChapter(target);
+    else window.scrollTo({top:0,behavior:"auto"});
   }
 
   function fit(f){
@@ -1181,14 +1420,202 @@ def build_viewer():
   }
 
   /* ---------- 选品库：第二段密文，进页面才解 ---------- */
-  var gB=null,gPage=0,gSeen=[],gPS=60;
+  var gPage=0,gPS=60, filters={};
+  let shortlistPage=0, shortlistSort="saved";
+  const localPreview=location.protocol==="file:" && !location.host && /\/preview\.html$/i.test(location.pathname);
+  const shortlistKey="rednoteops.goods.shortlist.v1";
+  const shortlistDbName="rednoteops.goods.shortlist";
+  const shortlist=new Set();
+  const shortlistRows=new Map(), rowIds=new Map();
+  let onlyShortlist=false, unavailableCount=0, shortlistReady, shortlistDb, shortlistChannel;
+  let shortlistQueue=Promise.resolve(), shortlistProblem="";
+  function indexShortlist(){
+    const pidCounts=new Map();
+    for(const row of GDT.rows)if(row[6])pidCounts.set(row[6],(pidCounts.get(row[6])||0)+1);
+    GDT.rows.forEach((row,i)=>{
+      const id=row[6]&&pidCounts.get(row[6])===1?"pid:"+row[6]:"row:v2:"+GDT.fingerprint+":"+i;
+      shortlistRows.set(id,row);
+      rowIds.set(row,{id,line:i+1});
+    });
+  }
+  function candidateIds(ids){
+    return Array.isArray(ids)?ids.filter(id=>typeof id==="string"&&/^(pid|row):/.test(id)):[];
+  }
+  function applyShortlist(ids){
+    shortlist.clear();
+    for(const id of candidateIds(ids))shortlist.add(id);
+    unavailableCount=Array.from(shortlist).filter(id=>!shortlistRows.has(id)).length;
+  }
+  function legacyShortlist(){
+    const saved=window.localStorage.getItem(shortlistKey);
+    try{return candidateIds(JSON.parse(saved));}catch{return [];}
+  }
+  function openShortlist(){
+    return new Promise((resolve,reject)=>{
+      const req=indexedDB.open(shortlistDbName,1);
+      let blocked=false;
+      req.onupgradeneeded=()=>req.result.createObjectStore("selection");
+      req.onsuccess=()=>{if(blocked)req.result.close();else resolve(req.result);};
+      req.onerror=()=>reject(req.error);
+      req.onblocked=()=>{blocked=true;reject(Error("候选存储正被其他标签占用"));};
+    });
+  }
+  function transactShortlist(mode,change,initialize=false){
+    return new Promise((resolve,reject)=>{
+      const tx=shortlistDb.transaction("selection",mode);
+      const store=tx.objectStore("selection"), req=store.get("ids");
+      let ids, failure;
+      req.onsuccess=()=>{
+        try{
+          const previous=req.result;
+          if(previous===undefined&&!initialize)throw Error("候选清单记录缺失");
+          if(previous!==undefined&&!Array.isArray(previous))throw Error("候选清单记录无法读取");
+          const next=new Set(previous===undefined?legacyShortlist():candidateIds(previous));
+          if(change)change(next);
+          ids=Array.from(next);
+          if(change||previous===undefined)store.put(ids,"ids");
+        }catch(e){failure=e;tx.abort();}
+      };
+      tx.oncomplete=()=>resolve(ids);
+      tx.onabort=()=>reject(failure||tx.error||Error("候选存储未完成"));
+    });
+  }
+  function queueShortlist(task){
+    const next=shortlistQueue.then(task);
+    shortlistQueue=next.catch(()=>{});
+    return next;
+  }
+  function prepareShortlist(){
+    if(shortlistReady)return shortlistReady;
+    shortlistReady=queueShortlist(async()=>{
+      try{
+        shortlistDb=await openShortlist();
+      }catch{
+        try{applyShortlist(legacyShortlist());}catch{}
+        shortlistProblem="候选存储不可用。可以查看旧版保存的候选并复制摘要。请刷新页面后重试保存。";
+        return;
+      }
+      shortlistDb.onversionchange=()=>{
+        shortlistDb.close();
+        shortlistDb=null;
+        shortlistProblem="候选存储已变更，请刷新页面后继续编辑。";
+        repaintShortlist();
+      };
+      try{
+        applyShortlist(await transactShortlist("readwrite",null,true));
+        try{
+          shortlistChannel=new BroadcastChannel(shortlistDbName);
+          shortlistChannel.onmessage=()=>syncShortlist();
+        }catch{}
+      }catch{
+        shortlistDb?.close();
+        shortlistDb=null;
+        shortlistProblem="无法读取候选清单，请刷新重试。原有记录没有被覆盖。";
+      }
+    });
+    return shortlistReady;
+  }
+  function updateShortlistButton(){
+    $("#gshort").textContent=(onlyShortlist?"返回全库":"只看候选")+"（"+(shortlist.size-unavailableCount)+"）";
+    $("#gshort").setAttribute("aria-pressed",String(onlyShortlist));
+  }
+  function refreshCatalogMarks(){
+    for(const entry of document.querySelectorAll(".gactions")){
+      const saved=shortlist.has(entry.dataset.key), btn=entry.querySelector(".gmark");
+      btn.textContent=saved?"已候选":"加入候选";
+      btn.setAttribute("aria-pressed",String(saved));
+      btn.disabled=!shortlistDb;
+      entry.closest("tr").classList.toggle("is-picked",saved);
+    }
+    updateShortlistTip();
+    updateShortlistButton();
+  }
+  function repaintShortlist(){
+    if(!$("#gbody")||$("#gshort").disabled)return;
+    if(!onlyShortlist){refreshCatalogMarks();return;}
+    const active=document.activeElement, key=active.closest(".gactions")?.dataset.key;
+    const selector=[".gmark",".transfer",".gcopy","textarea"].find(sel=>active.matches(sel));
+    const focusedClear=active.id==="gshortclear";
+    renderGoods();
+    const entry=key&&Array.from(document.querySelectorAll(".gactions")).find(el=>el.dataset.key===key);
+    if(selector&&key)(entry?.querySelector(selector)||$("#gshort")).focus({preventScroll:true});
+    if(focusedClear&&$("#gshortclear").hidden)$("#gshort").focus({preventScroll:true});
+  }
+  function syncShortlist(){
+    if(!shortlistDb)return;
+    return queueShortlist(async()=>{
+      if(!shortlistDb)return;
+      try{
+        applyShortlist(await transactShortlist("readonly"));
+        shortlistProblem="";
+      }catch{shortlistProblem="暂时无法刷新候选，可切换标签或刷新页面重试。";}
+      repaintShortlist();
+    });
+  }
+  window.addEventListener("pageshow",e=>{if(e.persisted)syncShortlist();});
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncShortlist();});
+  function updateShortlistTip(){
+    $("#gshortclear").hidden=!onlyShortlist||!unavailableCount;
+    $("#gshortclear").disabled=!shortlistDb;
+    $("#gtip").textContent=(onlyShortlist?(unavailableCount?"这里显示当前快照可定位的候选。":"这里显示全部候选。"):"")
+      +(unavailableCount?"有 "+unavailableCount+" 个候选在当前快照中无法定位，已保留原记录。":"")
+      +(shortlistProblem||(shortlistDb?"候选保存在当前浏览器。换浏览器或清除站点数据后需重新加入。":""))
+      +(localPreview?" 请先启动本机工作台，也可直接复制摘要。":"");
+  }
+  function changeShortlist(change){
+    return queueShortlist(async()=>{
+      if(!shortlistDb)return false;
+      try{
+        applyShortlist(await transactShortlist("readwrite",change));
+      }catch{
+        shortlistProblem="这次候选修改未保存，请重试。";
+        if($("#gbody"))updateShortlistTip();
+        return false;
+      }
+      shortlistProblem="";
+      try{shortlistChannel?.postMessage("changed");}catch{}
+      return true;
+    });
+  }
+  function soldText(row,localized){
+    if(row[4]==null)return "未知";
+    return (row[7]==="approximate"?"约 ":"")+(localized?row[4].toLocaleString():row[4]);
+  }
+  function selection(r){
+    const clean=String(r[0]||"").replace(/https?:\/\/\S+|[\w.+-]+@[\w.-]+|\d{8,}/gi,"")
+      .replace(/\s+/g," ").trim();
+    const title=Array.from(clean).slice(0,180).join("")||"选品参考";
+    const name=title.replace(/[<>:"/\\|?*\x00-\x1f]/g," ").slice(0,60)
+      .replace(/[\ud800-\udbff]$/,"").replace(/[\s.]+$/g,"")||"选品参考";
+    const source=["资料馆 · 选品库快照 "+GDT.version+"，第 "+rowIds.get(r).line+" 条",
+      "来源商品编号："+(r[6]||"未提供"),
+      "参考商品："+title,"分类："+(["K12","PPT","未归类"][r[1]]||"未归类"),
+      "价格："+(r[3]==null?"未知":r[3].toFixed(2)+" 元")+"　已售："+soldText(r,false)+"　店铺粉丝："+(r[5]??"未知"),
+      "数据为历史快照，请核对来源和时效。"].join("\n");
+    return {name,source};
+  }
+  async function copySelection(button,text){
+    try{
+      await navigator.clipboard.writeText(text);
+      button.textContent="已复制";
+      setTimeout(()=>button.textContent="复制摘要",2000);
+    }catch{
+      if(!button.isConnected)return;
+      const area=button.parentNode.querySelector("textarea")||document.createElement("textarea");
+      area.readOnly=true;area.value=text;area.setAttribute("aria-label","选品摘要");
+      button.parentNode.appendChild(area);area.select();button.textContent="请手动复制";
+    }
+  }
   async function goods(){
     var stat=$("#gstat");
     if(!GDT){
-      stat.textContent="正在解密选品库（30,888 行，单独密文）…";
+      stat.textContent="正在打开选品库…";
       try{
         var txt=await open(key,DATA,IVD);
-        GDT=JSON.parse(txt);
+        if(!GDT){
+          GDT=JSON.parse(txt);
+          indexShortlist();
+        }
         stat.textContent="已解密："+GDT.rows.length.toLocaleString()+" 行 · "
           +GDT.shops.length.toLocaleString()+" 家店";
       }catch(e){
@@ -1196,50 +1623,131 @@ def build_viewer():
         return;
       }
     }
-    if(!gB){
-      $("#gq").oninput=function(){gPage=0;renderGoods();};
-      $("#gc").onchange=function(){gPage=0;renderGoods();};
-      $("#gs").onchange=function(){gPage=0;renderGoods();};
-      $("#gprev").onclick=function(){if(gPage>0){gPage--;renderGoods();}};
-      $("#gnext").onclick=function(){gPage++;renderGoods();};
+    await prepareShortlist();
+    if(shortlistDb)await syncShortlist();
+    if(!stat.isConnected)return;
+    $(".gtools").disabled=false;
+    $("#gshort").disabled=false;
+    function currentPage(){return onlyShortlist?shortlistPage:gPage;}
+    $("#gshort").onclick=()=>{onlyShortlist=!onlyShortlist;page(currentPage());};
+    $("#gshortclear").onclick=async()=>{
+      const missing=Array.from(shortlist).filter(id=>!shortlistRows.has(id));
+      if(!missing.length||!window.confirm("移除当前快照无法定位的 "+missing.length+" 条候选记录？其余候选保持不变。"))return;
+      const body=$("#gbody");
+      if(!await changeShortlist(next=>{for(const id of missing)next.delete(id);}))return;
+      if(body!==$("#gbody"))return;
+      if(onlyShortlist){
+        const keepFocus=document.activeElement.id==="gshortclear";
+        renderGoods();
+        if(keepFocus&&$("#gshortclear").hidden)$("#gshort").focus({preventScroll:true});
+      }else refreshCatalogMarks();
+    };
+    function page(n){
+      if(onlyShortlist)shortlistPage=n;else gPage=n;
+      renderGoods();$("#gwrap").scrollIntoView();
     }
-    gB=1; renderGoods();
+    $("#gshortsort").value=shortlistSort;
+    $("#gshortsort").onchange=function(){shortlistSort=this.value;shortlistPage=0;renderGoods();};
+    var fields=document.querySelectorAll(".gtools input,.gtools select");
+    fields.forEach(function(el){
+      if(filters[el.id]!=null)el.value=filters[el.id];
+      el.oninput=function(){filters[el.id]=el.value;gPage=0;renderGoods();};
+    });
+    $("#greset").onclick=function(){
+      filters={};onlyShortlist=false;fields.forEach(function(el){if(el.options)el.selectedIndex=0;else el.value="";});
+      gPage=0; renderGoods(); $("#gq").focus();
+    };
+    $("#gprev").onclick=function(){page(currentPage()-1);};
+    $("#gnext").onclick=function(){page(currentPage()+1);};
+    renderGoods();
   }
   function renderGoods(){
     var q=($("#gq").value||"").trim().toLowerCase();
-    var c=parseInt($("#gc").value,10), so=parseInt($("#gs").value,10);
-    var rows=GDT.rows, shops=GDT.shops;
-    if(q||c>=0){
+    var c=parseInt($("#gc").value,10), so=parseInt(onlyShortlist?shortlistSort:$("#gs").value,10);
+    $(".gtools").hidden=onlyShortlist;
+    $("#gshortsort").hidden=!onlyShortlist;
+    var rows=onlyShortlist?Array.from(shortlist,id=>shortlistRows.get(id)).filter(Boolean):GDT.rows, shops=GDT.shops;
+    updateShortlistButton();
+    updateShortlistTip();
+    var min=$("#gmin").valueAsNumber,max=$("#gmax").valueAsNumber,price=$("#gprice").valueAsNumber;
+    var words=q.split(/\s+/),gSeen;
+    if(!onlyShortlist&&(q||c>=0||min>=0||max>=0||price>=0)){
       var f=[];
       for(var i=0;i<rows.length;i++){
         var r=rows[i];
         if(c>=0 && r[1]!==c) continue;
-        if(q && (r[0].toLowerCase().indexOf(q)<0 &&
-                 (shops[r[2]]||"").toLowerCase().indexOf(q)<0)) continue;
+        if(min>=0&&(r[4]==null||r[4]<min))continue;
+        if(max>=0&&(r[5]==null||r[5]>max))continue;
+        if(price>=0&&(r[3]==null||r[3]>price))continue;
+        if(q){
+          var hay=(r[0]+" "+(shops[r[2]]||"")).toLowerCase();
+          if(!words.every(function(w){return hay.includes(w);}))continue;
+        }
         f.push(r);
       }
       gSeen=f;
     }else{ gSeen=rows; }
     var arr=gSeen;
-    if(so===4) arr=arr.slice().sort(function(a,b){return (b[4]||0)-(a[4]||0);});
+    if(so===4) arr=arr.slice().sort(function(a,b){return (b[4]??-1)-(a[4]??-1);});
     if(so===3) arr=arr.slice().sort(function(a,b){return (b[3]||0)-(a[3]||0);});
-    if(so===5) arr=arr.slice().sort(function(a,b){return (a[5]||0)-(b[5]||0);});
+    if(so===5) arr=arr.slice().sort(function(a,b){return (a[5]??Infinity)-(b[5]??Infinity);});
     var tot=arr.length, pn=Math.max(1,Math.ceil(tot/gPS));
-    if(gPage>pn-1) gPage=pn-1;
-    var st=gPage*gPS, h=[];
+    const activePage=Math.max(0,Math.min(onlyShortlist?shortlistPage:gPage,pn-1));
+    if(onlyShortlist)shortlistPage=activePage;else gPage=activePage;
+    var st=activePage*gPS, h=[];
     for(var j=st;j<Math.min(st+gPS,tot);j++){
       var r=arr[j], cn=["K12","PPT","未归类"][r[1]]||"—";
-      h.push('<tr><td>'+esc(r[0])+'</td><td>'+cn+'</td><td>'+esc(shops[r[2]]||"—")
-        +'</td><td class="r">'+(r[3]==null?"—":r[3].toFixed(2))+'</td><td class="r">'
-        +(r[4]||0).toLocaleString()+'</td><td class="r">'
+      const saved=shortlist.has(rowIds.get(r).id);
+      const toStudio=localPreview?'<a target="_blank" rel="noopener noreferrer" class="transfer" href="http://127.0.0.1:8799/studio#pick='
+        +encodeURIComponent(JSON.stringify(selection(r)))+'">带到工作台 ↗</a>':"";
+      const buttons='<div class="gactions" data-row="'+j+'" data-key="'+esc(rowIds.get(r).id)+'"><button class="gmark" aria-pressed="'+saved+'"'+(shortlistDb?"":" disabled")+'>'
+        +(onlyShortlist?"移出候选":saved?"已候选":"加入候选")+'</button>'+toStudio+'<button class="gcopy">复制摘要</button></div>';
+      h.push('<tr class="'+(saved?"is-picked":"")+'"><td>'+esc(r[0])+buttons+'</td><td>'+cn+'</td><td>'+esc(shops[r[2]]||"—")
+        +'</td><td class="r" data-label="价格（元）">'+(r[3]==null?"—":r[3].toFixed(2))+'</td><td class="r'
+        +(r[4]==null?' gunknown':'')+'" data-label="已售">'+soldText(r,true)+'</td><td class="r" data-label="粉丝">'
         +(r[5]==null?"—":r[5].toLocaleString())+'</td></tr>');
     }
-    $("#gbody").innerHTML=h.join("");
-    $("#ginfo").textContent=(st+1)+"–"+Math.min(st+gPS,tot)+" / "+tot.toLocaleString()
-      +" · 第 "+(gPage+1)+" / "+pn+" 页";
-    $("#gprev").disabled=gPage<=0; $("#gnext").disabled=gPage>=pn-1;
-    $("#gstat").textContent="共 "+tot.toLocaleString()+" 行"
-      +(gSeen.length!==GDT.rows.length?"（已筛选）":"");
+    const body=$("#gbody");
+    const manualCopies=new Map(Array.from(body.querySelectorAll(".gactions textarea"),
+      area=>[area.parentNode.dataset.key,area]));
+    body.innerHTML=h.join("")||'<tr><td colspan="6" class="no-match">'+
+      (onlyShortlist?(unavailableCount?"当前快照中没有可显示的候选。返回全库可重新查找商品。":"还没有候选，返回全库后点商品下方的「加入候选」。")
+        :"没有符合条件的商品，试试减少关键词或重置筛选。")+'</td></tr>';
+    if(manualCopies.size)for(const entry of body.querySelectorAll(".gactions")){
+      const area=manualCopies.get(entry.dataset.key);
+      if(area){
+        entry.appendChild(area);
+        entry.querySelector(".gcopy").textContent="请手动复制";
+      }
+    }
+    body.onclick=async function(e){
+      const btn=e.target.closest("button"); if(!btn)return;
+      const row=arr[Number(btn.closest(".gactions").dataset.row)];
+      if(btn.matches(".gcopy"))return copySelection(btn,selection(row).source);
+      const id=rowIds.get(row).id;
+      const remove=btn.getAttribute("aria-pressed")==="true";
+      const wasOnPage=Array.from(body.querySelectorAll(".gmark")).indexOf(btn);
+      const actedInShortlist=onlyShortlist;
+      const hadFocus=document.activeElement===btn;
+      if(!await changeShortlist(next=>{if(remove)next.delete(id);else next.add(id);}))return;
+      if(body!==$("#gbody"))return;
+      if(onlyShortlist){
+        const keepFocus=actedInShortlist&&hadFocus&&(document.activeElement===btn||document.activeElement.id==="gshort");
+        renderGoods();
+        if(keepFocus){
+          const marks=body.querySelectorAll(".gmark");
+          if(!marks.length)$("#gwrap").scrollIntoView();
+          (marks[Math.min(wasOnPage,marks.length-1)]||$("#gshort")).focus({preventScroll:true});
+        }
+        return;
+      }
+      refreshCatalogMarks();
+    };
+    $("#ginfo").textContent=!tot?"0 条结果":(st+1)+"–"+Math.min(st+gPS,tot)+" / "+tot.toLocaleString()
+      +" · 第 "+(activePage+1)+" / "+pn+" 页";
+    $("#gprev").disabled=activePage<=0; $("#gnext").disabled=activePage>=pn-1;
+    $("#gstat").textContent=onlyShortlist?"已加入 "+tot.toLocaleString()+" 个候选":"共 "+tot.toLocaleString()+" 行"
+      +(!onlyShortlist&&gSeen.length!==GDT.rows.length?"（已筛选）":"");
   }
   function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
     .replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
@@ -1262,16 +1770,16 @@ def build_gate_html():
     return r"""
 <div id="gate">
   <div class="gcard">
-    <div class="gk">RESTRICTED · 2026-12-23</div>
-    <h1>HolyMelody · RedNote Ops</h1>
-    <p class="gd">竞品情报与自营作战台。整站单一密文，口令对才解得出字。</p>
+    <div class="gk">REDNOTE OPS　/　PRIVATE LIBRARY</div>
+    <h1>小红书资料馆</h1>
+    <p class="gd">输入口令，查看选品数据、竞品档案和工作手册。</p>
     <form id="gform" autocomplete="off">
       <input id="gpw" type="password" placeholder="口令" spellcheck="false"
              autocomplete="current-password" aria-label="口令">
       <button id="gbtn" type="submit">进入</button>
     </form>
     <p id="gerr"></p>
-    <p class="gfoot">AES-256-GCM · PBKDF2-SHA256 / 190,000 · 解密全在本地完成，不上传任何内容</p>
+    <p class="gfoot">仅在本机解密　·　无需联网</p>
   </div>
 </div>
 <div id="garble" hidden>
@@ -1300,7 +1808,14 @@ body{margin:0;min-height:100vh;background:#0f1214;color:#e9e6df;
 form{display:flex;gap:8px}
 #gpw{flex:1;font:inherit;font-size:14.5px;padding:11px 13px;border-radius:10px;
  border:1px solid #2d3338;background:#0e1113;color:#f0ede6;outline:none;letter-spacing:.06em}
-#gpw:focus{border-color:#4b6b62}
+#gpw{min-width:0}
+#gpw:focus{border-color:#75a395}
+body:has(#gate){background:radial-gradient(ellipse at 45% 20%,#244d42,#0c1918 72%)}
+#gate .gcard{border-color:#41645a;background:#112723;box-shadow:0 24px 80px #00100d66}
+#gate .gk{color:#c9b987}
+#gate .gd,#gate .gfoot{color:#b0c6be}
+#gate #gbtn{background:#e1d2ab;color:#16312c;border:0}
+#gate #gpw{background:#0c1f1c;border-color:#466158}
 #gbtn{font:inherit;font-size:14px;padding:11px 20px;border-radius:10px;border:1px solid #35564e;
  background:#1d3330;color:#dfeee8;cursor:pointer}
 #gbtn:hover{background:#24403b}
@@ -1325,8 +1840,10 @@ body.garbled{display:block;padding:0}
 # =====================================================================  组装
 def build_payload(pw):
     load_all()
+    updates = load_site_updates()
     pages = {}
-    pages["home"] = {"k": "html", "h": "", "b": page_home()}
+    pages["home"] = {"k": "html", "h": "", "b": page_home(updates)}
+    pages["updates"] = {"k": "html", "h": "更新记录", "b": page_updates(updates)}
     pages.update(pages_branch_a())
     pages["b-dash"] = {"k": "html", "h": "作战台概览", "b": page_dash()}
     pages["b-goods"] = {"k": "html", "h": "选品库", "b": page_goods(), "w": 1}
@@ -1369,13 +1886,13 @@ def build_payload(pw):
             ["a/qz", "杰尼 QQ 空间"], ["a/live", "公开课纪要"], ["a/gh", "技术底座 15 仓"],
             ["a/xz", "选品站拆解"]]},
         {"k": "B", "t": "tb", "cls": "gb", "title": "我们的作战台", "items": [
-            ["b/dash", "作战台概览"], ["b/goods", "选品库 · 30,888 条"], ["b/duibiao", "对标库"],
+            ["b/dash", "作战台概览"], ["b/goods", "选品库 · %s 条" % n(len(D.goods))], ["b/duibiao", "对标库"],
             ["b/doc1", "DOC-001 运转手册"], ["b/doc2", "DOC-002 站点拆解"],
             ["b/doc3", "DOC-003 判定手册"], ["b/doc4", "DOC-004 决策手册 v2"],
             ["b/spec", "规范与脚本"],
             ["b/term", "术语手册"], ["b/cal", "选品日历 2027"]]},
         {"k": "C", "t": "tc", "cls": "gc", "title": "入口与说明", "items": [
-            ["c/feishu", "飞书入口"], ["about", "关于本站"]]},
+            ["c/feishu", "飞书入口"], ["updates", "更新记录"], ["about", "关于本站"]]},
     ]
     # 路由键统一成 a/ov 形式（页面字典按 'a-ov' 存的）
     pages = {k.replace("-", "/", 1) if (k[:1] in "abc" and "-" in k) else k: v
@@ -1384,11 +1901,15 @@ def build_payload(pw):
     payload = {"v": 1, "css": build_css(), "nav": nav, "pages": pages, "term": term}
     raw = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
 
-    # 选品库单独密文
-    shops = sorted({(r[2] or "—") for r in D.goods})
+    return raw, pack_goods(D.goods)
+
+
+def pack_goods(goods):
+    """Serialize a snapshot for the catalog's separate encrypted payload."""
+    shops = sorted({(r[2] or "—") for r in goods})
     si = {s: i for i, s in enumerate(shops)}
     rows = []
-    for r in D.goods:
+    for r in goods:
         try:
             p = round(float(r[3]), 2)
         except Exception:
@@ -1396,16 +1917,20 @@ def build_payload(pw):
         try:
             s = int(float(r[4]))
         except Exception:
-            s = 0
+            s = None
         try:
             f = int(float(r[5])) if r[5] not in (None, "") else None
         except Exception:
             f = None
         c = 0 if r[1] == "K12" else (1 if r[1] == "PPT" else 2)
-        rows.append([r[0], c, si[r[2] or "—"], p, s, f])
-    data = json.dumps({"shops": shops, "rows": rows}, ensure_ascii=False,
-                      separators=(",", ":")).encode("utf-8")
-    return raw, data
+        product_id = r[10] if len(r) > 10 else None
+        sales_status = r[9] if len(r) > 9 else None
+        rows.append([r[0], c, si[r[2] or "—"], p, s, f, product_id, sales_status])
+    snapshot = {"version": GOODS_SNAPSHOT, "shops": shops, "rows": rows}
+    compact = {"ensure_ascii": False, "separators": (",", ":")}
+    # Unnumbered and duplicate-numbered rows only have meaning within this exact snapshot.
+    snapshot["fingerprint"] = hashlib.sha256(json.dumps(snapshot, **compact).encode("utf-8")).hexdigest()
+    return json.dumps(snapshot, **compact).encode("utf-8")
 
 
 def page_feishu():
@@ -1443,19 +1968,13 @@ def page_feishu():
 
 def encrypt(pw, site_raw, data_raw):
     """node 侧加密：gzip → PBKDF2 → AES-256-GCM。返回 (site_b64, data_b64, salt, ivs, ivd, iter)。"""
-    tmp = tempfile.mkdtemp(prefix="rnops-")
-    pj = os.path.join(tmp, "site.json")
-    dj = os.path.join(tmp, "data.bin")
-    with open(pj, "wb") as f:
-        f.write(site_raw)
-    with open(dj, "wb") as f:
-        f.write(data_raw)
     js = r"""
 const fs=require("fs"),crypto=require("crypto"),zlib=require("zlib");
-const [,,pj,dj,pw,iterS]=process.argv;
-const pw_=Buffer.from(pw,"utf8");
+const buf=fs.readFileSync(0);
+const n=8+buf.readUInt32BE(0),m=n+buf.readUInt32BE(4);
+const pw_=buf.subarray(8,n);
 const salt=crypto.randomBytes(16);
-const iter=parseInt(iterS,10);
+const iter=190000;
 function enc(buf,iv){
   const gz=zlib.gzipSync(buf,{level:9});
   const c=crypto.createCipheriv("aes-256-gcm",key,iv,{authTagLength:16});
@@ -1464,18 +1983,17 @@ function enc(buf,iv){
 }
 const key=crypto.pbkdf2Sync(pw_,salt,iter,32,"sha256");
 const ivs=crypto.randomBytes(12), ivd=crypto.randomBytes(12);
-const site=enc(fs.readFileSync(pj),ivs);
-const data=enc(fs.readFileSync(dj),ivd);
+const site=enc(buf.subarray(n,m),ivs);
+const data=enc(buf.subarray(m),ivd);
 process.stdout.write(JSON.stringify({site,data,salt:salt.toString("base64"),
   ivs:ivs.toString("base64"),ivd:ivd.toString("base64"),iter}));
 """
-    jf = os.path.join(tmp, "enc.js")
-    with open(jf, "w", encoding="utf-8") as f:
-        f.write(js)
-    r = subprocess.run(["node", jf, pj, dj, pw, "190000"],
-                       capture_output=True, text=True, encoding="utf-8")
+    password = pw.encode("utf-8")
+    header = len(password).to_bytes(4, "big") + len(site_raw).to_bytes(4, "big")
+    r = subprocess.run(["node", "-e", js], capture_output=True,
+                       input=header + password + site_raw + data_raw)
     if r.returncode != 0:
-        raise RuntimeError("node 加密失败：%s" % (r.stderr or "")[:800])
+        raise RuntimeError("node 加密失败：%s" % r.stderr.decode("utf-8",errors="replace")[:800])
     return json.loads(r.stdout)
 
 
@@ -1487,7 +2005,7 @@ def assemble(pw, enc):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
 <meta name="referrer" content="no-referrer">
-<title>HolyMelody · RedNote Ops</title>
+<title>RedNote Ops · 资料馆</title>
 <style>%s</style>
 </head>
 <body>
@@ -1524,22 +2042,9 @@ def main():
     raw, data = build_payload(pw)
     print("明文站点 %.2f MB · 选品库 %.2f MB" % (len(raw) / 1048576, len(data) / 1048576))
 
-    # 本地核查件：不加密，直接可开（不入库）
-    dbg = assemble("__PLAIN__", {
-        "site": base64.b64encode(raw).decode(),
-        "data": base64.b64encode(data).decode(),
-        "salt": base64.b64encode(b"0" * 16).decode(),
-        "ivs": base64.b64encode(b"0" * 12).decode(),
-        "ivd": base64.b64encode(b"0" * 12).decode(),
-        "iter": 190000}).replace(
-        'id="gpw" type="password"', 'id="gpw" type="text"')
-    p = os.path.join(OUT_DIR, "_build", "site.plain.html")
-    with open(p, "w", encoding="utf-8") as f:
-        f.write(dbg)
-
     enc = encrypt(pw, raw, data)
     out = assemble(pw, enc)
-    os.makedirs(os.path.dirname(a.out), exist_ok=True)
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     with open(a.out, "w", encoding="utf-8") as f:
         f.write(out)
 
