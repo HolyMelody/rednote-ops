@@ -146,6 +146,47 @@ const accessIds=async({dbName,ids})=>{
       await page.waitForTimeout(400);
       await maybeUnlock();
     }
+    // 「规范与脚本」页的自检块（2026-12-28 批次 18）：工具清单与自检现状表必须在页上
+    {
+      const previewUrl=pathToFileURL(preview).href;
+      const maybeUnlock=async()=>{
+        if(await page.locator("#gpw").isVisible().catch(()=>false)) return unlock();
+        await page.waitForTimeout(400);
+        if(await page.locator("#gpw").isVisible().catch(()=>false)) return unlock();
+      };
+      await page.goto(previewUrl+"#/b/spec");
+      await page.waitForTimeout(400);
+      await maybeUnlock();
+      await page.waitForSelector("#view article.md", {timeout:8000});
+      const spec=await page.evaluate(()=>{
+        // 「规范与脚本」页 = article.md（四份规范正文）+ 两张插在 section 尾部的大表，
+        // 所以取文本要取整个 #view，只取 article.md 会漏掉表格（实测 2,213 字符 vs 30,677）
+        const view=document.querySelector("#view");
+        const t=view?.innerText||"";
+        const rows=view?view.querySelectorAll("table.md tbody tr").length:0;
+        const h2=Array.from(view?view.querySelectorAll("h2"):[]).map(x=>(x.textContent||"").trim());
+        return {chars:t.length,rows,h2,
+                selfCheck:t.includes("自检现状"),
+                checkAll:t.includes("check_all.py"),
+                calCheck:t.includes("check_calendar_consistency.py"),
+                ledger:t.includes("判定台账.csv"),
+                topicGate:t.includes("check_topic_gate.py"),
+                limits:t.includes("内容真实性要抽检")};
+      });
+      assert.ok(spec.chars>20000,`规范页正文偏短：${spec.chars}`);
+      assert.ok(spec.selfCheck,"规范页缺「自检现状」块");
+      assert.ok(spec.checkAll,"规范页缺 check_all.py");
+      assert.ok(spec.calCheck,"规范页缺 check_calendar_consistency.py");
+      assert.ok(spec.ledger,"规范页缺 判定台账.csv");
+      assert.ok(spec.topicGate,"规范页缺 check_topic_gate.py");
+      assert.ok(spec.limits,"规范页缺「判不了的三项」说明");
+      assert.ok(spec.h2.some(h=>h.includes("自检现状")),"规范页 h2 缺 自检现状");
+      assert.ok(spec.rows>=30,`规范页表格行偏少：${spec.rows}`);
+      console.log("Spec page self-check OK, chars",spec.chars,"rows",spec.rows);
+      await page.goto(previewUrl);
+      await page.waitForTimeout(400);
+      await maybeUnlock();
+    }
     await page.click(".shelves a");
     await page.waitForSelector("#gbody tr");
     const chosen=page.locator("#gbody tr").first();

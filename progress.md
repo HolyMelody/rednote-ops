@@ -1020,3 +1020,20 @@ R5 第一版我自己编了一组阈值（50/200/500/1500），跑出 53 处「�
 | `release_id.txt` / `release_history.txt` | 已更新（history 追加一行说明，不是裸 ID） |
 | 站内导航 | 仍 21 项（本轮没加页面，只给已有页补内容） |
 | `_deploy/index.html` | 3,777,332 B，与线上同源 |
+
+## §22 批次 19：把「规范页自检块」写进自动验收（并修掉一个取错容器的坑）
+
+批次 18 的站上改动只做过一次线上人工核对，本地回归里没有它——以后谁改 `page_spec()` 把表弄丢，`check_preview.cjs` 不会叫。补一个用例：
+
+```
+$ node _build/check_preview.cjs --preview <tmp>/preview.html
+Manual and specification chapter links, back and forward, refresh and legacy link OK
+DOC-005 manual page OK, chars 12388 h2 16
+Spec page self-check OK, chars 30437 rows 145
+manual results 273
+… mobile width OK          rc=0
+```
+
+断言 9 条：`#/b/spec` 正文 >20,000 字符、含「自检现状」、含 `check_all.py` / `check_calendar_consistency.py` / `check_topic_gate.py` / `判定台账.csv`、含「内容真实性要抽检」（判不了的三项说明）、`h2` 里有「自检现状」、表格行 ≥30。
+
+> 坑：第一版取 `#view article.md` 的 innerText，只有 **2,213** 字符，直接断言失败。原因是 `page_spec()` 把两张表插在 `</section>` 之前（`article.md` 之外），表格不在 `article.md` 里。改成取 `#view` 全文 → 30,437 字符 / 145 行。**「页面正文」和「article.md 正文」不是一回事**，这和 §14.5 那条「点导航会过门页」一样，是单文件站的结构性陷阱。
