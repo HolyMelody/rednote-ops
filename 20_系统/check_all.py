@@ -6,7 +6,9 @@
   2. check_forbidden_words.py     禁用词（corpus 模式：手册语料里的规则原文引用不算违规）
   3. check_copy_gate.py --selftest 文案闸门自检（三例不同退出码）
   4. check_topic_gate.py --selftest 选题门自检（三档判定）
-  5. 站点（可选，--site）：audit_site_rules.py 审 `_deploy/index.html`
+  5. check_calendar_consistency.py 日历复算校验
+  6. check_duibiao_consistency.py 对标池一致性（CSV/JSON/组统计/供给档/交叉表/重跑字节）
+  7. 站点（可选，--site）：audit_site_rules.py 审 `_deploy/index.html`
 
 用法：
     python -B -X utf8 20_系统/check_all.py
@@ -31,6 +33,7 @@ STEPS = [
     ("文案闸门自检", ["20_系统/check_copy_gate.py", "--selftest"]),
     ("选题门自检", ["20_系统/check_topic_gate.py", "--selftest"]),
     ("日历复算校验", ["20_系统/check_calendar_consistency.py"]),
+    ("对标池一致性", ["20_系统/check_duibiao_consistency.py"]),
 ]
 SITE = ("站点规则审计", ["40_成品/总站/_build/audit_site_rules.py"])
 
