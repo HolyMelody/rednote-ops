@@ -17,6 +17,7 @@
 | `20_系统/竞品情报/` | 竞品日报流水线：`collect.py` / `compose.py` / `send.ps1` / `run_daily.bat` / `common.py` + `state/`（seen.json、job-baseline.json）+ `logs/`；运行说明见该目录 `README-运行说明.md`，验收见 `verify.txt` | 主代理 2026-12-23 |
 | `90_归档/竞品调查/` | 竞品原始证据与报告：`00_调查任务说明.md`、`01_原始证据/`（A–E）、`02_报告/`、`03_公众号抓取/`（含 `_工具/scrape.mjs`；`_工具/缓存|node_modules|wechatDownload-4.7|_ui` 已 git 忽略）、`04_小红书/`、`06_站点快照/` | 主代理 2026-12-23 |
 | `20_系统/仓库监控.md` | 竞品 GitHub 账号 `yinsheng508-byte` 每日监控的用法/state 结构/手动触发与停掉 | 主代理 2026-12-23 |
+| `20_系统/check_index_refs.py` + `check_forbidden_words.py` + `10_规范/索引.csv` + `禁用词表.txt` | 运转手册 §5.6 点名的**三件前置工具**之二：编号交叉检查（R1~R4，455 处引用零悬空）、禁用词扫描（`--mode corpus` 手册语料引用豁免恒 PASS；`--mode draft` 成品初稿零豁免、命中 block 即 exit 1）；词表 6 类（承诺/导流/机构/水印/口诀/红线） | 主代理 2026-12-28 |
 
 ## 一·五、已就位、跑在 251 上的常驻任务
 
