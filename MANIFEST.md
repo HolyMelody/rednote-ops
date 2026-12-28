@@ -43,8 +43,8 @@
 
 | 项 | 现所在 | 目标位置 | 状态 |
 |---|---|---|---|
-| 判定手册 v2（14 章） | 飞书 doc `BJbadnnjCok1JYxyeyHc2Zvcnzf` | `10_规范/`（导出 md） | ⬜ |
-| 运转手册 v2（11 章 + 附录 A–D） | 飞书 doc `Ks9DduqukorQEsxeb2sclWaSnmc` | `10_规范/` | ⬜ |
+| ~~判定手册 v2（14 章）~~ | 飞书 doc `BJbadnnjCok1JYxyeyHc2Zvcnzf` | `10_规范/运营决策手册_v2.md`（14 章 70,966 字符，revision 18） | ✅ 2026-12-28 导出；标题实为《运营决策手册（v2）》，第 1 章即「24 条二值判定总表」 |
+| ~~运转手册 v2（11 章 + 附录 A–D）~~ | 飞书 doc `Ks9DduqukorQEsxeb2sclWaSnmc` | `10_规范/运转手册_v2.md`（43,979 字符，revision 45） | ✅ 2026-12-28 导出并同步站内 DOC-001（补回附录 D.3 备份分工 / D.4 通知与凭据边界 / 工作副本 24 小时时限） |
 | 工具与出处索引（74 条） | base 第 9 表 `index_registry` | `10_规范/索引.csv` | ⬜ |
 | 站点拆解手册 | 飞书 doc | `10_规范/` | ⬜ |
 | 排版令牌 tokens | 云空间 `02_模板与skill` | `20_系统/tokens/` | ⬜ |

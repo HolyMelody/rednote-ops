@@ -547,3 +547,74 @@ node live_unlock.cjs            # 动态：旧口令被拒、新口令解锁
 ---
 
 **状态：待 Codex 验收**
+
+---
+
+## 14. 批次 11：站内手册与飞书原档对齐（2026-12-28 18:40–18:55）
+
+### 14.1 为什么要做
+
+`MANIFEST.md` §2 里「判定手册 v2」「运转手册 v2」两项长期挂 ⬜。手册是这套系统的判定与运行口径来源，站内 `DOC-001`/`DOC-003`/`DOC-004` 是从飞书抄下来的副本，但抄完没人回头核过**抄完之后飞书又改了什么** —— 副本会静默过期。本批先把这两份原档拉下来做漂移比对，再把差异回流到站内与仓库。
+
+### 14.2 漂移比对（实测，脚本可复跑）
+
+```bash
+lark-cli docs +fetch --doc BJbadnnjCok1JYxyeyHc2Zvcnzf --doc-format markdown --detail simple > fs/op.json
+lark-cli docs +fetch --doc Ks9DduqukorQEsxeb2sclWaSnmc --doc-format markdown --detail simple > fs/run.json
+python C:/Users/xyh/tmp/pw-run/fs/diff_manual.py
+```
+
+| 手册 | 飞书 revision | 飞书字符 | 站内字符 | 共享行 | 仅飞书有 | 仅站内有 | 结论 |
+|---|---|---|---|---|---|---|---|
+| 运营决策手册（=判定手册 v2） | 18 | 70,185 | 70,185 | 986 | 0 | 0 | **零漂移**，站内 `DOC-004` 即当前原档 |
+| 运转手册 v2 | 45 | 43,399 | 40,492 | 564 | 36 | 24 | **有漂移**：飞书多出附录 D 后半段 |
+
+逐行核过 36 行「仅飞书有」与 24 行「仅站内有」：绝大多数是**格式差**（行尾多一个空格、表格分隔行 `|-|-|-|-|` vs `|-|-|-|-|---|`、链接写成 `[url](url)` 而非裸 URL），属 markdown 序列化差异，不是内容改动。真正的内容新增只有附录 D 四段：
+
+- 工作副本 24 小时时限（本机与云主机只留工作副本，成品落盘后 24h 内必须进云空间或归档盘，否则视为未交付）
+- 附录 **D.3 备份分工**（云空间放重要中小件、251 归档机放大文件、五目录命名对账）
+- 附录 **D.4 通知与凭据边界**（webhook / token / 密钥只在主理人本机；AI 只产出文案不代发；上传前过凭据扫描）
+- 大文件口径与「凭证 / 成品 / 索引 / 可重生成原始数据」四问判断规则
+
+### 14.3 做了什么
+
+1. 飞书原档落仓库：`10_规范/运转手册_v2.md`（43,979 字符，revision 45）、`10_规范/运营决策手册_v2.md`（70,966 字符含同步头，revision 18）。两份顶部都有三行同步说明（来源链接、导出时间、revision、「以飞书为准，本站是权限打不开时的兜底副本」）。
+2. 站内同步：`_src/manuals/DOC-001.md` 正文换成 revision 45 版（41,064 → 43,979 字符，+2,915），顶部同步头同步更新；`DOC-004.md` 正文零变化，仅同步头时间/ revision 刷新。旧版备份留在 `C:/Users/xyh/tmp/pw-run/fs/DOC-001.md.bak`。
+3. `MANIFEST.md` §2 第 46/47 行改 ✅，并注明「判定手册 v2」实为《运营决策手册（v2）》、第 1 章即「24 条二值判定总表」。
+
+### 14.4 验收（全部实测，非推断）
+
+```bash
+cd "D:/RedNoteOps/40_成品/总站"
+python -B -u -X utf8 _build/site_build.py --out _deploy/index.html      # 3,755,544 B
+python -B -u -X utf8 _build/site_build.py --out index.new.html
+python -B -u -X utf8 _build/site_build.py --out preview.html
+python -B -X utf8 _build/audit_site_rules.py                            # 总判定 PASS
+NODE_PATH="C:/Users/xyh/tmp/pw-run/node_modules" node _build/check_preview.cjs --preview preview.html
+cd _deploy && lark-cli apps +deploy --app-id app_17mjcd2vkb8 --dir .
+node C:/Users/xyh/tmp/pw-run/live_sync_check.cjs                        # 线上逐页核对
+```
+
+| 检查 | 结果 |
+|---|---|
+| 本地硬规则审计 | R1 加密口径 / R2 零第三方子资源 / R3 noindex / R4 凭据字面值 / R5 旧品牌 / R6 结构 —— 两份产物 6/6 PASS，总判定 PASS |
+| 预览验收 | `check_preview.cjs` rc=0，`manual results 273`（比上批 271 多 2，对应附录新增两条标题） |
+| 部署 | release **`7724303967917083913`**，status `finished`；zip 2,817,561 B |
+| 线上 DOC-001 | 解锁后正文 37,849 字符，`D.3 备份分工` / `D.4 通知与凭据边界` / `工作副本时限` / `192.168.2.251` 四个标记全部命中 |
+| 线上 DOC-003 / DOC-004 | 60,932 / 61,147 字符，`24 条二值判定总表` 命中；标题 `RedNote Ops · 资料馆`、导航 `.brand` `RedNote 资料馆·`、20 个目录链接 |
+
+> 注：站内是单文件 + hash 路由，直接点导航会重新过门页，校验脚本必须「进页 → 必要时再解锁 → 读正文」，否则读到的是门页 79 字符文本（本批第一次就踩了这个坑，`live_sync_check.cjs` 已改成三合一流程）。
+
+### 14.5 顺带确认的两件事
+
+1. 站内导航实际是 20 项，手册四份分列：`DOC-001 运转手册` / `DOC-002 站点拆解` / `DOC-003 判定手册` / `DOC-004 决策手册 v2`。即 `DOC-003` 才是站内的「判定手册」，`DOC-004` 是决策手册 v2 —— 与 `MANIFEST` 原先叫法不一致，已在上表注明。
+2. 部署 `--dir` 只装 `index.html`，`file_count 2`（含平台生成的清单），`built:false` 是正常字段，不代表没构建。
+
+### 14.6 仍未闭合（下一批候选）
+
+| # | 事项 | 卡点 | 下一步 |
+|---|---|---|---|
+| 1 | `10_规范/索引.csv`（base 第 9 表 `index_registry` 74 条） | 未取 | `lark-cli base` 拉表导出 CSV |
+| 2 | 排版令牌 tokens / 渲染器 7 个脚本 / 三套模板 + 样张 PDF | 云空间 `02_模板与skill`、`04_脚本` 未下载 | `lark-cli drive` 列目录 → `+download` 落到 `20_系统/` |
+| 3 | `40_成品/总站/index.html` 与线上不一致 | 外部进程写锁（内核级，`cp`/`os.replace`/`>>` 全挂起） | 锁释放后一条 `cp` 对齐，勿反复试 |
+| 4 | 房间红灯（`review_score` 空 / 产物 sha 不符 / evidence 不可寻址） | 代理不得代填评分、不得跨房代改 | 只登记，等人复核 |
