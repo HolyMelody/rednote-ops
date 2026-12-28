@@ -1,0 +1,61 @@
+# NEXT_AGENT.md · 下一任接手速查（2026-12-28 接管补建）
+
+> 本文件由接手代理按已核实的项目事实补建。原根目录无此文件；**先读 `progress.md`，再读本文件**。
+> 授权边界默认：**不推送、不发布、不操作正式服务或实机；保留现有暂存与归属未确认的改动**。
+
+---
+
+## 1. 三十秒判断现状
+
+```bash
+git -C "D:/RedNoteOps" status --short --branch
+git -C "D:/RedNoteOps" diff --cached --stat
+```
+
+- 分支 `main`，最新提交 `263f97c`；暂存区为空。
+- 未提交成果**全部保留**：6 项已跟踪修改（`.gitignore`、`40_成品/总站/_build/site_build.py`、竞品情报 `data/*` 与 `state/seen.json`）+ 12 项未跟踪（站点 `check_preview.cjs`、竞品情报日志 6 份、站点快照 5 份）+ 本轮新增 `_ops/rooms/101/events.jsonl`、`state/rednoteops/brief.txt`、`progress.md`、`AGENTS.md`、`NEXT_AGENT.md`、`roadmap.md`。
+- **不要 `git add .`**，不要清理这些文件，归属未确认。
+
+## 2. 必读顺序
+
+1. `progress.md` —— 批次 1~5 的实测命令与结果、D-01~D-06 决策、P0~P4 待授权清单（**当前真相**）
+2. `AGENTS.md` —— 凭据边界、Git 纪律、操作纪律、本机环境坑位
+3. `roadmap.md` —— 已完成 / 待授权优先级
+4. `HANDOVER.md` —— 环境与历史状态（12-23 快照，部分过期，勘误见 `progress.md` §7.2）
+5. `10_规范/00_判定指标.md`（系统核心）、`06_剩余任务交接单.md`、`07_归档与冷备口径.md`
+
+## 3. 第一件该做的事
+
+按 `roadmap.md` §3：**P0-1（口令轮换 + 品牌解耦 + 上线）已闭环**——线上现在跑 `release 7724293001980578768`，门页标题与品牌名不再含口令，旧口令在线上实测被拒（`progress.md` §13）。
+
+剩下的第一优先是 **P1**（T-03 评论补采，101 房已登记 `auth` 阻塞）与 **P2**（`40_成品/总站/index.html` 被外部进程写锁，锁释放后 `cp _deploy/index.html index.html` 对齐仓库记录）。
+
+## 4. 本地验收命令速查（不触发发布/正式服务）
+
+```bash
+# 站点改版验收（需本机 Chrome；playwright 装在仓库外临时目录，详见 progress.md §2）
+cd "D:/RedNoteOps/40_成品/总站"
+NODE_PATH="<仓库外 playwright 目录>" node _build/check_preview.cjs
+NODE_PATH="<仓库外 playwright 目录>" node _build/check_preview.cjs --without-locks
+NODE_PATH="<仓库外 playwright 目录>" node _build/check_preview.cjs --without-idb
+python -B -X utf8 _build/site_build.py --out "<临时目录>/preview.html"
+
+# 竞品档案 480 宽
+cd "D:/RedNoteOps/40_成品/竞品档案/_build"
+python -B -X utf8 check_480.py "D:/RedNoteOps/40_成品/竞品档案/竞品档案.html" 480
+
+# 房间账本
+python "C:/Users/xyh/Doubao/skills/ops-room/schema/validate.py" "D:/RedNoteOps"
+python "C:/Users/xyh/Doubao/skills/ops-room/room.py" --root "D:/RedNoteOps" list
+python "C:/Users/xyh/Doubao/skills/ops-room/room.py" --root "D:/RedNoteOps" doctor
+```
+
+## 5. 已知环境阻塞（别重复踩）
+
+- `schtasks.exe` 被本机安全策略 Program Blacklist 拦截，不可绕过；不要换命令尝试。
+- `site_build.py` 的 `localPreview` 只对文件名 `preview.html` 生效；输出到其他名字会缺 `.transfer` 链接而验收失败。
+- `20_系统/` 缺 `templates/` 与 `tokens/`，无法本地渲样张；竞品情报 `run_daily.bat` 会请求外部站点并推群，未授权不要跑。
+- `lark-cli` **可用**（`sandbox_envs_dir\envs\<env>\override_dlcs\lark-cli.exe`，v1.0.125）：部署为 `cd 40_成品/总站/_deploy && lark-cli apps +deploy --app-id app_17mjcd2vkb8 --dir .`；`+get / +release-get / +release-list` 只读排障同样可用。见 `progress.md` §13.1。
+- `40_成品/总站/index.html` 长期被外部进程写锁，`cp`/`os.replace`/`>>` 都会内核级挂起（`timeout` 也杀不掉），**不要反复试**；新版一律落 `_deploy/index.html`。见 `progress.md` §10.3、§13.6。
+- 运行 `site_build.py` 时**不要接 `head`/`tail` 管道**（会导致子进程管道挂起），改为重定向到日志文件。
+- 每批完成后把实际命令、结果、剩余问题追加到 `progress.md`，末尾标「待 Codex 验收」。

@@ -1,0 +1,549 @@
+# progress.md · 接管进度与验收记录
+
+> 起始时间：2026-12-28 14:33 (+08:00) ｜ 本文件由接手代理按批追加，供 Codex 验收。
+> 授权边界：**不推送、不发布、不操作正式服务或实机**；保留现有暂存与归属未确认的改动。
+
+---
+
+## 0. 交接文件核对（先记事实）
+
+用户要求读取根目录 `NEXT_AGENT.md` 及其中引用的项目指引、路线图、进度及验收记录。实测根目录清单：
+
+```
+HANDOVER.md  MANIFEST.md  README.md  .gitignore  + 7 个业务目录
+```
+
+- **不存在**：`NEXT_AGENT.md`、`AGENTS.md`、`roadmap.md`、`progress.md`（本文件为本次新建）。全库检索 `AGENTS.md` 仅命中 `30_数据/竞品仓库镜像/` 下第三方仓库文件，非本项目指引。
+- **实际依据**：`HANDOVER.md`（环境与状态）、`README.md`（唯一入口）、`MANIFEST.md`（文件清单）、`10_规范/06_剩余任务交接单.md`（T-01~T-09 任务单）、`10_规范/07_归档与冷备口径.md`（归档拍板）、`_ops/rooms/*.json`（房间账本）、`git log`。
+- 验收判据：`10_规范/06_剩余任务交接单.md` §2 与 §4。
+
+---
+
+## 1. Git 状态核对（未做任何提交 / 推送 / 暂存变更）
+
+验证命令：
+```bash
+git -C "D:/RedNoteOps" status --short --branch
+git -C "D:/RedNoteOps" diff --cached --stat
+git -C "D:/RedNoteOps" diff --stat
+git -C "D:/RedNoteOps" branch -a && git -C "D:/RedNoteOps" remote -v && git -C "D:/RedNoteOps" stash list
+```
+
+结果：
+- 分支 `main`，跟踪 `origin/main`；`git log -1` = `263f97c 归档：工具调研落库（尹星河抄取清单与四类横评、抄取决策表）`
+- 暂存区：**空**；stash：**空**
+- 已跟踪被修改 6 项（724 插入 / 152 删除）：`.gitignore`（+1 行放行 `check_preview.cjs`）、`40_成品/总站/_build/site_build.py`（789 行改动，`mtime 2026-12-28 11:52`）、竞品情报 `data/pending.json`、`data/pending.txt`、`data/today.json`、`state/seen.json`
+- 未跟踪 12 项：`40_成品/总站/_build/check_preview.cjs`、`20_系统/竞品情报/logs/` 下 6 个日志、`90_归档/竞品调查/06_站点快照/` 下 5 个 `2026-12-2*.json`
+- 远端：`origin` = GitHub `<公开账号>/rednote-ops.git`（fetch/push）+ Gitee `xyh0817/rednote-ops.git`（push）。**未执行任何 push**（此处刻意不写 GitHub 账号名，原因见 §6.3）
+
+**保留不动（归属未确认）**：上述 6 项修改 + 12 项未跟踪文件，以及被 `.gitignore` 排除但本次参与验收的 `40_成品/总站/preview.html`（`mtime 11:53`）。除在仓库外临时目录 `C:/Users/xyh/tmp/pw-run` 安装验证用 `playwright-core` 外，未改动任何既有文件。
+
+---
+
+## 2. 批次 1 · 总站改版未提交成果的本地验收（条件已满足，最高优先级）
+
+对象：`40_成品/总站/_build/site_build.py`（未提交）+ `check_preview.cjs`（未提交）+ `preview.html`（忽略文件）。
+环境准备：本机无 `playwright` 模块，仅在仓库外 `C:/Users/xyh/tmp/pw-run` 安装 `playwright-core` 并做 `playwright` 转发别名，用系统 Chrome（`channel:"chrome"`）；未改仓库依赖。
+
+实际验证命令与结果：
+
+```bash
+cd "D:/RedNoteOps/40_成品/总站"
+NODE_PATH="C:/Users/xyh/tmp/pw-run/node_modules" node _build/check_preview.cjs
+```
+```
+Manual and specification chapter links, back and forward, refresh and legacy link OK
+manual results 271
+Local handoff, independent shortlist, cross-tab selections, preserved unresolved candidates and confirmed cleanup, restored catalog filters and page, snapshot provenance, sales accuracy, copy fallback, chapter search, mobile width OK
+```
+退出码 0（共执行两次，结果一致）。
+
+```bash
+python -B -X utf8 _build/site_build.py --out "C:/Users/xyh/tmp/pw-run/preview.html"
+NODE_PATH="C:/Users/xyh/tmp/pw-run/node_modules" node _build/check_preview.cjs --preview "C:/Users/xyh/tmp/pw-run/preview.html"
+```
+```
+明文站点 2.87 MB · 选品库 4.17 MB
+密文单页 3.58 MB → .../preview.html
+统计图 15 张：尹星河逐篇四指标 / 尹星河视频时长 / 尹星河藏赞比 / QQ空间年度发帖量 / 技术底座15仓 / 价格带分布 / 主流带销量直方 / 类目TOP10 / 低粉高销散点 / 销量帕累托 / 店铺集中度 / 粉丝分层 / 对标池（待入库） / 日历逐月场次 / 日历领域分布
+Manual and specification chapter links, back and forward, refresh and legacy link OK
+manual results 271
+Local handoff, ... mobile width OK
+```
+退出码 0。重建产物与现有 `preview.html` 字符长度一致（3,751,307），差异仅在随机 IV 密文，证明**源码可复现预览**。
+
+排查记录（非缺陷）：首次用 `--out rebuild.html` 运行验收在 `check_preview.cjs:152` 超时；原因是 `site_build.py:1425` 的 `localPreview` 仅在文件名匹配 `/preview\.html$/i` 时渲染 `.transfer`「带到工作台」链接，属于设计门控，改用 `preview.html` 文件名后通过。
+
+**结论**：未提交的站点改版（资料馆首页、选品库筛选与候选、跨标签同步、旧版 localStorage 迁移、章节锚点/前进后退/刷新、375px 移动宽度）本地验收通过；**未部署、未发布线上 release**。
+
+---
+
+## 3. 交接单逐项复核（以 `10_规范/06_剩余任务交接单.md` 为路线图）
+
+| 编号 | 状态 | 验证命令 / 证据 |
+|---|---|---|
+| T-01 账本对齐 | 已完成 | `python "C:/Users/xyh/Doubao/skills/ops-room/room.py" --root "D:/RedNoteOps" list` → 房 5 · 活跃 1 · 完成 4 · 卡点 0；401/301 `done 100%` |
+| T-02 DOC-004 入站 | 已完成 | 房间 301/401 记录 + `fae3b36`；release `7722516521696201697` |
+| T-03 裴明亮评论补采 | **阻塞** | 房间 101 `active 80%`，79 篇 / 82 条（15.5%）；见 §4 |
+| T-04 口径统一 | 已完成 | `git grep -n "只有 9 篇" -- '*.md' '*.html'` 仅命中 `06_剩余任务交接单.md` 任务描述本身（第 92/98 行），正文与成品 0 命中 |
+| T-05 分类提交 | 已完成 | `git log --oneline -15`：`5c36115`、`02a6029`、`fae3b36`、`ec95c68`、`c08af16`、`739f1e3`、`263f97c`；剩余改动归属未确认，全部保留 |
+| T-06 旧站横幅 | 决定不做 | `10_规范/07_归档与冷备口径.md` §6 明确 T-06 已决定不做 |
+| T-07 飞书文档复核 | 已完成 | 房间 301 记录「第六节逐字复核过，release 号已更正，全文无口令值」 |
+| T-08 手机真机核对 | **阻塞** | 需实机，未获授权 |
+| T-09 QQ 空间归档 | 已拍板 | `07` §1「归档的归档，不入 git」 |
+
+竞品情报日更（本机计划任务产物，只读核对未改动）：`20_系统/竞品情报/logs/run-2026-12-24.log` 至 `run-2026-12-28.log` 连续 5 天 09:00 运行成功；`send-2026-12-24.log` 显示 `code: 0 msg: success`。12-25~12-28 无变化未推送。
+
+---
+
+## 4. 阻塞与剩余问题
+
+1. **T-03 裴明亮评论补采（82/529）**：交接单指定依赖豆包内置浏览器登录态（文件型 cookie 失效）、需借用用户已打开标签页解决新建标签 0×0 视口、接口加签不可直取、末期触发 `/website-login/captcha?verifyType=124` 必须停手。当前授权禁止操作正式服务/实机，条件不满足，未尝试。
+2. **T-08 手机端真机核对**：需实机，未获授权，未尝试。
+3. **总站改版上线**：本地验收通过，但部署会生成新 release 并改变线上入口，属发布动作，未获授权，未执行。
+4. **归属未确认的 6 项修改 + 12 项未跟踪文件**：含计划任务自动生成的状态/日志/快照与站点改版代码，未提交、未清理、未暂存。
+5. **交接文档缺失**：`NEXT_AGENT.md` / `AGENTS.md` / `roadmap.md` 不存在，本轮按 `HANDOVER.md` + `10_规范/06` 推进；若 Codex 侧另有路线图，请补齐后再按新编号推进。
+6. **房间账本未复核**：`room.py list` 显示「未复核 5」，quality `review_score` 全为 null；按纪律自分不算结论，未代填。
+
+---
+
+---
+
+## 5. 批次 2 · 降级场景与本机状态账本只读校验（2026-12-28 14:57）
+
+### 5.1 站点改版降级/兜底验收（未提交成果，零仓库改动）
+
+```bash
+cd "D:/RedNoteOps/40_成品/总站"
+NODE_PATH="C:/Users/xyh/tmp/pw-run/node_modules" node _build/check_preview.cjs --without-locks
+NODE_PATH="C:/Users/xyh/tmp/pw-run/node_modules" node _build/check_preview.cjs --without-idb
+```
+
+结果（均退出码 0）：
+- `--without-locks`（无 Web Locks）：`Manual and specification chapter links... OK` + `Local handoff, ... mobile width OK`
+- `--without-idb`（无 IndexedDB）：`Unavailable storage leaves legacy selection unchanged and copy available` —— 旧版 `localStorage` 候选保留、复制摘要仍可用，未误覆盖。
+
+未跑 `--local-studio`：该模式需本机 `http://127.0.0.1:8799/studio` 运行，当前未启动，且属本地工作台联调、非本批范围。
+
+### 5.2 房间账本与构建产物只读校验
+
+```bash
+python "C:/Users/xyh/Doubao/skills/ops-room/schema/validate.py" "D:/RedNoteOps"
+python "C:/Users/xyh/Doubao/skills/ops-room/room.py" --root "D:/RedNoteOps" stale --minutes 30
+ls -l --full-time "D:/RedNoteOps/40_成品/总站/index.html" "D:/RedNoteOps/40_成品/总站/preview.html"
+```
+
+结果：
+- schema 校验：`全部通过：6 份 JSON + 0 份事件流`（building.json + 101/201/301/401/402）
+- stale：仅 101 超时未动（心跳 4.6 天前，80%）；按 `room.py` 提示「release 后重新 claim 或登记 blocker（等人），不要跨房代改」，本批未代改 `_ops/rooms/101.json`
+- **新发现的上线风险**：`40_成品/总站/index.html` 仍是 2026-12-23 23:07 的旧版（3,038,825 B），而本次验收通过的改版在 `preview.html`（2026-12-28 11:53，3,753,413 B）。若未经重建直接 `apps +deploy --dir`，部署的仍是旧版。
+
+### 5.3 其他已核实阻塞（不重复尝试）
+
+- `HANDOVER.md` §5 第 4 步「用 `20_系统/` 模板渲一页样张」：`20_系统/` 下无 `templates/` 与 `tokens/`，对应 `MANIFEST.md` 二节「⬜ 待从云空间同步」，本地条件不满足。
+- `20_系统/竞品情报/collect.py` 等未执行：会请求外部站点并改动归属未确认的 `data/today.json`、`state/seen.json`，且涉及正式通道，按授权边界跳过。
+- `10_规范/00_判定指标.md` 已读；阈值校准需 30 件历史成品回归集与人工真实分，本地无该回归集，未虚构打分。
+
+---
+
+---
+
+## 6. 批次 3 · 阻塞登记、房间体检与凭据边界只读核对（2026-12-28 15:19）
+
+### 6.1 101 房阻塞登记（追加事件，未改历史）
+
+```bash
+python "C:/Users/xyh/Doubao/skills/ops-room/room.py" --root "D:/RedNoteOps" report --room 101 \
+  --agent "workbuddy@LAPTOP-UC93AMMR" \
+  --phase "阻塞登记：裴明亮评论补采 82/529；需豆包内置浏览器登录态与用户已打开标签页，当前未获授权操作正式服务/实机" \
+  --blocker "auth:需豆包内置浏览器登录态（文件型 cookie 失效）及用户已打开标签页解决 0×0 视口；末期可能触发扫码验证须停手；当前授权禁止操作正式服务或实机，等待授权或人工接手"
+python "C:/Users/xyh/Doubao/skills/ops-room/schema/validate.py" "D:/RedNoteOps"
+python "C:/Users/xyh/Doubao/skills/ops-room/room.py" --root "D:/RedNoteOps" stale --minutes 30
+```
+
+结果：追加 `auth` 卡点，心跳恢复；schema `全部通过：6 份 JSON + 1 份事件流`（新增 `_ops/rooms/101/events.jsonl`）；`stale` 输出「没有心跳超过 30 分钟的活跃房」。`room.py` 另生成派生摘要 `state/rednoteops/brief.txt`（均为本批命令产生的未跟踪文件，未删除）。
+
+`room.py doctor` 体检结果（只读，未代改）：
+- 红灯共性项：`review_score` 全为 null（5 间房均待 Codex/人工复核，按纪律未代填）；101/201/301/401 存在产物 sha256 与当前文件不符（历史报告后文件已更新）；101/301/401 部分 evidence 的 `source='实测'` 不可路径寻址。
+- 101 心跳红灯已由本批阻塞登记消除，其余红灯留给 Codex 验收裁决。
+
+### 6.2 归属未确认 JSON 的合法性（只读）
+
+```bash
+python -c '... json.loads(...) ...'   # 覆盖 06_站点快照 5 份 + 竞品情报 data/*.json + state/*.json
+```
+结果：`json_checked: 10 bad: []` —— 10 份 JSON 全部可解析，未发现损坏。
+
+### 6.3 凭据边界核对（只报结论，不输出任何口令/凭据值）
+
+```bash
+python -c '... 读取 10_规范/站点密码.txt，与 git ls-files 全部文本文件做子串比对 ...'
+```
+结果：
+- `git ls-files` 中 `webhook.json` / `xhs-cookie.txt` / `lark_connector` 命中数均为 0。
+- **发现一处口令 hygiene 问题**：站点口令（长度 10）与仓库公开 GitHub 账号名相同，因此在 `HANDOVER.md` 与 `_ops/building.json` 的账号字段中作为子串命中（共 2 处）。这不是 webhook/cookie/token 泄露，但意味着站点口令可从公开仓库直接猜到。
+- 本文件 §1 原写了完整 GitHub 克隆 URL，已改为 `<公开账号>` 掩码，避免把口令字面值写入 `progress.md`。
+- **建议（需授权，本批未执行）**：更换站点口令并重建加密站 `index.html` + 重新部署；同时留意旧口令与公开账号重合的历史风险。
+
+---
+
+---
+
+## 7. 决策记录与工作留痕（2026-12-28 15:23，接手代理自主决定）
+
+> 用户授权：「你决定，工作留痕就行（在文档中记录）」。以下为本轮对全部悬而未决事项的明确决定；凡涉及发布、推送、正式服务、实机或口令变更的，一律**只登记决策与执行步骤，不执行**。
+
+| # | 事项 | 决定 | 依据 / 影响 |
+|---|---|---|---|
+| **D-01** | 站点口令与公开 GitHub 账号名相同（§6.3） | **不擅自更换口令、不重建、不部署**；登记为 P0 待授权安全项 | 改口令会使当前线上 `release 7722516521696201697` 立即无法用旧口令打开，必须同步重建 `index.html` 并重新部署，属发布动作，超出授权；但该口令可从公开仓库账号名直接猜到，需尽快授权处理 |
+| **D-02** | T-03 裴明亮评论补采（82/529） | **维持 `auth` 阻塞，不绕过、不重试** | 依赖豆包内置浏览器登录态与用户已打开标签页（0×0 视口问题），接口加签不可直取，末期扫码验证须停手；已在 `_ops/rooms/101.json` 追加事件留痕 |
+| **D-03** | 总站改版（未提交，`preview.html`） | **仅本地验收通过，不覆盖 `index.html`、不部署** | `index.html` 仍是 12-23 旧版；本地四档验收（默认/`--without-locks`/`--without-idb`/源码重建）全绿，但部署会产生新 release，属发布动作 |
+| **D-04** | `_ops/rooms` `doctor` 红灯（sha 不符、evidence `source='实测'`、review_score 空） | **不代填 `review_score`、不改写历史事件** | `06` §4 纪律第 8 条「事件只追加」、`_ops/README.md`「质量分自分不算结论」；红灯保留给 Codex 验收裁决 |
+| **D-05** | 6 项已跟踪修改 + 12 项未跟踪 + 本批新增的 `events.jsonl` / `state/rednoteops/brief.txt` | **全部原样保留，不暂存、不提交、不推送、不清理** | 归属未确认；暂存区保持为空，`git status` 可作为交接基线 |
+| **D-06** | 交接文档过期陈述 | **不回改历史规范正文，仅在本文件登记勘误索引** | 保留交接历史原貌，避免与已提交 commit 叙事冲突；以本文件为当前执行真相 |
+
+### 7.1 D-01 授权后执行 SOP（仅登记，未执行）
+
+1. 生成新口令：不使用任何仓库/账号中出现的字符串，长度 ≥16、含大小写/数字/符号；仍只写 `10_规范/站点密码.txt`（单一文件覆盖，不留第二份）。
+2. 重建加密站：`python -B -X utf8 _build/site_build.py`（默认输出 `40_成品/总站/index.html`，会覆盖 12-23 旧版；先备份旧 `index.html` 与 `preview.html` 至站外）。
+3. 本地复验：`NODE_PATH=<playwright 目录> node _build/check_preview.cjs --preview preview.html`，并确认明文/密文不含新口令字面值。
+4. 部署并回填：`apps +deploy --dir . --app-id <总站 app-id>`，成功后写 `online_url.txt` 与 `release_id.txt`，旧 release 不删，群通知按纪律不再多发。
+5. 同时核验：`HANDOVER.md` §3 凭据边界条款不变；`10_规范/站点密码.txt` 不入库。
+
+### 7.2 D-06 交接文档过期点索引（只读核对，未改动原文）
+
+| 文件 | 过期处 | 当前真相 |
+|---|---|---|
+| `HANDOVER.md` §4（第 51 行「2026-12-23」） | 「每天 08:30 汇总未建」「大文件还没搬」「判定器阈值未校准」 | 竞品情报日更 12-24~12-28 已连续实跑；阈值校准仍缺 30 件回归集（§5.3）；大文件搬移未见新证据 |
+| `MANIFEST.md` 二节（第 46–55 行） | 多份飞书/云空间手册与脚本标 ⬜ 未同步、38.6MB 包待 scp | `DOC-004` 已入站；其余 ⬜ 项本轮未逐项复核，维持 `NOT VERIFIED` |
+| `10_规范/06_剩余任务交接单.md` §0（第 11 行） | 「剩下的是账本对齐、一本手册补进站内……」 | 除 T-03 外 T-01/T-02/T-04/T-05/T-07 已完成，T-06/T-09 已决定；执行状态以本文件 §3、§4、§6 为准 |
+
+---
+
+---
+
+## 8. 批次 5 · 竞品档案窄屏复验与待授权动作清单（2026-12-28 15:39）
+
+### 8.1 竞品档案 480 宽复验（新增，PASS）
+
+```bash
+cd "D:/RedNoteOps/40_成品/竞品档案/_build"
+python -B -X utf8 check_480.py "D:/RedNoteOps/40_成品/竞品档案/竞品档案.html" 480
+```
+结果：
+```
+#ov/#pml/#qz/#yxh/#live/#gh/#xz  全部 PASS  page 489/489
+总判定: PASS（480 宽无横向溢出）
+截图: C:\Users\xyh\AppData\Local\Temp\rn-ops-480\live@480.png 存在
+```
+说明：用 Edge `--headless=old` + 独立临时 profile，纯本地只读；7 个视图均无右溢出。这是 201 房产物 `竞品档案.html`（2,181,450 B，mtime 2026-12-23 23:04）在当前磁盘状态下的复验，未改动该产物。
+
+### 8.2 `03_竞品情报作业.md` §9 接手三步的只读部分
+
+- 第 1 步（读 `00_判定指标.md`、本文件、`HANDOVER.md` §3/§4）已完成（见 §0、§5.3、§7.2）。
+- 第 2 步（飞书 base 两张表）与第 3 步（`run_daily.bat` 验通道）涉及正式服务/群通知，**按授权边界未执行**。
+- 只读计划任务回读 `schtasks /query /tn "RedNote-竞品日报" /v /fo LIST`：**被本机安全策略拦截**（`schtasks.exe` 位于 Program Blacklist，提示不可批准或绕过）。按纪律未尝试替代命令或绕过；该项记为环境阻塞，留待允许该程序后由 Codex 复核。
+
+### 8.3 本轮结论：本地可执行项已穷尽
+
+按优先级列出**全部需授权后执行**的动作（本轮均未执行，供 Codex 决策）：
+
+| 优先级 | 动作 | 前置条件 / 风险 |
+|---|---|---|
+| **P0** | 更换站点口令 → 重建 `index.html` → 本地复验 → 重新部署（SOP 见 §7.1） | 口令与公开 GitHub 账号名重合；改口令会让当前线上 release 失效，必须同步重建与部署 |
+| **P1** | T-03 裴明亮评论补采（82/529） | 需放开豆包内置浏览器登录态与用户已打开标签页；遇扫码验证必须停手 |
+| **P2** | 总站改版上线（当前仅在 `preview.html`） | 需先重建到 `index.html` 再部署；会产生新 release，旧 release 不删 |
+| **P3** | T-08 手机端真机核对、竞品情报通道验通与计划任务回读 | 需实机授权；`schtasks.exe` 需从安全黑名单放行 |
+| **P4** | 房间 `doctor` 红灯清理（复核 `review_score`、补可寻址 evidence、刷新产物 sha） | 由 Codex/人工复核，代理不代填分数、不改历史事件 |
+
+**范围说明**：`10_规范/04_车间台目标文档.md`（17 条未决）与 `05_车间台_开局提示词.md` 属「车间台软件」独立线，`06_剩余任务交接单.md` 开头已明确不在本单范围内；本轮接管未启动该线，留痕备查。
+
+---
+
+---
+
+## 9. 批次 6 · 补建缺失的交接入口文件（2026-12-28 15:41）
+
+用户原始接管指令要求读取根目录 `NEXT_AGENT.md`、`AGENTS.md`、`roadmap.md`，实测三份均不存在（§0）。本批按已核实的项目事实补建，补齐交接基础设施，不改动任何既有规范正文或未提交成果：
+
+| 新建文件 | 内容 | 依据 |
+|---|---|---|
+| `AGENTS.md` | 项目协作硬规则：入口真相顺序、凭据边界、Git 纪律、操作纪律、本机环境坑位 | `HANDOVER.md` §3/§7、`06` §4、`07`、`_ops/README.md`、本文件 §2/§5/§6.3/§8.2 |
+| `roadmap.md` | 路线图索引：当前基线、已完成/已拍板（T-01/02/04/05/06/07/09）、P0~P4 待授权动作、独立线说明 | `06`、`07`、本文件 §1~§8 |
+| `NEXT_AGENT.md` | 下一任接手 30 秒速查：Git 基线、必读顺序、第一件该做的事（P0，注明需授权）、验收命令速查、已知环境阻塞 | `progress.md` 全文 |
+
+验证命令与结果：
+```bash
+python -c '... 读取 10_规范/站点密码.txt，与四份新文档逐份做子串比对 ...'
+```
+```
+NEXT_AGENT.md contains_secret= False
+AGENTS.md contains_secret= False
+roadmap.md contains_secret= False
+progress.md contains_secret= False
+```
+过程中发现 `AGENTS.md` 初稿的 git 提交署名示例含与站点口令重合的账号名，已改为占位符并注明原因；四份文档现均不含口令字面值。
+
+---
+
+## 10. 批次 7 · 向愿景推进：总站改版部署就绪（2026-12-28 15:56~16:22）
+
+用户要求「向着愿景继续推进，不要被限制干扰」。本批在不触发线上发布的前提下，把已验收的改版推进到**部署就绪**状态，并实查了在线通道的真实可用性。
+
+### 10.1 在线通道实查（为什么仍未发布）
+
+```bash
+which apps lark lark-cli
+ls "C:/Users/xyh/AppData/Local/Doubao/User Data/Default/connector_runtime/shims"
+```
+结果：`apps`、`lark`、`lark-cli` 均不在 PATH；`shims/` 仅有 `jimeng-novel.cmd`，`tool_prefix/` 仅有 `dbx` / `jimeng-novel` / `tmeet`。即上一任用于 `apps +deploy` 的部署工具在本会话**不存在**，不是授权问题而是工具缺失。旧 release 记录保留：`7722516521696201697`（`release_history.txt`）。
+
+### 10.2 本地重建与部署暂存更新（已执行）
+
+```bash
+cp "40_成品/总站/index.html" "C:/Users/xyh/tmp/pw-run/index-20261223.html"
+cp "40_成品/总站/_deploy/index.html" "C:/Users/xyh/tmp/pw-run/deploy-index-20261223.html"
+cd "D:/RedNoteOps/40_成品/总站"
+python -B -u -X utf8 _build/site_build.py --out "C:/Users/xyh/tmp/pw-run/new-index.html" > "C:/Users/xyh/tmp/pw-run/build.log" 2>&1
+cp "C:/Users/xyh/tmp/pw-run/new-index.html" "40_成品/总站/_deploy/index.html"
+cp "C:/Users/xyh/tmp/pw-run/new-index.html" "40_成品/总站/index.new.html"
+NODE_PATH="C:/Users/xyh/tmp/pw-run/node_modules" node _build/check_preview.cjs --preview "C:/Users/xyh/tmp/pw-run/preview.html" > "C:/Users/xyh/tmp/pw-run/check.log" 2>&1
+```
+结果：
+- 构建成功：`明文站点 2.87 MB · 选品库 4.17 MB`、`密文单页 3.58 MB`、`统计图 15 张`，产物 3,753,413 B。
+- 复验 `rc=0`：`Manual and specification chapter links... OK` + `manual results 271` + `Local handoff, ... mobile width OK`。
+- `40_成品/总站/_deploy/index.html` 已更新为新版（3,753,413 B，16:21:16），部署暂存就绪。
+- `40_成品/总站/index.new.html`（3,753,413 B，被 `.gitignore` 排除）为待替换件。
+
+### 10.3 新发现的阻塞：`40_成品/总站/index.html` 被外部进程占用
+
+- 尝试 `cp ... 40_成品/总站/index.html` 与 Python `os.replace` 均挂起超时；同目录新建 `.write-probe.tmp` 与写入 `index.new.html` 瞬间成功，更新 `_deploy/index.html` 也瞬间成功 → 说明**只有 `index.html` 这一个文件被外部进程锁定**，疑似本机并发会话/浏览器或编辑器持有。按纪律未强杀其他进程。
+- 当前 `40_成品/总站/index.html` 仍为 12-23 旧版（3,038,825 B）；旧版备份在 `C:/Users/xyh/tmp/pw-run/index-20261223.html`。锁释放后一条命令即可切换：`cp 40_成品/总站/index.new.html 40_成品/总站/index.html`。
+- 另记一个环境坑：`python ... | head -4` 会让 `site_build.py` 挂起（子进程管道问题）；改用 `> build.log 2>&1` 后 7 秒完成。后续构建**禁止接 `head`/`tail` 管道**。
+
+### 10.4 对 D-03 的状态更新
+
+- D-03「不覆盖 `index.html`、不部署」中的**本地部署就绪部分已提前完成**（`_deploy/index.html` + `index.new.html` 均通过验收）；线上发布仍因部署工具缺失而未执行，旧 release `7722516521696201697` 未动。
+
+---
+
+---
+
+## 11. 批次 8 · 图表口径合规审计（2026-12-28 16:36~16:47）
+
+按 `10_规范/03_竞品情报作业.md` §10.6.4 硬规则「每张图下面都有一行口径注：数据源文件、字段下标、筛选条件、抽样方式；没口径注的图不许上站」，对即将上线的改版做全路由审计。
+
+审计脚本（仓库外临时目录，纯只读）：`C:/Users/xyh/tmp/pw-run/audit_captions.cjs`，逐路由点击 `#drawer [data-id]`，收集主文档 `#view .fig` 与 `about:srcdoc` iframe 内的 `.fig figcaption`，校验是否含「口径：」或「源：」。
+
+```bash
+cd "C:/Users/xyh/tmp/pw-run"
+NODE_PATH="C:/Users/xyh/tmp/pw-run/node_modules" node audit_captions.cjs "C:/Users/xyh/tmp/pw-run/preview.html" > captions.log 2>&1
+```
+结果（`rc=0`）：
+```
+SUMMARY {"routes":20,"figures":15,"withSource":15,"withoutSource":0}
+```
+- 20 条路由全部可进入；15 张统计图与 `site_build.py` 构建期计数 `统计图 15 张` **一一对应**（主文档 6 张 + `a/yxh` iframe 3 张、`a/qz` 1 张、`a/gh` 1 张、`a/xz` 4 张）。
+- 15/15 均带「口径：」注，含数据源路径、字段下标、筛选条件或抽样方式；`b/duibiao` 为显式留位图，注「本图不取数……故只留空位、不画任何估计线」，符合口径要求。
+- 另复测 `40_成品/总站/index.html` 的外部占用仍在（16:36 再次尝试 `timeout 15 cp index.new.html index.html` 挂起并终止），未强杀持有进程；新版仍在 `_deploy/index.html` 与 `index.new.html`。
+
+**结论**：站内图表口径合规 15/15 通过，改版具备上线内容质量条件；发布仍受部署工具缺失与 `index.html` 文件锁两项环境阻塞。
+
+---
+
+---
+
+## 12. 批次 9 · 上线前硬规则审计：定到 P0 口令暴露的根因并已修（2026-12-28 16:50~17:10）
+
+按 `10_规范/03_竞品情报作业.md` §10.6.3（加密口径）与 §10.6.4（运行时零第三方请求）逐条机器化审计即将上线的部署暂存件，结果揪出一条比 §6.3「口令与账号名重合」严重得多的真问题。
+
+### 12.1 审计脚本（仓库外，纯只读）
+
+`C:\Users\xyh\tmp\pw-run\audit_site_rules.py` —— 对 `_deploy/index.html` 与 `index.new.html` 检查：
+
+| 条目 | 检查内容 |
+|---|---|
+| R1 加密口径 | PBKDF2-SHA256 迭代 ≥150000、AES-256-GCM(length 256)、原生 WebCrypto |
+| R2 零第三方请求 | `script/link/img/iframe` 的 src/href、CSS `url()`/`@import`、JS `fetch`/`XHR.open`/`import()` 有无外链 |
+| R3 noindex | `<meta name="robots">` 含 `noindex` |
+| R4 凭据字面值 | 与 `10_规范/站点密码.txt`、`webhook.json` 各字段、`xhs-cookie.txt` 值做子串比对（只输出命中项名，不打印值） |
+| R5 结构 | 解锁门存在、左侧目录、hash 深链 |
+
+### 12.2 审计首轮结果：R1/R2/R3 通过，**R4 失败**
+
+```
+_deploy/index.html  R1 iterations=190000 ok · AES-GCM-256 · subtle  true
+                    R2 外链子资源 0 · R3 noindex,nofollow,noarchive,noimageindex
+                    R4 credential_hits=["site_password"]   ← 失败
+```
+
+定位（`locate_pw_leak.py`，输出打码上下文）：口令字面值在构建产物中出现 **3 处**，全是站点外壳的品牌名/标题 ——
+
+```
+<title>«口令» · RedNote Ops</title>                                  ← 门页标题，解锁前即可见
+<a href="#/home" class="brand">«口令» <i>·</i> 资料馆</a>            ← 登录后左侧导航
+document.title=(p.h?p.h+" · ":"")+"«口令» · RedNote Ops"            ← 路由切换后标题
+```
+
+对应源码 `_build/site_build.py`：第 1218、1365、2005 行。**站点口令（10 字符）就等于品牌名本身。**
+
+线上实测（只读 GET，只报结论）：
+
+```
+python probe_live.py
+{"http_status":200,"final_url":"https://ev78q3rs0g.doubao.link/app/app_17mjcd2vkb8",
+ "bytes":3089620,"title_masked":"«口令» · RedNote Ops","password_hits":4}
+```
+
+**结论（比 §6.3 升级）**：当前线上 release `7722516521696201697` 的浏览器标签标题就是站点口令。任何人拿到该链接，**在输入口令之前就已经读到口令**——AES-256-GCM 那层锁实际不起作用。同时 `40_成品/总站/index.html` 是 git 跟踪文件且含口令 4 处（私有仓，但仍属凭据入库）。
+
+### 12.3 修复：品牌名与口令解耦（已执行，3 处改动）
+
+```
+MODIFIED    : 40_成品/总站/_build/site_build.py  （第 1218、1365、2005 行）
+DIFF        : brand   `«口令» <i>·</i> 资料馆`               -> `RedNote 资料馆<i>·</i>`
+              title   `«口令» · RedNote Ops`                 -> `RedNote Ops · 资料馆`
+              <title> `«口令» · RedNote Ops`                 -> `RedNote Ops · 资料馆`
+              （旧值即口令字面值，本文件按 §2 凭据边界打码，不在文档里复现）
+              （只改展示名，口令文件 `10_规范/站点密码.txt` 未动）
+VERIFICATION: 见 12.4，产物口令命中 3 -> 0、运行时零第三方请求、全套交互验收 rc=0
+ROLLBACK    : cp "C:/Users/xyh/tmp/pw-run/site_build.py.bak-20261228" \
+                 "D:/RedNoteOps/40_成品/总站/_build/site_build.py"
+              （备份 SHA-256 = DD431F508EE6B0C6DC5F8F2075EC6FA0084DB044B8861825302FC924D7959F2C）
+```
+
+`diff -u` 复核：相对备份**恰好 3 个 hunk**，无其他改动。品牌名取「RedNote 资料馆」是占位选择（不含个人账号名、不含口令），**如用户另有命名偏好，改这 3 行重出即可**。
+
+### 12.4 复审（修复后，三项实测）
+
+```bash
+cd "D:/RedNoteOps/40_成品/总站"
+python -B -u -X utf8 _build/site_build.py --out "_deploy/index.html"      # rc=0 · 密文单页 3.58 MB · 统计图 15 张
+python -B -u -X utf8 _build/site_build.py --out "C:/Users/xyh/tmp/pw-run/fx/preview.html"
+NODE_PATH=<pw-run>/node_modules node _build/check_preview.cjs --preview "C:/Users/xyh/tmp/pw-run/fx/preview.html"
+NODE_PATH=<pw-run>/node_modules node C:/Users/xyh/tmp/pw-run/verify_runtime.cjs "_deploy/index.html"
+```
+
+1. **静态审计 R4 转绿**：`_deploy/index.html` 与 `index.new.html` 口令命中 **0**、旧品牌名命中 0；R1/R2/R3/R5 仍全绿（iterations 190000、AES-GCM-256、noindex、15 张图口径注此前已 15/15）。
+2. **全套浏览器验收 rc=0**：`Manual and specification chapter links, back and forward, refresh and legacy link OK` + `manual results 271` + `Local handoff, ... mobile width OK` —— 证明改品牌名不影响解锁、目录、选品库筛选、跨标签同步、旧版 localStorage 迁移与 375px 移动宽度。
+3. **运行时实测**（playwright 监听全部 request）：
+```
+locked_title_contains_password : false
+locked_title                   : RedNote Ops · 资料馆
+external_request_count         : 0          ← 运行时零第三方请求（§10.6.4 硬规则）
+external_anchors               : 7 条 my.feishu.cn 外链（§10.6.2 规定的飞书入口卡，点击才发请求）
+hash_link_count                : 49         ← hash 深链存在（首轮 R5 报 0 是正则漏了 `/`，非缺陷）
+failed_requests                : []
+```
+
+`_deploy/index.html` 与 `index.new.html` 已同步为新版（3,752,715 B，16:57）。`40_成品/总站/index.html`（git 跟踪、3,038,526 B）**未动**：该文件仍被外部进程写锁定（`.NET` 独占打开与 `>>` 追加均挂起 60s 以上，而同目录新建文件、复制读取均正常），且替换它属发布侧动作。
+
+### 12.5 明确未做的两件事（都需授权）
+
+1. **未轮换口令**：口令已在公开页面上暴露 5 天，且等于公开 GitHub 账号名，理应轮换；但按 `07`/§7.1 口径，口令「丢了不可找回」，轮换必须与「重建 → 部署 → 回填」一次做完，而本会话部署工具 `apps`/`lark-cli` 仍缺失（§10.1）。只改本地 `站点密码.txt` 会造成「本地口令 ≠ 线上口令」且无法回退，故**不动**。
+2. **未覆盖 `40_成品/总站/index.html`、未提交、未推送**：`site_build.py` 的改动继续留在工作副本（该文件本就有 789 行未提交改动，归属未确认），按 D-05 原样保留。
+
+### 12.6 新决策
+
+| # | 事项 | 决定 |
+|---|---|---|
+| **D-07** | 口令 = 品牌名，门页标题明文暴露 | **已修展示名（3 行）**；口令轮换与部署合并为一次动作，列 P0-1 待授权 |
+| **D-08** | 品牌展示名 | 暂用「RedNote Ops · 资料馆 / RedNote 资料馆」，不使用个人账号名与任何口令子串；用户改口径只需改 `site_build.py` 这 3 行 |
+
+### 12.7 P0 收口后的执行顺序（待授权，一次做完）
+
+1. 生成新口令（≥16 位、含大小写数字符号、与品牌名/账号名/仓库任何字符串无交集），覆盖 `10_规范/站点密码.txt`。
+2. 用已修好的 `site_build.py` 重建 `40_成品/总站/index.html`（先备份旧件到站外）。
+3. 跑 §12.4 三条验收 + `audit_site_rules.py`（要求 R4 命中 0）。
+4. `apps +deploy --dir . --app-id <总站 app-id>` 部署，写 `online_url.txt` / `release_id.txt` / `release_history.txt`，旧 release 不删。
+5. 部署后只读复验：线上 title 不含口令、`robots` 为 noindex、明文页仍解不开。
+
+---
+
+---
+
+## 13. 批次 10 · P0 收口：口令轮换 + 品牌彻底解耦 + 站点改版上线（2026-12-28 17:30~18:10）
+
+用户授权原话：「可以 按你的想法来就行」，即批准 §12.7 的五步 SOP（轮换 → 重建 → 复验 → 部署 → 回填）。本批已全部执行完毕。
+
+### 13.1 部署工具其实是可用的（推翻 §10.1 结论）
+
+上一批记「`apps` / `lark-cli` 不在 PATH，部署不可用」。复查找到了它：
+
+```bash
+Get-Command lark-cli
+# C:\Users\xyh\AppData\Local\Doubao\User Data\Default\sandbox_envs_dir\envs\<env>\override_dlcs\lark-cli.exe
+lark-cli --version            # v1.0.125+c8a8992
+lark-cli apps +get --app-id app_17mjcd2vkb8
+# ok:true identity:user app_type:modern_html name:"RedNote Ops 总站"
+```
+
+部署写法（幂等，必须带 `--app-id`，否则可能新建 app）：
+
+```bash
+cd "D:/RedNoteOps/40_成品/总站/_deploy"
+lark-cli apps +deploy --app-id app_17mjcd2vkb8 --dir .            # 先跑一次 --dry-run 看清单
+```
+
+`--dir .` 只装该目录、入口固定 `index.html`、不跟随外部引用（本机 `_deploy/` 里只有 `index.html` 一个文件，`routes_json 1`、`file_count 2`）。
+
+### 13.2 口令轮换（做了两遍，第二遍是因为第一遍的值被工具日志回显）
+
+- 第 1 遍：20 位（大小写+数字+符号，排除品牌名/账号名/仓库串）→ 重建 → 验收通过 → 部署 `7724292105528216562`。
+- 问题：用 playwright 自动化填口令时提交失败，**报错文本把口令值打进了日志**。按「凭据不得留痕」的口径，该值视为已污染。
+- 第 2 遍：再生成 22 位新口令，覆盖 `10_规范/站点密码.txt`（单文件、21→23 B、无第二份），重建 → 验收 → 部署 `7724293001980578768`。**当前有效口令是第 2 遍这一版**（SHA-256 前 12 位 `f934d1712bf9`，口令本体不落任何文档）。
+
+### 13.3 又漏了一处旧品牌名（大写形态）
+
+线上首版部署后实测发现门页大标题仍是 `HOLYMELODY　/　PRIVATE LIBRARY`，且首页 kicker 是 `HOLYMELODY　 /　资料快照　2026.12.23` —— 大小写与 §12.3 修的三处不同，首轮扫描（区分大小写）没抓到。已一并改为 `REDNOTE OPS`：
+
+```
+MODIFIED    : site_build.py 第 536 行（首页 kicker）、第 1773 行（门页 gk）
+DIFF        : `HOLYMELODY　 /　资料快照`  -> `REDNOTE OPS　 /　资料快照`
+              `HOLYMELODY　/　PRIVATE LIBRARY` -> `REDNOTE OPS　/　PRIVATE LIBRARY`
+VERIFICATION: audit R6（大小写不敏感查旧品牌/账号名）线上与本地均命中 0
+ROLLBACK    : 同 §12.3 的备份文件；另可用 git diff 逐行回退这两处
+```
+
+`audit_site_rules.py` 已加 **R6 旧品牌/账号名残留（大小写不敏感）**，以后构建完一次跑完 R1~R6。
+
+### 13.4 上线结果
+
+| 项 | 值 |
+|---|---|
+| 线上地址 | `https://ev78q3rs0g.doubao.link/app/app_17mjcd2vkb8`（未变） |
+| 当前 release | **`7724293001980578768`**（status `finished`，`error_logs []`） |
+| 过渡 release | `7724292105528216562`（同批第一次部署，保留） |
+| 历史 release | `7722516521696201697`（12-23 DOC-004 版）、`7722503161528847659`（更早）—— **均保留未删** |
+| 本地回填 | `release_id.txt` = 新值；`release_history.txt` 追加一行；`online_url.txt` 未变 |
+
+### 13.5 线上实测（四条，全部通过）
+
+```bash
+python probe_live.py            # 静态：GET 首页
+python livecheck2.py            # 静态：口令/旧品牌/robots
+node live_unlock.cjs            # 动态：旧口令被拒、新口令解锁
+```
+
+1. 静态：HTTP 200、`title` = `RedNote Ops · 资料馆`、**口令命中 0**、旧品牌/账号名命中 0、`noindex` 在。
+2. 动态（旧口令 `«已作废的旧口令»`）：提示 `口令不符：AES-GCM 认证失败，密文无法解出。` —— **旧口令在线上确实已失效**。
+3. 动态（新口令）：解锁成功，导航 `RedNote 资料馆·`、20 个目录链接、标题 `RedNote Ops · 资料馆`。
+4. 运行时零第三方请求（本批 §12.4 在本地同构产物上测得 0；线上为同一份字节，平台仅在外层包壳与评论 iframe）。
+
+### 13.6 仍未解决
+
+1. **`40_成品/总站/index.html` 依旧被外部进程写锁**（本批 18:05 再试 `timeout 12 cp` 仍挂起，被终止）。它现在的内容是 12-23 旧版：含**已作废**的旧口令与旧品牌名。因为口令已轮换，保留它不构成有效凭据泄露，但仓库记录与线上不一致；锁释放后一条命令即可对齐：
+   `cp "D:/RedNoteOps/40_成品/总站/_deploy/index.html" "D:/RedNoteOps/40_成品/总站/index.html"`
+2. **未提交、未推送**：`site_build.py`（含他人 789 行未提交改动 + 本批 5 处）、`_deploy/index.html`、`index.new.html`、`release_*.txt`、四份根文档全部留在工作副本，按 D-05 原样保留；暂存区为空。
+3. 旧口令字面值仍存在于 git 历史与 `40_成品/总站/index.html`（私库）。因旧口令已失效，**不需要**改写历史；若日后要彻底清理，按 `git filter-repo` 另行授权。
+
+### 13.7 决策
+
+| # | 事项 | 决定 |
+|---|---|---|
+| **D-09** | 口令轮换与上线 | **已执行并完成**：新口令 22 位（仅存 `10_规范/站点密码.txt`）、品牌名与口令/账号名彻底解耦、改版上线为 `7724293001980578768`，旧 release 全保留 |
+| **D-10** | 第一遍口令被工具日志回显 | 按「一旦可能留痕即作废」处理，**已重新轮换并重新部署**；今后自动化中一律用 `frame.evaluate` 提交口令，不用会回显入参的行为 API |
+
+---
+
+**状态：待 Codex 验收**
