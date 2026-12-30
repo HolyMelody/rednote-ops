@@ -31,7 +31,7 @@ import uuid
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORDLIST = os.path.join(ROOT, "10_规范", "禁用词表.txt")
 LEDGER = os.path.join(ROOT, "10_规范", "判定台账.csv")
-RULE_VER = "gate-v1.0（00_判定指标 v1 + DOC-003 rev45）"
+RULE_VER = "gate-v1.1（00_判定指标 v1 + DOC-003 rev45；否定义与自查表豁免）"
 
 LEDGER_FIELDS = ["judgment_id", "biz_id", "ts", "rule_ver", "A", "B", "C", "D",
                  "score", "verdict", "detail", "actor", "evidence"]
@@ -139,17 +139,77 @@ def read_text(path):
     return raw.decode("utf-8", "replace")
 
 
+# —— 否定义豁免（gate-v1.1）——
+# 合规文案里必然出现两种写法，不能被当成违规：
+#   1) 否定/禁止语直接支配命中词：「不含视频课」「不放二维码与联系方式」「严禁加微信」；
+#   2) 自查表的否定答列：「| 保过 | 否 |」「- 必过：本商品是否出现：否」。
+# 收紧方式：否定语必须与命中词同处一个分句（不跨 。！？；，）且否定须落在动作上，
+#   所以「不用担心，保过」「不废话，直接包过」「| 保过 | 是 |」仍然判违规。
+_CLAUSE_BREAK = "。！？；，\n｜|"
+_NEG_WORDS = ("不", "无", "未", "非", "零", "禁止", "严禁", "杜绝", "避免", "拒绝", "没有")
+_NEG_VERBS = ("含", "放", "做", "卖", "写", "用", "设", "标", "露", "加", "发", "给", "收",
+              "带", "出", "提供", "涉及", "包含", "附", "印", "打", "要", "需", "准", "许",
+              "能", "得", "承诺", "接", "推", "搞", "属于", "是", "在")
+
+
+def _denied_by_prefix(before):
+    idx = -1
+    for i, ch in enumerate(before):
+        if ch in _CLAUSE_BREAK:
+            idx = i
+    seg = before[idx + 1:]
+    for w in _NEG_WORDS:
+        pos = seg.rfind(w)
+        if pos < 0:
+            continue
+        tail = seg[pos + len(w):]
+        if len(tail) > 12:
+            continue
+        if not tail or tail[0] in "、,，":
+            return True
+        if tail.startswith(_NEG_VERBS):
+            return True
+    return False
+
+
+def _denied_by_answer(after):
+    """命中词之后的内容若是自查表的否定答列（`| 否 |` / `本商品是否出现：否`），算豁免。"""
+    seg = after.strip().strip("|｜").strip().rstrip("。；").strip()
+    if not seg:
+        return False
+    if re.fullmatch(r"(否|无|没有|不含|不放|未出现|无此)", seg):
+        return True
+    if len(seg) <= 24 and re.fullmatch(r".{0,24}(否|无)", seg):
+        return True
+    return False
+
+
+def is_denied(line, m):
+    """命中词是否被否定语支配，或位于自查表否定答列。"""
+    return _denied_by_prefix(line[:m.start()]) or _denied_by_answer(line[m.end():m.end() + 24])
+
+
 def scan_lines(text, patterns, exempt):
-    """返回 [(lineno, line, matched_word)]"""
+    """返回 [(lineno, line, matched_word)]。
+
+    命中词若被否定语支配（`不含视频课` / `不放二维码` / `严禁加微信`），
+    或位于自查表的否定答列（`| 保过 | 否 |` / `- 必过：本商品是否出现：否`），
+    不计为命中——见 `is_denied()`，规则版本 gate-v1.1。
+    """
     out = []
     for ln, line in enumerate(text.splitlines(), 1):
         if exempt and any(re.search(e, line) for e in exempt):
             continue
+        seen = set()
         for p in patterns:
-            m = re.search(p, line)
-            if m:
-                out.append((ln, line.strip(), m.group(0)))
-                break
+            for m in re.finditer(p, line):
+                word = m.group(0)
+                if word in seen:
+                    continue
+                if is_denied(line, m):
+                    continue
+                seen.add(word)
+                out.append((ln, line.strip(), word))
     return out
 
 
@@ -249,6 +309,12 @@ SELFTEST = [
      "课程里讲过：不做保过承诺是底线。\n"
      "政策原文「事业单位公开招聘人员暂行规定」要求公开平等竞争择优。\n"
      "粉笔的解析我们不抄，全部自编。\n", 1),
+    ("自查表样例", "模板", "公基考点卡片 100 张",
+     "本商品为电子文件，付款后发文件，不含视频课，不放二维码与联系方式。\n"
+     "| 禁用词 | 本商品是否出现 |\n|---|---|\n| 保过 | 否 |\n| 包过 | 否 |\n"
+     "- 必过：本商品是否出现：否\n", 0),
+    ("否定句伪装样例", "模板", "公基考点卡片",
+     "不用担心，保过。不废话，直接包过。\n", 2),
 ]
 
 

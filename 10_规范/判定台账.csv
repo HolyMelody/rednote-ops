@@ -1,1 +1,7 @@
 ﻿judgment_id,biz_id,ts,rule_ver,A,B,C,D,score,verdict,detail,actor,evidence
+J-0efe1886,P1EABE5B85E,2026-12-30 23:30:02,gate-v1.1（00_判定指标 v1 + DOC-003 rev45；否定义与自查表豁免）,n/a,见 detail,见 detail,n/a(需对标库人工),,可发,全项 PASS,脚本 check_copy_gate.py,D:\RedNoteOps\40_成品\商品项目\P1EABE5B85E_职测综应A类答题卡模板·30天默写版\05_商品上架\上架文案.md
+J-d8164277,P2F8F4EF122,2026-12-30 23:30:03,gate-v1.1（00_判定指标 v1 + DOC-003 rev45；否定义与自查表豁免）,n/a,见 detail,见 detail,n/a(需对标库人工),,可发,全项 PASS,脚本 check_copy_gate.py,D:\RedNoteOps\40_成品\商品项目\P2F8F4EF122_公基高频考点卡片·常识判断100张\05_商品上架\上架文案.md
+J-ff6d0bf3,P443563FE79,2026-12-30 23:30:04,gate-v1.1（00_判定指标 v1 + DOC-003 rev45；否定义与自查表豁免）,n/a,见 detail,见 detail,n/a(需对标库人工),,可发,全项 PASS,脚本 check_copy_gate.py,D:\RedNoteOps\40_成品\商品项目\P443563FE79_教资作文素材金句卡·50句+5篇结构框架\05_商品上架\上架文案.md
+J-9bd26457,P4B85EE2537,2026-12-30 23:30:05,gate-v1.1（00_判定指标 v1 + DOC-003 rev45；否定义与自查表豁免）,n/a,见 detail,见 detail,n/a(需对标库人工),,可发,全项 PASS,脚本 check_copy_gate.py,D:\RedNoteOps\40_成品\商品项目\P4B85EE2537_结构化面试答题模板卡·12类题型30秒开口版\05_商品上架\上架文案.md
+J-bb0d8b7e,P5BC39038C1,2026-12-30 23:30:06,gate-v1.1（00_判定指标 v1 + DOC-003 rev45；否定义与自查表豁免）,n/a,见 detail,见 detail,n/a(需对标库人工),,可发,全项 PASS,脚本 check_copy_gate.py,D:\RedNoteOps\40_成品\商品项目\P5BC39038C1_资料分析速算口诀卡·20条+3分钟自测\05_商品上架\上架文案.md
+J-f8dbc8b8,P76424E21E1,2026-12-30 23:30:06,gate-v1.1（00_判定指标 v1 + DOC-003 rev45；否定义与自查表豁免）,n/a,见 detail,见 detail,n/a(需对标库人工),,可发,全项 PASS,脚本 check_copy_gate.py,D:\RedNoteOps\40_成品\商品项目\P76424E21E1_教资面试·结构化30问答题骨架+小学数学试讲逐字稿2篇\05_商品上架\上架文案.md
