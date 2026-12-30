@@ -1253,3 +1253,67 @@ ROLLBACK    : git revert 本提交中的 check_copy_gate.py 变更；旧的三�
 - **站点未重建部署**：`_deploy/index.html` 与线上没动（红线：`40_成品/总站/index.html` 仍被外部写锁，不碰）。
 
 **状态：待 Codex 验收**
+
+## §27 批次 24：双远端核对 + 站点重建落 `_deploy` + 公基样板落纯 `.md`（gate-v1.2）
+
+本批是「交接协议」下的第二轮回执批：24-1 推送、24-2 站点重建、24-3 公基样板模块。三件都只做本地动作，**没有部署 release，没有碰 `40_成品/总站/index.html`**。
+
+### 27.1 24-1 双远端（已达成，无需再推）
+
+```
+$ git rev-list --count origin/main..HEAD      → 0
+$ git log --oneline -1                        → a7d9a83（批次 23 提交）
+$ git ls-remote <github>/rednote-ops refs/heads/main → a7d9a835…c7
+$ git ls-remote <gitee>/rednote-ops  refs/heads/main → a7d9a835…c7
+```
+
+两处远端与本地 HEAD 同为 `a7d9a83`，`ahead 0`，无需重复推送。
+
+### 27.2 24-2 站点重建，只落 `_deploy/`
+
+`site_build.py` 两轮构建（源改动两次：先 5/5 文案、后 §1.1 补 v1.2 口径），最终 `_deploy/index.html` **3,807,460 B**（sha 前 16 `588bfa8f41fd2161`）。三闸门：
+
+| 闸门 | 结果 |
+|---|---|
+| `audit_site_rules.py --target _deploy/index.html` | rc=0，**R1~R6 全 PASS**（PBKDF2 190,000 / AES-GCM-256 / 零第三方子资源 / noindex / 凭据 0 命中 / 旧品牌 0 命中），总判定 PASS |
+| `audit_captions.cjs <preview>` | `{"routes":21,"figures":16,"withSource":16,"withoutSource":0}` |
+| `check_preview.cjs --preview <preview>` | rc=0；`Spec page self-check OK, chars 33596 rows 148`、`Duibiao page OK, chars 27144 figs 2 rows 287`、`manual results 273`、mobile width OK |
+
+`40_成品/总站/index.html` 实测仍为 **3,038,825 B / mtime 2026-12-23 23:07:22**（sha 前 16 `0ab5027d95db733c`），未触碰。部署 release **NOT RUN**（留给本人点）。
+
+### 27.3 24-3 公基样板落纯 `.md` → 抓到闸门第三类误判（gate-v1.2）
+
+样板第一稿命中 C3：`| 明确不含 | 真题原卷、机构原版讲义、课程 |` —— 否定语在**表头格**、禁用词在**值格**，而 v1.1 的分句断点把表格竖线 `|` 当成了断句符，于是「不含」管不到下一格。这是与批次 23 同类的误判（合规声明自己撞词），修法同样只动豁免层：
+
+```
+MODIFIED    : 20_系统/check_copy_gate.py
+DIFF        : gate-v1.1 → gate-v1.2；_CLAUSE_BREAK 去掉 "｜|"，表格竖线不再断句
+              SELFTEST 的「自查表样例」加 `| 明确不含 | 真题原卷、机构原版讲义 |`（期望 0，实测 0）
+              「否定句伪装样例」加 `| 保过 | 是 |`（期望 2，实测 2）
+VERIFICATION: 自检 5/5 rc=0；6 件成品 6/6 可发；7 条负面探针 5 判 2 放，逐条与改前一致
+ROLLBACK    : git revert 本提交中的 check_copy_gate.py 变更（v1.1 逻辑整段保留在 is_denied 里）
+```
+
+口径同步写进 `10_规范/00_判定指标.md` §1.1（新增「表头格否定、值格举例」一行 + 规则版本 gate-v1.2）。样板正文另修一处：`通勤时一次过三到五张` 里的「一次过」被禁词表按承诺词命中，改「一次看完三到五张」——**这是真命中，不是误判，改文案不改闸门**。
+
+样板终稿 **10,620 B**，闸门 **可发**（PASS 10 / WARN 0 / FAIL 0，rc=0），台账新增 `J-920a8f5d`（第 8 行，`biz_id=公基常识_样板模块_v1`）。
+
+### 27.4 通道文件与云端一致性（本地 ↔ 中转区，逐字节）
+
+| 文件 | 本地/暂存 B | 中转区 B | sha256 前 16 | 一致 |
+|---|---:|---:|---|---|
+| `RedNoteOps/NEXT_TASK.md` | 2,182 | 2,182 | `3012965db6590e85` | 是 |
+| `公基常识_样板模块_v1.md`（中转区根级） | 10,620 | 10,620 | `f2494f37d2332fb1` | 是 |
+| `10_规范/00_判定指标.md` | 7,114 | 7,114 | `a7aee80494b60a76` | 是 |
+| `10_规范/判定台账.csv` | 2,521 | 2,521 | `94d79fac0aab69ff` | 是 |
+| `RedNoteOps/20_系统/check_copy_gate.py` | 20,497 | 20,497 | `691e320bca48cad9` | 是 |
+
+`NEXT_TASK.md` 正文由**本地执行侧**按用户口述与批次 23 回执的待批项整理落盘，文件头已写明「不署 Gemini 之名、云端可覆盖」——用户消息里两段待贴正文只剩占位行，本地没有照抄对象，不代云端编造派活单。
+
+### 27.5 这轮没做
+
+- **部署 release**：NOT RUN，`_deploy/` 已就绪，等本人点。
+- **`site_updates.json` 未加条目**：本批站点只改自检行文案与规范页 §1.1，等真部署那批一起写，避免站内更新记录出现「未上线的条目」。
+- **中转区 `公基常识_样板模块_v1.md.gdoc` 壳未删**：属云端文件，本地不删他人文件；应由云端改存纯 `.md` 后自行清理。
+
+**状态：待 Codex 验收**
